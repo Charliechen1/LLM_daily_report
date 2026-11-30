@@ -5,6 +5,22 @@ Data filtering, deduplication, mixtures, synthetic data, quality and tokenizers.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
+
+### [Translated Summary Conditioning for Multilingual Large Language Model Pretraining](<https://arxiv.org/abs/2611.35466>)
+
+Translated Summary Conditioning prepends a translated short summary to its English source document while retaining native-language pretraining data. Matched 1.3B bilingual experiments improve target-language task averages across five languages, with pairing ablations showing that aligned document context can matter beyond adding translated tokens.
+
+**Published:** 2026-11-26 · **First seen:** 2026-11-30T11:04:25.239+00:00 · **Novelty:** new · **Tags:** Multilingual, Pretraining, Synthetic Data, Data Mixtures
+
+**Public availability:** 2026-11-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2611.35466>)
+
+**Evidence:** research-paper; full-text. Read complete scientific main pp.1–10 before References and relevant scientific Appendices A–D,F,H,I across pp.13–19,23–24; per-task curve captions/text in E/G were inspected but not every plotted coordinate independently digitized. Directly viewed original Table2 p.5 and Table7 p.19. Gemma3-12B generates one-sentence summaries of100B-token English FineWeb-Edu data; NLLB200-1.3B translates summaries into French, Japanese, Hindi, Bengali and Swahili. Five separate bilingual 1.34B models train140k steps, sequence2048/global2048 sequences, approximately587B training tokens, using the same within-pair architecture/tokenizer/optimization and original English/native documents. At fixed token budget, Table2 target understanding averages rise54.17→54.98 French,50.94→59.46 Japanese,36.32→37.41 Hindi,30.88→31.37 Bengali and58.10→59.76 Swahili. No-Prepend uses exactly the same translated-summary corpus as separate documents and establishes setting-dependent pairing benefits, strongest for Hindi/Bengali. Concept-patching analysis tests transfer of noun representations rather than proving a causal training mechanism. Original Monday November30 CL NEW submission, not a cross-list/replacement; native date and fresh official Sunday20:00 EST schedule support inferred public availability 2026-11-30 01:00 UTC, inside the Nov29 11:00 to Nov30 11:00 UTC main window. Preserve original manuscript receipt date separately. The earliest matching saved successful catalog completion is November30 11:04:25.239975 UTC, after cutoff; no earlier discovery is fabricated. Bounded exact-title and primary-link checks found no earlier complete author artifact; exact first-ever visibility remains unproved. No own author code/project release was verified or executed.
+
+**Limitations:** Reported uncertainty is sample SD across three evaluation seeds, not independently trained replicas. Only1.3B bilingual models/five languages; per-task regressions remain, and English means change by−0.95 to+0.41 points with a−0.27 mean. No-Prepend is competitive in some languages/tasks; the English-summary control is monolingual and does not fully isolate translation in a multilingual setting. Fixed training tokens do not match corpus exposure or total cost: summary generation costs5069 H200 GPU-hours plus approximately960 hours per target language for translation, outside model-training comparisons. Concept-patching depends on noun forms, selected layers and narrow Bengali coverage. Paper promises corpora/model/code release upon acceptance; no current author artifact was verified. No universal multilingual gain, compute saving or independent reproduction is claimed.
+
 ## [2026-11-25](../../../reports/2026/11/2026-11-25.md) — PARTIAL SEARCH
 
 ### [DAiSy: Online Data Selection by Adaptive Utility Estimation for LLM Pretraining](<https://arxiv.org/abs/2611.32294>)

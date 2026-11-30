@@ -5,6 +5,22 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
+
+### [Rectifying Latent Dynamics inside Looped Transformers](<https://arxiv.org/abs/2611.37814>)
+
+RLD trains small recurrent modulators and residual rectifiers around a frozen looped transformer, with update clipping to limit unstable hidden-state changes. On Ouro and LoopVL experiments it substantially reduces quality collapse at deeper recurrence, offering a lightweight adaptation route while retaining some shallow-depth losses and inference overhead.
+
+**Published:** 2026-11-27 · **First seen:** 2026-11-30T11:04:25.239+00:00 · **Novelty:** new · **Tags:** Looped Transformers, Latent Reasoning, Parameter-Efficient Tuning, Test-Time Scaling
+
+**Public availability:** 2026-11-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2611.37814>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–9 before References and all relevant scientific Supplementary Sections6–8 pp.12–15; Section9 extended visualization captions/text inspected, not every image independently audited. Directly viewed original Tables2–5/Figures5–6 pp.5–7. RDM accumulates a learned depth state from current token/depth state and yields a scalar2sigmoid gate; LRR corrects the loop-block residual, which is clipped before applying the gate. The base Ouro1.4B/2.6B or nested-loop LoopVL1B remains frozen; fewer than5M control parameters train with response-only SFT on MetaMath400k or40k math+40k DocVQA. All methods share training/data/depth-sampling settings, while SFT/DeepSupervision use larger LoRA adapters. Training uses4 A800-80G GPUs, one epoch, AdamW1e-4, batch32 and log-normal sampled recurrence2–16. At16 loops Ouro1.4B CoQA F1 is81.3 versus base57.7/SFT78.0; LoopVL ChartQA relaxed accuracy atH4L3 is72.6 versus14.7/SFT65.9. Table4 Ouro trainable parameters4.2M versus15.1M and training8.1 versus11.6 hours; TTFT309.9 versus297.8ms and output-token306.1 versus302.3ms, so this is not an inference-speedup claim. Original Monday November30 CL NEW submission, not a cross-list/replacement; native date and fresh official Sunday20:00 EST schedule support inferred public availability 2026-11-30 01:00 UTC, inside the Nov29 11:00 to Nov30 11:00 UTC main window. Preserve original manuscript receipt date separately. The earliest matching saved successful catalog completion is November30 11:04:25.239975 UTC, after cutoff; no earlier discovery is fabricated. Bounded exact-title and primary-link checks found no earlier complete author artifact; exact first-ever visibility remains unproved. No own author code/project release was verified or executed.
+
+**Limitations:** Only three relatively small looped backbones; no training-seed replication is specified, and timing error bars are not evidence of retrained replicas. At default depth, RLD can reduce quality: LoopVL ChartQA76.3→74.4 and Ouro1.4B MMLU68.3→65.7. Baseline early-exit gates are disabled; depth robustness is not an exact-output or global-contraction guarantee. The gate is applied after clipping, so clipping thresholdc is not the final step boundc. Latent/attention visualizations support an interpretation, not causal proof that fast thinking causes errors. STARS is an author reproduction from an incomplete external implementation; results do not prove all-looped-model superiority. Inference adds overhead and0.02GiB in reported tests. No author code/project link was verified or executed.
+
 ## [2026-11-21](../../../reports/2026/11/2026-11-21.md) — PARTIAL SEARCH
 
 ### [Chorus: Shared N-gram Embeddings with Layer-wise Adaptation](<https://arxiv.org/abs/2611.23386>)

@@ -2,6 +2,20 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-11-30",
+      "path": "reports/2026/11/2026-11-30.md",
+      "source": "data/reports/2026/11/2026-11-30.json",
+      "search_status": "partial",
+      "entries": 7
+    },
+    {
+      "date": "2026-11-29",
+      "path": "reports/2026/11/2026-11-29.md",
+      "source": "data/reports/2026/11/2026-11-29.json",
+      "search_status": "partial",
+      "entries": 1
+    },
+    {
       "date": "2026-11-28",
       "path": "reports/2026/11/2026-11-28.md",
       "source": "data/reports/2026/11/2026-11-28.json",
@@ -432,6 +446,334 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2611.35466",
+      "title": "Translated Summary Conditioning for Multilingual Large Language Model Pretraining",
+      "category": "1.1",
+      "published_on": "2026-11-26",
+      "first_seen_at": "2026-11-30T11:04:25.239+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.35466",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.35466"
+      },
+      "tags": [
+        "Multilingual",
+        "Pretraining",
+        "Synthetic Data",
+        "Data Mixtures"
+      ],
+      "summary": [
+        "Translated Summary Conditioning prepends a translated short summary to its English source document while retaining native-language pretraining data.",
+        "Matched 1.3B bilingual experiments improve target-language task averages across five languages, with pairing ablations showing that aligned document context can matter beyond adding translated tokens."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-11-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific main pp.1–10 before References and relevant scientific Appendices A–D,F,H,I across pp.13–19,23–24; per-task curve captions/text in E/G were inspected but not every plotted coordinate independently digitized. Directly viewed original Table2 p.5 and Table7 p.19. Gemma3-12B generates one-sentence summaries of100B-token English FineWeb-Edu data; NLLB200-1.3B translates summaries into French, Japanese, Hindi, Bengali and Swahili. Five separate bilingual 1.34B models train140k steps, sequence2048/global2048 sequences, approximately587B training tokens, using the same within-pair architecture/tokenizer/optimization and original English/native documents. At fixed token budget, Table2 target understanding averages rise54.17→54.98 French,50.94→59.46 Japanese,36.32→37.41 Hindi,30.88→31.37 Bengali and58.10→59.76 Swahili. No-Prepend uses exactly the same translated-summary corpus as separate documents and establishes setting-dependent pairing benefits, strongest for Hindi/Bengali. Concept-patching analysis tests transfer of noun representations rather than proving a causal training mechanism. Original Monday November30 CL NEW submission, not a cross-list/replacement; native date and fresh official Sunday20:00 EST schedule support inferred public availability 2026-11-30 01:00 UTC, inside the Nov29 11:00 to Nov30 11:00 UTC main window. Preserve original manuscript receipt date separately. The earliest matching saved successful catalog completion is November30 11:04:25.239975 UTC, after cutoff; no earlier discovery is fabricated. Bounded exact-title and primary-link checks found no earlier complete author artifact; exact first-ever visibility remains unproved. No own author code/project release was verified or executed.",
+        "limitations": "Reported uncertainty is sample SD across three evaluation seeds, not independently trained replicas. Only1.3B bilingual models/five languages; per-task regressions remain, and English means change by−0.95 to+0.41 points with a−0.27 mean. No-Prepend is competitive in some languages/tasks; the English-summary control is monolingual and does not fully isolate translation in a multilingual setting. Fixed training tokens do not match corpus exposure or total cost: summary generation costs5069 H200 GPU-hours plus approximately960 hours per target language for translation, outside model-training comparisons. Concept-patching depends on noun forms, selected layers and narrow Bengali coverage. Paper promises corpora/model/code release upon acceptance; no current author artifact was verified. No universal multilingual gain, compute saving or independent reproduction is claimed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-11-30",
+      "report_path": "reports/2026/11/2026-11-30.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.37814",
+      "title": "Rectifying Latent Dynamics inside Looped Transformers",
+      "category": "1.2",
+      "published_on": "2026-11-27",
+      "first_seen_at": "2026-11-30T11:04:25.239+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.37814",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.37814"
+      },
+      "tags": [
+        "Looped Transformers",
+        "Latent Reasoning",
+        "Parameter-Efficient Tuning",
+        "Test-Time Scaling"
+      ],
+      "summary": [
+        "RLD trains small recurrent modulators and residual rectifiers around a frozen looped transformer, with update clipping to limit unstable hidden-state changes.",
+        "On Ouro and LoopVL experiments it substantially reduces quality collapse at deeper recurrence, offering a lightweight adaptation route while retaining some shallow-depth losses and inference overhead."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-11-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–9 before References and all relevant scientific Supplementary Sections6–8 pp.12–15; Section9 extended visualization captions/text inspected, not every image independently audited. Directly viewed original Tables2–5/Figures5–6 pp.5–7. RDM accumulates a learned depth state from current token/depth state and yields a scalar2sigmoid gate; LRR corrects the loop-block residual, which is clipped before applying the gate. The base Ouro1.4B/2.6B or nested-loop LoopVL1B remains frozen; fewer than5M control parameters train with response-only SFT on MetaMath400k or40k math+40k DocVQA. All methods share training/data/depth-sampling settings, while SFT/DeepSupervision use larger LoRA adapters. Training uses4 A800-80G GPUs, one epoch, AdamW1e-4, batch32 and log-normal sampled recurrence2–16. At16 loops Ouro1.4B CoQA F1 is81.3 versus base57.7/SFT78.0; LoopVL ChartQA relaxed accuracy atH4L3 is72.6 versus14.7/SFT65.9. Table4 Ouro trainable parameters4.2M versus15.1M and training8.1 versus11.6 hours; TTFT309.9 versus297.8ms and output-token306.1 versus302.3ms, so this is not an inference-speedup claim. Original Monday November30 CL NEW submission, not a cross-list/replacement; native date and fresh official Sunday20:00 EST schedule support inferred public availability 2026-11-30 01:00 UTC, inside the Nov29 11:00 to Nov30 11:00 UTC main window. Preserve original manuscript receipt date separately. The earliest matching saved successful catalog completion is November30 11:04:25.239975 UTC, after cutoff; no earlier discovery is fabricated. Bounded exact-title and primary-link checks found no earlier complete author artifact; exact first-ever visibility remains unproved. No own author code/project release was verified or executed.",
+        "limitations": "Only three relatively small looped backbones; no training-seed replication is specified, and timing error bars are not evidence of retrained replicas. At default depth, RLD can reduce quality: LoopVL ChartQA76.3→74.4 and Ouro1.4B MMLU68.3→65.7. Baseline early-exit gates are disabled; depth robustness is not an exact-output or global-contraction guarantee. The gate is applied after clipping, so clipping thresholdc is not the final step boundc. Latent/attention visualizations support an interpretation, not causal proof that fast thinking causes errors. STARS is an author reproduction from an incomplete external implementation; results do not prove all-looped-model superiority. Inference adds overhead and0.02GiB in reported tests. No author code/project link was verified or executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-11-30",
+      "report_path": "reports/2026/11/2026-11-30.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.35936",
+      "title": "On-Policy Self-Distillation Does Not Require Verified Privileged Information",
+      "category": "1.8",
+      "published_on": "2026-11-26",
+      "first_seen_at": "2026-11-30T11:04:25.239+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.35936",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.35936"
+      },
+      "tags": [
+        "On-Policy Distillation",
+        "Privileged Information",
+        "Reasoning",
+        "Controlled Evaluation"
+      ],
+      "summary": [
+        "This study compares correct and incorrect expert reasoning as extra teacher context for on-policy self-distillation, rather than directly imitating those traces.",
+        "In filtered 4B-model math experiments, incorrect context yields similar aggregate gains to correct context, suggesting that the use of expert information matters alongside its correctness."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-11-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–5 including limitations and all scientific Appendices A–D pp.7–9; reference-only p.6 was not independently audited. Directly viewed source Tables1–3 pp.3–4. Qwen3-4B and Qwen3-VL-4B-Instruct students use LoRA and forward KL from a stop-gradient teacher copy of the current student, with privileged expert context, on student-generated prefixes. Training problems are matched and retained only when three Qwen3.6-35B-A3B expert samples contain at least one correct and one incorrect trajectory. Table1 means over three training runs: expert-correct versus expert-incorrect OPSD improves text aggregate by1.95 versus1.95 percentage points and vision-language aggregate by3.69 versus2.98; base aggregates61.10 and62.38. Text is avg@12 over three math contests; vision-language avg@3 over five math benchmarks. The VL expert-solves/base-fails bin gains11.8 versus11.1 points. A separate initialization-time probe on500 selected training problems finds similar teacher probability-update directions for correct/incorrect contexts, while answer swaps change few tokens. Original Monday November30 CL NEW submission, not a cross-list/replacement; native date and fresh official Sunday20:00 EST schedule support inferred public availability 2026-11-30 01:00 UTC, inside the Nov29 11:00 to Nov30 11:00 UTC main window. Preserve original manuscript receipt date separately. The earliest matching saved successful catalog completion is November30 11:04:25.239975 UTC, after cutoff; no earlier discovery is fabricated. Bounded exact-title and primary-link checks found no earlier complete author artifact; exact first-ever visibility remains unproved. No own author code/project release was verified or executed.",
+        "limitations": "This does not demonstrate learning without any verification: training problems are filtered using correctness labels and lie within the expert-solvable subset. Incorrect expert traces are near misses, not arbitrary noise or unsolved beyond-expert tasks. One Qwen4B family and math domains; LoRA, KL temperature and clipping are setting-sensitive. In the teacher probe69% of student rollouts reach the1024-token cap before an answer; text prompting also changes reasoning format, and mismatched context retains substantial signal. The probe is at initialization, not a causal account throughout training. Judge errors and limited data/model diversity remain; direct-SFT controls do not uniformly favor correct traces on every text metric. No independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-11-30",
+      "report_path": "reports/2026/11/2026-11-30.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.36974",
+      "title": "Lightweight Tool Probing: Showing LLM Agents What Their Tools Return",
+      "category": "2.2",
+      "tags": [
+        "Tool Use",
+        "Tool Probing",
+        "Evidence Reuse",
+        "Agent Evaluation"
+      ],
+      "published_on": "2026-11-27",
+      "first_seen_at": "2026-11-30T11:04:50.706+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.36974",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2611.36974v1"
+      },
+      "summary": [
+        "Lightweight Tool Probing lets a fixed agent explore public tools once in a resettable sandbox, then reuses short raw-response examples to explain tool behavior during later tasks without extra task-time calls.",
+        "On 800 BFCL multi-turn tasks with DeepSeek-V4-Flash-0731, it raises success from 41.75% to 49.75% at 1.092× total tokens including amortized preparation; three further paired runs with a rebuilt bank gain 6.29 percentage points.",
+        "Response-content controls support reusable tool observations as a practical source of guidance, while similar performance from faithful rewrites and nonsignificant accuracy gaps to the strongest baselines limit claims of superiority."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main text, pp. 1–10, and Appendices A–D, pp. 15–19; reference-only pp. 12–14 were not independently audited. Directly viewed actual source pp. 4, 8, 9, 17 and 19. The unchanged agent checkpoint probes public tool schemas in 80 task-independent, resettable sandbox episodes, then freezes raw call/response records before evaluation. A deterministic visible-tool/lexical selector retrieves at most three successful schema-valid JSON records within 1,800 characters; no extra task-time model/tool calls are added. State-dependent handles must be obtained again from the live task. With DeepSeek-V4-Flash-0731 on BFCL800, original success is 334/800 (41.75%) for Plain versus 398/800 (49.75%) for LTP. Token cost includes preparation amortized over all 800 executions: 118.02M versus 108.05M, or 1.092×. The original strongest-baseline accuracy differences versus EasyTool and Gecko/GATS are not significant (exact McNemar p=.47/.54); two further EasyTool pairs give LTP-minus-EasyTool 95% CI [-3.08,+3.86] percentage points. A separately constructed 352-record bank and three paired BFCL800 seeds improve by 6.29 points, task-family bootstrap 95% CI [4.17,8.42]. Exact-token-matched raw-response content beats calls-only by 3.58 points for DeepSeek and 4.1 for Qwen3-8B, but faithful summaries and usage instructions perform similarly to raw records. Deployed-format versus matched-renderer differences also change formatting/budget, so they do not isolate raw content. Three further environments show single-setting gains on 49 ACE tasks, 585 AppWorld tasks and 210 WorkBench tasks, not a production guarantee. Four small students trained on the same 127 jointly successful teacher-task pairs improve by 4.25–10.75 points under Plain inference, but adding an inference bank hurts three of those checkpoints. Removing loss-masked evidence from 24 matched SFT configurations has only a +0.4-point mean effect and 21 intervals include zero; better teacher action trajectories are supported more clearly than necessity of retaining evidence in training context. R/P/B diagnostics grade nested registered response, argument and binding coverage and are not causal estimates or complete safety checks. Main diagnostics omit invalid trajectories; the response/binding analysis must not be confused with all-task success. Token cost is not latency, money or energy. Exact versioned PDF/HTML and canonical abstract return HTTP 200. No matching public implementation/project link was verified from the complete primary HTML or bounded exact-title discovery, so no code link is supplied. The manuscript's printed November 17 date is not evidence of public availability. Original AI NEW membership, dated Monday November 30 AI RECENT and the official Eastern-US schedule support inferred November 30 01:00 UTC announcement; the actual November 27 submission date is retained. No earlier complete public artifact was established by bounded discovery, which is not proof of global first-ever release. First_seen is the earliest matching successful AI RECENT completion, November 30 11:04:50.706364 UTC, not a request start; Recipe and Infra found no earlier matching saved catalog.",
+        "limitations": "Requires an isolated resettable probing environment and sufficiently stable tool behavior; changed behavior needs bank maintenance that was not empirically costed. Sandbox identifiers are not live authority or reusable state. Only non-error JSON observations are delivered. Accuracy is not significantly higher than the strongest tested adapted baselines, faithful rewrites can match raw records, and original/separate repeated banks must not be pooled. Few inference/training seeds, task-family bootstrap assumptions, author-reviewed requirement annotations and limited environments restrict generalization. SFT trajectory comparisons do not match total training-token budgets across all generators, and retained evidence is not proven necessary. More evidence can hurt already trained students. Costs are amortized token counts, not measured wall time or billing. No matching public code was verified, no author code was executed and no result was independently reproduced; earlier uncatalogued/deleted/private history remains unknown."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-11-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-11-30",
+      "report_path": "reports/2026/11/2026-11-30.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.37869",
+      "title": "Different Parallelism, Same Bits: Bitwise-Consistent LLM Reinforcement Learning with Unimatch",
+      "category": "3.2",
+      "published_on": "2026-11-27",
+      "first_seen_at": "2026-11-30T11:05:30.096+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.37869",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.37869"
+      },
+      "tags": [
+        "Train–Inference Consistency",
+        "Distributed RL",
+        "Deterministic Kernels"
+      ],
+      "summary": [
+        "Unimatch changes distributed reductions so differently configured rollout and training engines can produce identical forward log-probabilities, using complete-output partitioning or scaled integer accumulation.",
+        "Tests on two 30B-scale mixture-of-experts models show near-native step times, providing a way to study training–inference mismatch without forcing the same parallel layout."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-11-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the entire scientific main pp.1–14 through limitations/conclusion; remaining pp.15–19 are bibliography and were not independently audited. Viewed actual source pp.8/11/13 diagrams/results. Structural elimination uses complete-output Col+Col partitions with distributed epilogues; arithmetic elimination uses common term grids/anchors/scales and integer reductions for attention, expert combine and GDN. Both engines must share the single-term operations, not the parallel grouping. vLLM rollout, Megatron-Core training and verl were evaluated on eight servers × eight H20 GPUs, Qwen3-30B-A3B and Qwen3.6-35B-A3B. Same-response replay step times are 0.98–1.04× native across the tested two-model short/long workloads. The 300-step Qwen3-30B-A3B DAPO-Math-17k REINFORCE++ run reports identical forward token log-probabilities across 16.6 billion response tokens and AIME2024 36.7% at step 300, versus native 2.2% and TIS 4.0%; a combined-mitigation run restarted from native step 200 also avoids collapse (35.8%) at higher step time. Original v1 receipt November 27 18:24:53 UTC, original DC NEW Monday November 30 and official Thanksgiving deferral support inferred November 30 01:00 UTC public announcement. No earlier full author artifact was found in bounded primary-link/web screening; no public own-code release is linked or claimed. This is distinct from the previously covered vLLM consistency recipe and CertiSum MXFP4 work.",
+        "limitations": "Forward log-probability equality is limited to GPUs giving identical bits per instruction and model-specific fixed-point layouts/value ranges; it is not a guarantee that complete training trajectories or all backward gradients are layout invariant. Attention backward remains CP-dependent. Integer conversion changes native floating-point outputs; rare expert-combine tail errors exceed native, and some backward gradients are less accurate. Trainer peak memory grows 1.21–1.34× in the measured long step; one CP operator reaches 4.34× memory. Whole training has one run per main arm and only one 300-step model/recipe; the second model has five RL steps. Matched-response timing isolates workload, while unconstrained generation can change token counts. Several comparator kernels are author ports where native systems lack support. No own implementation was publicly verified, no independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-11-30",
+      "report_path": "reports/2026/11/2026-11-30.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.36233",
+      "title": "Barter: Trading KV Retention for Workflow Progress in Tool-Interleaved LLM Serving",
+      "category": "3.3",
+      "published_on": "2026-11-26",
+      "first_seen_at": "2026-11-30T11:05:30.096+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.36233",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.36233"
+      },
+      "tags": [
+        "Serving",
+        "KV Cache",
+        "Workflow Scheduling"
+      ],
+      "summary": [
+        "Barter jointly chooses which tool-interleaved request to admit and which retained KV suffixes to reclaim, valuing current workflow progress against future recomputation.",
+        "Trace-driven runs show more consistent gains in tail completion time than in mean latency, illustrating why cache retention and request scheduling should be evaluated together."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-11-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–10 including all value-model/commit algorithms and evaluation; reference-only p.11 not independently audited. Viewed actual source pp.8/9/10. A reference priority bounds candidate exploration, while a common projected cost model evaluates complete request/suffix-reclamation actions using known preparation work, cumulative eligible waiting and conditional tool-return histories. Native KV management revalidates contiguous-prefix/shared-reader constraints and reserves complete known preparation capacity before committing. Real model execution uses BF16 Llama-3.1-8B-Instruct on oneRTX3090 24GiB per instance with matched KV/batching limits, versus vLLM0.16.0 and Continuum. Sequential SWE-agent traces are shortened once and forced to emit fixed recorded output tokens; four tool-wait distributions × five Poisson rates are compared. Relative to Continuum, P90 workflow completion time improves in17/20 conditions and all15medium/long/variable-wait settings (3.8–19.5%); mean improves in10/20. Under variable waits both metrics improve at all rates. At medium0.10workflows/s, mean scheduling CPU time is3.055ms versus0.483ms for Continuum, while mean JCT worsens12.8% and P90 improves6.1%. Original receipt November26 15:23:43 UTC, original DC NEW Monday November30 and Thanksgiving notice support inferred November30 01:00 UTC announcement. No own code/project or earlier full release was found in the paper or bounded exact-title primary search; no public implementation is claimed.",
+        "limitations": "Results are controlled shortened fixed-token trace replay, not live coding success or answer quality. Workload sample size, independent run repeats and confidence intervals are not reported. Tool-wait priors/profiles are fitted and frozen; performance under unseen/misestimated tool behavior remains uncertain. Only one8Bmodel/single3090setup and sequential workflows are tested. Mean JCT often worsens, including5.1–23.8% under most short-wait loads, and scheduling costs6.33× Continuum CPU time per call. Local value approximations and bounded search do not establish global optimality; exhausted search does not prove infeasibility. No public own implementation/raw traces or independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-11-30",
+      "report_path": "reports/2026/11/2026-11-30.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.35587",
+      "title": "Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU",
+      "category": "3.6",
+      "published_on": "2026-11-26",
+      "first_seen_at": "2026-11-30T11:04:25.196+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.35587",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.35587"
+      },
+      "tags": [
+        "Speculative Decoding",
+        "NPU",
+        "KV Cache",
+        "Numerical Behavior"
+      ],
+      "summary": [
+        "This study adapts tree speculative decoding to a fixed-shape NPU by packing speculative candidates and repair of previously accepted KV positions into the same target call.",
+        "On tested ATOM+ configurations it improves throughput over a corrected linear baseline, while showing that changing compiled shapes can also change generated answers."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-11-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all seven primary pages, including methods, confirmation protocol, numerical diagnostics and limitations; directly viewed source pp.3/6. On Rebellions ATOM+ SDK0.10.2, per-token rotary tables/ancestor masks and an exact canonical-prefix watermark pack repair rows plus tree nodes into a fixed 32-row target call, with a grouped 32-row projection head. The authors first correct a replaying 16-row linear baseline (59.31→92.29 tokens/s on a 60-prompt exploratory set); this 55.6% gain is separate from the confirmed tree result. A locked 120-question GSM8K sample with three Latin-square-ordered process repeats per arm compares tree T32-H32 against both direct-start 16-row linear head variants. Aggregate throughput gains against the faster linear control are 12.2% (95% question-bootstrap CI10.7–13.8) for Qwen3-4B on one card and 13.2% (12.1–14.4) for Qwen3-8B with two target cards plus one drafter/head card. Gross board J/token falls 10.0%/11.1%. Output text changes on 55/120 and 9/120 questions; scored answers move 104→103 and104→105, so this is not a bit-exact or accuracy-equivalence claim. Vendor PR975/1020 were already merged in September and concern native DFlash support/multi-sequence fixes, not this independent SDK0.10.2 target-tree study; no own research wrapper release is verified. Original receipt November 26 05:47:30 UTC plus original DC NEW Monday November 30 and official Thanksgiving deferral establish inferred November 30 01:00 UTC announcement; AR/LG cross-lists are not used as original publication.",
+        "limitations": "One accelerator/SDK family, two Qwen3 sizes and serial greedy GSM8K decoding with one4096-token KV block and2048-token cap. Compiled16/32-row shapes bypass a high-level wrapper check and are not out-of-box supported configurations. The8B scale/placement changes are confounded, and its sample reuses4B questions. Confidence intervals resample questions, not machines;120questions cannot rule out small accuracy regressions. Query-shape changes alone reproduce at least one lost answer; no distribution-preservation claim. Gross board energy excludes host CPU/DRAM and does not subtract idle power. Roofline FP16 assumptions are not inspected compiled precision. End-to-end gains bundle multiple components, and the newer vendor plugin/explicit copy alternative are not compared. No independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-11-30",
+      "report_path": "reports/2026/11/2026-11-30.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.37942",
+      "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+      "category": "3.2",
+      "published_on": "2026-11-27",
+      "first_seen_at": "2026-11-30T11:04:25.196+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.37942",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.37942",
+        "code": "https://github.com/dualverse-ai/pocketrl",
+        "project": "https://dualverse-ai.github.io/pocketrl/"
+      },
+      "tags": [
+        "RLVR",
+        "Gradient Compression",
+        "Memory Efficiency",
+        "Low Precision"
+      ],
+      "summary": [
+        "PocketRL fits gradients and optimizer state into activation-derived low-rank subspaces and carries BF16 rounding error in a small per-weight remainder, allowing generation and learning to share weights.",
+        "Its controlled mathematics study shows how a 7B policy can be trained on one RTX 5090 without CPU offloading, making small-budget reinforcement-learning experiments more accessible."
+      ],
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-11-27T19:41:29Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://api.github.com/repos/dualverse-ai/pocketrl/releases?per_page=10",
+          "https://github.com/dualverse-ai/pocketrl/releases/tag/v0.1.0"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Delayed discovery for the November 29 report. Read scientific main pp.1–10 and all scientific Appendices A–F pp.13–20; reference-only pp.11–12 were not audited. Directly inspected original pp.6/9/16 tables. ActGRA uses Gaussian sketches of sampled input activations, QR bases, direct projected-gradient accumulation, RowAdam and momentum transport at basis refits; 7B/27B share BF16 training/inference weights with packed four-bit stochastic rounding remainders. At 7B, Table 1 reduces persistent state from 113 to 18 GiB; this is not peak memory, which is 22.5 GiB for the reported main run. Three-seed Dr. GRPO comparisons on Qwen2.5-Math-1.5B/7B and a 100-step Qwen3.8-27B test use six mathematics sets, avg@8 and final checkpoints. At 7B, ActGRA gives six-set mean 43.0±0.2 versus same-code Dense 40.1±0.7 and LoGRA 41.8±0.3 (standard errors), with 7.3 hours on one RTX 5090; the estimated 4.71 USD excludes evaluation/idle/storage. The public non-draft v0.1.0 release is dated November 27 19:41:29 UTC and explicitly publishes the methods/results. Its immutable bundled 20-page PDF has identical normalized scientific text to arXiv v1 (whitespace and arXiv stamp differ), so the earlier release, not Monday arXiv announcement, determines availability. Original paper date remains November 27 and actual discovery is the earlier successful Recipe LG RECENT completion on November 30. A cited rStation predecessor already disclosed activation QR/four-bit error feedback on November 26; this selection concerns the new human-verified multi-model/three-seed evaluation and public code release, not first invention of those mechanisms. Immutable first-release README/tree, release metadata, critical ActGRA code and alternative-method definitions were inspected without execution.",
+        "limitations": "Evidence is limited to one Qwen family and six mathematics sets; small 1.5B/7B runs have three seeds, while the 27B test is only 100 steps. The 1.5B main experiment uses an eight-bit rather than four-bit remainder. Dense uses two H100s at 7B and methods differ in optimizer/controller, so not every comparison isolates the projection basis; separate basis and remainder controls help. The all-activation theoretical bound is conditional and need not hold for sampled activations or arbitrary gradient weighting. Persistent-state reduction excludes runtime activations/KV/workspaces. Cost depends on November 25 rental quotes; some external-model costs use proxies/extrapolation and training recipes/prompts differ. Same-code speed profiles and quality runs have distinct timings and must not be conflated. No independent reproduction or author-code execution."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-11-29",
+      "report_path": "reports/2026/11/2026-11-29.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2611.34397",
       "title": "Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists",
@@ -16942,14 +17284,14 @@
       "group": "llm-recipe",
       "title": "Data Curation & Tokenization",
       "path": "topics/llm-recipe/data-curation-tokenization/README.md",
-      "count": 12
+      "count": 13
     },
     {
       "id": "1.2",
       "group": "llm-recipe",
       "title": "Model Architecture & Scaling Laws",
       "path": "topics/llm-recipe/model-architecture-scaling-laws/README.md",
-      "count": 18
+      "count": 19
     },
     {
       "id": "1.3",
@@ -16991,7 +17333,7 @@
       "group": "llm-recipe",
       "title": "Distillation & Model Compression",
       "path": "topics/llm-recipe/distillation-model-compression/README.md",
-      "count": 26
+      "count": 27
     },
     {
       "id": "1.9",
@@ -17019,7 +17361,7 @@
       "group": "ai-agent-dev",
       "title": "Tool Use & Environment Interaction",
       "path": "topics/ai-agent-dev/tool-use-environment-interaction/README.md",
-      "count": 13
+      "count": 14
     },
     {
       "id": "2.3",
@@ -17075,14 +17417,14 @@
       "group": "ai-training-inference-infra",
       "title": "RL & Rollout Infrastructure",
       "path": "topics/ai-training-inference-infra/rl-rollout-infrastructure/README.md",
-      "count": 13
+      "count": 15
     },
     {
       "id": "3.3",
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 31
+      "count": 32
     },
     {
       "id": "3.4",
@@ -17103,7 +17445,7 @@
       "group": "ai-training-inference-infra",
       "title": "Low-Precision & Efficient Execution",
       "path": "topics/ai-training-inference-infra/low-precision-efficient-execution/README.md",
-      "count": 11
+      "count": 12
     },
     {
       "id": "3.7",

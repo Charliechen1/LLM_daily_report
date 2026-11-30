@@ -5,6 +5,22 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
+
+### [On-Policy Self-Distillation Does Not Require Verified Privileged Information](<https://arxiv.org/abs/2611.35936>)
+
+This study compares correct and incorrect expert reasoning as extra teacher context for on-policy self-distillation, rather than directly imitating those traces. In filtered 4B-model math experiments, incorrect context yields similar aggregate gains to correct context, suggesting that the use of expert information matters alongside its correctness.
+
+**Published:** 2026-11-26 · **First seen:** 2026-11-30T11:04:25.239+00:00 · **Novelty:** new · **Tags:** On-Policy Distillation, Privileged Information, Reasoning, Controlled Evaluation
+
+**Public availability:** 2026-11-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2611.35936>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–5 including limitations and all scientific Appendices A–D pp.7–9; reference-only p.6 was not independently audited. Directly viewed source Tables1–3 pp.3–4. Qwen3-4B and Qwen3-VL-4B-Instruct students use LoRA and forward KL from a stop-gradient teacher copy of the current student, with privileged expert context, on student-generated prefixes. Training problems are matched and retained only when three Qwen3.6-35B-A3B expert samples contain at least one correct and one incorrect trajectory. Table1 means over three training runs: expert-correct versus expert-incorrect OPSD improves text aggregate by1.95 versus1.95 percentage points and vision-language aggregate by3.69 versus2.98; base aggregates61.10 and62.38. Text is avg@12 over three math contests; vision-language avg@3 over five math benchmarks. The VL expert-solves/base-fails bin gains11.8 versus11.1 points. A separate initialization-time probe on500 selected training problems finds similar teacher probability-update directions for correct/incorrect contexts, while answer swaps change few tokens. Original Monday November30 CL NEW submission, not a cross-list/replacement; native date and fresh official Sunday20:00 EST schedule support inferred public availability 2026-11-30 01:00 UTC, inside the Nov29 11:00 to Nov30 11:00 UTC main window. Preserve original manuscript receipt date separately. The earliest matching saved successful catalog completion is November30 11:04:25.239975 UTC, after cutoff; no earlier discovery is fabricated. Bounded exact-title and primary-link checks found no earlier complete author artifact; exact first-ever visibility remains unproved. No own author code/project release was verified or executed.
+
+**Limitations:** This does not demonstrate learning without any verification: training problems are filtered using correctness labels and lie within the expert-solvable subset. Incorrect expert traces are near misses, not arbitrary noise or unsolved beyond-expert tasks. One Qwen4B family and math domains; LoRA, KL temperature and clipping are setting-sensitive. In the teacher probe69% of student rollouts reach the1024-token cap before an answer; text prompting also changes reasoning format, and mismatched context retains substantial signal. The probe is at initialization, not a causal account throughout training. Judge errors and limited data/model diversity remain; direct-SFT controls do not uniformly favor correct traces on every text metric. No independent reproduction.
+
 ## [2026-11-28](../../../reports/2026/11/2026-11-28.md) — PARTIAL SEARCH
 
 ### [Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists](<https://arxiv.org/abs/2611.34397>)

@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
+
+### [Barter: Trading KV Retention for Workflow Progress in Tool-Interleaved LLM Serving](<https://arxiv.org/abs/2611.36233>)
+
+Barter jointly chooses which tool-interleaved request to admit and which retained KV suffixes to reclaim, valuing current workflow progress against future recomputation. Trace-driven runs show more consistent gains in tail completion time than in mean latency, illustrating why cache retention and request scheduling should be evaluated together.
+
+**Published:** 2026-11-26 · **First seen:** 2026-11-30T11:05:30.096+00:00 · **Novelty:** new · **Tags:** Serving, KV Cache, Workflow Scheduling
+
+**Public availability:** 2026-11-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/>)
+
+[Paper](<https://arxiv.org/abs/2611.36233>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–10 including all value-model/commit algorithms and evaluation; reference-only p.11 not independently audited. Viewed actual source pp.8/9/10. A reference priority bounds candidate exploration, while a common projected cost model evaluates complete request/suffix-reclamation actions using known preparation work, cumulative eligible waiting and conditional tool-return histories. Native KV management revalidates contiguous-prefix/shared-reader constraints and reserves complete known preparation capacity before committing. Real model execution uses BF16 Llama-3.1-8B-Instruct on oneRTX3090 24GiB per instance with matched KV/batching limits, versus vLLM0.16.0 and Continuum. Sequential SWE-agent traces are shortened once and forced to emit fixed recorded output tokens; four tool-wait distributions × five Poisson rates are compared. Relative to Continuum, P90 workflow completion time improves in17/20 conditions and all15medium/long/variable-wait settings (3.8–19.5%); mean improves in10/20. Under variable waits both metrics improve at all rates. At medium0.10workflows/s, mean scheduling CPU time is3.055ms versus0.483ms for Continuum, while mean JCT worsens12.8% and P90 improves6.1%. Original receipt November26 15:23:43 UTC, original DC NEW Monday November30 and Thanksgiving notice support inferred November30 01:00 UTC announcement. No own code/project or earlier full release was found in the paper or bounded exact-title primary search; no public implementation is claimed.
+
+**Limitations:** Results are controlled shortened fixed-token trace replay, not live coding success or answer quality. Workload sample size, independent run repeats and confidence intervals are not reported. Tool-wait priors/profiles are fitted and frozen; performance under unseen/misestimated tool behavior remains uncertain. Only one8Bmodel/single3090setup and sequential workflows are tested. Mean JCT often worsens, including5.1–23.8% under most short-wait loads, and scheduling costs6.33× Continuum CPU time per call. Local value approximations and bounded search do not establish global optimality; exhausted search does not prove infeasibility. No public own implementation/raw traces or independent reproduction.
+
 ## [2026-11-26](../../../reports/2026/11/2026-11-26.md) — PARTIAL SEARCH
 
 ### [RankCast: Phase-Aware Rank Balancing in MoE Serving](<https://arxiv.org/abs/2611.33542>)

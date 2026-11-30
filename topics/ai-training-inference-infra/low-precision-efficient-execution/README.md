@@ -5,6 +5,22 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
+
+### [Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU](<https://arxiv.org/abs/2611.35587>)
+
+This study adapts tree speculative decoding to a fixed-shape NPU by packing speculative candidates and repair of previously accepted KV positions into the same target call. On tested ATOM+ configurations it improves throughput over a corrected linear baseline, while showing that changing compiled shapes can also change generated answers.
+
+**Published:** 2026-11-26 · **First seen:** 2026-11-30T11:04:25.196+00:00 · **Novelty:** new · **Tags:** Speculative Decoding, NPU, KV Cache, Numerical Behavior
+
+**Public availability:** 2026-11-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/>)
+
+[Paper](<https://arxiv.org/abs/2611.35587>)
+
+**Evidence:** research-paper; full-text. Read all seven primary pages, including methods, confirmation protocol, numerical diagnostics and limitations; directly viewed source pp.3/6. On Rebellions ATOM+ SDK0.10.2, per-token rotary tables/ancestor masks and an exact canonical-prefix watermark pack repair rows plus tree nodes into a fixed 32-row target call, with a grouped 32-row projection head. The authors first correct a replaying 16-row linear baseline (59.31→92.29 tokens/s on a 60-prompt exploratory set); this 55.6% gain is separate from the confirmed tree result. A locked 120-question GSM8K sample with three Latin-square-ordered process repeats per arm compares tree T32-H32 against both direct-start 16-row linear head variants. Aggregate throughput gains against the faster linear control are 12.2% (95% question-bootstrap CI10.7–13.8) for Qwen3-4B on one card and 13.2% (12.1–14.4) for Qwen3-8B with two target cards plus one drafter/head card. Gross board J/token falls 10.0%/11.1%. Output text changes on 55/120 and 9/120 questions; scored answers move 104→103 and104→105, so this is not a bit-exact or accuracy-equivalence claim. Vendor PR975/1020 were already merged in September and concern native DFlash support/multi-sequence fixes, not this independent SDK0.10.2 target-tree study; no own research wrapper release is verified. Original receipt November 26 05:47:30 UTC plus original DC NEW Monday November 30 and official Thanksgiving deferral establish inferred November 30 01:00 UTC announcement; AR/LG cross-lists are not used as original publication.
+
+**Limitations:** One accelerator/SDK family, two Qwen3 sizes and serial greedy GSM8K decoding with one4096-token KV block and2048-token cap. Compiled16/32-row shapes bypass a high-level wrapper check and are not out-of-box supported configurations. The8B scale/placement changes are confounded, and its sample reuses4B questions. Confidence intervals resample questions, not machines;120questions cannot rule out small accuracy regressions. Query-shape changes alone reproduce at least one lost answer; no distribution-preservation claim. Gross board energy excludes host CPU/DRAM and does not subtract idle power. Roofline FP16 assumptions are not inspected compiled precision. End-to-end gains bundle multiple components, and the newer vendor plugin/explicit copy alternative are not compared. No independent reproduction.
+
 ## [2026-11-28](../../../reports/2026/11/2026-11-28.md) — PARTIAL SEARCH
 
 ### [MixMoMo: Mixed-Precision GPU–NPU Execution of Large MoE Models on Mobile Devices](<https://arxiv.org/abs/2611.33981>)
