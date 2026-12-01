@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-01",
+      "path": "reports/2026/12/2026-12-01.md",
+      "source": "data/reports/2026/12/2026-12-01.json",
+      "search_status": "partial",
+      "entries": 7
+    },
+    {
       "date": "2026-11-30",
       "path": "reports/2026/11/2026-11-30.md",
       "source": "data/reports/2026/11/2026-11-30.json",
@@ -446,6 +453,284 @@
     }
   ],
   "entries": [
+    {
+      "id": "https://allenai.org/papers/olmicro",
+      "title": "Olmicro: Scaling Down to Accelerate the Science of Language Models",
+      "category": "1.2",
+      "published_on": "2026-11-30",
+      "first_seen_at": "2026-12-01T11:01:50.606+00:00",
+      "canonical_url": "https://allenai.org/papers/olmicro",
+      "links": {
+        "paper": "https://allenai.org/papers/olmicro",
+        "blog": "https://allenai.org/blog/olmicro",
+        "code": "https://github.com/allenai/olmicro",
+        "project": "https://huggingface.co/collections/allenai/olmicro"
+      },
+      "tags": [
+        "Small Models",
+        "Hybrid Architecture",
+        "Training Recipe",
+        "Open Checkpoints"
+      ],
+      "novelty": "newly-discovered",
+      "summary": [
+        "Olmicro releases five small hybrid language models trained with a shared multistage recipe, together with intermediate weights, training states and evaluation artifacts.",
+        "The 275M–2.7B suite combines recurrent layers with occasional full attention, making capability and long-context training experiments easier to study at modest scale."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp.1–23 and relevant Appendices A–E pp.33–40 and G–H pp.47–54, including training, evaluation, release inventory and post-training controls; reference-only pages and unrelated supplemental tables were not independently audited. Directly inspected original pp.7/13/47, including Table3, Figure4 and Table20. Five models have275.5M/454.2M/810.4M/1.42B/2.69B parameters and a repeated four-GatedDeltaNet/one-full-attention layout without positional embeddings. Pretraining uses2000 tokens per non-embedding parameter at8192 context, followed by100B mid-training tokens and100B long-context tokens at65536 for every size. Fresh optimizer state and stage-specific learning-rate schedules distinguish this recipe from simply extending the predecessor's run. The paper compares37 open baselines with a shared corrected evaluation harness, and studies selected long-context and post-training tasks. The 2.7B model's context state at64K is calculated as1.55GiB against7.50GiB for a hypothetical all-full-attention counterpart; this is configuration-derived cache/state memory, not measured total GPU memory or latency. The author repository, immutable first source tree/README, model configuration/card and checkpoint history were verified; no author code or tensors were executed. The article is dated November30. The complete model-card/checkpoint commit is recorded November30 10:36:34UTC, just before this main coverage boundary but inside the72h lookback, so this is conservatively a delayed discovery. Repository/model creation clocks and stored commits do not prove first-ever public visibility; no exact public-availability timestamp is asserted. Actual first_seen is the earlier successful HF blog-index retrieval, whose full bytes and receipt are pinned.",
+        "limitations": "Shared recipe does not mean matched token exposure or compute: pretraining tokens scale with size, while each later stage adds a fixed100B. Scaling fits span only five sizes and do not establish extrapolation beyond2.7B. Long-context scores drop sharply beyond the64K training length; RULER uses10 of13 tasks and HELMET uses a modified judge/harness. Reported RL results select the best final run per size, with different prompt pools and compute, rather than providing a multi-seed average. Code documentation states that exact long-context training samples are not public,0.18% of mid-training tokens differ for810M/1.4B, and different hardware/kernels are not bitwise reproducible. Small models remain below larger models on many tasks, and the release was not independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-01",
+      "report_path": "reports/2026/12/2026-12-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.41862",
+      "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+      "category": "1.7",
+      "published_on": "2026-11-30",
+      "first_seen_at": "2026-12-01T11:01:50.316+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.41862",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.41862"
+      },
+      "tags": [
+        "RLVR",
+        "Train–Inference Mismatch",
+        "Activation Replay",
+        "Quantized Rollouts"
+      ],
+      "summary": [
+        "Sampler Replay records rollout hidden states and outputs, then substitutes them into the training forward pass while retaining gradients through the trainer’s computation.",
+        "Across the tested Qwen reinforcement-learning setups, combining replay with activation-based trust weights often stabilizes severe quantization mismatch, with substantial storage and deployment limits."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–13, including the score-centering equivalence and limitations, and all scientific Appendices A–B pp.17–25; reference-only pp.14–16 were not systematically audited. Directly viewed actual source Figure 1 p.2, DAPO/MoE results p.7, Sokoban/staleness results p.8 and wall-clock/stronger score-centering controls p.18. A stop-gradient replacement uses sampler hidden states/logits in the trainer forward pass but retains trainer Jacobians for backward propagation; activation trust weighting (ATW) downweights large layerwise cosine discrepancies. In the three-seed Qwen3-4B-Instruct-2507 Sokoban experiment with W8A8 weights/activations and INT4 KV, replay plus ATW reaches 55.9% validation avg@8 at step 600 versus score centering’s 45.6%; the four-H100 wall-clock figure includes training and validation. DAPO W4A8 benefits, but replay without ATW underperforms score centering in the W8A8 setting; the 30B-A3B stress test only matches score centering finally and reaches that level later. An exact full-vocabulary score-centering ablation narrows the gap against the usual top-128 approximation. The original LG NEW submission plus official schedule supports inferred December 1 01:00 UTC announcement, retaining the November 30 receipt date. Earliest matching team catalog completion is December 1 11:01:50.316542 UTC from CL RECENT, not the later CL cross-list as an independent release. The paper’s repository URL, GitHub API, commit API and README each return 404; no available own code/project link is claimed.",
+        "limitations": "Replay generally remains a biased straight-through approximation: fixed-prefix full-vocabulary logit-gradient equivalence is not exact whole-model differentiation through quantizers. ATW is heuristic, and stale-SGD weighting can partly act through a reduced effective learning rate. Tests use synchronous or controlled stale minibatches rather than a real asynchronous deployment; some severe MoE quantization/context settings are explicitly unrealistic. The implementation supports one GPU per sampler replica on one node, with tensor-parallel and multi-node replay left for future work. Stored activations can consume hundreds of GiB per batch, and the small local disk/RAM timing profiles do not establish negligible overhead on arbitrary systems. Results are mostly Qwen math/puzzle settings with three seeds; publicly linked code is inaccessible and no experiment was independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-01",
+      "report_path": "reports/2026/12/2026-12-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.38593",
+      "title": "Proximity over Strength in On-Policy Distillation: Evidence from Teacher Swaps in Code and Math",
+      "category": "1.8",
+      "published_on": "2026-11-28",
+      "first_seen_at": "2026-12-01T11:01:50.421+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.38593",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.38593"
+      },
+      "tags": [
+        "On-Policy Distillation",
+        "Teacher Selection",
+        "Reasoning",
+        "Controlled Evaluation"
+      ],
+      "summary": [
+        "Teacher-swap experiments compare on-policy distillation under stronger general teachers and an RL-trained descendant of the starting student.",
+        "In the tested code and math settings, the descendant teaches more effectively, motivating teacher–student compatibility checks alongside standalone benchmark strength."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–19 and all scientific Appendices A–D pp.21–25; reference-only material pp.20–21 was not systematically audited. Directly viewed actual source Table 2 p.5, Table 7 p.15 and Tables 9–10 p.17. Frozen teachers score student-generated tokens; a matched Qwen3.5-9B code panel changes only the teacher under the same ten-update rank-64 LoRA recipe, with seed-0 task draws paired. On 172 held-out FrontierCS tasks with five attempts and partial-credit scores on a 0–100 scale, the RL-descendant teacher yields mean Avg@5 13.55 across three training seeds from 7.10 initially; the stronger distant teachers produce 3.07/3.40 and 3.71/3.65 across two seeds each. Removing/centering returns, lowering the learning rate or return weight does not recover the starting code score in the tested controls. A separate two-seed 1.5B math replication uses 143 equally weighted AIME/AMC problems and avg@16 with a 32K cap: descendant-taught mean accuracy is 55.2% versus 48.2% for the stronger 32B teacher, a paired +7.0 percentage-point difference with reported 95% problem-bootstrap interval [4.9,9.2]. Native original LG NEW and official Monday 20:00 EST schedule support inferred December 1 01:00 UTC availability, inside the main report window, while the original November 28 receipt date is preserved. Earliest matching successful team catalog completion is December 1 11:01:50.421886 UTC. Exact-title/link checks established no earlier complete author study; first-ever visibility is not proved. The manuscript explicitly does not plan a public release of its custom code, checkpoints or per-attempt results.",
+        "limitations": "Teacher descent, distributional proximity, strength and prior task exposure are confounded; the math descendant was already RL-trained on the OPD prompt pool. Standalone teacher scores use their own evaluation settings, whereas the student swaps are matched. This is not a general causal proof that the closest teacher is best: the SFT sibling and other-student controls do not establish that rule, and the stopping-probability probe has failed preregistered predictions. Only two model families/domains, few training seeds and many one-seed controls are studied. Teacher-building compute is not included in a transfer-only OPD comparison, and some compute accounting is estimated. The complete custom artifacts are unavailable for independent replication; no experiments were reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-01",
+      "report_path": "reports/2026/12/2026-12-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.41383",
+      "title": "PhoneBench: Phone Agents Ace Existing Benchmarks but Fail Everyday Tasks",
+      "category": "2.8",
+      "tags": [
+        "GUI Agents",
+        "Benchmark",
+        "Reliability",
+        "State Verification"
+      ],
+      "published_on": "2026-11-30",
+      "first_seen_at": "2026-12-01T11:01:50.316+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.41383",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2611.41383v1"
+      },
+      "summary": [
+        "PhoneBench tests whether phone agents find the current value among plausible outdated alternatives and carry it correctly across apps, using state-diff graders tested against deliberately wrong end states.",
+        "On its 178 hard tasks, seven open models reach at most 10.5% average success across three tries and 2.8% success on all three, revealing a reliability gap that ordinary GUI-step completion can hide."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main text, pp. 1–10, and scientific Appendices A–C, pp. 13–14; reference-only pp. 11–12 were not independently audited. Actual source pp. 3, 7, 10 and 14 were directly viewed to verify figure glyphs, denominators and tables. PhoneBench uses fresh seeded Android/server state and open-source stand-ins for six commercial app roles, plus stock apps. The full 338-task suite has 13 apps; its 178-task hard leaderboard uses 12 apps, comprising 66 composed requests and 112 standalone cross-app tasks. Each hard request has a value that must be distinguished from an outdated/look-alike one; 39 require asking the simulated user, whereas unnecessary questions fail other tasks. Strict grading requires all requested changes, no state changes outside an allowed set, normalized correct answers and compliance with a 50-actions-per-composed-step or 80-action cross-app budget. The seven open models share a harness but have coordinate/syntax adapters and differing reasoning budgets; results are not a universal model ranking. GLM-5.3-Flash reaches 56/533 valid tries (10.5%); pass@3 is at most 22.6%, and all-three pass^3 is at most 2.8% over 176–178 tasks with three graded tries. Small rank gaps should not be treated as statistically established. On the 66 composed requests, four stronger models complete 79–89% of ordinary steps but only 6–18% of value-carrying steps. Separate 50-chain diagnostics and executed near-miss tests support the relevance of current-value reading and binding, not a causal explanation of every failure. Only 3/817 must-ask episodes succeed, all on one request. The final PhoneBench checkers reject 406/409 executed near-misses, accepting three last-word omissions; they are not perfect. Existing-checker audits find at least one false accept for 38/117 MobileWorld GUI tasks and 13/91 audited AndroidWorld tasks. Some AndroidWorld tests use mocks/direct grader calls and unexecutable cases count as clean, so these are scoped lower bounds rather than comprehensive live-app or benchmark-wide error rates. Full fine-tuning Qwen3.5-9B for one epoch on 3,313 successful generated-task trajectories improves AndroidWorld 36.3%→64.1%, MobileWorld 8.0%→44.0%, VenusBench-Mobile 4.7%→22.2% and PhoneBench-Hard 0/178→14/178 (7.9%). These are different evaluation replicate counts and temperature-0 runs, not the three-try temperature-1 leaderboard. Training has one checkpoint/configuration; emulator-failed runs are discarded, and adaptation to an unfamiliar agent format is not isolated from skill learning. Text decontamination misses short/non-Latin goals and does not establish absence from model pretraining. Exact versioned PDF/HTML and canonical abstract return HTTP 200. No matching author code, project or dataset release link was verified from the full primary source or bounded exact-title discovery, so no implementation link is invented. Original Tuesday December 1 AI NEW membership, the dated AI RECENT header and official Eastern-US schedule support inferred Monday November 30 20:00 EST / December 1 01:00 UTC public announcement; the actual November 30 submission date is retained. Exact first-ever visibility outside these bounded observations remains unknown. The earliest verified matching saved catalog is Recipe CL RECENT completed December 1 11:01:50.316542 UTC, copied with its raw receipt; first_seen is not the request start or our later paper read.",
+        "limitations": "Self-hosted stand-ins do not capture commercial-app appearance or churn; only seven open models and limited requests are covered, with no human baseline. Reasoning budgets/adapters differ and small model rank gaps lack statistical validation. Missing tries give slightly different valid denominators, and the all-three metric uses tasks with three graded tries. External model-card benchmark scores are not all rerun under an identical harness. Near-miss grading is finite and still accepts three imperfect messages; mock/direct-call audit paths and untested graders limit claims about existing benchmark validity. The SFT study has one model/checkpoint/epoch, unequal evaluation repeats, discarded emulator-failure runs and a single PhoneBench-Hard try; format adaptation and shared task-generation patterns remain confounds. Text-level decontamination has explicit short/non-Latin gaps and does not rule out pretraining exposure. No matching public implementation was verified, no author code was executed and no result independently reproduced."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-01",
+      "report_path": "reports/2026/12/2026-12-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.40264",
+      "title": "PrefixChain: Compact Prefix Caching for Hybrid LLMs",
+      "category": "3.4",
+      "published_on": "2026-11-30",
+      "first_seen_at": "2026-12-01T11:01:50.421+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.40264",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.40264"
+      },
+      "tags": [
+        "Hybrid Models",
+        "Prefix Caching",
+        "State Compression",
+        "GPU Runtime"
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "PrefixChain compresses hybrid language models' recurrent-state checkpoints into anchor states and low-rank residual chains, then reconstructs a cached prefix with fused GPU kernels.",
+        "This lets serving systems retain more reusable positions within the same memory budget, reducing repeated prompt computation while keeping quality close to BF16 in the tested tasks."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific main pp.1–12, including methods, evaluation and discussion; reference-only pp.13–16 were not independently audited. Directly inspected source pp.9/10/11, including Table 2 and Figures 12–16. Closed-loop encoding references each reconstructed predecessor, uses INT4 low-rank factors with per-head ranks calibrated offline, and applies lossless ANS only after the approximate state coding. A bounded asynchronous layer-grouped encoder, fused decay-weighted reconstruction, convolution-input replay and dependency-aware eviction support the live runtime. Four NVLink-connected A800-SXM4 80GiB GPUs run Qwen3.5-9B at TP1 and Qwen3.8-27B/Kimi-Linear-48B-A3B at TP4, compared under equal GPU allocations/memory limits with SGLang0.5.21, vLLM0.31.0 and Marconi integrated into SGLang. Checkpoints every256 tokens and anchors every4096 use a fixed rank table calibrated on eight8192-token WikiText-2 training segments. Overall checkpoint compression, including convolution history, is50.5×/55.7×/31.3× for the three models. Populated-cache four-workload serving reports up to5.03× mean-TTFT speedup over the fastest baseline for Qwen3.8-27B ToolMind; full reconstruction is on the measured path. Table2 has13/15 LongBench scores within one point of BF16, with1.6-point Kimi NarrativeQA and1.2-point Qwen27B RepoBench-P drops; RULER is tested through32K. Cold no-reuse encoding adds up to5.8% mean end-to-end latency and6.0% mean TPOT across models. The actual original DC TuesdayDecember1 batch and official Monday20EST schedule support inferred first announcement December1 01UTC; original submission date remains November30. First discovery is the earlier successful Recipe LG RECENT completion, with raw catalog/receipt pinned. Full source and bounded repository searches did not reveal verified author code/project or an earlier complete artifact; no public code release is claimed.",
+        "limitations": "Checkpoint compression is lossy, and closed-loop prediction controls drift rather than guaranteeing exact states or unchanged outputs. Quality is limited to the tested three hybrid models, selected LongBench tasks, RULER through32K and WikiText-2. Mean-TTFT gains use populated trace-derived caches and depend on memory pressure, prefix patterns and queueing; three Kimi workloads already fit and largely match baseline latency. The paper does not report a replicated serving confidence interval. Calibration/platform tuning, temporary FP32 reference/workspace memory and on-GPU encoding remain costs. CPU/codec offload and broader pipeline deployment are discussion directions, not validated production results; implementation was not independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-01",
+      "report_path": "reports/2026/12/2026-12-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.40469",
+      "title": "KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches",
+      "category": "3.4",
+      "published_on": "2026-11-30",
+      "first_seen_at": "2026-12-01T11:02:19.689+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.40469",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.40469"
+      },
+      "tags": [
+        "Lossless Compression",
+        "KV Cache",
+        "Attention Kernels"
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "KVSeal stores completed key-value cache pages in a lossless format and reconstructs their values inside attention instead of writing a decompressed cache back to GPU memory.",
+        "Its page-local escape records and raw-page fallback make compression compatible with a growing cache, providing modest capacity and decode-speed gains while preserving the stored BF16 values.",
+        "Different attention reductions can still change generated tokens, so lossless storage does not mean identical model outputs."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific main pp.1–12, including format, lifecycle, mixed attention, calibration, results and limitations; references pp.13–14 were not independently audited. Directly inspected original pp.8/10/11 tables and figures. Per-layer/head K/V calibration chooses a contiguous16-exponent BF16 window; fixed4-bit exponent codes retain sign/mantissa and page-local full-bit escapes. Overflowing pairs stay raw, while two specialized attention paths merge partial outputs using log-sum-exp weights. Fixed raw/compressed pools preserve page identity and reserve raw fallback capacity. At16-token pages/head dimension128, a16-record escape reserve yields1.306× physical compression, not an aggressive low-bit quantization claim. Kernel measurements run1000 iterations after100 warmups on RTX4090/L40S; serving has one warmup and three measured runs, PP4 and matched inputs/KV budgets. Qwen3-4B/Llama3.1-8B use four4090s; Mistral24B/Qwen30B-A3B use fourL40S GPUs. At batch4 and96K context, end-to-end decode speedups are1.13–1.19× over stock vLLM's FA2 path; maximum supported contexts increase24.0–26.4%. Single-query compressed attention reaches1.27× over FA2 on L40S at128K. LongBench uses six tasks×200 held-out examples for two models: full token outputs match70.1% of Llama and81.1% of Mistral requests despite exact KV recovery; six-task means fall0.21/0.09 points. The original DC TuesdayDecember1 batch plus official Monday20EST schedule yields inferred availability December1 01UTC, retaining original November30 submission date. Actual earliest discovery is Agent AI RECENT completion11:02:19.689473, whose full raw catalog and receipt are copied/pinned. A name-matching August KVSeal repository is a different fragile-watermarking stub, not this paper's implementation; no author code/project release was verified.",
+        "limitations": "Bit-exactness applies to recovered KV data, not final attention reductions or generated sequences. The comparison uses FA2 on4090/L40S, not current best kernels on all accelerators; model/attention coverage is MHA/GQA. Raw-pool exhaustion can stop progress before all GPU memory is used. Calibration domains and escape tails affect fallback; synthetic5% escape rate slows attention to0.85×. Long-query fused prefill can take1.67–1.86× stock time and needs a hardware/context-dependent switch to one-time materialization with workspace. Eviction, preemption and asynchronous-scheduler interactions remain unevaluated. No public implementation or independent experimental reproduction is claimed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-01",
+      "report_path": "reports/2026/12/2026-12-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.39032",
+      "title": "Reducing Memory Traffic in FP4 LLM Training",
+      "category": "3.6",
+      "published_on": "2026-11-28",
+      "first_seen_at": "2026-12-01T11:01:50.421+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.39032",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.39032"
+      },
+      "tags": [
+        "FP4",
+        "Training Kernels",
+        "Gradient Accumulation",
+        "Memory Traffic"
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study reduces FP4 training traffic by quantizing gradients within supported producing kernels and keeping ordered weight-gradient accumulation in registers across several microbatches.",
+        "It shows how shorter accumulation windows can spread limited operand memory across more projections, improving training throughput without changing the matched FP32 accumulation result."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–9 and all relevant AppendicesA–C pp.11–14; reference-only p.10 was not independently audited. Directly viewed source pp.7/8/14, including the memory-window control, logical-traffic chart and20M-token validation curves. Historical running-gradient maxima with margin4 supply NVFP4 outer scales before current gradients exist; current16-value E4M3 block scales still adapt locally. Gate/up kernels avoid BF16 gradient materialization, while other projections retain required higher-precision intermediates and fuse preparation. Deferred microbatch GEMMs retain independent quantized operands and execute separate FP32 multiply/add operations in original order; this is not concatenated-GEMM reassociation or a persistent kernel waiting through backward passes. The Blackwell setup is RTX PRO6000 Server Edition94-SM MIG2g.48gb, CUDA12.8, PyTorch2.10, TransformerEngine2.21, pretrained Llama3.2-3B, sequence1024 and four microbatches/4096 tokens per update. Compared with TE NVFP4, GPU kernel time falls9.28%, CUDA-Graph step throughput rises9.63%, and FineWeb-Edu continued training sustains9.7% higher throughput over20M tokens. Optimized/reference final PPL is11.053/11.117; both are worse than BF16, and this is not full-model convergence evidence. Over1.2B weight-gradient elements match the sequential FP32 reference bitwise under matched operands/scales/order. At near-equal841MiB retained operands, two-microbatch windows across all projections outperform four-microbatch MLP-only windows; they recover69% of the full-all-projection time savings at roughly one-third its extra storage. On MI210 the30.9% gain concerns software-emulated MXFP4/BF16 GEMMs relative to its MXFP4 reference, while register accumulation adds no measurable whole-step gain over optimized library GEMMs. Actual original AR TuesdayDecember1 batch and official weekend/Monday20EST schedule imply December1 01UTC announcement, retaining November28 original submission. Earlier Recipe LG RECENT completion11:01:50.421886 is pinned. The full paper links upstream libraries, not a verified own code release; bounded artifact searches found no earlier complete author artifact.",
+        "limitations": "Matched FP32 accumulation equality does not imply equality to BF16 training or arbitrary kernel layouts; causal scaling changes the numerical policy versus current-tensor scaling and cannot guarantee future range coverage. The running maximum can make many block scales subnormal; each margin sweep has one run, so no statistically optimal margin is established. Evidence centers on one3B model and short20M-token continued pretraining on one Blackwell MIG configuration, with limited independent seed evidence and no multi-node training evaluation. Reported traffic is calculated logical global-memory access, not measured HBM transactions. Full four-microbatch windows OOM at sequence2048 on the tested partition; retained-operand memory and GEMM efficiency constrain benefits. MI210 is not native FP4, and its optimized MXFP4 throughput remains far below the BF16 baseline. No author implementation was verified or executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-01",
+      "report_path": "reports/2026/12/2026-12-01.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2611.35466",
       "title": "Translated Summary Conditioning for Multilingual Large Language Model Pretraining",
@@ -17291,7 +17576,7 @@
       "group": "llm-recipe",
       "title": "Model Architecture & Scaling Laws",
       "path": "topics/llm-recipe/model-architecture-scaling-laws/README.md",
-      "count": 19
+      "count": 20
     },
     {
       "id": "1.3",
@@ -17326,14 +17611,14 @@
       "group": "llm-recipe",
       "title": "Reinforcement Learning & Reasoning",
       "path": "topics/llm-recipe/reinforcement-learning-reasoning/README.md",
-      "count": 24
+      "count": 25
     },
     {
       "id": "1.8",
       "group": "llm-recipe",
       "title": "Distillation & Model Compression",
       "path": "topics/llm-recipe/distillation-model-compression/README.md",
-      "count": 27
+      "count": 28
     },
     {
       "id": "1.9",
@@ -17403,7 +17688,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 57
+      "count": 58
     },
     {
       "id": "3.1",
@@ -17431,7 +17716,7 @@
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 26
+      "count": 28
     },
     {
       "id": "3.5",
@@ -17445,7 +17730,7 @@
       "group": "ai-training-inference-infra",
       "title": "Low-Precision & Efficient Execution",
       "path": "topics/ai-training-inference-infra/low-precision-efficient-execution/README.md",
-      "count": 12
+      "count": 13
     },
     {
       "id": "3.7",

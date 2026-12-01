@@ -5,6 +5,22 @@ RLHF, RLVR, policy optimization, reasoning training, tool use and multi-turn age
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-01](../../../reports/2026/12/2026-12-01.md) — PARTIAL SEARCH
+
+### [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](<https://arxiv.org/abs/2611.41862>)
+
+Sampler Replay records rollout hidden states and outputs, then substitutes them into the training forward pass while retaining gradients through the trainer’s computation. Across the tested Qwen reinforcement-learning setups, combining replay with activation-based trust weights often stabilizes severe quantization mismatch, with substantial storage and deployment limits.
+
+**Published:** 2026-11-30 · **First seen:** 2026-12-01T11:01:50.316+00:00 · **Novelty:** new · **Tags:** RLVR, Train–Inference Mismatch, Activation Replay, Quantized Rollouts
+
+**Public availability:** 2026-12-01T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.LG/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2611.41862>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–13, including the score-centering equivalence and limitations, and all scientific Appendices A–B pp.17–25; reference-only pp.14–16 were not systematically audited. Directly viewed actual source Figure 1 p.2, DAPO/MoE results p.7, Sokoban/staleness results p.8 and wall-clock/stronger score-centering controls p.18. A stop-gradient replacement uses sampler hidden states/logits in the trainer forward pass but retains trainer Jacobians for backward propagation; activation trust weighting (ATW) downweights large layerwise cosine discrepancies. In the three-seed Qwen3-4B-Instruct-2507 Sokoban experiment with W8A8 weights/activations and INT4 KV, replay plus ATW reaches 55.9% validation avg@8 at step 600 versus score centering’s 45.6%; the four-H100 wall-clock figure includes training and validation. DAPO W4A8 benefits, but replay without ATW underperforms score centering in the W8A8 setting; the 30B-A3B stress test only matches score centering finally and reaches that level later. An exact full-vocabulary score-centering ablation narrows the gap against the usual top-128 approximation. The original LG NEW submission plus official schedule supports inferred December 1 01:00 UTC announcement, retaining the November 30 receipt date. Earliest matching team catalog completion is December 1 11:01:50.316542 UTC from CL RECENT, not the later CL cross-list as an independent release. The paper’s repository URL, GitHub API, commit API and README each return 404; no available own code/project link is claimed.
+
+**Limitations:** Replay generally remains a biased straight-through approximation: fixed-prefix full-vocabulary logit-gradient equivalence is not exact whole-model differentiation through quantizers. ATW is heuristic, and stale-SGD weighting can partly act through a reduced effective learning rate. Tests use synchronous or controlled stale minibatches rather than a real asynchronous deployment; some severe MoE quantization/context settings are explicitly unrealistic. The implementation supports one GPU per sampler replica on one node, with tensor-parallel and multi-node replay left for future work. Stored activations can consume hundreds of GiB per batch, and the small local disk/RAM timing profiles do not establish negligible overhead on arbitrary systems. Results are mostly Qwen math/puzzle settings with three seeds; publicly linked code is inaccessible and no experiment was independently reproduced.
+
 ## [2026-11-26](../../../reports/2026/11/2026-11-26.md) — PARTIAL SEARCH
 
 ### [Nemotron 3.5 Parse: Matched SFT-to-GRPO Extraction and Completion Study](<https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin>)

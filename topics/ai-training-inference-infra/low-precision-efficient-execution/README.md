@@ -5,6 +5,22 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-01](../../../reports/2026/12/2026-12-01.md) — PARTIAL SEARCH
+
+### [Reducing Memory Traffic in FP4 LLM Training](<https://arxiv.org/abs/2611.39032>)
+
+This study reduces FP4 training traffic by quantizing gradients within supported producing kernels and keeping ordered weight-gradient accumulation in registers across several microbatches. It shows how shorter accumulation windows can spread limited operand memory across more projections, improving training throughput without changing the matched FP32 accumulation result.
+
+**Published:** 2026-11-28 · **First seen:** 2026-12-01T11:01:50.421+00:00 · **Novelty:** new · **Tags:** FP4, Training Kernels, Gradient Accumulation, Memory Traffic
+
+**Public availability:** 2026-12-01T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AR/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2611.39032>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–9 and all relevant AppendicesA–C pp.11–14; reference-only p.10 was not independently audited. Directly viewed source pp.7/8/14, including the memory-window control, logical-traffic chart and20M-token validation curves. Historical running-gradient maxima with margin4 supply NVFP4 outer scales before current gradients exist; current16-value E4M3 block scales still adapt locally. Gate/up kernels avoid BF16 gradient materialization, while other projections retain required higher-precision intermediates and fuse preparation. Deferred microbatch GEMMs retain independent quantized operands and execute separate FP32 multiply/add operations in original order; this is not concatenated-GEMM reassociation or a persistent kernel waiting through backward passes. The Blackwell setup is RTX PRO6000 Server Edition94-SM MIG2g.48gb, CUDA12.8, PyTorch2.10, TransformerEngine2.21, pretrained Llama3.2-3B, sequence1024 and four microbatches/4096 tokens per update. Compared with TE NVFP4, GPU kernel time falls9.28%, CUDA-Graph step throughput rises9.63%, and FineWeb-Edu continued training sustains9.7% higher throughput over20M tokens. Optimized/reference final PPL is11.053/11.117; both are worse than BF16, and this is not full-model convergence evidence. Over1.2B weight-gradient elements match the sequential FP32 reference bitwise under matched operands/scales/order. At near-equal841MiB retained operands, two-microbatch windows across all projections outperform four-microbatch MLP-only windows; they recover69% of the full-all-projection time savings at roughly one-third its extra storage. On MI210 the30.9% gain concerns software-emulated MXFP4/BF16 GEMMs relative to its MXFP4 reference, while register accumulation adds no measurable whole-step gain over optimized library GEMMs. Actual original AR TuesdayDecember1 batch and official weekend/Monday20EST schedule imply December1 01UTC announcement, retaining November28 original submission. Earlier Recipe LG RECENT completion11:01:50.421886 is pinned. The full paper links upstream libraries, not a verified own code release; bounded artifact searches found no earlier complete author artifact.
+
+**Limitations:** Matched FP32 accumulation equality does not imply equality to BF16 training or arbitrary kernel layouts; causal scaling changes the numerical policy versus current-tensor scaling and cannot guarantee future range coverage. The running maximum can make many block scales subnormal; each margin sweep has one run, so no statistically optimal margin is established. Evidence centers on one3B model and short20M-token continued pretraining on one Blackwell MIG configuration, with limited independent seed evidence and no multi-node training evaluation. Reported traffic is calculated logical global-memory access, not measured HBM transactions. Full four-microbatch windows OOM at sequence2048 on the tested partition; retained-operand memory and GEMM efficiency constrain benefits. MI210 is not native FP4, and its optimized MXFP4 throughput remains far below the BF16 baseline. No author implementation was verified or executed.
+
 ## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
 
 ### [Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU](<https://arxiv.org/abs/2611.35587>)

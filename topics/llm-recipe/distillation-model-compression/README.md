@@ -5,6 +5,22 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-01](../../../reports/2026/12/2026-12-01.md) — PARTIAL SEARCH
+
+### [Proximity over Strength in On-Policy Distillation: Evidence from Teacher Swaps in Code and Math](<https://arxiv.org/abs/2611.38593>)
+
+Teacher-swap experiments compare on-policy distillation under stronger general teachers and an RL-trained descendant of the starting student. In the tested code and math settings, the descendant teaches more effectively, motivating teacher–student compatibility checks alongside standalone benchmark strength.
+
+**Published:** 2026-11-28 · **First seen:** 2026-12-01T11:01:50.421+00:00 · **Novelty:** new · **Tags:** On-Policy Distillation, Teacher Selection, Reasoning, Controlled Evaluation
+
+**Public availability:** 2026-12-01T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.LG/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2611.38593>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–19 and all scientific Appendices A–D pp.21–25; reference-only material pp.20–21 was not systematically audited. Directly viewed actual source Table 2 p.5, Table 7 p.15 and Tables 9–10 p.17. Frozen teachers score student-generated tokens; a matched Qwen3.5-9B code panel changes only the teacher under the same ten-update rank-64 LoRA recipe, with seed-0 task draws paired. On 172 held-out FrontierCS tasks with five attempts and partial-credit scores on a 0–100 scale, the RL-descendant teacher yields mean Avg@5 13.55 across three training seeds from 7.10 initially; the stronger distant teachers produce 3.07/3.40 and 3.71/3.65 across two seeds each. Removing/centering returns, lowering the learning rate or return weight does not recover the starting code score in the tested controls. A separate two-seed 1.5B math replication uses 143 equally weighted AIME/AMC problems and avg@16 with a 32K cap: descendant-taught mean accuracy is 55.2% versus 48.2% for the stronger 32B teacher, a paired +7.0 percentage-point difference with reported 95% problem-bootstrap interval \[4.9,9.2\]. Native original LG NEW and official Monday 20:00 EST schedule support inferred December 1 01:00 UTC availability, inside the main report window, while the original November 28 receipt date is preserved. Earliest matching successful team catalog completion is December 1 11:01:50.421886 UTC. Exact-title/link checks established no earlier complete author study; first-ever visibility is not proved. The manuscript explicitly does not plan a public release of its custom code, checkpoints or per-attempt results.
+
+**Limitations:** Teacher descent, distributional proximity, strength and prior task exposure are confounded; the math descendant was already RL-trained on the OPD prompt pool. Standalone teacher scores use their own evaluation settings, whereas the student swaps are matched. This is not a general causal proof that the closest teacher is best: the SFT sibling and other-student controls do not establish that rule, and the stopping-probability probe has failed preregistered predictions. Only two model families/domains, few training seeds and many one-seed controls are studied. Teacher-building compute is not included in a transfer-only OPD comparison, and some compute accounting is estimated. The complete custom artifacts are unavailable for independent replication; no experiments were reproduced.
+
 ## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
 
 ### [On-Policy Self-Distillation Does Not Require Verified Privileged Information](<https://arxiv.org/abs/2611.35936>)

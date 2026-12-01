@@ -5,6 +5,20 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-01](../../../reports/2026/12/2026-12-01.md) — PARTIAL SEARCH
+
+### [Olmicro: Scaling Down to Accelerate the Science of Language Models](<https://allenai.org/papers/olmicro>)
+
+Olmicro releases five small hybrid language models trained with a shared multistage recipe, together with intermediate weights, training states and evaluation artifacts. The 275M–2.7B suite combines recurrent layers with occasional full attention, making capability and long-context training experiments easier to study at modest scale.
+
+**Published:** 2026-11-30 · **First seen:** 2026-12-01T11:01:50.606+00:00 · **Novelty:** newly-discovered · **Tags:** Small Models, Hybrid Architecture, Training Recipe, Open Checkpoints
+
+[Paper](<https://allenai.org/papers/olmicro>) · [Blog](<https://allenai.org/blog/olmicro>) · [Code](<https://github.com/allenai/olmicro>) · [Project](<https://huggingface.co/collections/allenai/olmicro>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific main pp.1–23 and relevant Appendices A–E pp.33–40 and G–H pp.47–54, including training, evaluation, release inventory and post-training controls; reference-only pages and unrelated supplemental tables were not independently audited. Directly inspected original pp.7/13/47, including Table3, Figure4 and Table20. Five models have275.5M/454.2M/810.4M/1.42B/2.69B parameters and a repeated four-GatedDeltaNet/one-full-attention layout without positional embeddings. Pretraining uses2000 tokens per non-embedding parameter at8192 context, followed by100B mid-training tokens and100B long-context tokens at65536 for every size. Fresh optimizer state and stage-specific learning-rate schedules distinguish this recipe from simply extending the predecessor's run. The paper compares37 open baselines with a shared corrected evaluation harness, and studies selected long-context and post-training tasks. The 2.7B model's context state at64K is calculated as1.55GiB against7.50GiB for a hypothetical all-full-attention counterpart; this is configuration-derived cache/state memory, not measured total GPU memory or latency. The author repository, immutable first source tree/README, model configuration/card and checkpoint history were verified; no author code or tensors were executed. The article is dated November30. The complete model-card/checkpoint commit is recorded November30 10:36:34UTC, just before this main coverage boundary but inside the72h lookback, so this is conservatively a delayed discovery. Repository/model creation clocks and stored commits do not prove first-ever public visibility; no exact public-availability timestamp is asserted. Actual first\_seen is the earlier successful HF blog-index retrieval, whose full bytes and receipt are pinned.
+
+**Limitations:** Shared recipe does not mean matched token exposure or compute: pretraining tokens scale with size, while each later stage adds a fixed100B. Scaling fits span only five sizes and do not establish extrapolation beyond2.7B. Long-context scores drop sharply beyond the64K training length; RULER uses10 of13 tasks and HELMET uses a modified judge/harness. Reported RL results select the best final run per size, with different prompt pools and compute, rather than providing a multi-seed average. Code documentation states that exact long-context training samples are not public,0.18% of mid-training tokens differ for810M/1.4B, and different hardware/kernels are not bitwise reproducible. Small models remain below larger models on many tasks, and the release was not independently reproduced.
+
 ## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
 
 ### [Rectifying Latent Dynamics inside Looped Transformers](<https://arxiv.org/abs/2611.37814>)
