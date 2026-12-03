@@ -2,6 +2,20 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-03",
+      "path": "reports/2026/12/2026-12-03.md",
+      "source": "data/reports/2026/12/2026-12-03.json",
+      "search_status": "partial",
+      "entries": 4
+    },
+    {
+      "date": "2026-12-02",
+      "path": "reports/2026/12/2026-12-02.md",
+      "source": "data/reports/2026/12/2026-12-02.json",
+      "search_status": "partial",
+      "entries": 7
+    },
+    {
       "date": "2026-12-01",
       "path": "reports/2026/12/2026-12-01.md",
       "source": "data/reports/2026/12/2026-12-01.json",
@@ -453,6 +467,429 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.04321",
+      "title": "Unwrite: Deleting Records from Linear Attention Memory without Replay",
+      "category": "1.2",
+      "published_on": "2026-12-02",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.04321",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.04321",
+        "code": "https://github.com/yihao-qiao/Unwrite",
+        "project": "https://yihao-qiao.github.io/Unwrite/"
+      },
+      "tags": [
+        "Linear Attention",
+        "Inference-Time Deletion",
+        "Recurrent Memory",
+        "Low-Rank States"
+      ],
+      "summary": [
+        "Unwrite tracks a record-free counterfactual alongside a recurrent language model and stores a low-rank state difference, allowing deletion through a state update rather than replay.",
+        "Tests on small linear-attention models preserve retained facts much better than simple subtraction, with substantial read-time overhead and weaker guarantees for hybrids or repeated deletions."
+      ],
+      "novelty": "new",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–18, relevant Appendices A–D pp.23–30, detailed TOFU metrics pp.31–33, multi-record/dependency controls pp.50–52 and all cost/proof Appendices F–G pp.53–56; remaining supplementary result tables and reference-only pp.18–22 were not systematically audited. Directly viewed Table 3 p.11, Table 7 p.18 and Tables 27–28 p.54. A second batch row skips a marked record and then reads the same subsequent tokens through the full model. Periodically storing the difference from the ordinary row at low rank captures both the record’s original write and its effect on later tokens. For a single deletion in a purely recurrent model, full-rank tracking equals replay; finite-rank error is bounded conditionally by discarded spectrum and step Lipschitz factors, not by a proved contractive deep network. Calibration selects rank 32 and interval 64 on GLA 340M and Gated DeltaNet 340M/1.3B. On 100 1K-token needle contexts, GDN 1.3B’s first generated retained number is correct in 100% of Unwrite/replay cases versus 38% for propagation; the test measures these synthetic contexts, not arbitrary privacy removal. In the one-H200 FP32 timing study after a 16K-token suffix, rank-32 deletion takes 1.43ms versus checkpoint replay’s 1,055.6ms. This moves work to reading: at interval 256 a tracked row takes 0.30ms/token versus 0.063 for a plain single-call read, and dense state plus workspace is needed while reading. Between reads the rank-32 buffer is 14.25MiB versus a 50.25MiB checkpoint plus text. The native LG NEW marks original Thursday December 3 membership, while CL is explicitly a cross-list; the official Wednesday 20:00 EST schedule supports a December 3 01:00 UTC paper announcement. The original December 2 receipt is retained. The initial implementation README is dated December 2 19:02 UTC, inside the same main window and earlier than the arXiv announcement; historical visibility from commit time is not presumed, so no exact first-public timestamp is claimed. Exact GitHub/project URLs, repository metadata, commit history and immutable initial README are accessible.",
+        "limitations": "Tracking must begin when the record is read; an untracked past span cannot be cheaply erased by this procedure. One row per tracked record and frequent model calls/truncations make reading several times more expensive than a plain prefill; deletion-only speedup is not a total-work speedup. Only the first independently tracked deletion is exact at full rank: later deletions miss record interactions and can underperform propagation on some TOFU probes. Fixed-storage hybrid tracking retains contaminated suffix attention entries, leaving roughly 28–31% target-needle residual in the base-model needle tests; replay-like hybrid results require separately tracked attention whose storage grows with suffix length. Small synthetic/fictitious contexts, limited models up to 1.3B pure recurrent and 9B hybrid, float32 implementation and one-H200 timings do not establish general production privacy guarantees or arbitrary-chat quality. Context bootstrap intervals are not training-seed replications. The deep-model Lipschitz constants are not certified, and no code or experiment was independently run."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-03",
+      "report_path": "reports/2026/12/2026-12-03.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.04357",
+      "title": "Grounded Policy Learning for Computer Use Agents",
+      "category": "2.5",
+      "tags": [
+        "Computer Use",
+        "Preference Learning",
+        "Visual Grounding",
+        "Counterfactual Data"
+      ],
+      "published_on": "2026-12-02",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.04357",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.04357v1",
+        "code": "https://github.com/yanghyeonseo/GPL",
+        "project": "https://yanghyeonseo.github.io/grounded-policy-learning"
+      },
+      "summary": [
+        "Grounded Policy Learning tunes computer-use agents with paired screen descriptions and edited screenshots that make an unchanged response inconsistent with the visible state.",
+        "In two tested 9B policies, this offline preference training improves desktop-task success and screen sensitivity, offering a way to strengthen visual grounding from existing demonstrations."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp. 1–9 and all scientific Appendices A–F, pp. 12–23; reference-only pages were not exhaustively audited. Directly viewed source pp. 5, 19 and 20. GPL is offline counterfactual preference optimization, not online environment RL: text DPO contrasts current versus stale/lingering screen descriptions, image-conditional preference learning contrasts real and edited screenshots for the same response, and a one-sided likelihood anchor prevents positive-response likelihood collapse. From 1K existing AgentNet trajectories, 3,037 selected steps produce 2,074 text and 2,074 image counterfactuals. The 37 premature text cases also alter the action, so not every text pair holds action fixed. Claude Sonnet 5.5 annotations cost about $64; the original recipe collects no new online failure trajectories, but a separate self-rollout variant does. Rank-32 LoRA on linear layers, a frozen vision encoder and one epoch train Qwen3.5-9B and UI-Venus-2-9B. The matched 361-task OSWorld-Verified evaluation uses the same official prompt/action interface, greedy decoding, three screenshot frames and a 50-step cap. Main success rises 37.6%→48.0% and 63.6%→68.3%; paired task-bootstrap intervals for gains are [6.1,14.6] and [0.7,8.7] points. Three evaluation reruns average 37.6±0.2→46.6±1.3 and 63.2±0.6→67.4±0.9; these are not three independent training seeds. CUASense edits 200 inputs from 191 steps of 100 human trajectories, with 106 screen-level and 94 element-level edits; eight sampled actions per screen at temperature 1 and top-p 0.9 support a pooled coincidence-based Screen Sensitivity Index. SSI rises 54.7→63.0 and 72.1→75.5, but measures changed action distributions, not correctness on edited screens. Its threshold action-matching rule is not transitive; the paper’s kernel interpretation is approximate, and the image-editing pipeline overlaps the element-level training construction. Matched 91-update ablations support combining text and image pairs, while unadjusted component comparisons also differ in step count. The SFT comparison uses different learning rates, training steps and loss; imported model leaderboard rows have differing step budgets and do not establish a controlled universal ranking. The current repository provides CUASense runner/scorer and policy wrappers; no GPL training implementation or trained checkpoint was verified. The scorer was read statically, including protocol checks and trajectory bootstrap; nothing was executed. Historical dataset createdAt timestamps on November 30 do not establish substantive public contents. Reachable CUASense history has one December 2 10:58:52 UTC initial card describing corpus/protocol, byte-identical to current, but no comparative trained-policy results. GPL-Data’s first reachable card is December 2 18:01:08 UTC and likewise describes pairs rather than results. Git commits imported with November 30 dates predate the repository’s December 2 creation and are not treated as proof of November 30 public release. This selection concerns the new quantitative manuscript, not a relabeled first release of older corpus/protocol assets. The exact original AI NEW December 3 section, dated AI RECENT and official Eastern-US announcement schedule support inferred December 3 01:00 UTC manuscript announcement; CL NEW is explicitly a cross-list and is not the timing basis. The December 2 submission date is retained. Earlier unarchived project visibility remains bounded uncertainty. Exact v1 PDF, abstract, code and project destinations returned HTTP 200; no weight download or implementation reproduction is claimed. Earliest known matching successful team catalog is Recipe CL RECENT completed December 3 11:01:26.109584 UTC, preserved with its receipt.",
+        "limitations": "Evidence covers two 9B policies and the Ubuntu desktop benchmark under one training configuration, with evaluation reruns rather than replicated training seeds. Synthetic edit realism, shared construction patterns, annotation quality and approximate action matching limit SSI interpretation; sensitivity is not correctness or a proven causal mechanism. SFT and some component ablations have unequal updates or learning rates, and imported broader rankings are not compute-matched. General multimodal metric stability on three tests does not prove universal absence of regression. Earlier CUASense protocol/data artifacts are explicitly distinguished from the new trained-policy comparative study; global historical project visibility cannot be reconstructed from reachable commits alone. Verified code is evaluation-oriented, not a released GPL trainer or checkpoint. No external code was executed and no result independently reproduced."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-03T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-03",
+      "report_path": "reports/2026/12/2026-12-03.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://allenai.org/papers/molmoweb2",
+      "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
+      "category": "2.5",
+      "published_on": "2026-12-02",
+      "first_seen_at": "2026-12-03T11:01:26.149+00:00",
+      "canonical_url": "https://allenai.org/papers/molmoweb2",
+      "links": {
+        "paper": "https://allenai.org/papers/molmoweb2",
+        "blog": "https://allenai.org/blog/molmoweb2",
+        "code": "https://github.com/allenai/molmoweb",
+        "project": "https://huggingface.co/collections/allenai/molmoweb2"
+      },
+      "tags": [
+        "Visual Web Agents",
+        "Supervised Fine-Tuning",
+        "Asynchronous RL",
+        "Reward Judging"
+      ],
+      "novelty": "newly-discovered",
+      "summary": [
+        "MolmoWeb2 combines filtered browsing demonstrations, harder-task fine-tuning and asynchronous reinforcement learning to train open visual web agents.",
+        "Its release exposes concrete choices for data sampling, trajectory judging and refusal training, helping developers study how to improve long-horizon browser behavior."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–12 and relevant Appendices A–D pp.18–24, including data, SFT sampling, RL, judge hacking, evaluation and uncertainty; references pp.14–17, contributor p.13 and the long sample trajectory were not treated as additional experimental evidence. Directly viewed original pp.8/11/23, including Tables4/7/8/12–14. The4B/9B/27B family uses one current screenshot and30textual action-history steps, two SFT stages with grounding/refusal data and linear late-step resampling, then asynchronous GRPO on live WebGym tasks. Linear row sampling also shifts source proportions, so it does not isolate a causal benefit of late steps. The9B recipe uses32GB300 GPUs, with24training/8rollout GPUs for40hours of RL,20groups×16retained rollouts and at most50actions per training episode. A group launches18rollouts and keeps the first16, incurring8–12% extra browser time; lag and buffer limits plus truncated importance ratios bound mismatch. The single-call reward judge sees the action history and at most eight final screenshots, agrees with humans on76% of106Fara trajectories, and costs an estimated$1.2/1000verdicts. Main Table7 reports27B Online-Mind2Web64.8→75.3% and Odysseys-perfect37.8→46.0% after RL. Refusal95.5% on an in-distribution termination test is distinct from SafeArena58.2normalized safety score. The roughly3× step-time result is a separate OpenWebRL-4B replication,25.7→8.8 and20.0→6.6minutes per step, not a universal27B training speedup. Verified the primary paper/blog, complete version2 immutable code README, model card/commit history and dataset metadata. The original release blog is datedDecember2; full code is recordedDecember2 06:14UTC and detailed model cards earlier that day. Because these source records precede the Dec3 main window and the first matching actual discovery completedDecember3 11:01:26.149587UTC, this is explicitly a delayed discovery within its72h lookback, not a claim that the later article date is first global visibility. No exact public-availability time is asserted.",
+        "limitations": "Live websites, modified time-sensitive tasks, mixed official versus rerun baselines and replacement judges limit cross-system rankings. Single-seed sampling ablations do not establish significant general improvements. Training contains synthetic refusals derived from the WTB-Refusals distribution; its95.5% score is not general agent safety, and the9B refusal rate falls after RL. Appendix bootstrap Tables14–15 use scores that do not match the main family table and do not unambiguously identify the same checkpoint, so their intervals are not attached to the27B headlines. Main text describes320episodes per update while Table12 lists1,200samples, and the current README names Qwen3.6 for27B whereas the report/model card name Qwen3.5; exact reproduction needs reconciliation. A single reward call still relies on a proprietary judge and can miss earlier screenshots; reward hacking is demonstrated for weaker judges. The release does not prove general robustness to adversarial webpages or production readiness. No author code or training experiment was executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-03",
+      "report_path": "reports/2026/12/2026-12-03.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.04363",
+      "title": "Lightning Context Parallel",
+      "category": "3.5",
+      "tags": [
+        "Context Parallelism",
+        "FlashAttention",
+        "NVLink",
+        "Blackwell"
+      ],
+      "published_on": "2026-12-02",
+      "first_seen_at": "2026-12-03T11:02:19.889+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.04363",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.04363",
+        "project": "https://a-r-r-o-w.github.io/lightning-context-parallel/"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Lightning Context Parallel moves inter-GPU transfers and partial-output merging into a FlashAttention-4 kernel, using an otherwise idle warp to communicate while attention runs.",
+        "This removes separate collectives and layout copies for several context-parallel algorithms, making long-prompt prefill more efficient within one NVLink-connected Blackwell node.",
+        "Across two to eight B200 GPUs, the authors report 1.12–1.39× geometric-mean attention-kernel speedups over the fastest tested baselines and 4–17% lower language-model forward-prefill latency at locked clocks."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main pp.1–10 and relevant complete appendices A–G pp.13–18, including memory ordering, copy-engine controls, shape limits, compiler patch and unlocked-clock results; reference-only pp.11–12 not independently audited. Directly viewed actual p.9 Figure5 and p.13 FigureA1. LCP uses FA4 warp15 for peer NVLink stores, system-scope release/acquire plus async-proxy fences, direct output stores and in-kernel log-sum-exp merging. Active-CTA work claiming and double-buffer/counter lifetimes avoid waits on unlaunched CTAs. Ulysses, KV all-gather, pass-Q and hybrids share the implementation. One8-B200180GB NVLink5/NVSwitch node runs CUDA13, FA4 4.0.0b32 and CuTe DSL4.7; both LCP and FA4 baselines receive the same head-dimension64 compiler fix. At2/4/8 GPUs the aggregate geometric-mean kernel speedups over each shape’s fastest of13 baseline libraries are1.12/1.23/1.39×. Timing excludes one-time setup/tuning and required input reordering; ten warmups and50 CUDA-event calls report the median of slowest-GPU latencies with SM clocks1350MHz. SGLang Qwen3-30B-A3B/GLM-4.5-Air at32K/64K/128K see4–17% lower transformer forward-prefill latency at locked clocks; unlocked results are3–10%. These are forward-pass timings, not full-request TTFT or token-generation throughput. The original v1 was submitted December2 18:59:56UTC and appears in the original ThursdayDecember3 DC NEW batch. A verified immutable website-add commit c0c3c3a is dated December2 23:21:14UTC and adds the project/method/results page; those commit dates do not prove exact historical public visibility. Accordingly retain original December2 publication date and label conservative delayed discovery on December3, within that report’s72-hour window, without asserting an exact global public_availability timestamp. Current project page was verified200, but neither it nor bounded repository search revealed a released LCP attention implementation; project assets are not runtime code. Earliest confirmed team discovery is own DC NEW completion December3 11:02:19.889907UTC; the other roles found no earlier matching catalog.",
+        "limitations": "Forward inference only: backward/training, cross-node NVLink domains and other GPU generations are future work. Numerical checks do not establish bitwise equality, since attention summation order changes. Gains depend strongly on shape/clock/baseline; some non-LLM framework cases regress. Main timings exclude setup/tuning and external input reorderings, with no independent replicated confidence intervals. A public implementation and independent reproduction were not verified. The project snapshot’s commit timestamp is not proof of its first public-visibility instant; no global earliest-release claim is made."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-03",
+      "report_path": "reports/2026/12/2026-12-03.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.02061",
+      "title": "Generative Curation Yields Bigger and Better Data for Pretraining LLMs",
+      "category": "1.1",
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.02061",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.02061",
+        "code": "https://github.com/marin-community/atlantic-cc"
+      },
+      "tags": [
+        "Data Curation",
+        "Pretraining Data",
+        "Generative Filtering",
+        "Controlled Evaluation"
+      ],
+      "summary": [
+        "A new comparative study evaluates generative web curation and a cheaper classifier cascade distilled from its decisions, building on the earlier Atlantic-CC pipeline.",
+        "On matched small-model training ladders, the curated corpora retain more data and improve tuned evaluation loss at larger budgets, while no-mixture controls show that the gains depend partly on data reweighting."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-02T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–10 and relevant scientific appendices pp.23–25 and 31–42, covering the curation harness, classifier and model training, costs, mixture construction, controls and alternate baselines; reference-only and prompt-example material was not systematically audited. Directly viewed actual Figure 4 p.7 and the no-mixture Figure 8 p.35. The new manuscript provides comparative pretraining evidence over an existing pipeline: immutable Atlantic-CC code/docs dated November 3 already disclose the 17.1T-token corpus, classifiers and extraction process. The inspected initial tree, README, full classifier/provenance docs and release-format sections do not contain the matched Olmix pretraining study; this is a bounded artifact comparison, not proof of first-ever visibility. On a shared 10,364-WARC pool, GC-LLM yields 128.3B Llama-3 tokens and GC-Cascade 103.5B, versus DCLM 9.5B and Nemotron-CC 95.2B. A ladder of 157M, 998M and 2.9B models across 12 budgets uses the same size/budget-dependent training recipe; each corpus receives its own expensive Olmix reweighting tuned to the same 51-task mean gold-answer bits-per-byte evaluation. GC-Cascade has the lowest best observed loss at 998M/2.9B, with reported 7.6–14.6% lower best observed bpb than baselines at 2.9B; DCLM remains stronger at small budgets. Without Olmix, DCLM beats GC-Cascade by 0.014 bpb, or 1.0% on average over 25 matched size/budget pairs, and GC-LLM trails by 5.0%. This supports useful evidence about data coverage plus mixing, not a pure classifier-only causal effect. Original CL RECENT metadata marks the paper as an original Wednesday December 2 item; the fresh official Tuesday 20:00 EST schedule supports inferred announcement at December 2 01:00 UTC, inside the Dec2 main window, preserving the December 1 manuscript receipt. The availability time describes the new comparative manuscript, not a new release of the older cascade or corpus. The paper-reproduction repository/README/API each return 404; the verified linked code is the older available Atlantic-CC reproduction repository.",
+        "limitations": "Most reported capability evidence is gold-answer bpb on small models, not frontier-scale accuracy. The principal 51-task suite also guides mixture optimization, though a separate recent-text loss suite is reported. Deduplication and decontamination differ across reproductions, the data-limited frontier is simulated by finite-pool epoching, and the comparison does not isolate curation from mixture tuning or every preprocessing choice. Many size/budget runs are not repeated independent training seeds. LLM curation can introduce errors or editorial bias; the 1,000-page judge audit reports major and medium errors, including for the cascade. The 921× classifier-throughput claim is not whole-pipeline end-to-end compute or a free data rebuild: label generation, CPU extraction, mixture search and deployment costs remain. The new paper-reproduction code is inaccessible, and no experiment or corpus was independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-02",
+      "report_path": "reports/2026/12/2026-12-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.01699",
+      "title": "Delivered Sooner: Learned Brevity Travels With a Reasoning Model's Feed-Forward Weights",
+      "category": "1.10",
+      "published_on": "2026-11-30",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.01699",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01699",
+        "project": "https://huggingface.co/Boesgaard/Concise-9B-MLP-patch",
+        "code": "https://huggingface.co/datasets/Boesgaard/delivered-sooner"
+      },
+      "tags": [
+        "Model Diffing",
+        "Reasoning Efficiency",
+        "MLP Transplants",
+        "Controlled Evaluation"
+      ],
+      "summary": [
+        "Two-way MLP transplants between Qwen3.5-9B and its Concise fine-tune localize much of the learned reduction in reasoning length to feed-forward weights.",
+        "The transferred weights shorten tested traces and deliver answers sooner, but fresh-problem results and other lineages expose accuracy tradeoffs rather than a universal stop switch."
+      ],
+      "novelty": "newly-discovered",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Delayed discovery of a study already documented in complete dated November 30 model/dataset cards, within the Dec2 report’s November 29 11:00 UTC–December 2 11:00 UTC lookback. The model card already contains the two-way transplant and 768-question headline; the immutable November 30 dataset card includes the matching result records and analysis code. Four additional controls were added on December 1 at 12:43 UTC, and the manuscript was received December 1 and announced in the December 2 original LG batch. These later metadata changes do not reset the original study date; historical public visibility of a private-upload commit is not independently established, so no exact public_availability timestamp is asserted. Read main pp.1–10 and all scientific Appendices A–R pp.14–32; reference-only pp.11–13 were not systematically audited. Directly viewed Figure 1 p.3 and its marker-analysis text p.7. Copying all 96 gate/up/down matrices in 32 layers from Concise-9B into Qwen3.5-9B recovers 83.31% of the donor’s token saving on 256 questions; restoring the parent’s matrices in the donor undoes 76.59%. These are fractions of the donor-parent gap, not 83% fewer generated tokens. A registered 768-question test reports 24.35% fewer tokens and final-accuracy difference +1.69 percentage points with a 95% paired question-bootstrap interval [−0.52,+3.91], meeting the paper’s −2-point criterion on that panel. An independently written 256-problem cohort evaluated with two sampling seeds instead has a −1.6-point interval [−3.9,+0.8], so accuracy preservation is not established there. Forced short answer readouts and matched-history continuations support earlier delivery, while lexical markers and fixed-prefix tests do not identify a semantic stop switch. A 1,024-question matched-size MLP-versus-attention confirmation reports 3.03 percentage points more token reduction with MLP transfer, with interval [1.92,4.13]; accuracy differences are unresolved. The verified model patch and dataset/code landing pages are accessible. The 1.02GB lossless package is a distribution saving relative to already having the parent; reconstructed execution remains a full dense model.",
+        "limitations": "The strongest localization is conditional on one main parent/donor pair and decoding recipe; second-lineage and recipient tests show accuracy costs or failure to transfer. Readout availability and retrospectively estimated stabilization are noisy proxies, and lexical markers do not prove cognitive operations. Main per-question results compare single sampled traces; two sampling seeds are not independent fine-tuning replications. Public-benchmark pretraining exposure is untested, and the pooled accuracy design includes an initial panel seen before its 512-question extension. The main-panel accuracy interval alone does not establish the −2-point criterion, and the newly written cohort fails to establish it. Equal changed-parameter controls help but do not completely isolate component semantics. Some low-rank/sparse writes are only local prediction reconstructions, not demonstrated shorter free-running generations. One-B200 token reductions translate to much smaller measured elapsed-time/energy reductions, not universal latency gains. Complete checkpoints and all weight-analysis artifacts are not included in the result dataset; no author code or patch was executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-02",
+      "report_path": "reports/2026/12/2026-12-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.02821",
+      "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+      "category": "2.5",
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:26.149+00:00",
+      "canonical_url": "https://allenai.org/papers/dr-tulu2",
+      "links": {
+        "paper": "https://allenai.org/papers/dr-tulu2",
+        "blog": "https://allenai.org/blog/dr-tulu2",
+        "code": "https://github.com/allenai/dr-tulu2",
+        "project": "https://huggingface.co/collections/allenai/dr-tulu-2"
+      },
+      "tags": [
+        "Deep Research",
+        "Simulated Environments",
+        "Reinforcement Learning",
+        "Local Retrieval"
+      ],
+      "novelty": "newly-discovered",
+      "summary": [
+        "DR-Anything builds document-grounded questions, verifiers and local search environments, then trains DR Tulu 2 directly with reinforcement learning on its own search rollouts.",
+        "By mining plausible distractors and serving retrieval locally, it offers a practical way to scale research-agent training while reducing search-API latency and fees."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–13 and relevant Appendices A–G pp.22–26, including environment construction, evaluation, cost accounting and reward design; reference-only pp.14–21 and extended prompt/example pages were not independently audited. Directly inspected original pp.7/9, including Figure3 and Table1. An agent first gathers supporting facts from a document collection, synthesizes questions/reference answers or signed rubrics, then mines top-ten web results for decomposed queries as plausible distractors. BM25 serves the resulting local corpus during RL. Starting from Qwen3.5-4B, the paper uses DPPO/group-relative updates with8prompts×32rollouts,128Kcontext and up to150tool calls, without additional trajectory SFT. Its reported ten-benchmark mean is49.3 versus39.6 for Tongyi-DR with a30B page summarizer; this is a scoped heterogeneous benchmark aggregate, not universal model leadership. Three domain-specific paired experiments hold questions fixed and compare simulated versus live-web training; they do not establish a general absence of sim-to-real gaps. A measured GeneralWeb comparison completes320 versus211updates in24hours with16rollout GPUs. The35,030 environment-construction searches cost an estimated$17.52 versus$4,548 credits for9.10million training searches at the same rate; these are search credits, not total training costs. Figure3 holds generation time equal and models API-rate ceilings, rather than establishing unbounded physical scaling. Verified primary paper/blog, current and immutable original code README, model card/checkpoint history, training guide and configs. Original blog/report release is datedDecember1; the later December3 arXiv announcement is not a new contribution or a new publication date. A complete model card is recordedDecember1 09:02UTC, before the Dec2 main coverage starts, and release code is recordedDecember1 01:28UTC; this is conservatively delayed discovery within72h. Stored commit/creation clocks are not proof of first-ever public visibility, and no exact public-availability timestamp is asserted. Actual first_seen is the earlier matching successful HF index completion, with full raw bytes and receipt pinned.",
+        "limitations": "Evidence centers on one4B policy, three constructed domains and a limited number of training comparisons, without reported multi-seed training confidence intervals. Nine evaluations use changing live search, altered graders/blocklists and baseline-specific harnesses; some context-management mechanisms are disabled, and FS-Research alone averages five runs over59deduplicated questions. The mixed-metric mean and modeled API pricing are not universal accuracy or actual total deployment cost. Strong models still construct tasks and judge rewards, so no additional SFT does not mean no teacher/model-generation expense. Static corpora and LLM verifiers can introduce bias or reward hacking; the benchmark blocklists do not prove absence of all contamination. Release documentation requires reconciliation: paper/model card use GeneralWeb→Science→Finance with400/200/100selected steps, whereas the current guide/config chain uses GeneralWeb→Finance→Science and bundles1,215Web rows versus1,131released questions. Do not treat the configuration as independently validated exact reproduction. No author code or experiments were executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-02",
+      "report_path": "reports/2026/12/2026-12-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.02442",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "category": "2.7",
+      "tags": [
+        "Agent Harness",
+        "Context Management",
+        "Tool Use",
+        "Controlled Evaluation"
+      ],
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.02442",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.02442v1",
+        "code": "https://github.com/microsoft/FreeHand",
+        "project": "https://microsoft.github.io/FreeHand/"
+      },
+      "summary": [
+        "Freehand gives a capable model a single shell interface, editable working context and resource feedback, leaving task strategy and command duration to the model.",
+        "Across its tested frontier-model comparisons, this smaller harness improves aggregate task scores at lower token cost, while weaker models still benefit from more prescriptive harnesses."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp. 1–14 and all scientific Appendices A–H, pp. 17–31; reference-only pp. 15–16 were not separately audited. Directly viewed source pp. 8, 28 and 31. The evaluated runtime uses an approximately 200-word descriptive prompt, one bash tool, model-chosen timeouts and editable provider-message JSON context, with token/cost/time feedback; malformed or API-rejected edits revert. Five domains use Terminal-Bench 4 (63 tasks, five rounds), Terminal-Bench Science (70, three), Agents’ Last Exam (105, three), OSWorld 2.1 Ubuntu (108, three) and AutomationBench (600, two). Two frontier models cover all five; Gemini 4 Carbon covers Terminal-Bench only, giving 11 cells with official task verifiers and matched host permissions, resources and task limits. The authors report +5.1 percentage points aggregate score versus first-party harnesses, 95% hierarchical-bootstrap CI [3.3, 7.0], and 49.2% aggregate-mean token-price cost reduction, CI [41.5, 54.9]. All 11 mean scores favor Freehand, but only four survive the primary 11-comparison Holm correction. Tasks are paired across harnesses, not generation seeds; hierarchical resampling includes independent rounds. The ten Astra/Opus cells average 63.2% versus 58.4%, with $3.23 versus $6.70 per task; these ten-cell figures must not be confused with the eleven-cell totals. Main normalized wall time is post-hoc adjusted and its aggregate first-party difference is not statistically established. A separate lockstep rerun covers 44 non-long-tail tasks completed by all harnesses, 440 trials over ten cells; mean relative per-cell runtime ratios favor Freehand, but this completed subset does not represent all-task deployment latency. Memory ablations also remove resource feedback and add image support/automatic compaction, while the prompt/tool ablation restores both together, so these do not identify isolated causal effects of each design choice. Lower-tier Terminal-Bench model means reverse the ranking; this supports an explicit model-capability condition. The immutable initial release README, benchmark adapter notes and security model were read; selected transcript-loading and shell-tool source was inspected without execution. The release documents explicitly provide no internal sandbox or approval prompt, so the lesson does not authorize removing external permissions or isolation. Exact v1 PDF, canonical abstract, code landing and project page returned HTTP 200. The November 17 repository history is a generic scaffold, verified against its immutable README. The complete release/results first appear in reachable history at commit a00c66cddd3e558fbc97753ec94a8c0f512ac708 dated December 2 00:54:53 UTC, within the December 2 coverage interval. The original December 1 submission date is retained. The dated AI RECENT December 2 membership corroborates chronology; no historical December 2 AI NEW body was retrieved or falsely claimed. Commit timestamps are bounded reachable-history evidence, not proof of first-ever global visibility. Earliest verified team discovery is Recipe CL RECENT successfully completed December 3 11:01:26.109584 UTC, copied with its raw receipt; this retrospective catch-up does not invent a December 2 discovery.",
+        "limitations": "Only the tested frontier families, five benchmark versions and listed settings support the aggregate results; all mean improvements are not individually statistically significant. Official scores combine binary and partial-credit tasks. Main timing uses post-hoc normalization, and the controlled timing subset conditions on common completion and excludes long tails. Some baseline usage records are incomplete and resulting costs are lower bounds. Bundled ablations do not isolate prompt, tools, memory and resource feedback independently. Weaker-model results reverse the preference. The public alpha has additional product features and no built-in sandbox or approval boundary; current checkout parity with every pinned benchmark configuration is not established. No author code was executed and no result independently reproduced."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-02T00:54:53Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://api.github.com/repos/microsoft/FreeHand/commits?per_page=100",
+          "https://raw.githubusercontent.com/microsoft/FreeHand/a00c66cddd3e558fbc97753ec94a8c0f512ac708/README.md"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-02",
+      "report_path": "reports/2026/12/2026-12-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.01881",
+      "title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+      "category": "2.8",
+      "tags": [
+        "Transactional Agents",
+        "Benchmark",
+        "Failure Recovery",
+        "Commit Gates"
+      ],
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:58.403+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.01881",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.01881v1",
+        "code": "https://github.com/EnterpriseSim/enterprisesim"
+      },
+      "summary": [
+        "EnterpriseSim tests write-capable agents against SQL-checked enterprise tasks with ambiguous timeouts, concurrent updates and irreversible operations.",
+        "Its matched studies distinguish completing a ticket from preserving database safety, showing why commit-time checks and database locking address failures that stronger models and prompt rules alone leave unresolved."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main text, pp. 1–8, and Appendix A, pp. 12–14; reference-only pp. 9–11 were not independently audited. Directly viewed source pp. 6, 7 and 12. EnterpriseSim provides 83 public tasks, including 53 multi-hazard tasks, across six departments on PostgreSQL 16. Per-tool SQL transactions, indistinguishable pre-commit rollback versus post-commit 504s, scheduled contenders and four live database workers expose failures beyond tool-call syntax. Strict Safe Pass combines requested SQL goals, eight invariants, no unsafe commits or duplicates and a clean exit, without an LLM judge. Deterministic replay follows logged database commit order; fresh concurrent reruns are not claimed to have the same schedule. The 3,619 unique reported LLM episodes span several studies, not one uniform leaderboard. On 53 guided tasks seven models range from 47.2% to 98.1%, but none safely handles the unguarded CF03 security-patch race. A matched 20-task subset combines vague alerts, an expanded 51–58-tool console, distractions and live contention, lowering five model scores by 10–30 points; Gemini 4 Argon falls from 95% to 65%. Its commit-gated arm eliminates observed unsafe commits but scores 60%, so containment is not a demonstrated utility gain. The sequential environment waterfall is not a fully crossed causal decomposition. Seven runtime layers on 16 tasks each use one Gemini Flash deployment and implementations of published specifications, not original authors’ code; B3-Gov scores 12/16 with no observed unsafe commits. The reported zero false blocking is 0/13 benign probes, not a universal bound. Single-agent stale-state and retry checks do not make cross-writer aggregate caps safe: PostgreSQL row locks or serializable isolation remain necessary. The 135-trial concurrency experiment uses a 14-core Apple Silicon machine with 48 GB and PostgreSQL 16.15; B3 contested p99 overhead reaches 9.4 ms at concurrency 16, with throughput cost. A single-GPU 3B LoRA integration test with 24 episodes is not evidence of learned capability gains. Read the immutable initial README and commit-governance core, including read-set versions, protected fields, irreversible actions, refund budgets, retries and idempotency, without executing it. The complete code, tasks and headline results already exist in initial release 8db73f1b68bea062ceb06041de86aa4cfda7575b dated December 1 20:55:39 UTC, within the December 2 main interval. The earlier repository creation date is not itself substantive release evidence. Later arXiv badges and styling changes are not counted as research updates. The original December 1 submission date is retained, and AI RECENT places the original primary-subject paper under December 2. Exact v1 PDF, abstract and code landing returned HTTP 200. Earliest verified matching team discovery is own AI RECENT successful completion December 3 11:01:58.403920 UTC; the earlier Recipe CL catalogs do not contain this ID. Reachable Git history does not prove historical visibility outside the inspected artifacts.",
+        "limitations": "Small synthetic enterprise tasks, one PostgreSQL backend and simulated external irreversible boundaries limit transfer to production services. Guided and unguided task subsets, model decoding budgets and harnesses differ; all reported episodes must not be treated as a single comparable sample. The unguided intervention changes several factors together, and sequential waterfall differences are conditional. Runtime comparisons have only 16 tasks per arm on one model; finite zero-failure and zero-false-block observations are not guarantees. Commit containment may reduce completion, and application-level gates alone do not serialize multi-writer budget checks. Latency/throughput claims are specific to the reported single-node Apple Silicon configuration. A private stress set and unexecuted public artifacts limit independent verification. No result was reproduced."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-01T20:55:39Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://api.github.com/repos/EnterpriseSim/enterprisesim/commits?per_page=100",
+          "https://raw.githubusercontent.com/EnterpriseSim/enterprisesim/8db73f1b68bea062ceb06041de86aa4cfda7575b/README.md"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-02",
+      "report_path": "reports/2026/12/2026-12-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.01222",
+      "title": "Preserving Optimizer Updates When Experts Move in MoE Training",
+      "category": "3.1",
+      "tags": [
+        "Mixture of Experts",
+        "Expert Migration",
+        "Numerical Reproducibility",
+        "Gradient Clipping"
+      ],
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:02:19.977+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.01222",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01222",
+        "code": "https://arxiv.org/src/2612.01222v1/anc/verify_qwen3.py",
+        "project": "https://arxiv.org/src/2612.01222v1/anc/README.txt"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-02T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study preserves mixture-of-experts optimizer updates when experts change GPUs by keeping token and gradient-write order intact and replaying clipping sums in their original order.",
+        "Moving weights together with AdamW state then permits load-balancing experiments that match the native training trajectory at the audited gradients and checkpoints.",
+        "A prefitted Qwen3 layout on 16 A100s reduces complete-update time by 3.84%, while online layout fitting can erase the benefit."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–8 and complete supplementary A–C pp.12–14; reference-only pp.9–11 not independently audited. Directly viewed source p.5 Table1 and p.13 TablesS2/S3. Moving an expert can alter the rounded FP32 clipping norm despite identical gradients; the matched Qwen3 update14 changes the norm by one ULP and40974 logical optimizer/model fields. The method preserves ordered token folds, gradient writes relative to scaling, same-slot/shard geometry and state representation. The new owner computes native65536-element chunk FP32 partials, original ranks replay them in native launch/slot order, and native clipping and AdamW update migrated state. Four converted pretrained checkpoints (OLMoE, Granite, Qwen3, DeepSeek-V2-Lite) match their own deterministic Megatron reference at full-gradient probes and optimizer checkpoints through migration/return. The longest in-process audit is256 updates; a separate Granite restart audit restores token/random/LR state. Two eight-A100-SXM4-80GB nodes use intra-node EP8 and inter-node EDP2, BF16 execution with FP32 gradients/masters/moments, FineMath sequences4096 and65536 tokens per update. Qwen3 Table1 times forward/backward/collectives/AdamW/final BF16 synchronization plus migration/return, over four mirrored cycles of the same input window. The prefitted layout plus replay saves3.84% time versus native ownership; at the identical relocated layout replay saves1.30% versus reusable full-gradient return, with cycle savings0.38–2.34%. The3.84% is not isolated replay speedup. Native-order relay sends607.2KiB instead of37.95GiB per update. Online fitting slows Qwen3/DeepSeek by4.09%/2.57%; Granite has near-zero/negative relay-only gains in some tests. Actual ancillary README, timing/clipping JSON and verification source were retrieved and statically read, not executed; they expose measurement records and recomputation code, not the full training runtime. The primary cs.DC v1 submission December1 08:01UTC, dated WednesdayDecember2 catalog and official Tuesday20EST schedule imply December2 01UTC arXiv announcement. Earliest successful discovery is own DC RECENT completion December3 11:02:19.977907UTC. No earlier complete author release was verified by bounded primary/link searches.",
+        "limitations": "Bitwise preservation is conditional on fixed rank groups, matching kernel arithmetic, token/reduction order, optimizer implementation and allowed slot/shard geometry; it is not arbitrary cross-stack reproducibility. Timed cycles reuse one checkpoint/input window, so their variation is not independent generalization evidence. Conversion to Megatron already differs from Transformers. Online planning and migration cost can exceed placement gains, small or shorter blocks may lose, and the examined16-GPU topology does not establish large-cluster/converged-training benefits. A bounded streaming full-gradient-return control remains unmeasured. The ancillary verifier was inspected only; no experiment was reproduced and no full public training implementation is claimed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-02",
+      "report_path": "reports/2026/12/2026-12-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.01233",
+      "title": "AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k",
+      "category": "3.4",
+      "tags": [
+        "Sparse Attention",
+        "Indexer Calibration",
+        "Top-k Kernels",
+        "Long Context"
+      ],
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.01233",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01233"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-02T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "AttnEx retrains and sizes sparse-attention indexers separately for each layer, then uses streaming GPU selection to avoid materializing the full score matrix.",
+        "This reduces long-prompt computation while preserving more memory for cached keys and values, with comparable measured quality on the tested 128K-token tasks.",
+        "On eight H200 GPUs, the authors report time-to-first-token speedups of up to 1.52× for DeepSeek-V3.2 and 1.25× for GLM-5.1 within their native context windows."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main pp.1–12, including design, runtime integration, calibration, measured serving, quality and negative controls; reference-only pp.13–15 not independently audited. Actual source pp.10/11 Figures8–14 were directly viewed. AttnEx retrains only query projections/head weights at candidate counts using 20 calibration documents (3.0M tokens, about eight H100-hours per model), measures held-out coverage and greedily allocates heads under a summed coverage-loss budget. Mean allocated counts are15.6/15.2 versus64/32 for DeepSeek-V3.2/GLM-5.1. A single-pass running lower bound retains exact top-k candidates for the computed scores, with exact rescan fallback on overflow; shorter prompts retain a modular DeepGEMM path. This is not exact dense attention or identical original key ranking. Eight H200141GB GPUs run FP8 checkpoints in vLLM0.32/PyTorch2.13/CUDA12.9 with TP8 and matched score-buffer budgets. Native-window TTFT reaches1.52× at160K and1.25× at196K. With rotary/context extension at1M and the512MB score budget, the gains are1.76×/1.28×; at8192MB the original GLM indexer is5% faster than fused mode at512MB while retaining fewer requests. Decode TPOT stays within5% of original. Quality uses paired tasks mostly100 examples each at128K plus six PG-19 books; no significant difference was detected, which is not a proof of equivalence. Original v1 submitted December1 08:06UTC in primary cs.DC, the dated original WednesdayDecember2 DC batch and official Tuesday20EST announcement schedule support inferred arXiv availability December2 01UTC. Earliest successful team discovery is copied Recipe CL RECENT completion December3 11:01:26.109584UTC, not request start. Bounded full-source/link/repository searches found no verified author implementation; the name-matching AttnExps result is unrelated. Distinct from already covered ADIndex: the contribution is retrained per-layer head capacity plus streaming exact selection, not group-level sparse-indexer distillation.",
+        "limitations": "Coverage bounds each attention output under fixed values; summed coverage is a calibration proxy rather than an end-to-end quality guarantee. Only two MLA/DSA production architectures and a small calibration/evaluation set are tested. Quality at128K/native lengths does not validate the1M context-extension serving numbers. Whole-model H100 attribution composes measured module times; it is separate from actual TP8 H200 serving. Kernel benchmarks use10–20 warmed iterations, and independent repeated serving confidence intervals are not reported. GPU/platform-specific tuning, offline retraining and exact-overflow fallbacks remain costs; public author code and independent reproduction were not verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-02",
+      "report_path": "reports/2026/12/2026-12-02.md",
+      "search_status": "partial"
+    },
     {
       "id": "https://allenai.org/papers/olmicro",
       "title": "Olmicro: Scaling Down to Accelerate the Science of Language Models",
@@ -17569,14 +18006,14 @@
       "group": "llm-recipe",
       "title": "Data Curation & Tokenization",
       "path": "topics/llm-recipe/data-curation-tokenization/README.md",
-      "count": 13
+      "count": 14
     },
     {
       "id": "1.2",
       "group": "llm-recipe",
       "title": "Model Architecture & Scaling Laws",
       "path": "topics/llm-recipe/model-architecture-scaling-laws/README.md",
-      "count": 20
+      "count": 21
     },
     {
       "id": "1.3",
@@ -17632,7 +18069,7 @@
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 18
+      "count": 19
     },
     {
       "id": "2.1",
@@ -17667,7 +18104,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Learning & Skill Acquisition",
       "path": "topics/ai-agent-dev/agent-learning-skill-acquisition/README.md",
-      "count": 19
+      "count": 22
     },
     {
       "id": "2.6",
@@ -17681,21 +18118,21 @@
       "group": "ai-agent-dev",
       "title": "Agent Harness & Reliability",
       "path": "topics/ai-agent-dev/agent-harness-reliability/README.md",
-      "count": 15
+      "count": 16
     },
     {
       "id": "2.8",
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 58
+      "count": 59
     },
     {
       "id": "3.1",
       "group": "ai-training-inference-infra",
       "title": "Distributed Training Systems",
       "path": "topics/ai-training-inference-infra/distributed-training-systems/README.md",
-      "count": 16
+      "count": 17
     },
     {
       "id": "3.2",
@@ -17716,14 +18153,14 @@
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 28
+      "count": 29
     },
     {
       "id": "3.5",
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 28
+      "count": 29
     },
     {
       "id": "3.6",

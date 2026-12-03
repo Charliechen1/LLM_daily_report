@@ -5,6 +5,22 @@ Data filtering, deduplication, mixtures, synthetic data, quality and tokenizers.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-02](../../../reports/2026/12/2026-12-02.md) — PARTIAL SEARCH
+
+### [Generative Curation Yields Bigger and Better Data for Pretraining LLMs](<https://arxiv.org/abs/2612.02061>)
+
+A new comparative study evaluates generative web curation and a cheaper classifier cascade distilled from its decisions, building on the earlier Atlantic-CC pipeline. On matched small-model training ladders, the curated corpora retain more data and improve tuned evaluation loss at larger budgets, while no-mixture controls show that the gains depend partly on data reweighting.
+
+**Published:** 2026-12-01 · **First seen:** 2026-12-03T11:01:26.109+00:00 · **Novelty:** new · **Tags:** Data Curation, Pretraining Data, Generative Filtering, Controlled Evaluation
+
+**Public availability:** 2026-12-02T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.02061>) · [Code](<https://github.com/marin-community/atlantic-cc>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–10 and relevant scientific appendices pp.23–25 and 31–42, covering the curation harness, classifier and model training, costs, mixture construction, controls and alternate baselines; reference-only and prompt-example material was not systematically audited. Directly viewed actual Figure 4 p.7 and the no-mixture Figure 8 p.35. The new manuscript provides comparative pretraining evidence over an existing pipeline: immutable Atlantic-CC code/docs dated November 3 already disclose the 17.1T-token corpus, classifiers and extraction process. The inspected initial tree, README, full classifier/provenance docs and release-format sections do not contain the matched Olmix pretraining study; this is a bounded artifact comparison, not proof of first-ever visibility. On a shared 10,364-WARC pool, GC-LLM yields 128.3B Llama-3 tokens and GC-Cascade 103.5B, versus DCLM 9.5B and Nemotron-CC 95.2B. A ladder of 157M, 998M and 2.9B models across 12 budgets uses the same size/budget-dependent training recipe; each corpus receives its own expensive Olmix reweighting tuned to the same 51-task mean gold-answer bits-per-byte evaluation. GC-Cascade has the lowest best observed loss at 998M/2.9B, with reported 7.6–14.6% lower best observed bpb than baselines at 2.9B; DCLM remains stronger at small budgets. Without Olmix, DCLM beats GC-Cascade by 0.014 bpb, or 1.0% on average over 25 matched size/budget pairs, and GC-LLM trails by 5.0%. This supports useful evidence about data coverage plus mixing, not a pure classifier-only causal effect. Original CL RECENT metadata marks the paper as an original Wednesday December 2 item; the fresh official Tuesday 20:00 EST schedule supports inferred announcement at December 2 01:00 UTC, inside the Dec2 main window, preserving the December 1 manuscript receipt. The availability time describes the new comparative manuscript, not a new release of the older cascade or corpus. The paper-reproduction repository/README/API each return 404; the verified linked code is the older available Atlantic-CC reproduction repository.
+
+**Limitations:** Most reported capability evidence is gold-answer bpb on small models, not frontier-scale accuracy. The principal 51-task suite also guides mixture optimization, though a separate recent-text loss suite is reported. Deduplication and decontamination differ across reproductions, the data-limited frontier is simulated by finite-pool epoching, and the comparison does not isolate curation from mixture tuning or every preprocessing choice. Many size/budget runs are not repeated independent training seeds. LLM curation can introduce errors or editorial bias; the 1,000-page judge audit reports major and medium errors, including for the cascade. The 921× classifier-throughput claim is not whole-pipeline end-to-end compute or a free data rebuild: label generation, CPU extraction, mixture search and deployment costs remain. The new paper-reproduction code is inaccessible, and no experiment or corpus was independently reproduced.
+
 ## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
 
 ### [Translated Summary Conditioning for Multilingual Large Language Model Pretraining](<https://arxiv.org/abs/2611.35466>)

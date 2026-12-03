@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-02](../../../reports/2026/12/2026-12-02.md) — PARTIAL SEARCH
+
+### [AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k](<https://arxiv.org/abs/2612.01233>)
+
+AttnEx retrains and sizes sparse-attention indexers separately for each layer, then uses streaming GPU selection to avoid materializing the full score matrix. This reduces long-prompt computation while preserving more memory for cached keys and values, with comparable measured quality on the tested 128K-token tasks. On eight H200 GPUs, the authors report time-to-first-token speedups of up to 1.52× for DeepSeek-V3.2 and 1.25× for GLM-5.1 within their native context windows.
+
+**Published:** 2026-12-01 · **First seen:** 2026-12-03T11:01:26.109+00:00 · **Novelty:** new · **Tags:** Sparse Attention, Indexer Calibration, Top-k Kernels, Long Context
+
+**Public availability:** 2026-12-02T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.01233>)
+
+**Evidence:** research-paper; full-text. Read all scientific main pp.1–12, including design, runtime integration, calibration, measured serving, quality and negative controls; reference-only pp.13–15 not independently audited. Actual source pp.10/11 Figures8–14 were directly viewed. AttnEx retrains only query projections/head weights at candidate counts using 20 calibration documents (3.0M tokens, about eight H100-hours per model), measures held-out coverage and greedily allocates heads under a summed coverage-loss budget. Mean allocated counts are15.6/15.2 versus64/32 for DeepSeek-V3.2/GLM-5.1. A single-pass running lower bound retains exact top-k candidates for the computed scores, with exact rescan fallback on overflow; shorter prompts retain a modular DeepGEMM path. This is not exact dense attention or identical original key ranking. Eight H200141GB GPUs run FP8 checkpoints in vLLM0.32/PyTorch2.13/CUDA12.9 with TP8 and matched score-buffer budgets. Native-window TTFT reaches1.52× at160K and1.25× at196K. With rotary/context extension at1M and the512MB score budget, the gains are1.76×/1.28×; at8192MB the original GLM indexer is5% faster than fused mode at512MB while retaining fewer requests. Decode TPOT stays within5% of original. Quality uses paired tasks mostly100 examples each at128K plus six PG-19 books; no significant difference was detected, which is not a proof of equivalence. Original v1 submitted December1 08:06UTC in primary cs.DC, the dated original WednesdayDecember2 DC batch and official Tuesday20EST announcement schedule support inferred arXiv availability December2 01UTC. Earliest successful team discovery is copied Recipe CL RECENT completion December3 11:01:26.109584UTC, not request start. Bounded full-source/link/repository searches found no verified author implementation; the name-matching AttnExps result is unrelated. Distinct from already covered ADIndex: the contribution is retrained per-layer head capacity plus streaming exact selection, not group-level sparse-indexer distillation.
+
+**Limitations:** Coverage bounds each attention output under fixed values; summed coverage is a calibration proxy rather than an end-to-end quality guarantee. Only two MLA/DSA production architectures and a small calibration/evaluation set are tested. Quality at128K/native lengths does not validate the1M context-extension serving numbers. Whole-model H100 attribution composes measured module times; it is separate from actual TP8 H200 serving. Kernel benchmarks use10–20 warmed iterations, and independent repeated serving confidence intervals are not reported. GPU/platform-specific tuning, offline retraining and exact-overflow fallbacks remain costs; public author code and independent reproduction were not verified.
+
 ## [2026-12-01](../../../reports/2026/12/2026-12-01.md) — PARTIAL SEARCH
 
 ### [PrefixChain: Compact Prefix Caching for Hybrid LLMs](<https://arxiv.org/abs/2611.40264>)

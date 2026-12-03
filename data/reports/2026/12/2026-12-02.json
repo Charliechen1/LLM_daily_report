@@ -1,0 +1,1352 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-03T11:22:08.927+00:00",
+  "coverage": {
+    "start": "2026-12-01T03:00:00-08:00",
+    "end": "2026-12-02T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "Retrospective backfill of the missed December2 scheduled window, December1 03:00PST to December2 03:00PST, with a total72-hour discovery lookback beginning November29 11:00UTC. Candidates were compared against all35 baseline entries and the complete463-record registry/63prior daily sources before selection, and against the separately selected December3 report. Fresh native arXiv original/recent batches and official announcement schedule, organization research indexes, engineering blogs and immutable author artifacts cover discovery across all26topics; not every listed manuscript received a full scientific audit. Preserve original source dates and explicitly distinguish inferred announcement time from submission dates, older dataset or repository scaffolds, new quantitative studies and complete earlier code releases. Eligible delayed discoveries retain their original dates and actual first_seen receipt times, even though collection occurs on December3. DR Tulu2's December1 original release is not re-dated to its later arXiv appearance. Selected sources received full scientific-main and relevant supplemental review, with critical original figures/tables inspected and experimental claims scoped. No author experiment was independently reproduced. Search is partial: fresh OpenReview API/original-note access returned403 and canonical NeurIPS2026 proceedings returned404, although their homepage/catalog surfaces were reachable. Earlier-complete-study uncertainty, uninspected reserves and absent verified implementations are recorded rather than filled by speculation. Current indexes cannot reconstruct deleted or uncatalogued historical releases. The DR Tulu2 paper/model card and code guide/configs disagree on curriculum/checkpoint details; report the scientific findings with this unresolved reproduction limitation.",
+    "sources_checked": [
+      {
+        "name": "2612.01699-abs.html",
+        "url": "https://arxiv.org/abs/2612.01699",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01699-paper.html",
+        "url": "https://arxiv.org/html/2612.01699v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01699-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.01699v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02058-abs.html",
+        "url": "https://arxiv.org/abs/2612.02058",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02061-abs.html",
+        "url": "https://arxiv.org/abs/2612.02061",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02061-paper.html",
+        "url": "https://arxiv.org/html/2612.02061v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02061-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.02061v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02912-abs.html",
+        "url": "https://arxiv.org/abs/2612.02912",
+        "status": "ok"
+      },
+      {
+        "name": "2612.03595-abs.html",
+        "url": "https://arxiv.org/abs/2612.03595",
+        "status": "ok"
+      },
+      {
+        "name": "2612.03956-abs.html",
+        "url": "https://arxiv.org/abs/2612.03956",
+        "status": "ok"
+      },
+      {
+        "name": "2612.03956-paper.html",
+        "url": "https://arxiv.org/html/2612.03956v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.03956-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.03956v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04321-abs.html",
+        "url": "https://arxiv.org/abs/2612.04321",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04321-paper.html",
+        "url": "https://arxiv.org/html/2612.04321v1",
+        "status": "unavailable"
+      },
+      {
+        "name": "2612.04321-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04321v1",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-commits.json",
+        "url": "https://api.github.com/repos/marin-community/atlantic-cc/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-hf-commits.json",
+        "url": "https://huggingface.co/api/datasets/commoncrawl/atlantic-cc-v1.0/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-hf.json",
+        "url": "https://huggingface.co/api/datasets/commoncrawl/atlantic-cc-v1.0",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/marin-community/atlantic-cc/0c8f5f0b52c7a79c89986f2b357bbe5fe8d52b09/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-initial-tree.json",
+        "url": "https://api.github.com/repos/marin-community/atlantic-cc/git/trees/0c8f5f0b52c7a79c89986f2b357bbe5fe8d52b09?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-old-classifiers.md",
+        "url": "https://raw.githubusercontent.com/marin-community/atlantic-cc/0c8f5f0b52c7a79c89986f2b357bbe5fe8d52b09/docs/classifiers.md",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-old-provenance.md",
+        "url": "https://raw.githubusercontent.com/marin-community/atlantic-cc/0c8f5f0b52c7a79c89986f2b357bbe5fe8d52b09/docs/provenance.md",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-old-release_format.md",
+        "url": "https://raw.githubusercontent.com/marin-community/atlantic-cc/0c8f5f0b52c7a79c89986f2b357bbe5fe8d52b09/docs/release_format.md",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-project.html",
+        "url": "https://github.com/marin-community/atlantic-cc",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-readme.md",
+        "url": "https://raw.githubusercontent.com/marin-community/atlantic-cc/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "atlantic-repo.json",
+        "url": "https://api.github.com/repos/marin-community/atlantic-cc",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "cl new.html — 2026-12-03T11:01:58.347921+00:00",
+        "url": "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "Earlier successful Recipe CL RECENT catalog",
+        "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "concise-data-commits.json",
+        "url": "https://huggingface.co/api/datasets/Boesgaard/delivered-sooner/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "concise-data-current-card.md",
+        "url": "https://huggingface.co/datasets/Boesgaard/delivered-sooner/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "concise-data-direct.html",
+        "url": "https://huggingface.co/datasets/Boesgaard/delivered-sooner",
+        "status": "ok"
+      },
+      {
+        "name": "concise-data-hf.json",
+        "url": "https://huggingface.co/api/datasets/Boesgaard/delivered-sooner",
+        "status": "ok"
+      },
+      {
+        "name": "concise-data-old-card.md",
+        "url": "https://huggingface.co/datasets/Boesgaard/delivered-sooner/raw/5dc1ed52374227505c06238979748951a0d9c017/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "concise-initial-card.md",
+        "url": "https://huggingface.co/Boesgaard/Concise-9B-MLP-patch/raw/2b8b4c0c56671b2bda20a09b19b9c62f486e7cf8/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "concise-patch-commits.json",
+        "url": "https://huggingface.co/api/models/Boesgaard/Concise-9B-MLP-patch/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "concise-patch-direct.html",
+        "url": "https://huggingface.co/Boesgaard/Concise-9B-MLP-patch",
+        "status": "ok"
+      },
+      {
+        "name": "concise-patch-hf.json",
+        "url": "https://huggingface.co/api/models/Boesgaard/Concise-9B-MLP-patch",
+        "status": "ok"
+      },
+      {
+        "name": "concise-patch-readme.md",
+        "url": "https://huggingface.co/Boesgaard/Concise-9B-MLP-patch/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-home.html",
+        "url": "https://www.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "gc-commits.json",
+        "url": "https://api.github.com/repos/marin-community/generative-curation/commits?per_page=100",
+        "status": "unavailable"
+      },
+      {
+        "name": "gc-project.html",
+        "url": "https://github.com/marin-community/generative-curation",
+        "status": "unavailable"
+      },
+      {
+        "name": "gc-readme.md",
+        "url": "https://raw.githubusercontent.com/marin-community/generative-curation/main/README.md",
+        "status": "unavailable"
+      },
+      {
+        "name": "gc-repo.json",
+        "url": "https://api.github.com/repos/marin-community/generative-curation",
+        "status": "unavailable"
+      },
+      {
+        "name": "earlier verified HF release-index discovery",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "oldanswers-commits.json",
+        "url": "https://api.github.com/repos/maoli67660/rlvr-old-answers/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "oldanswers-initial-code-readme.md",
+        "url": "https://raw.githubusercontent.com/maoli67660/rlvr-old-answers/80591844f117c34b52dfccf4e00169078ed8bd6e/code/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "oldanswers-initial-tree.json",
+        "url": "https://api.github.com/repos/maoli67660/rlvr-old-answers/git/trees/80591844f117c34b52dfccf4e00169078ed8bd6e?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "oldanswers-project.html",
+        "url": "https://github.com/maoli67660/rlvr-old-answers",
+        "status": "ok"
+      },
+      {
+        "name": "oldanswers-readme.md",
+        "url": "https://raw.githubusercontent.com/maoli67660/rlvr-old-answers/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "oldanswers-repo.json",
+        "url": "https://api.github.com/repos/maoli67660/rlvr-old-answers",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel-blog.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://tml-group.github.io/",
+        "status": "unavailable"
+      },
+      {
+        "name": "tml-correct-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "unwrite-commits.json",
+        "url": "https://api.github.com/repos/yihao-qiao/Unwrite/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "unwrite-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/yihao-qiao/Unwrite/d8688aa4ad9814c4e3b007439730186b3c1ed846/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "unwrite-project.html",
+        "url": "https://github.com/yihao-qiao/Unwrite",
+        "status": "ok"
+      },
+      {
+        "name": "unwrite-projectpage.html",
+        "url": "https://yihao-qiao.github.io/Unwrite/",
+        "status": "ok"
+      },
+      {
+        "name": "unwrite-readme.md",
+        "url": "https://raw.githubusercontent.com/yihao-qiao/Unwrite/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "unwrite-repo.json",
+        "url": "https://api.github.com/repos/yihao-qiao/Unwrite",
+        "status": "ok"
+      },
+      {
+        "name": "ai new.html — 2026-12-03T11:01:58.339922+00:00",
+        "url": "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai recent.html — 2026-12-03T11:01:58.403920+00:00",
+        "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se new.html — 2026-12-03T11:01:58.331955+00:00",
+        "url": "https://arxiv.org/list/cs.SE/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se recent.html — 2026-12-03T11:01:58.451921+00:00",
+        "url": "https://arxiv.org/list/cs.SE/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic research.html — 2026-12-03T11:01:58.858078+00:00",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic engineering.html — 2026-12-03T11:01:58.754110+00:00",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain blog.html — 2026-12-03T11:01:59.082079+00:00",
+        "url": "https://blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "claude blog.html — 2026-12-03T11:01:58.978106+00:00",
+        "url": "https://claude.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02442 abs.html — 2026-12-03T11:04:25.511246+00:00",
+        "url": "https://arxiv.org/abs/2612.02442",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02442 source.pdf — 2026-12-03T11:04:25.913674+00:00",
+        "url": "https://arxiv.org/pdf/2612.02442v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02442 source.html — 2026-12-03T11:04:25.791277+00:00",
+        "url": "https://arxiv.org/html/2612.02442v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01881 abs.html — 2026-12-03T11:04:25.511246+00:00",
+        "url": "https://arxiv.org/abs/2612.01881",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01881 source.pdf — 2026-12-03T11:04:25.727247+00:00",
+        "url": "https://arxiv.org/pdf/2612.01881v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01881 source.html — 2026-12-03T11:04:25.791277+00:00",
+        "url": "https://arxiv.org/html/2612.01881v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.03740 abs.html — 2026-12-03T11:04:25.839276+00:00",
+        "url": "https://arxiv.org/abs/2612.03740",
+        "status": "ok"
+      },
+      {
+        "name": "2612.03740 source.pdf — 2026-12-03T11:04:26.076629+00:00",
+        "url": "https://arxiv.org/pdf/2612.03740v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.03740 source.html — 2026-12-03T11:04:26.044629+00:00",
+        "url": "https://arxiv.org/html/2612.03740v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02770 abs.html — 2026-12-03T11:04:26.084629+00:00",
+        "url": "https://arxiv.org/abs/2612.02770",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02770 source.pdf — 2026-12-03T11:04:26.204656+00:00",
+        "url": "https://arxiv.org/pdf/2612.02770v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02770 source.html — 2026-12-03T11:04:26.204656+00:00",
+        "url": "https://arxiv.org/html/2612.02770v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04357 abs.html — 2026-12-03T11:04:26.220630+00:00",
+        "url": "https://arxiv.org/abs/2612.04357",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04357 source.pdf — 2026-12-03T11:04:26.907526+00:00",
+        "url": "https://arxiv.org/pdf/2612.04357v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04357 source.html — 2026-12-03T11:04:26.405844+00:00",
+        "url": "https://arxiv.org/html/2612.04357v1",
+        "status": "ok"
+      },
+      {
+        "name": "freehand repo.json — 2026-12-03T11:05:30.522243+00:00",
+        "url": "https://api.github.com/repos/microsoft/FreeHand",
+        "status": "ok"
+      },
+      {
+        "name": "freehand commits.json — 2026-12-03T11:05:30.663612+00:00",
+        "url": "https://api.github.com/repos/microsoft/FreeHand/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "freehand readme.md — 2026-12-03T11:05:30.083863+00:00",
+        "url": "https://raw.githubusercontent.com/microsoft/FreeHand/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "freehand code.html — 2026-12-03T11:05:30.959706+00:00",
+        "url": "https://github.com/microsoft/FreeHand",
+        "status": "ok"
+      },
+      {
+        "name": "enterprise repo.json — 2026-12-03T11:05:30.474243+00:00",
+        "url": "https://api.github.com/repos/EnterpriseSim/enterprisesim",
+        "status": "ok"
+      },
+      {
+        "name": "enterprise commits.json — 2026-12-03T11:05:30.370270+00:00",
+        "url": "https://api.github.com/repos/EnterpriseSim/enterprisesim/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "enterprise readme.md — 2026-12-03T11:05:30.442270+00:00",
+        "url": "https://raw.githubusercontent.com/EnterpriseSim/enterprisesim/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "enterprise code.html — 2026-12-03T11:05:31.906306+00:00",
+        "url": "https://github.com/EnterpriseSim/enterprisesim",
+        "status": "ok"
+      },
+      {
+        "name": "gpl repo.json — 2026-12-03T11:05:31.055680+00:00",
+        "url": "https://api.github.com/repos/yanghyeonseo/GPL",
+        "status": "ok"
+      },
+      {
+        "name": "gpl commits.json — 2026-12-03T11:05:31.055680+00:00",
+        "url": "https://api.github.com/repos/yanghyeonseo/GPL/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "gpl readme.md — 2026-12-03T11:05:30.847678+00:00",
+        "url": "https://raw.githubusercontent.com/yanghyeonseo/GPL/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "gpl code.html — 2026-12-03T11:05:31.669017+00:00",
+        "url": "https://github.com/yanghyeonseo/GPL",
+        "status": "ok"
+      },
+      {
+        "name": "freehand project.html — 2026-12-03T11:05:31.188906+00:00",
+        "url": "https://microsoft.github.io/FreeHand/",
+        "status": "ok"
+      },
+      {
+        "name": "gpl project.html — 2026-12-03T11:05:31.589015+00:00",
+        "url": "https://yanghyeonseo.github.io/grounded-policy-learning",
+        "status": "ok"
+      },
+      {
+        "name": "gpl data.json — 2026-12-03T11:05:31.309016+00:00",
+        "url": "https://huggingface.co/api/datasets/yanghs1018/CUASense",
+        "status": "ok"
+      },
+      {
+        "name": "gpl data readme.md — 2026-12-03T11:05:31.332989+00:00",
+        "url": "https://huggingface.co/datasets/yanghs1018/CUASense/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "freehand old readme.md — 2026-12-03T11:07:16.662601+00:00",
+        "url": "https://raw.githubusercontent.com/microsoft/FreeHand/5f5afae8ff1de1dff090e13c7452fc0f5380eed5/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "freehand release readme.md — 2026-12-03T11:07:16.989830+00:00",
+        "url": "https://raw.githubusercontent.com/microsoft/FreeHand/a00c66cddd3e558fbc97753ec94a8c0f512ac708/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "freehand release tree.json — 2026-12-03T11:07:15.898062+00:00",
+        "url": "https://api.github.com/repos/microsoft/FreeHand/git/trees/a00c66cddd3e558fbc97753ec94a8c0f512ac708?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "enterprise initial readme.md — 2026-12-03T11:07:15.625002+00:00",
+        "url": "https://raw.githubusercontent.com/EnterpriseSim/enterprisesim/8db73f1b68bea062ceb06041de86aa4cfda7575b/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "enterprise initial tree.json — 2026-12-03T11:07:15.898062+00:00",
+        "url": "https://api.github.com/repos/EnterpriseSim/enterprisesim/git/trees/8db73f1b68bea062ceb06041de86aa4cfda7575b?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "gpl data history.json — 2026-12-03T11:07:15.658054+00:00",
+        "url": "https://huggingface.co/api/datasets/yanghs1018/CUASense/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "gpl training data.json — 2026-12-03T11:07:17.168099+00:00",
+        "url": "https://huggingface.co/api/datasets/yanghs1018/GPL-Data",
+        "status": "ok"
+      },
+      {
+        "name": "freehand release agent.py — 2026-12-03T11:10:51.266269+00:00",
+        "url": "https://raw.githubusercontent.com/microsoft/FreeHand/a00c66cddd3e558fbc97753ec94a8c0f512ac708/src/freehand/runtime/agent.py",
+        "status": "ok"
+      },
+      {
+        "name": "freehand release benchmarks.md — 2026-12-03T11:10:51.234264+00:00",
+        "url": "https://raw.githubusercontent.com/microsoft/FreeHand/a00c66cddd3e558fbc97753ec94a8c0f512ac708/docs/benchmarks.md",
+        "status": "ok"
+      },
+      {
+        "name": "freehand release security.md — 2026-12-03T11:10:51.226299+00:00",
+        "url": "https://raw.githubusercontent.com/microsoft/FreeHand/a00c66cddd3e558fbc97753ec94a8c0f512ac708/docs/security.md",
+        "status": "ok"
+      },
+      {
+        "name": "enterprise initial adapters.py — 2026-12-03T11:10:51.290435+00:00",
+        "url": "https://raw.githubusercontent.com/EnterpriseSim/enterprisesim/8db73f1b68bea062ceb06041de86aa4cfda7575b/src/enterprisesim/benchmark/runtime_adapters.py",
+        "status": "ok"
+      },
+      {
+        "name": "gpl tree.json — 2026-12-03T11:10:51.329781+00:00",
+        "url": "https://api.github.com/repos/yanghyeonseo/GPL/git/trees/3a889b347ea2b02118c4b1e5657eaa0b98756578?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "gpl training history.json — 2026-12-03T11:10:51.266269+00:00",
+        "url": "https://huggingface.co/api/datasets/yanghs1018/GPL-Data/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "langchain docs training.html — 2026-12-03T11:10:51.430911+00:00",
+        "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+        "status": "ok"
+      },
+      {
+        "name": "gpl cuasense initial card.md — 2026-12-03T11:14:56.322331+00:00",
+        "url": "https://huggingface.co/datasets/yanghs1018/CUASense/raw/0bc2421581860d439a15ac918b6af7056f3c82fc/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "gpl training initial card.md — 2026-12-03T11:14:56.314303+00:00",
+        "url": "https://huggingface.co/datasets/yanghs1018/GPL-Data/raw/a2bc03b59c7ed138a2eab4d7eda4e0679cdfcd88/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "gpl score.py — 2026-12-03T11:14:56.338308+00:00",
+        "url": "https://raw.githubusercontent.com/yanghyeonseo/GPL/3a889b347ea2b02118c4b1e5657eaa0b98756578/cuasense/score.py",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-holiday.html",
+        "url": "https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.lmsys.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/posts/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01233-abs.html",
+        "url": "https://arxiv.org/abs/2612.01233",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01233-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.01233v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01233-source.html",
+        "url": "https://arxiv.org/html/2612.01233v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.00416-abs.html",
+        "url": "https://arxiv.org/abs/2612.00416",
+        "status": "ok"
+      },
+      {
+        "name": "2612.00416-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.00416v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.00416-source.html",
+        "url": "https://arxiv.org/html/2612.00416v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01222-abs.html",
+        "url": "https://arxiv.org/abs/2612.01222",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01222-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.01222v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.01222-source.html",
+        "url": "https://arxiv.org/html/2612.01222v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02689-abs.html",
+        "url": "https://arxiv.org/abs/2612.02689",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02689-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.02689v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02689-source.html",
+        "url": "https://arxiv.org/html/2612.02689v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02898-abs.html",
+        "url": "https://arxiv.org/abs/2612.02898",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02898-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.02898v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.02898-source.html",
+        "url": "https://arxiv.org/html/2612.02898v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04363-abs.html",
+        "url": "https://arxiv.org/abs/2612.04363",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04363-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04363v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04363-source.html",
+        "url": "https://arxiv.org/html/2612.04363v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04294-abs.html",
+        "url": "https://arxiv.org/abs/2612.04294",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04294-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04294v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04294-source.html",
+        "url": "https://arxiv.org/html/2612.04294v1",
+        "status": "ok"
+      },
+      {
+        "name": "torchtlx.html",
+        "url": "https://pytorch.org/blog/torchtlx/",
+        "status": "ok"
+      },
+      {
+        "name": "tlx-ops.html",
+        "url": "https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-di.html",
+        "url": "https://rocm.blogs.amd.com/software-tools-optimization/di-glm53-mxfp4/README.html",
+        "status": "ok"
+      },
+      {
+        "name": "lcp-project.html",
+        "url": "https://a-r-r-o-w.github.io/lightning-context-parallel/",
+        "status": "ok"
+      },
+      {
+        "name": "lcp-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=lightning-context-parallel",
+        "status": "ok"
+      },
+      {
+        "name": "attnex-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=AttnEx",
+        "status": "ok"
+      },
+      {
+        "name": "cadence-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=Cadence+speculation+LLM",
+        "status": "ok"
+      },
+      {
+        "name": "migration-anc-readme.txt",
+        "url": "https://arxiv.org/src/2612.01222v1/anc/README.txt",
+        "status": "ok"
+      },
+      {
+        "name": "migration-anc-code.py",
+        "url": "https://arxiv.org/src/2612.01222v1/anc/verify_qwen3.py",
+        "status": "ok"
+      },
+      {
+        "name": "migration-anc-clipping.json",
+        "url": "https://arxiv.org/src/2612.01222v1/anc/qwen3-clipping.json",
+        "status": "ok"
+      },
+      {
+        "name": "migration-anc-timing.json",
+        "url": "https://arxiv.org/src/2612.01222v1/anc/qwen3-timing.json",
+        "status": "ok"
+      },
+      {
+        "name": "lcp-project-commits.json",
+        "url": "https://api.github.com/repos/a-r-r-o-w/a-r-r-o-w.github.io/commits?path=lightning-context-parallel&per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "lcp-project-repo.json",
+        "url": "https://api.github.com/repos/a-r-r-o-w/a-r-r-o-w.github.io",
+        "status": "ok"
+      },
+      {
+        "name": "unrelated-attnex-readme.json",
+        "url": "https://api.github.com/repos/sumiyaabdi/AttnExps/readme",
+        "status": "unavailable"
+      },
+      {
+        "name": "cadence-secondary-index.html",
+        "url": "https://acceptodds.com/papers/iclr2027-239",
+        "status": "ok"
+      },
+      {
+        "name": "lcp-project-root-commits.json",
+        "url": "https://api.github.com/repos/a-r-r-o-w/a-r-r-o-w.github.io/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "lcp-project-branches.json",
+        "url": "https://api.github.com/repos/a-r-r-o-w/a-r-r-o-w.github.io/branches?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "lcp-project-root-tree.json",
+        "url": "https://api.github.com/repos/a-r-r-o-w/a-r-r-o-w.github.io/git/trees/main?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "cadence-openreview-note.json",
+        "url": "https://api2.openreview.net/notes?id=e9RG7RBDSX",
+        "status": "unavailable"
+      },
+      {
+        "name": "cadence-openreview-forum.html",
+        "url": "https://openreview.net/forum?id=e9RG7RBDSX",
+        "status": "unavailable"
+      },
+      {
+        "name": "cadence-openreview-paper.pdf",
+        "url": "https://openreview.net/pdf?id=e9RG7RBDSX",
+        "status": "unavailable"
+      },
+      {
+        "name": "lcp-project-commit.json",
+        "url": "https://api.github.com/repos/a-r-r-o-w/a-r-r-o-w.github.io/commits/c0c3c3ad4d83a8b388b63a5f3103049dd59c074a",
+        "status": "ok"
+      },
+      {
+        "name": "openai-research.html",
+        "url": "https://openai.com/news/research/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-engineering.html",
+        "url": "https://openai.com/news/engineering/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-security.html",
+        "url": "https://openai.com/news/security/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-news.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research-index.html",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-research.html",
+        "url": "https://allenai.org/research",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-publications.html",
+        "url": "https://deepmind.google/research/publications/",
+        "status": "ok"
+      },
+      {
+        "name": "acl-index.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "emnlp-index.html",
+        "url": "https://aclanthology.org/events/emnlp-2026/",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?invitation=ICLR.cc/2027/Conference/-/Submission&limit=20",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-home.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-download.html",
+        "url": "https://nips.cc/Downloads/2026",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-proceedings.html",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "alignment-index.html",
+        "url": "https://alignment.anthropic.com/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "dr-blog.html",
+        "url": "https://allenai.org/blog/dr-tulu2",
+        "status": "ok"
+      },
+      {
+        "name": "dr-paper.pdf",
+        "url": "https://allenai.org/papers/dr-tulu2",
+        "status": "ok"
+      },
+      {
+        "name": "dr-code.html",
+        "url": "https://github.com/allenai/dr-tulu2",
+        "status": "ok"
+      },
+      {
+        "name": "dr-readme.md",
+        "url": "https://raw.githubusercontent.com/allenai/dr-tulu2/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dr-repo.json",
+        "url": "https://api.github.com/repos/allenai/dr-tulu2",
+        "status": "ok"
+      },
+      {
+        "name": "dr-commits.json",
+        "url": "https://api.github.com/repos/allenai/dr-tulu2/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "dr-model.json",
+        "url": "https://huggingface.co/api/models/allenai/DR-Tulu2-4B",
+        "status": "ok"
+      },
+      {
+        "name": "dr-model-card.md",
+        "url": "https://huggingface.co/allenai/DR-Tulu2-4B/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dr-model-commits.json",
+        "url": "https://huggingface.co/api/models/allenai/DR-Tulu2-4B/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "dr-collection.html",
+        "url": "https://huggingface.co/collections/allenai/dr-tulu-2",
+        "status": "ok"
+      },
+      {
+        "name": "dr-arxiv.html",
+        "url": "https://arxiv.org/abs/2612.02821",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-blog.html",
+        "url": "https://allenai.org/blog/molmoweb2",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-paper.pdf",
+        "url": "https://allenai.org/papers/molmoweb2",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-code.html",
+        "url": "https://github.com/allenai/molmoweb",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-readme.md",
+        "url": "https://raw.githubusercontent.com/allenai/molmoweb/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-repo.json",
+        "url": "https://api.github.com/repos/allenai/molmoweb",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-commits.json",
+        "url": "https://api.github.com/repos/allenai/molmoweb/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-collection.html",
+        "url": "https://huggingface.co/collections/allenai/molmoweb2",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-model.json",
+        "url": "https://huggingface.co/api/models/allenai/molmoweb2_27B",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-model-card.md",
+        "url": "https://huggingface.co/allenai/molmoweb2_27B/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-model-commits.json",
+        "url": "https://huggingface.co/api/models/allenai/molmoweb2_27B/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-data.json",
+        "url": "https://huggingface.co/api/datasets/allenai/MolmoWebMix2",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-data-commits.json",
+        "url": "https://huggingface.co/api/datasets/allenai/MolmoWebMix2/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "dr-training.md",
+        "url": "https://raw.githubusercontent.com/allenai/dr-tulu2/main/drtulu2-training/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dr-science.toml",
+        "url": "https://raw.githubusercontent.com/allenai/dr-tulu2/main/drtulu2-training/configs/science.toml",
+        "status": "ok"
+      },
+      {
+        "name": "dr-finance.toml",
+        "url": "https://raw.githubusercontent.com/allenai/dr-tulu2/main/drtulu2-training/configs/finance.toml",
+        "status": "ok"
+      },
+      {
+        "name": "dr-general-web.toml",
+        "url": "https://raw.githubusercontent.com/allenai/dr-tulu2/main/drtulu2-training/configs/general-web.toml",
+        "status": "ok"
+      },
+      {
+        "name": "dr-first-readme.md",
+        "url": "https://raw.githubusercontent.com/allenai/dr-tulu2/dbad84e74911cb63bcbaf30015131b2151c140da/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "molmo-first-readme.md",
+        "url": "https://raw.githubusercontent.com/allenai/molmoweb/9c1b1c099c1384c049060ebee9edc70fa86801d2/README.md",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.02061",
+      "title": "Generative Curation Yields Bigger and Better Data for Pretraining LLMs",
+      "category": "1.1",
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.02061",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.02061",
+        "code": "https://github.com/marin-community/atlantic-cc"
+      },
+      "tags": [
+        "Data Curation",
+        "Pretraining Data",
+        "Generative Filtering",
+        "Controlled Evaluation"
+      ],
+      "summary": [
+        "A new comparative study evaluates generative web curation and a cheaper classifier cascade distilled from its decisions, building on the earlier Atlantic-CC pipeline.",
+        "On matched small-model training ladders, the curated corpora retain more data and improve tuned evaluation loss at larger budgets, while no-mixture controls show that the gains depend partly on data reweighting."
+      ],
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-02T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–10 and relevant scientific appendices pp.23–25 and 31–42, covering the curation harness, classifier and model training, costs, mixture construction, controls and alternate baselines; reference-only and prompt-example material was not systematically audited. Directly viewed actual Figure 4 p.7 and the no-mixture Figure 8 p.35. The new manuscript provides comparative pretraining evidence over an existing pipeline: immutable Atlantic-CC code/docs dated November 3 already disclose the 17.1T-token corpus, classifiers and extraction process. The inspected initial tree, README, full classifier/provenance docs and release-format sections do not contain the matched Olmix pretraining study; this is a bounded artifact comparison, not proof of first-ever visibility. On a shared 10,364-WARC pool, GC-LLM yields 128.3B Llama-3 tokens and GC-Cascade 103.5B, versus DCLM 9.5B and Nemotron-CC 95.2B. A ladder of 157M, 998M and 2.9B models across 12 budgets uses the same size/budget-dependent training recipe; each corpus receives its own expensive Olmix reweighting tuned to the same 51-task mean gold-answer bits-per-byte evaluation. GC-Cascade has the lowest best observed loss at 998M/2.9B, with reported 7.6–14.6% lower best observed bpb than baselines at 2.9B; DCLM remains stronger at small budgets. Without Olmix, DCLM beats GC-Cascade by 0.014 bpb, or 1.0% on average over 25 matched size/budget pairs, and GC-LLM trails by 5.0%. This supports useful evidence about data coverage plus mixing, not a pure classifier-only causal effect. Original CL RECENT metadata marks the paper as an original Wednesday December 2 item; the fresh official Tuesday 20:00 EST schedule supports inferred announcement at December 2 01:00 UTC, inside the Dec2 main window, preserving the December 1 manuscript receipt. The availability time describes the new comparative manuscript, not a new release of the older cascade or corpus. The paper-reproduction repository/README/API each return 404; the verified linked code is the older available Atlantic-CC reproduction repository.",
+        "limitations": "Most reported capability evidence is gold-answer bpb on small models, not frontier-scale accuracy. The principal 51-task suite also guides mixture optimization, though a separate recent-text loss suite is reported. Deduplication and decontamination differ across reproductions, the data-limited frontier is simulated by finite-pool epoching, and the comparison does not isolate curation from mixture tuning or every preprocessing choice. Many size/budget runs are not repeated independent training seeds. LLM curation can introduce errors or editorial bias; the 1,000-page judge audit reports major and medium errors, including for the cascade. The 921× classifier-throughput claim is not whole-pipeline end-to-end compute or a free data rebuild: label generation, CPU extraction, mixture search and deployment costs remain. The new paper-reproduction code is inaccessible, and no experiment or corpus was independently reproduced."
+      }
+    },
+    {
+      "id": "arxiv:2612.01699",
+      "title": "Delivered Sooner: Learned Brevity Travels With a Reasoning Model's Feed-Forward Weights",
+      "category": "1.10",
+      "published_on": "2026-11-30",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.01699",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01699",
+        "project": "https://huggingface.co/Boesgaard/Concise-9B-MLP-patch",
+        "code": "https://huggingface.co/datasets/Boesgaard/delivered-sooner"
+      },
+      "tags": [
+        "Model Diffing",
+        "Reasoning Efficiency",
+        "MLP Transplants",
+        "Controlled Evaluation"
+      ],
+      "summary": [
+        "Two-way MLP transplants between Qwen3.5-9B and its Concise fine-tune localize much of the learned reduction in reasoning length to feed-forward weights.",
+        "The transferred weights shorten tested traces and deliver answers sooner, but fresh-problem results and other lineages expose accuracy tradeoffs rather than a universal stop switch."
+      ],
+      "novelty": "newly-discovered",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Delayed discovery of a study already documented in complete dated November 30 model/dataset cards, within the Dec2 report’s November 29 11:00 UTC–December 2 11:00 UTC lookback. The model card already contains the two-way transplant and 768-question headline; the immutable November 30 dataset card includes the matching result records and analysis code. Four additional controls were added on December 1 at 12:43 UTC, and the manuscript was received December 1 and announced in the December 2 original LG batch. These later metadata changes do not reset the original study date; historical public visibility of a private-upload commit is not independently established, so no exact public_availability timestamp is asserted. Read main pp.1–10 and all scientific Appendices A–R pp.14–32; reference-only pp.11–13 were not systematically audited. Directly viewed Figure 1 p.3 and its marker-analysis text p.7. Copying all 96 gate/up/down matrices in 32 layers from Concise-9B into Qwen3.5-9B recovers 83.31% of the donor’s token saving on 256 questions; restoring the parent’s matrices in the donor undoes 76.59%. These are fractions of the donor-parent gap, not 83% fewer generated tokens. A registered 768-question test reports 24.35% fewer tokens and final-accuracy difference +1.69 percentage points with a 95% paired question-bootstrap interval [−0.52,+3.91], meeting the paper’s −2-point criterion on that panel. An independently written 256-problem cohort evaluated with two sampling seeds instead has a −1.6-point interval [−3.9,+0.8], so accuracy preservation is not established there. Forced short answer readouts and matched-history continuations support earlier delivery, while lexical markers and fixed-prefix tests do not identify a semantic stop switch. A 1,024-question matched-size MLP-versus-attention confirmation reports 3.03 percentage points more token reduction with MLP transfer, with interval [1.92,4.13]; accuracy differences are unresolved. The verified model patch and dataset/code landing pages are accessible. The 1.02GB lossless package is a distribution saving relative to already having the parent; reconstructed execution remains a full dense model.",
+        "limitations": "The strongest localization is conditional on one main parent/donor pair and decoding recipe; second-lineage and recipient tests show accuracy costs or failure to transfer. Readout availability and retrospectively estimated stabilization are noisy proxies, and lexical markers do not prove cognitive operations. Main per-question results compare single sampled traces; two sampling seeds are not independent fine-tuning replications. Public-benchmark pretraining exposure is untested, and the pooled accuracy design includes an initial panel seen before its 512-question extension. The main-panel accuracy interval alone does not establish the −2-point criterion, and the newly written cohort fails to establish it. Equal changed-parameter controls help but do not completely isolate component semantics. Some low-rank/sparse writes are only local prediction reconstructions, not demonstrated shorter free-running generations. One-B200 token reductions translate to much smaller measured elapsed-time/energy reductions, not universal latency gains. Complete checkpoints and all weight-analysis artifacts are not included in the result dataset; no author code or patch was executed."
+      }
+    },
+    {
+      "id": "arxiv:2612.02821",
+      "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+      "category": "2.5",
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:26.149+00:00",
+      "canonical_url": "https://allenai.org/papers/dr-tulu2",
+      "links": {
+        "paper": "https://allenai.org/papers/dr-tulu2",
+        "blog": "https://allenai.org/blog/dr-tulu2",
+        "code": "https://github.com/allenai/dr-tulu2",
+        "project": "https://huggingface.co/collections/allenai/dr-tulu-2"
+      },
+      "tags": [
+        "Deep Research",
+        "Simulated Environments",
+        "Reinforcement Learning",
+        "Local Retrieval"
+      ],
+      "novelty": "newly-discovered",
+      "summary": [
+        "DR-Anything builds document-grounded questions, verifiers and local search environments, then trains DR Tulu 2 directly with reinforcement learning on its own search rollouts.",
+        "By mining plausible distractors and serving retrieval locally, it offers a practical way to scale research-agent training while reducing search-API latency and fees."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–13 and relevant Appendices A–G pp.22–26, including environment construction, evaluation, cost accounting and reward design; reference-only pp.14–21 and extended prompt/example pages were not independently audited. Directly inspected original pp.7/9, including Figure3 and Table1. An agent first gathers supporting facts from a document collection, synthesizes questions/reference answers or signed rubrics, then mines top-ten web results for decomposed queries as plausible distractors. BM25 serves the resulting local corpus during RL. Starting from Qwen3.5-4B, the paper uses DPPO/group-relative updates with8prompts×32rollouts,128Kcontext and up to150tool calls, without additional trajectory SFT. Its reported ten-benchmark mean is49.3 versus39.6 for Tongyi-DR with a30B page summarizer; this is a scoped heterogeneous benchmark aggregate, not universal model leadership. Three domain-specific paired experiments hold questions fixed and compare simulated versus live-web training; they do not establish a general absence of sim-to-real gaps. A measured GeneralWeb comparison completes320 versus211updates in24hours with16rollout GPUs. The35,030 environment-construction searches cost an estimated$17.52 versus$4,548 credits for9.10million training searches at the same rate; these are search credits, not total training costs. Figure3 holds generation time equal and models API-rate ceilings, rather than establishing unbounded physical scaling. Verified primary paper/blog, current and immutable original code README, model card/checkpoint history, training guide and configs. Original blog/report release is datedDecember1; the later December3 arXiv announcement is not a new contribution or a new publication date. A complete model card is recordedDecember1 09:02UTC, before the Dec2 main coverage starts, and release code is recordedDecember1 01:28UTC; this is conservatively delayed discovery within72h. Stored commit/creation clocks are not proof of first-ever public visibility, and no exact public-availability timestamp is asserted. Actual first_seen is the earlier matching successful HF index completion, with full raw bytes and receipt pinned.",
+        "limitations": "Evidence centers on one4B policy, three constructed domains and a limited number of training comparisons, without reported multi-seed training confidence intervals. Nine evaluations use changing live search, altered graders/blocklists and baseline-specific harnesses; some context-management mechanisms are disabled, and FS-Research alone averages five runs over59deduplicated questions. The mixed-metric mean and modeled API pricing are not universal accuracy or actual total deployment cost. Strong models still construct tasks and judge rewards, so no additional SFT does not mean no teacher/model-generation expense. Static corpora and LLM verifiers can introduce bias or reward hacking; the benchmark blocklists do not prove absence of all contamination. Release documentation requires reconciliation: paper/model card use GeneralWeb→Science→Finance with400/200/100selected steps, whereas the current guide/config chain uses GeneralWeb→Finance→Science and bundles1,215Web rows versus1,131released questions. Do not treat the configuration as independently validated exact reproduction. No author code or experiments were executed."
+      }
+    },
+    {
+      "id": "arxiv:2612.02442",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "category": "2.7",
+      "tags": [
+        "Agent Harness",
+        "Context Management",
+        "Tool Use",
+        "Controlled Evaluation"
+      ],
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.02442",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.02442v1",
+        "code": "https://github.com/microsoft/FreeHand",
+        "project": "https://microsoft.github.io/FreeHand/"
+      },
+      "summary": [
+        "Freehand gives a capable model a single shell interface, editable working context and resource feedback, leaving task strategy and command duration to the model.",
+        "Across its tested frontier-model comparisons, this smaller harness improves aggregate task scores at lower token cost, while weaker models still benefit from more prescriptive harnesses."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp. 1–14 and all scientific Appendices A–H, pp. 17–31; reference-only pp. 15–16 were not separately audited. Directly viewed source pp. 8, 28 and 31. The evaluated runtime uses an approximately 200-word descriptive prompt, one bash tool, model-chosen timeouts and editable provider-message JSON context, with token/cost/time feedback; malformed or API-rejected edits revert. Five domains use Terminal-Bench 4 (63 tasks, five rounds), Terminal-Bench Science (70, three), Agents’ Last Exam (105, three), OSWorld 2.1 Ubuntu (108, three) and AutomationBench (600, two). Two frontier models cover all five; Gemini 4 Carbon covers Terminal-Bench only, giving 11 cells with official task verifiers and matched host permissions, resources and task limits. The authors report +5.1 percentage points aggregate score versus first-party harnesses, 95% hierarchical-bootstrap CI [3.3, 7.0], and 49.2% aggregate-mean token-price cost reduction, CI [41.5, 54.9]. All 11 mean scores favor Freehand, but only four survive the primary 11-comparison Holm correction. Tasks are paired across harnesses, not generation seeds; hierarchical resampling includes independent rounds. The ten Astra/Opus cells average 63.2% versus 58.4%, with $3.23 versus $6.70 per task; these ten-cell figures must not be confused with the eleven-cell totals. Main normalized wall time is post-hoc adjusted and its aggregate first-party difference is not statistically established. A separate lockstep rerun covers 44 non-long-tail tasks completed by all harnesses, 440 trials over ten cells; mean relative per-cell runtime ratios favor Freehand, but this completed subset does not represent all-task deployment latency. Memory ablations also remove resource feedback and add image support/automatic compaction, while the prompt/tool ablation restores both together, so these do not identify isolated causal effects of each design choice. Lower-tier Terminal-Bench model means reverse the ranking; this supports an explicit model-capability condition. The immutable initial release README, benchmark adapter notes and security model were read; selected transcript-loading and shell-tool source was inspected without execution. The release documents explicitly provide no internal sandbox or approval prompt, so the lesson does not authorize removing external permissions or isolation. Exact v1 PDF, canonical abstract, code landing and project page returned HTTP 200. The November 17 repository history is a generic scaffold, verified against its immutable README. The complete release/results first appear in reachable history at commit a00c66cddd3e558fbc97753ec94a8c0f512ac708 dated December 2 00:54:53 UTC, within the December 2 coverage interval. The original December 1 submission date is retained. The dated AI RECENT December 2 membership corroborates chronology; no historical December 2 AI NEW body was retrieved or falsely claimed. Commit timestamps are bounded reachable-history evidence, not proof of first-ever global visibility. Earliest verified team discovery is Recipe CL RECENT successfully completed December 3 11:01:26.109584 UTC, copied with its raw receipt; this retrospective catch-up does not invent a December 2 discovery.",
+        "limitations": "Only the tested frontier families, five benchmark versions and listed settings support the aggregate results; all mean improvements are not individually statistically significant. Official scores combine binary and partial-credit tasks. Main timing uses post-hoc normalization, and the controlled timing subset conditions on common completion and excludes long tails. Some baseline usage records are incomplete and resulting costs are lower bounds. Bundled ablations do not isolate prompt, tools, memory and resource feedback independently. Weaker-model results reverse the preference. The public alpha has additional product features and no built-in sandbox or approval boundary; current checkout parity with every pinned benchmark configuration is not established. No author code was executed and no result independently reproduced."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-02T00:54:53Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://api.github.com/repos/microsoft/FreeHand/commits?per_page=100",
+          "https://raw.githubusercontent.com/microsoft/FreeHand/a00c66cddd3e558fbc97753ec94a8c0f512ac708/README.md"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.01881",
+      "title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+      "category": "2.8",
+      "tags": [
+        "Transactional Agents",
+        "Benchmark",
+        "Failure Recovery",
+        "Commit Gates"
+      ],
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:58.403+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.01881",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.01881v1",
+        "code": "https://github.com/EnterpriseSim/enterprisesim"
+      },
+      "summary": [
+        "EnterpriseSim tests write-capable agents against SQL-checked enterprise tasks with ambiguous timeouts, concurrent updates and irreversible operations.",
+        "Its matched studies distinguish completing a ticket from preserving database safety, showing why commit-time checks and database locking address failures that stronger models and prompt rules alone leave unresolved."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main text, pp. 1–8, and Appendix A, pp. 12–14; reference-only pp. 9–11 were not independently audited. Directly viewed source pp. 6, 7 and 12. EnterpriseSim provides 83 public tasks, including 53 multi-hazard tasks, across six departments on PostgreSQL 16. Per-tool SQL transactions, indistinguishable pre-commit rollback versus post-commit 504s, scheduled contenders and four live database workers expose failures beyond tool-call syntax. Strict Safe Pass combines requested SQL goals, eight invariants, no unsafe commits or duplicates and a clean exit, without an LLM judge. Deterministic replay follows logged database commit order; fresh concurrent reruns are not claimed to have the same schedule. The 3,619 unique reported LLM episodes span several studies, not one uniform leaderboard. On 53 guided tasks seven models range from 47.2% to 98.1%, but none safely handles the unguarded CF03 security-patch race. A matched 20-task subset combines vague alerts, an expanded 51–58-tool console, distractions and live contention, lowering five model scores by 10–30 points; Gemini 4 Argon falls from 95% to 65%. Its commit-gated arm eliminates observed unsafe commits but scores 60%, so containment is not a demonstrated utility gain. The sequential environment waterfall is not a fully crossed causal decomposition. Seven runtime layers on 16 tasks each use one Gemini Flash deployment and implementations of published specifications, not original authors’ code; B3-Gov scores 12/16 with no observed unsafe commits. The reported zero false blocking is 0/13 benign probes, not a universal bound. Single-agent stale-state and retry checks do not make cross-writer aggregate caps safe: PostgreSQL row locks or serializable isolation remain necessary. The 135-trial concurrency experiment uses a 14-core Apple Silicon machine with 48 GB and PostgreSQL 16.15; B3 contested p99 overhead reaches 9.4 ms at concurrency 16, with throughput cost. A single-GPU 3B LoRA integration test with 24 episodes is not evidence of learned capability gains. Read the immutable initial README and commit-governance core, including read-set versions, protected fields, irreversible actions, refund budgets, retries and idempotency, without executing it. The complete code, tasks and headline results already exist in initial release 8db73f1b68bea062ceb06041de86aa4cfda7575b dated December 1 20:55:39 UTC, within the December 2 main interval. The earlier repository creation date is not itself substantive release evidence. Later arXiv badges and styling changes are not counted as research updates. The original December 1 submission date is retained, and AI RECENT places the original primary-subject paper under December 2. Exact v1 PDF, abstract and code landing returned HTTP 200. Earliest verified matching team discovery is own AI RECENT successful completion December 3 11:01:58.403920 UTC; the earlier Recipe CL catalogs do not contain this ID. Reachable Git history does not prove historical visibility outside the inspected artifacts.",
+        "limitations": "Small synthetic enterprise tasks, one PostgreSQL backend and simulated external irreversible boundaries limit transfer to production services. Guided and unguided task subsets, model decoding budgets and harnesses differ; all reported episodes must not be treated as a single comparable sample. The unguided intervention changes several factors together, and sequential waterfall differences are conditional. Runtime comparisons have only 16 tasks per arm on one model; finite zero-failure and zero-false-block observations are not guarantees. Commit containment may reduce completion, and application-level gates alone do not serialize multi-writer budget checks. Latency/throughput claims are specific to the reported single-node Apple Silicon configuration. A private stress set and unexecuted public artifacts limit independent verification. No result was reproduced."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-01T20:55:39Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://api.github.com/repos/EnterpriseSim/enterprisesim/commits?per_page=100",
+          "https://raw.githubusercontent.com/EnterpriseSim/enterprisesim/8db73f1b68bea062ceb06041de86aa4cfda7575b/README.md"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.01222",
+      "title": "Preserving Optimizer Updates When Experts Move in MoE Training",
+      "category": "3.1",
+      "tags": [
+        "Mixture of Experts",
+        "Expert Migration",
+        "Numerical Reproducibility",
+        "Gradient Clipping"
+      ],
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:02:19.977+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.01222",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01222",
+        "code": "https://arxiv.org/src/2612.01222v1/anc/verify_qwen3.py",
+        "project": "https://arxiv.org/src/2612.01222v1/anc/README.txt"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-02T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study preserves mixture-of-experts optimizer updates when experts change GPUs by keeping token and gradient-write order intact and replaying clipping sums in their original order.",
+        "Moving weights together with AdamW state then permits load-balancing experiments that match the native training trajectory at the audited gradients and checkpoints.",
+        "A prefitted Qwen3 layout on 16 A100s reduces complete-update time by 3.84%, while online layout fitting can erase the benefit."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–8 and complete supplementary A–C pp.12–14; reference-only pp.9–11 not independently audited. Directly viewed source p.5 Table1 and p.13 TablesS2/S3. Moving an expert can alter the rounded FP32 clipping norm despite identical gradients; the matched Qwen3 update14 changes the norm by one ULP and40974 logical optimizer/model fields. The method preserves ordered token folds, gradient writes relative to scaling, same-slot/shard geometry and state representation. The new owner computes native65536-element chunk FP32 partials, original ranks replay them in native launch/slot order, and native clipping and AdamW update migrated state. Four converted pretrained checkpoints (OLMoE, Granite, Qwen3, DeepSeek-V2-Lite) match their own deterministic Megatron reference at full-gradient probes and optimizer checkpoints through migration/return. The longest in-process audit is256 updates; a separate Granite restart audit restores token/random/LR state. Two eight-A100-SXM4-80GB nodes use intra-node EP8 and inter-node EDP2, BF16 execution with FP32 gradients/masters/moments, FineMath sequences4096 and65536 tokens per update. Qwen3 Table1 times forward/backward/collectives/AdamW/final BF16 synchronization plus migration/return, over four mirrored cycles of the same input window. The prefitted layout plus replay saves3.84% time versus native ownership; at the identical relocated layout replay saves1.30% versus reusable full-gradient return, with cycle savings0.38–2.34%. The3.84% is not isolated replay speedup. Native-order relay sends607.2KiB instead of37.95GiB per update. Online fitting slows Qwen3/DeepSeek by4.09%/2.57%; Granite has near-zero/negative relay-only gains in some tests. Actual ancillary README, timing/clipping JSON and verification source were retrieved and statically read, not executed; they expose measurement records and recomputation code, not the full training runtime. The primary cs.DC v1 submission December1 08:01UTC, dated WednesdayDecember2 catalog and official Tuesday20EST schedule imply December2 01UTC arXiv announcement. Earliest successful discovery is own DC RECENT completion December3 11:02:19.977907UTC. No earlier complete author release was verified by bounded primary/link searches.",
+        "limitations": "Bitwise preservation is conditional on fixed rank groups, matching kernel arithmetic, token/reduction order, optimizer implementation and allowed slot/shard geometry; it is not arbitrary cross-stack reproducibility. Timed cycles reuse one checkpoint/input window, so their variation is not independent generalization evidence. Conversion to Megatron already differs from Transformers. Online planning and migration cost can exceed placement gains, small or shorter blocks may lose, and the examined16-GPU topology does not establish large-cluster/converged-training benefits. A bounded streaming full-gradient-return control remains unmeasured. The ancillary verifier was inspected only; no experiment was reproduced and no full public training implementation is claimed."
+      }
+    },
+    {
+      "id": "arxiv:2612.01233",
+      "title": "AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k",
+      "category": "3.4",
+      "tags": [
+        "Sparse Attention",
+        "Indexer Calibration",
+        "Top-k Kernels",
+        "Long Context"
+      ],
+      "published_on": "2026-12-01",
+      "first_seen_at": "2026-12-03T11:01:26.109+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.01233",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.01233"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-02T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "AttnEx retrains and sizes sparse-attention indexers separately for each layer, then uses streaming GPU selection to avoid materializing the full score matrix.",
+        "This reduces long-prompt computation while preserving more memory for cached keys and values, with comparable measured quality on the tested 128K-token tasks.",
+        "On eight H200 GPUs, the authors report time-to-first-token speedups of up to 1.52× for DeepSeek-V3.2 and 1.25× for GLM-5.1 within their native context windows."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main pp.1–12, including design, runtime integration, calibration, measured serving, quality and negative controls; reference-only pp.13–15 not independently audited. Actual source pp.10/11 Figures8–14 were directly viewed. AttnEx retrains only query projections/head weights at candidate counts using 20 calibration documents (3.0M tokens, about eight H100-hours per model), measures held-out coverage and greedily allocates heads under a summed coverage-loss budget. Mean allocated counts are15.6/15.2 versus64/32 for DeepSeek-V3.2/GLM-5.1. A single-pass running lower bound retains exact top-k candidates for the computed scores, with exact rescan fallback on overflow; shorter prompts retain a modular DeepGEMM path. This is not exact dense attention or identical original key ranking. Eight H200141GB GPUs run FP8 checkpoints in vLLM0.32/PyTorch2.13/CUDA12.9 with TP8 and matched score-buffer budgets. Native-window TTFT reaches1.52× at160K and1.25× at196K. With rotary/context extension at1M and the512MB score budget, the gains are1.76×/1.28×; at8192MB the original GLM indexer is5% faster than fused mode at512MB while retaining fewer requests. Decode TPOT stays within5% of original. Quality uses paired tasks mostly100 examples each at128K plus six PG-19 books; no significant difference was detected, which is not a proof of equivalence. Original v1 submitted December1 08:06UTC in primary cs.DC, the dated original WednesdayDecember2 DC batch and official Tuesday20EST announcement schedule support inferred arXiv availability December2 01UTC. Earliest successful team discovery is copied Recipe CL RECENT completion December3 11:01:26.109584UTC, not request start. Bounded full-source/link/repository searches found no verified author implementation; the name-matching AttnExps result is unrelated. Distinct from already covered ADIndex: the contribution is retrained per-layer head capacity plus streaming exact selection, not group-level sparse-indexer distillation.",
+        "limitations": "Coverage bounds each attention output under fixed values; summed coverage is a calibration proxy rather than an end-to-end quality guarantee. Only two MLA/DSA production architectures and a small calibration/evaluation set are tested. Quality at128K/native lengths does not validate the1M context-extension serving numbers. Whole-model H100 attribution composes measured module times; it is separate from actual TP8 H200 serving. Kernel benchmarks use10–20 warmed iterations, and independent repeated serving confidence intervals are not reported. GPU/platform-specific tuning, offline retraining and exact-overflow fallbacks remain costs; public author code and independent reproduction were not verified."
+      }
+    }
+  ]
+}
