@@ -5,6 +5,20 @@ Distributed rollouts, asynchronous RL, generation/training coordination and weig
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-04](../../../reports/2026/12/2026-12-04.md) — PARTIAL SEARCH
+
+### [Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4](<https://www.minimax.io/blog/forge-v2>)
+
+Forge V2.0 describes a production reinforcement-learning stack that predicts rollout demand, hot-switches serving roles and reuses trajectory metadata to coordinate training and inference. Its detailed account of numerical alignment, long-tail scheduling and checkpoint movement provides practical design guidance for large agent-training systems, although its cluster-scale performance claims remain author-reported.
+
+**Published:** 2026-12-04 · **First seen:** 2026-12-05T10:59:38.747+00:00 · **Novelty:** new · **Tags:** Rollout Scheduling, State Synchronization, Agentic RL
+
+[Blog](<https://www.minimax.io/blog/forge-v2>)
+
+**Evidence:** engineering-report; full-text. Read the complete37,676-character primary article, including every mechanism, numerical-efficiency table, fault-tolerance discussion and recipe section; directly viewed original Figures4/6/8. The report extends earlier Forge with a global session table and5s-cadence forecasts, net-benefit P/D role switching, a small semi-asynchronous fast lane, memory-tier checkpoint service and domain-expert delta switching. It also describes module-level bitwise rollout/trainer alignment, heavy-path Tree-MSA with reusable sparse masks, rollout-informed expert balancing, and DSpark anchor-position replay. Reported predictive-scheduling gains are51% over fixed P/D and13% over reactive switching, while aligned/unaligned efficiency ratios are87.50% training,97.25% rollout and95.64% end-to-end. Figure6 compares Tree-MSA against a baseline that already has V1 prefix merging: rewards track over about90updates and late per-step speedup reaches1.77x, not a whole-run universal gain. Figure8 compares frozen draft, naive co-training and anchor replay over50Coding-RL updates; only replay holds expected acceptance near4.4–4.6. These are distinct phase-specific measurements, not additive speedups or independent model-quality verification. The complete older Feb14 ForgeV1 article was scope-compared for mechanisms: it already has windowed FIFO and prefix merging, whereas the new predictive/Tree-MSA/RAR/efficiency disclosures are separately described in V2. Canonical structured publication/modification timestamps are Dec4T10:00Z, before the Dec4 cutoff; preserve that article date and actual earlier matching successful HF-index discovery completion. The linked M4 launch page is dated Dec4T12Z and is not used to claim earlier Forge availability. No complete M4 report chronology audit or exact first-global-public timestamp is claimed; selection concerns this detailed engineering report, not a second model-launch announcement. The article links no verified downloadable Forge implementation, so no paper/code/project artifact is invented.
+
+**Limitations:** Most measurements omit exact accelerator model/count for each comparison, workload sample counts, independent repetitions, uncertainty intervals and downloadable traces.10,000accelerators describes the operating fleet, not proof every ablation used that count. Prediction gains require forecastable closed-loop workloads and cheap role changes; stored expert deltas require homologous checkpoints and precomputation. Vision embedding reuse assumes a frozen, bitwise-aligned encoder. The reported95.64% aligned efficiency is a performance cost ratio, not a formal all-stack numerical-equivalence proof or a learning-quality guarantee. Semi-asynchrony, stochastic rounding and multiple bundled changes complicate attribution; no independent reproduction or released Forge code was verified.
+
 ## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
 
 ### [Different Parallelism, Same Bits: Bitwise-Consistent LLM Reinforcement Learning with Unimatch](<https://arxiv.org/abs/2611.37869>)

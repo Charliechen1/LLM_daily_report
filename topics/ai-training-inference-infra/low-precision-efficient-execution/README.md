@@ -5,6 +5,22 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-04](../../../reports/2026/12/2026-12-04.md) — PARTIAL SEARCH
+
+### [Dovetail: Enabling FP4 KV Cache for Efficient LLM Serving on FP8-Capable GPUs](<https://arxiv.org/abs/2612.04377>)
+
+Dovetail stores the key-value cache in four-bit floating-point pages while running attention on eight-bit matrix units, combining calibrated key transformations with fused decode and append kernels. This connects cache-capacity savings to faster serving on existing FP8-capable GPUs, with explicit tradeoffs between decode throughput, prefill latency and quantization quality.
+
+**Published:** 2026-11-26 · **First seen:** 2026-12-05T11:00:23.738+00:00 · **Novelty:** new · **Tags:** FP4 KV Cache, FP8 Attention, Serving Kernels
+
+**Public availability:** 2026-12-04T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AR/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.AR/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.04377>)
+
+**Evidence:** research-paper; full-text. Read scientific pp.1–10 and concluding text onp.11; bibliography pp.11–12 not independently audited. Directly inspected original pp.7/8/10. Persistent E2M1 page codes widen exactly into E4M3 operands; scales are folded into score/probability/online-softmax processing rather than reconstructing full high-precision KV tiles. Fixed post-RoPE key centering and reciprocal query-key scaling are calibrated offline per head, while the first64sink tokens and live partial page remain FP16. One paged representation supports decode and cached-prefix append in vLLM without scheduler changes. H10080GB experiments use BF16 model weights across five7B–70B models, with quality tested only on Qwen3-8B/32B. Decode kernel speedups are1.39–1.69x over FA3 FP8 and1.15–2.02x over the fastest measured prior4-bit kernel; each kernel point is a median of three processes with baseline split tuning. At each method's own memory-limited concurrency, the16K-input/512-output decode-step rate is1.25–1.77x FP8, but includes no prefill; full-request throughput in that prefill-heavy case improves only1.06–1.40x. The original arXiv receipt is Nov26, but primary cs.AR original NEW explicitly belongs to FridayDec4, agrees with dated RECENT, and was absent from saved Dec3 catalogs. Infer first arXiv announcement Dec4T01Z from that actual original batch plus the official schedule, not by applying the normal deadline rule to Nov26; no cause for the delay is invented. The official page explicitly allows identifier-month/submission-date differences. Preserve Nov26 published\_on. No earlier complete public author artifact was found in bounded title/repository searches; no code release is claimed.
+
+**Limitations:** Exact widening of stored codes does not make original KV quantization lossless. On32B, AIME2025 falls71.46→68.75; RULER means fall1.29/1.15points at8B/32B and MMLU-Pro also declines. Quality is not established at the kernel sweep's2M-token extreme. A128K cold prompt takes12.46s versus12.08s FP16, and append gains are smaller than decode. Peak capacity and throughput comparisons use different concurrency per cache; they are not equal-latency universal gains. Mixed FP16 sink/tail and offline calibration remain costs. SAW-INT4 serving uses its own SGLang integration, so cross-engine comparisons bundle differences. No all-model accuracy guarantee, other-hardware validation or independent reproduction is claimed.
+
 ## [2026-12-01](../../../reports/2026/12/2026-12-01.md) — PARTIAL SEARCH
 
 ### [Reducing Memory Traffic in FP4 LLM Training](<https://arxiv.org/abs/2611.39032>)

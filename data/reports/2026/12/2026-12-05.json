@@ -1,0 +1,957 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-05T11:28:57.017+00:00",
+  "coverage": {
+    "start": "2026-12-04T03:00:00-08:00",
+    "end": "2026-12-05T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "Coverage is December 4 03:00 PST to December 5 03:00 PST, with a total 72-hour discovery lookback from December 2 11:00 UTC through the cutoff. The clock passed today's boundary during initial verification; collection time does not extend this window. Fresh discovery succeeded across LLM Recipe, AI Agent Dev and AI Training & Inference Infra, including original/recent CL, AI, LG, DC, AR and SE catalogs, research-organization indexes and technical engineering blogs. The current native original arXiv batch explicitly belongs to Friday December 4; no independent December 5 original batch was verified. Qualifying inspected contributions were assigned to the separately backfilled December 4 report or already appeared in the 474-record history. In particular, the December 4 Forge V2 engineering article is canonically dated 10:00 UTC, before this window begins, and is not moved here to fill a quota. New-date blogs about commitment tuning and OctaveKV repeat previously disclosed studies or measurements; older publication dates are not reset. Several leads remain unselected because a full scientific audit, exact original day or substantive new evidence was not verified. This is an empty partial report for the successfully checked scope, not a claim that no research appeared or that the whole internet was searched. Material gaps remain: fresh OpenReview API access returned 403 and the canonical NeurIPS 2026 proceedings returned 404 despite reachable homepage/catalog surfaces. No paper or handout is selected merely to populate the date, and total retrieval did not fail.",
+    "sources_checked": [
+      {
+        "name": "2612.04365-abs.html",
+        "url": "https://arxiv.org/abs/2612.04365",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04365-paper.html",
+        "url": "https://arxiv.org/html/2612.04365v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04365-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04365v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04683-abs.html",
+        "url": "https://arxiv.org/abs/2612.04683",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04683-paper.html",
+        "url": "https://arxiv.org/html/2612.04683v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04683-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04683v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04818-abs.html",
+        "url": "https://arxiv.org/abs/2612.04818",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04920-abs.html",
+        "url": "https://arxiv.org/abs/2612.04920",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04920-paper.html",
+        "url": "https://arxiv.org/html/2612.04920v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04920-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04920v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05203-abs.html",
+        "url": "https://arxiv.org/abs/2612.05203",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05203-paper.html",
+        "url": "https://arxiv.org/html/2612.05203v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05203-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.05203v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05253-abs.html",
+        "url": "https://arxiv.org/abs/2612.05253",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05253-paper.html",
+        "url": "https://arxiv.org/html/2612.05253v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05253-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.05253v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05505-abs.html",
+        "url": "https://arxiv.org/abs/2612.05505",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06003-abs.html",
+        "url": "https://arxiv.org/abs/2612.06003",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06276-abs.html",
+        "url": "https://arxiv.org/abs/2612.06276",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06276-paper.html",
+        "url": "https://arxiv.org/html/2612.06276v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06276-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.06276v1",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "coldweight.html",
+        "url": "https://huggingface.co/blog/SeaWolf-AI/stop-baking-facts-into-weights-coldweight-takes-a",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-home.html",
+        "url": "https://www.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "earliest matching HF release catalog",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "peS2o-humanities-160M-20M-iid-card.md",
+        "url": "https://huggingface.co/datasets/JackHsieh/peS2o-humanities-160M-20M-iid/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "peS2o-humanities-160M-20M-iid-direct.html",
+        "url": "https://huggingface.co/datasets/JackHsieh/peS2o-humanities-160M-20M-iid",
+        "status": "ok"
+      },
+      {
+        "name": "peS2o-humanities-160M-20M-iid-history.json",
+        "url": "https://huggingface.co/api/datasets/JackHsieh/peS2o-humanities-160M-20M-iid/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "peS2o-humanities-160M-20M-iid-initial-card.md",
+        "url": "https://huggingface.co/datasets/JackHsieh/peS2o-humanities-160M-20M-iid/raw/18b1c9c40a2fb83d254c88a16aa18eda3502bd59/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "peS2o-humanities-160M-20M-iid-meta.json",
+        "url": "https://huggingface.co/api/datasets/JackHsieh/peS2o-humanities-160M-20M-iid",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel-blog.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "statML-arxiv-iid-160M-20M-card.md",
+        "url": "https://huggingface.co/datasets/JackHsieh/statML-arxiv-iid-160M-20M/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "statML-arxiv-iid-160M-20M-direct.html",
+        "url": "https://huggingface.co/datasets/JackHsieh/statML-arxiv-iid-160M-20M",
+        "status": "ok"
+      },
+      {
+        "name": "statML-arxiv-iid-160M-20M-history.json",
+        "url": "https://huggingface.co/api/datasets/JackHsieh/statML-arxiv-iid-160M-20M/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "statML-arxiv-iid-160M-20M-initial-card.md",
+        "url": "https://huggingface.co/datasets/JackHsieh/statML-arxiv-iid-160M-20M/raw/946cfc8070fda50f669b4cb88fa369367474d21a/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "statML-arxiv-iid-160M-20M-meta.json",
+        "url": "https://huggingface.co/api/datasets/JackHsieh/statML-arxiv-iid-160M-20M",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://tml-group.github.io/",
+        "status": "unavailable"
+      },
+      {
+        "name": "tml-correct-blog.html",
+        "url": "https://tml-group.github.io/blog/",
+        "status": "unavailable"
+      },
+      {
+        "name": "tml-news.html",
+        "url": "https://thinkingmachines.ai/news/",
+        "status": "ok"
+      },
+      {
+        "name": "Earlier successful Agent AI NEW discovery",
+        "url": "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "claude-blog.html",
+        "url": "https://claude.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05657-abs.html",
+        "url": "https://arxiv.org/abs/2612.05657",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05657-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.05657v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05657-paper.html",
+        "url": "https://arxiv.org/html/2612.05657v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04946-abs.html",
+        "url": "https://arxiv.org/abs/2612.04946",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04946-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04946v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04946-paper.html",
+        "url": "https://arxiv.org/html/2612.04946v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04571-abs.html",
+        "url": "https://arxiv.org/abs/2612.04571",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04571-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04571v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04571-paper.html",
+        "url": "https://arxiv.org/html/2612.04571v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04464-abs.html",
+        "url": "https://arxiv.org/abs/2612.04464",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04441-abs.html",
+        "url": "https://arxiv.org/abs/2612.04441",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04470-abs.html",
+        "url": "https://arxiv.org/abs/2612.04470",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens.html",
+        "url": "https://www.anthropic.com/research/honeytokens",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-engine.html",
+        "url": "https://www.langchain.com/blog/toward-goal-oriented-agent-improvement-with-langsmith-engine",
+        "status": "unavailable"
+      },
+      {
+        "name": "langchain-engine-exact.html",
+        "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+        "status": "ok"
+      },
+      {
+        "name": "harnesstax-repo.html",
+        "url": "https://github.com/HarnessTax/harnesstax",
+        "status": "unavailable"
+      },
+      {
+        "name": "harnesstax-api.json",
+        "url": "https://api.github.com/repos/HarnessTax/harnesstax",
+        "status": "unavailable"
+      },
+      {
+        "name": "harnesstax-commits.json",
+        "url": "https://api.github.com/repos/HarnessTax/harnesstax/commits?per_page=100",
+        "status": "unavailable"
+      },
+      {
+        "name": "prevision-repo.html",
+        "url": "https://github.com/SIMONLQY/PreVision",
+        "status": "ok"
+      },
+      {
+        "name": "prevision-api.json",
+        "url": "https://api.github.com/repos/SIMONLQY/PreVision",
+        "status": "ok"
+      },
+      {
+        "name": "prevision-commits.json",
+        "url": "https://api.github.com/repos/SIMONLQY/PreVision/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "turf-repo.html",
+        "url": "https://github.com/Mtigeroffsay/TURF",
+        "status": "ok"
+      },
+      {
+        "name": "turf-api.json",
+        "url": "https://api.github.com/repos/Mtigeroffsay/TURF",
+        "status": "ok"
+      },
+      {
+        "name": "turf-commits.json",
+        "url": "https://api.github.com/repos/Mtigeroffsay/TURF/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "prevision-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/SIMONLQY/PreVision/6422f93f608f8ffd118f9b9f83050fa0406f4c18/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "prevision-initial-tree.json",
+        "url": "https://api.github.com/repos/SIMONLQY/PreVision/git/trees/6422f93f608f8ffd118f9b9f83050fa0406f4c18?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "prevision-dataset.json",
+        "url": "https://huggingface.co/api/datasets/simonlqy/ProWM-Bench",
+        "status": "ok"
+      },
+      {
+        "name": "harnesstax-project.html",
+        "url": "https://harnesstax.github.io/",
+        "status": "ok"
+      },
+      {
+        "name": "harnesstax-dataset.json",
+        "url": "https://huggingface.co/api/datasets/melissapan/harnesstax",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-repo.html",
+        "url": "https://github.com/anthropics/honeytokens",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-api.json",
+        "url": "https://api.github.com/repos/anthropics/honeytokens",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-commits.json",
+        "url": "https://api.github.com/repos/anthropics/honeytokens/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-siren.html",
+        "url": "https://safeguards.anthropic.com/2026/siren/",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-hooks.html",
+        "url": "https://claude.com/blog/claude-enterprise-inference-hooks",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/anthropics/honeytokens/0d5f487b015e1bda2c2cf1b226384908334f43a0/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-initial-tree.json",
+        "url": "https://api.github.com/repos/anthropics/honeytokens/git/trees/0d5f487b015e1bda2c2cf1b226384908334f43a0?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "harnesstax-hf-commits.json",
+        "url": "https://huggingface.co/api/datasets/melissapan/harnesstax/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "harnesstax-current-readme.md",
+        "url": "https://huggingface.co/datasets/melissapan/harnesstax/raw/3131f466576ff8f6fd746d71e36d548efbccdb76/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "prevision-dataset-landing.html",
+        "url": "https://huggingface.co/datasets/simonlqy/ProWM-Bench",
+        "status": "ok"
+      },
+      {
+        "name": "harnesstax-dataset-landing.html",
+        "url": "https://huggingface.co/datasets/melissapan/harnesstax",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-chart.webp",
+        "url": "https://assets.claude.com/3c0db754f96fe5d78c54c4731d982fe606935325.png?w=2560&q=70&fm=webp&fit=max",
+        "status": "ok"
+      },
+      {
+        "name": "honeytokens-source.rs",
+        "url": "https://raw.githubusercontent.com/anthropics/honeytokens/0d5f487b015e1bda2c2cf1b226384908334f43a0/src/main.rs",
+        "status": "ok"
+      },
+      {
+        "name": "harnesstax-hf-commit.json",
+        "url": "https://huggingface.co/api/datasets/melissapan/harnesstax/commit/3131f466576ff8f6fd746d71e36d548efbccdb76",
+        "status": "unavailable"
+      },
+      {
+        "name": "harnesstax-release-code.py",
+        "url": "https://huggingface.co/datasets/melissapan/harnesstax/raw/3131f466576ff8f6fd746d71e36d548efbccdb76/verify_release.py",
+        "status": "ok"
+      },
+      {
+        "name": "harnesstax-hf-commit.html",
+        "url": "https://huggingface.co/datasets/melissapan/harnesstax/commit/3131f466576ff8f6fd746d71e36d548efbccdb76",
+        "status": "ok"
+      },
+      {
+        "name": "prevision-initial-data-config.json",
+        "url": "https://raw.githubusercontent.com/SIMONLQY/PreVision/6422f93f608f8ffd118f9b9f83050fa0406f4c18/configs/prevision_data.json",
+        "status": "ok"
+      },
+      {
+        "name": "prevision-initial-sft-config.json",
+        "url": "https://raw.githubusercontent.com/SIMONLQY/PreVision/6422f93f608f8ffd118f9b9f83050fa0406f4c18/configs/sft/prevision_lora.json",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-holiday.html",
+        "url": "https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.lmsys.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/posts/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04762-abs.html",
+        "url": "https://arxiv.org/abs/2612.04762",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04762-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04762v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04762-source.html",
+        "url": "https://arxiv.org/html/2612.04762v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05145-abs.html",
+        "url": "https://arxiv.org/abs/2612.05145",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05145-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.05145v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.05145-source.html",
+        "url": "https://arxiv.org/html/2612.05145v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04377-abs.html",
+        "url": "https://arxiv.org/abs/2612.04377",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04377-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.04377v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.04377-source.html",
+        "url": "https://arxiv.org/html/2612.04377v1",
+        "status": "ok"
+      },
+      {
+        "name": "octave-kv.html",
+        "url": "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html",
+        "status": "ok"
+      },
+      {
+        "name": "atomesh.html",
+        "url": "https://rocm.blogs.amd.com/software-tools-optimization/atomesh-pd-serving/README.html",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-tfu.html",
+        "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-nim.html",
+        "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-v1.html",
+        "url": "https://www.lmsys.org/blog/2026-12-04-sglang-v1/",
+        "status": "ok"
+      },
+      {
+        "name": "paged-experts.html",
+        "url": "https://www.lmsys.org/blog/2026-12-02-paged-experts/",
+        "status": "ok"
+      },
+      {
+        "name": "forge-v2.html",
+        "url": "https://www.minimax.io/blog/forge-v2",
+        "status": "ok"
+      },
+      {
+        "name": "forge-hf.html",
+        "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+        "status": "ok"
+      },
+      {
+        "name": "dovetail-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=Dovetail+FP4",
+        "status": "ok"
+      },
+      {
+        "name": "xinfer-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=xInfer+LLM",
+        "status": "ok"
+      },
+      {
+        "name": "scaleweave-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=ScaleWeave",
+        "status": "ok"
+      },
+      {
+        "name": "minimax-m4.html",
+        "url": "https://www.minimax.io/blog/m4",
+        "status": "ok"
+      },
+      {
+        "name": "forge-v1.html",
+        "url": "https://www.minimax.io/blog/forge-scalable-agent-rl-en-1779896141",
+        "status": "ok"
+      },
+      {
+        "name": "forge-source-fig4.png",
+        "url": "https://filecdn.minimax.chat/public/expert-switch-throughput-4-1796377733189-en.png",
+        "status": "ok"
+      },
+      {
+        "name": "forge-source-fig6.png",
+        "url": "https://filecdn.minimax.chat/public/tree-msa-e2e-6-1796377733189-en.png",
+        "status": "ok"
+      },
+      {
+        "name": "forge-source-fig8.png",
+        "url": "https://filecdn.minimax.chat/public/dspark-joint-eal-8-1796377733189-en.png",
+        "status": "ok"
+      },
+      {
+        "name": "octave-pr.json",
+        "url": "https://api.github.com/repos/vllm-project/vllm/pulls/59774",
+        "status": "ok"
+      },
+      {
+        "name": "octave-rfc.json",
+        "url": "https://api.github.com/repos/vllm-project/vllm/issues/59773",
+        "status": "ok"
+      },
+      {
+        "name": "openai-research.html",
+        "url": "https://openai.com/news/research/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-engineering.html",
+        "url": "https://openai.com/news/engineering/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-security.html",
+        "url": "https://openai.com/news/security/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-news.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research-index.html",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-research.html",
+        "url": "https://allenai.org/research",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-publications.html",
+        "url": "https://deepmind.google/research/publications/",
+        "status": "ok"
+      },
+      {
+        "name": "acl-index.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "emnlp-index.html",
+        "url": "https://aclanthology.org/events/emnlp-2026/",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?invitation=ICLR.cc/2027/Conference/-/Submission&limit=20",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-home.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-download.html",
+        "url": "https://nips.cc/Downloads/2026",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-proceedings.html",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "alignment-index.html",
+        "url": "https://alignment.anthropic.com/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "commitment-blog.html",
+        "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-blog.html",
+        "url": "https://allenai.org/blog/molmo3",
+        "status": "ok"
+      },
+      {
+        "name": "hhh-robots.html",
+        "url": "https://alignment.anthropic.com/2026/hhh-robots/",
+        "status": "ok"
+      },
+      {
+        "name": "commitment-abs.html",
+        "url": "https://arxiv.org/abs/2604.25907",
+        "status": "ok"
+      },
+      {
+        "name": "commitment-v1.pdf",
+        "url": "https://arxiv.org/pdf/2604.25907v1",
+        "status": "ok"
+      },
+      {
+        "name": "commitment-latest.pdf",
+        "url": "https://arxiv.org/pdf/2604.25907",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-blog.html",
+        "url": "https://huggingface.co/blog/qwen4",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-paper.pdf",
+        "url": "https://allenai.org/papers/molmo3",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-code.html",
+        "url": "https://github.com/allenai/molmo3",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-readme.md",
+        "url": "https://raw.githubusercontent.com/allenai/molmo3/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-repo.json",
+        "url": "https://api.github.com/repos/allenai/molmo3",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-commits.json",
+        "url": "https://api.github.com/repos/allenai/molmo3/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-collection.html",
+        "url": "https://huggingface.co/collections/allenai/molmo3",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-model.html",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-card.md",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-meta.json",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-commits.json",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-config.json",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-tree.json",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B/tree/main",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-hfblog-history.json",
+        "url": "https://api.github.com/repos/huggingface/blog/commits?path=qwen4.md&per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-arch.png",
+        "url": "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-bench.png",
+        "url": "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen-frontier-list-benchmarks.png",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-4b-card.md",
+        "url": "https://huggingface.co/allenai/Molmo3-4B/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-4b-meta.json",
+        "url": "https://huggingface.co/api/models/allenai/Molmo3-4B",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-4b-commits.json",
+        "url": "https://huggingface.co/api/models/allenai/Molmo3-4B/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-8b-card.md",
+        "url": "https://huggingface.co/allenai/Molmo3-8B/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-8b-meta.json",
+        "url": "https://huggingface.co/api/models/allenai/Molmo3-8B",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-8b-commits.json",
+        "url": "https://huggingface.co/api/models/allenai/Molmo3-8B/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-4b-tree.json",
+        "url": "https://huggingface.co/api/models/allenai/Molmo3-4B/tree/main",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-initial-card.md",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/42b50dc5d504e7678b5345558b45b2dad56ebeee/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-tokenizer.md",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README-tokenizer.md",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-tokenizer.py",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/tokenization_qwen4.py",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-initial-card.md",
+        "url": "https://huggingface.co/allenai/Molmo3-4B/raw/f33d9241025453efa9beca0b74ac6251e3072aa3/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-modeling.py",
+        "url": "https://huggingface.co/allenai/Molmo3-4B/raw/main/modeling_molmo3.py",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-config.json",
+        "url": "https://huggingface.co/allenai/Molmo3-4B/raw/main/config.json",
+        "status": "ok"
+      },
+      {
+        "name": "molmo3-first-readme.md",
+        "url": "https://raw.githubusercontent.com/allenai/molmo3/b31054734ae07eb47b18719cff47c3c1eb350402/README.md",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": []
+}

@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-04](../../../reports/2026/12/2026-12-04.md) — PARTIAL SEARCH
+
+### [xInfer: Elastic Parallelism and Load Balancing for Long-Tail Offline LLM Inference](<https://arxiv.org/abs/2612.05145>)
+
+xInfer changes tensor-parallel layouts during an offline generation batch and moves unfinished requests between instances to reduce its completion time. By predicting whether future savings repay reconfiguration and re-prefill costs, it offers a practical design for long-tailed data-generation, evaluation and rollout workloads.
+
+**Published:** 2026-12-03 · **First seen:** 2026-12-05T11:00:21.264+00:00 · **Novelty:** new · **Tags:** Offline Inference, Elastic Parallelism, Load Balancing
+
+**Public availability:** 2026-12-04T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.05145>)
+
+**Evidence:** research-paper; full-text. Read scientific pp.1–11, including all methods, protocols, results, ablations and limitations; pp.11–20 are reference material not independently audited. Directly viewed original pp.8/9/10. A fitted per-layout decode model uses batch size and total KV tokens; multi-step lookahead changes layouts only when projected savings exceed migration cost. Bit-reversal shard ownership avoids weight transfers when increasing tensor parallelism, pipelined NVLink KV movement and pre-captured address-stable graphs reduce a Qwen3-14B TP4→8 transition from about13s to5s. A two-level overflow queue steals token IDs and re-prefills them instead of sending KV across nodes. Main experiments use Qwen3-8B/14B/32B on one8xH100-SXM5-80GB NVLink node or four such nodes with8x400Gb/s NDR NICs each; workloads are DeepScaleR16K, AIME2025 up to39K and R-Zero8K. Whole-batch first-start-to-last-finish time includes switching and coordination; R-Zero timings are normalized to vLLM mean token counts because sampled output lengths differ. Up to five shuffled repeats are attempted and means/SD use completed repeats. Reported maxima are1.46x over vLLM and1.49x over SGLang on four-node32B R-Zero. A separate8xH800 work-stealing microbenchmark emulates node peers locally and does not measure real network transfer. Original primary DC Friday batch plus official schedule infer Dec4T01Z; preserve Dec3 submission date. Earliest matching discovery is the successfully completed Agent AI NEW catalog copied with raw receipt/hash, earlier than own DC retrieval. No matching author implementation release was verified; unrelated name matches are not linked.
+
+**Limitations:** This is fixed-batch offline makespan optimization, not online TTFT/TPOT SLO improvement or end-to-end RL training. Baselines use default minimum-fitting TP, not a tuned best static layout for every trace, and software-version details are incomplete. Ahead-of-time profiling, launch calibration and all-layout graph capture have costs outside batch timing. Dense models only; MoE is future work.8B/14B cases can trail the faster baseline, and combined mechanisms are not always better than FPS alone. Temperature-zero generations are nearly equal length, not a bitwise learning-equivalence proof; no task-quality study establishes RL convergence preservation. No author code executed or independent reproduction claimed.
+
 ## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
 
 ### [Barter: Trading KV Retention for Workflow Progress in Tool-Interleaved LLM Serving](<https://arxiv.org/abs/2611.36233>)

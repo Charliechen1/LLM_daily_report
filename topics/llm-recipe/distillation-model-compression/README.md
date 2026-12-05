@@ -5,6 +5,22 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-04](../../../reports/2026/12/2026-12-04.md) — PARTIAL SEARCH
+
+### [Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation](<https://arxiv.org/abs/2612.04920>)
+
+Recentering measures a shared activation shift between a self-distilled thinking model and its original base model on identical held-out prefixes, then subtracts layer-specific corrections during inference. Across a small competition-math evaluation, it recovers accuracy lost at long generation budgets while preserving much of the short-budget gain, offering a training-free mitigation that still leaves behavioral problems and requires internal model access.
+
+**Published:** 2026-12-03 · **First seen:** 2026-12-05T10:59:37.913+00:00 · **Novelty:** new · **Tags:** Self-Distillation, Activation Steering, Reasoning, Controlled Evaluation
+
+**Public availability:** 2026-12-04T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.04920>)
+
+**Evidence:** research-paper; full-text. Read all scientific pp.1–8, including methods, full experimental setup, Tables 1–4, negative controls and explicit limitations; pp.9–10 are references. Directly inspected actual Table 1 p.6 and variants/limitations p.8. Privileged OPSD uses a frozen base teacher that sees reference solutions while its student sees only questions, both with thinking enabled. Recentering averages student-minus-base residual streams on the same pre-written prefixes; the one-pass method subtracts alpha\*(o\_L-o\_(L-2)) after every second selected layer at every prompt/generated token. Qwen uses 256 prefixes from 128 held-out OpenThoughts questions, answer positions 32–255, with the final four layers excluded; OLMo requires a costlier sequential layer-by-layer estimate on 32 prefixes because the one-pass version can produce defective text. Experiments cover Qwen3-1.7 B/4 B/8 B and OLMo3-7 B, rank 64 LoRA and two full-parameter settings, with two training runs per student. Evaluation is 120 English competition-math questions,24 completions per question, temperature 1/top-p.95/top-k 20,38,912-token full and 8,192-token short budgets. Full-budget Tables 1/3/4 deliberately use loss-clipped OPSD baselines except OLMoLoRA/Purified; behavioral analyses default to unclipped training. Five of six student settings lose 0.8–4.7 percentage points versus base at full budget; recentering lifts those by 1.2–7.0 points, ending 0.2–2.3 points above base. It retains 58–95% of the short-budget improvement. Reference-mention reductions 56–75% are relative changes in a 240-answer/model judge study, not general factuality rates; the judge agrees 94% with one author's blinded 100-answer audit. Random same-norm directions do not recover the effect; stronger/wider corrections reduce references further but harm accuracy. Native CL NEW original FridayDecember 4 plus the official Thursday 20:00 EST schedule supports inferred December 4 01:00 UTC public announcement, preserving December 3 submission. No separate author code/project release was verified in the inspected primary paper or bounded exact-title discovery.
+
+**Limitations:** Benefits are measured only on 120 English competition-math problems, with limited independent training replication and no reported confidence interval for all headline comparisons. Verification-word counts are a lexical proxy rather than proof of valid reconsideration. Reference hallucination/deference persists after correction, and a judge plus one-author audit is imperfect. Qwen calibration choices were fixed before test evaluation, whereas OLMo reports different tested layer cutoffs and needs a sequential estimator; one-pass applicability is not universal. Access to both models and their residual streams is required. This does not establish a universal cause of self-distillation failure or improvements on open-ended tasks/closed APIs, and no results were independently reproduced.
+
 ## [2026-12-01](../../../reports/2026/12/2026-12-01.md) — PARTIAL SEARCH
 
 ### [Proximity over Strength in On-Policy Distillation: Evidence from Teacher Swaps in Code and Math](<https://arxiv.org/abs/2611.38593>)
