@@ -5,6 +5,20 @@ Instruction tuning, SFT data and mixtures, LoRA and parameter-efficient adaptati
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-06](../../../reports/2026/12/2026-12-06.md) — PARTIAL SEARCH
+
+### [Introducing MedGemma 2: Our most capable open model for health AI developers](<https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/>)
+
+MedGemma 2 post-trains Gemma 4 checkpoints for structured medical tool calls, evidence-grounded answers and multimodal record understanding, with a dense E4B variant and a 26B mixture-of-experts variant. Its public benchmark comparisons and reference notebooks provide useful starting points for testing clinical-data workflows, while performance and safety still require application-specific validation.
+
+**Published:** 2026-12-03 · **First seen:** 2026-12-05T11:00:47.733+00:00 · **Novelty:** newly-discovered · **Tags:** Medical Post-Training, Tool Calling, Grounded Generation, Model Release
+
+[Blog](<https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/>) · [Code](<https://raw.githubusercontent.com/Google-Health/medgemma/5ee6e480101380ad72b86c6d6fa9343dac30292e/notebooks/clinical_literature_retrieval_and_grounding.ipynb>) · [Project](<https://developers.google.com/health-ai-developer-foundations/medgemma/model-card>)
+
+**Evidence:** technical-report; full-text. Read the complete primary blog and public model-card architecture, training-data, benchmark, protocol, safety, limitation and release sections; statically read inference examples and the initial grounding notebook. Viewed the original benchmark and illustrative workflow diagrams. With a basic ReAct loop, the authors report MedAgentBench success rates of 53.3% versus 48.7% for E4B and 86.3% versus 81.3% for the Gemma 4 26B baseline. The card records December 3 initial releases for both checkpoints; immutable December 3 reference notebooks and cookbook support the new tool/grounding workflow disclosure. This is a delayed discovery within the 72-hour lookback: the earlier successfully completed December 5 Google index retrieval is preserved, rather than reset to this run. The HF repository createdAt is not treated as proof of substantive publication, and no exact first-global-release hour is asserted.
+
+**Limitations:** Post-training data include private and licensed sources; recipe, contamination controls and uncertainty are insufficient for independent replication. Gains are uneven: some E4B imaging scores fall below MedGemma 1.5, and summarization can trail Gemma 4. Many evaluations are internal or primarily English. HF raw cards and histories returned 401; weights were not downloaded. Reference code is educational, and the model is not validated for direct clinical use. No code or experiment was executed.
+
 ## [2026-11-18](../../../reports/2026/11/2026-11-18.md) — PARTIAL SEARCH
 
 ### [Ambient LLMs: Data-Efficient Supervised Fine-tuning via Temperature Matching](<https://arxiv.org/abs/2611.23229>)

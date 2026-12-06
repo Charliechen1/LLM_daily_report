@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-06",
+      "path": "reports/2026/12/2026-12-06.md",
+      "source": "data/reports/2026/12/2026-12-06.json",
+      "search_status": "partial",
+      "entries": 7
+    },
+    {
       "date": "2026-12-05",
       "path": "reports/2026/12/2026-12-05.md",
       "source": "data/reports/2026/12/2026-12-05.json",
@@ -481,6 +488,268 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.05203",
+      "title": "DECoR: Boosting Coding LLMs Through Disciplined and Scalable Code Pre-Training Data Comment Rewriting",
+      "category": "1.1",
+      "tags": [
+        "Code Pretraining",
+        "Synthetic Data",
+        "Comment Rewriting",
+        "Controlled Evaluation"
+      ],
+      "published_on": "2026-12-03",
+      "first_seen_at": "2026-12-05T10:59:37.913+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.05203",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.05203"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-04T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "DECoR trains a small code-comment rewriter with rewards for useful explanations and penalties for changing executable code, then uses its output for code-model pretraining.",
+        "Controlled comparisons show stronger function-level Python generation than original-data and supervised-rewrite baselines, making comment quality a useful data-design lever while leaving content, length and repetition effects entangled."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–9 and all scientific Appendices A–I pp.11–16; bibliography pp.9–11 was not independently audited. Directly viewed actual Tables 3/7/10 and protocols on pp.6/12/16. Claude 3.7 Sonnet supplies reference comments from docstring-rich Python; docstrings are then removed from 6,240 training/300 held-out rewriter examples. Qwen2.5-Coder-1.5 B-Instruct is trained with GRPO and asymmetric clipping for 6,500 steps,8 rollouts/prompt, using an equally weighted Claude comment-quality score and a penalty for changed regions in AST-normalized Python. This is a soft training reward: a single changed region still earns 0.9 and parseable edits can earn quality reward. At corpus generation, changed code is NOT rejected, so no code-preservation guarantee follows. The Python Stack corpus grows 22.4 B→24.9 B SFT or 32.0 B DECoR tokens per pass; the GitHub corpus grows 9.7 B→10.8 B/21.0 B. Table 3 compares 1 B dense models at 210 B training tokens and 30 B-A 3 B models at 39 B: BigCodeBench-Full pass@1 is 10.6/8.1/21.1% for Original/SFT/DECoR at 1 B and 12.7/13.3/26.3% at 30 B-A 3 B. Smaller benchmark gains are mixed, including an MBPP+ tie at 1 B. Near four matched Stack epoch boundaries, DECoR also leads both baselines, but consumes more tokens: near epoch 4 it uses 130.0 B for 15.0% versus SFT 100.7 B for 5.3%. These are complementary controls, not isolated comment-content causal effects or equal total pipeline compute. AppendixD reports 96.5 mean discipline reward on 20,000 files, not 96.5% unchanged programs; no source-file execution equivalence is tested. Original primary CL NEW is Friday December 4, and the verified Thursday 20:00 EST schedule supports inferred December 4 01:00 UTC announcement, preserving December 3 08:12:45 receipt. Delayed discovery retains the matching prior completed CL RECENT receipt on December 5. Bounded exact-title discovery did not establish an earlier complete study; the older November 27 GitHub shell is empty, so no new implementation release is claimed.",
+        "limitations": "Only Python, two model/corpus settings and function-level completion tasks are evaluated; broad agent, multilingual or larger-scale transfer is untested. Rewriting couples comment content/length with source-file repetition; matched passes use more compute and fixed-token budgets change exposure. Corpus rewriting can change executable code and insert inaccurate comments. Rewritten 1 B models produce empty solutions under the standard EvalPlus prompt, requiring a function-head/docstring adaptation, which limits direct prompt portability. No broad seed replication, uncertainty intervals or complete hardware/precision/total rewriting-cost audit is supplied. The same teacher family generates references and supplies training rewards; downstream comment-quality judges disagree on some paired significance and examine a selected 100-task sample. The advertised GitHub landing returns 200 but its API reports size 0, history 409 and README 404; code/data release could not be verified. No author code or experiment was run."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-06",
+      "report_path": "reports/2026/12/2026-12-06.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://huggingface.co/qwen/qwen4-35b-a3b",
+      "title": "Qwen4-35B-A3B: An Open Hybrid Multimodal Model with Sparse Attention and N-gram Memory",
+      "category": "1.2",
+      "tags": [
+        "Hybrid Architecture",
+        "Sparse Attention",
+        "Open Weights",
+        "N-gram Memory"
+      ],
+      "published_on": "2026-12-03",
+      "first_seen_at": "2026-12-05T10:59:38.747+00:00",
+      "canonical_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "links": {
+        "blog": "https://huggingface.co/blog/qwen4",
+        "code": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/tokenization_qwen4.py",
+        "project": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Qwen4-35B-A3B releases a multimodal checkpoint that combines recurrent attention, sparse token retrieval and a large n-gram embedding table.",
+        "Its open weights, configuration and reference tokenizer make the hybrid design easier to study and deploy, while its small active-parameter label must be distinguished from the much larger stored model footprint."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Freshly read the complete author model card/current and immutable initial card, configuration, tokenizer protocol documentation and the primary integration article’s architecture, inference and small training-case sections. Statically inspected reference tokenizer interfaces without importing or executing them. Personally viewed the original architecture diagram and both official-card and partner benchmark charts. The 40-layer decoder repeats three GatedDeltaNet layers and one QwenSparseAttention layer ten times, with 256 routed experts,top8 plus one shared expert. The indexer averages keys across groups of four, selects up to 512 groups and attends to their 2,048 tokens plus unfinished tail; this selects attention work rather than proving all-history KV elimination. Four gated residual streams and a layer-specific approximately 20.5 B-parameter n-gram lookup supplement approximately 35 B main parameters; the card separately lists 2 B MTP parameters. Configuration confirms 1,048,576 maximum positions,3:1 layer pattern,4 streams and 2,048 index budget. Active decoder count, total stored weights, KV footprint and measured latency are distinct. The released trained checkpoint builds on the earlier Qwen3.8-Next architectural preview; it does not invent every component in December. Author/partner charts are mixed: TerminalBench 4.1 is 21.2 versus 24.2 and FrontierCode-AA 2.0 is 16.1 versus 27.1 for Qwen3.8-Flash-Next, while DeepSWE 1.1 is 61.8 versus 58.7. Heterogeneous external leaderboard and author evaluations do not establish universal leadership. The tiny 12-task adapter illustration rises 4/12→6/12 at update 50 then falls 3/12 at 100 despite rising training reward. The tokenizer distinguishes protocol control tokens from identical-looking user text; Jinja text compatibility does not ensure identical token IDs. Complete initial publisher commit 42b50dc5d504e7678b5345558b45b2dad56ebeee is datedDecember 3 15:29:25 UTC and its immutable tree contains the weights/config/tokenizer/card. This predates the December 4 partner post and lies within this report’s total 72 hours; retain December 3 original date and label delayed discovery. Initial→current card changes only two inference-link targets, not architecture or benchmark content. Commit clocks do not prove first-ever global public visibility, so no precise public_availability is asserted. Earliest actual discovery retains the pinned successful prior HF catalog completionDecember 5 10:59:38.747213 UTC.",
+        "limitations": "Training data, total training compute, architecture ablations and broad seed uncertainty are not disclosed in these release artifacts. Active-parameter counts use different conventions in the card and partner post; neither represents the full stored 20 B-plus n-gram table, MTP and vision footprint. A declared 1 M context is not a demonstration of equal quality throughout it, exact dense attention or constant total KV memory. Benchmark rows mix external/author sources and incompletely matched harnesses/budgets. CPU/SSD table offload trades memory placement for bandwidth/latency. Partner engine examples use a specific H200141 GB, speculative decoding, cache precision and concurrency with insufficient prompt-length/repeat detail for universal speed claims. The 12-case adapter result is not established cyber-defense reliability. Reference tokenizer availability is not a complete released pretraining pipeline; no weights, example commands or author experiments were executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-06",
+      "report_path": "reports/2026/12/2026-12-06.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+      "category": "1.5",
+      "tags": [
+        "Medical Post-Training",
+        "Tool Calling",
+        "Grounded Generation",
+        "Model Release"
+      ],
+      "published_on": "2026-12-03",
+      "first_seen_at": "2026-12-05T11:00:47.733+00:00",
+      "canonical_url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "links": {
+        "blog": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+        "code": "https://raw.githubusercontent.com/Google-Health/medgemma/5ee6e480101380ad72b86c6d6fa9343dac30292e/notebooks/clinical_literature_retrieval_and_grounding.ipynb",
+        "project": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card"
+      },
+      "summary": [
+        "MedGemma 2 post-trains Gemma 4 checkpoints for structured medical tool calls, evidence-grounded answers and multimodal record understanding, with a dense E4B variant and a 26B mixture-of-experts variant.",
+        "Its public benchmark comparisons and reference notebooks provide useful starting points for testing clinical-data workflows, while performance and safety still require application-specific validation."
+      ],
+      "novelty": "newly-discovered",
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the complete primary blog and public model-card architecture, training-data, benchmark, protocol, safety, limitation and release sections; statically read inference examples and the initial grounding notebook. Viewed the original benchmark and illustrative workflow diagrams. With a basic ReAct loop, the authors report MedAgentBench success rates of 53.3% versus 48.7% for E4B and 86.3% versus 81.3% for the Gemma 4 26B baseline. The card records December 3 initial releases for both checkpoints; immutable December 3 reference notebooks and cookbook support the new tool/grounding workflow disclosure. This is a delayed discovery within the 72-hour lookback: the earlier successfully completed December 5 Google index retrieval is preserved, rather than reset to this run. The HF repository createdAt is not treated as proof of substantive publication, and no exact first-global-release hour is asserted.",
+        "limitations": "Post-training data include private and licensed sources; recipe, contamination controls and uncertainty are insufficient for independent replication. Gains are uneven: some E4B imaging scores fall below MedGemma 1.5, and summarization can trail Gemma 4. Many evaluations are internal or primarily English. HF raw cards and histories returned 401; weights were not downloaded. Reference code is educational, and the model is not validated for direct clinical use. No code or experiment was executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-06",
+      "report_path": "reports/2026/12/2026-12-06.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.06167",
+      "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+      "category": "2.8",
+      "tags": [
+        "Recursive Self-Improvement",
+        "Agent Evaluation",
+        "Harness Optimization"
+      ],
+      "published_on": "2026-12-03",
+      "first_seen_at": "2026-12-05T11:00:21.264+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.06167",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.06167v1"
+      },
+      "summary": [
+        "Waiting for Gödel compares initial and evolved agents as editors of the same target harnesses, separating improvements in task performance from improvements in the ability to make useful edits.",
+        "Across five editor-model configurations and three benchmarks, evolved harnesses did not consistently produce better subsequent edits, giving researchers a controlled way to audit recursive self-improvement claims."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp. 1–10 and complete experimental, additional-results, decomposition and code-example appendices pp. 17–29; reference-only pp. 11–16 were not exhaustively audited. Directly viewed Figures 3–4 on p.6, Figures 5–6 on p.7 and the editor/target decomposition on p.24. The protocol compares initial and evolved harnesses as editors of identical target repositories with the same externally supplied evaluation history and six-hour wall-clock editing limit, while keeping model weights fixed. Five editor-model configurations are tested on Polyglot, Terminal-Bench 2.0 and the ARC-Interactive community corpus; Claude editors share a GLM task solver, whereas each of the three open-weight models fills both roles. Each selected evolved editor and the initial editor independently edit three shared targets three times each. Search finds higher best-so-far validation reward in every configuration, but editor-advantage estimates are not consistently positive or distinguishable from zero. Figure 4 uses one-standard-error bars, not 95% confidence intervals; Figure 5 counts generated completion/reasoning tokens and excludes prompt tokens. The separate Hyperagents prompt ablation has five runs and 95% bootstrap median intervals: revealing the existing evaluation-log path substantially narrows the gap, while additionally stating the objective brings median curves close. This is a useful measurement and baseline-design contribution, not evidence that recursive self-improvement is impossible. The manuscript links third-party baseline repositories but no matching author implementation or project release was identified in the inspected source and bounded title search, so none is advertised. This is a retrospective delayed selection for December 6, preserving the original December 3 submission and the known December 5 catalog discovery; it was not covered in the 484-row registry. The original AI NEW section and dated Friday December 4 AI RECENT header, combined with the official Eastern-time schedule, support an inferred arXiv announcement at 2026-12-04T01:00:00Z. No exact global first-public-visibility claim is made.",
+        "limitations": "Fixed-weight harness edits with a protected controller, parent-selection rule and evaluators; the result does not cover weight updates, open-ended curricula or unrestricted self-modification. Aggregate validation rewards guide parent selection, evolved-editor selection and final reporting, so validation is not an untouched final test set. Main comparisons use one archived search trajectory per configuration and only three targets with three edit attempts per editor; selection and finite-sample uncertainty limit population-level conclusions. Equal six-hour editing caps are not equal token, inference-cost or task-solving-compute budgets, and lower generated-token use does not establish lower total cost or latency. Editors can retain learned procedures in their evolved repositories despite matched external logs. Mostly small or uncertain editing gains do not prove equivalence, absence of recursive improvement, safety, or impossibility of sustained feedback. ARC uses the community game corpus, not a claim of performance on the complete official ARC-AGI-3 suite. No matching author code release was verified; third-party baselines are not this study’s artifact. Bounded chronology searches cannot exclude inaccessible or deleted earlier releases. No code was executed and no experiment independently reproduced."
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-04T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-06",
+      "report_path": "reports/2026/12/2026-12-06.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.04762",
+      "title": "ScaleWeave: Unified 2D Scaling for Large Model Training in Scale-up Domains",
+      "category": "3.1",
+      "tags": [
+        "Distributed Training",
+        "Expert Parallelism",
+        "Scale-up Networks"
+      ],
+      "published_on": "2026-12-03",
+      "first_seen_at": "2026-12-05T11:00:23.734+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.04762",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.04762"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-04T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "ScaleWeave organizes dense and mixture-of-experts training over a two-dimensional device mesh, then chooses communication patterns and overlaps transfers to reduce bottlenecks.",
+        "It gives training-system designers a way to combine tensor and expert parallelism in large scale-up domains, while showing why the best layout depends on model shape and communication balance."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Freshly read all scientific pp.1–12 and personally viewed pp.10/11; bibliographic references pp.12–14 were not independently audited. This is delayed selection of the Dec4 original announcement, previously proposed privately but not included in the published Dec4 report. Retain the actual earliest matching successful Dec5 DC NEW completion, with copied raw catalog and receipt. ScaleWeave extends 2D tensor parallelism with expert tensor parallelism: token dispatch within columns, expert-weight gathering within rows, alternate stationary dataflows and attention/MoE layout conversions. Communication-cost filtering retains candidates for an existing Alpa planner; independent weight transfers overlap computation, and token redistribution balances rows without moving expert parameters. Tests use 64 HiSilicon Ascend 910 NPUs with 128GB HBM each, Huawei CloudMatrix UB links providing 392GB/s aggregate unidirectional bandwidth, Megatron/MindSpeed-LLM/torch-npu, CANN 8.3.RC1 and driver 25.3.rc1.2. The source generically calls these devices GPUs. Weak scaling changes model dimensions across Qwen3/Llama-MoE/GPT architectural variants of 7B–32B and reports up to 1.53x throughput over 1D strategies. Separate strong-scaling experiments fix a workload fitting four devices and report up to 40.6% lower iteration time versus 1D EP. Table I at 16 devices reports search time 634.3→428.1s and 1086.1→738.9s, while forward times slightly worsen 261.1→267.1ms and 434.9→442.5ms. Original primary DC Friday Dec4 NEW/RECENT plus official Eastern 20:00 schedule support inferred Dec4T01Z availability; original Dec3 submission date is preserved. No author implementation was verified by supplied source links or bounded repository/title search.",
+        "limitations": "One 64-NPU scale-up fabric and 1D TP/EP baselines do not establish the best configuration across modern stacks or scale-out domains. Weak-scaling and fixed-workload gains are separate; batch/sequence settings, precision, repetitions, uncertainty and convergence-quality evidence are incompletely reported. Small meshes and small-hidden-size balancing can regress because of extra communication. Planner filtering is heuristic, not a global optimum; planning cost is separate from execution. No author code or experiments executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-06",
+      "report_path": "reports/2026/12/2026-12-06.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.05716",
+      "title": "SiblingAttention: Efficient Prefill-Decode Attention Parallelism via Tensor-Vector Specialization",
+      "category": "3.5",
+      "tags": [
+        "Attention Kernels",
+        "Prefill-Decode Overlap",
+        "GPU Scheduling"
+      ],
+      "published_on": "2026-12-03",
+      "first_seen_at": "2026-12-05T10:59:37.966+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.05716",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.05716"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-04T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "SiblingAttention runs prompt processing on GPU matrix units and token decoding on vector units inside a shared persistent attention kernel, then reallocates finished prompt workers to the decoding tail.",
+        "This makes mixed prompt-and-decode batches more efficient on Hopper GPUs, although its memory savings also rely on reduced-precision accumulation and the measured serving gains are smaller than its kernel gains."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific pp.1–11, including mechanisms, numerical protocol, serving experiments and limitations; references pp.11–13 were not independently audited. Personally inspected original pp.6/10. Tensor-core WGMMA handles prefill while vector HFMA2 handles decode; softmax-aware yielding, asymmetric shared-memory/register allocation, atomic work claiming and one-way warpgroup role switching reduce interference and tail imbalance. Prefill GEMM accumulation is FP16 rather than FA3 FP32, with softmax FP32, so performance does not isolate concurrency from arithmetic precision. FP16 kernel sweeps use H20 96GB SXM5 and H100 80GB PCIe, context 1–16K and Llama3-8B/GPT-OSS-20B attention shapes. Reported geometric-mean speedups over POD are 1.82–2.07x on H20 and 1.04–1.38x on H100. End-to-end tests use one H20, vLLM V1, 1024-token budget, page size 64 and two models on arXiv-summarization/Mooncake tool-agent traces; only hybrid-batch attention changes and pure phases use FA3. Table 3 geometric-mean throughput gain is 10.9% versus POD, but only 3.7% versus FA3 and 3.2% versus FlashInfer; POD is slower than serial in these cases. Synthetic random/outlier QKV comparisons across four attention shapes show maximum RMSE 9.18e-4 against FA3, not task-quality validation. Original AR Friday Dec4 announcement plus official schedule infer Dec4T01Z; preserve Dec3 receipt date and earliest completed Dec5 Recipe LG NEW matching discovery, copied with raw receipt/hash. No author repository was verified; no code link is invented.",
+        "limitations": "FP16 accumulation is a real numerical tradeoff; small synthetic RMSE does not establish language-model accuracy, learning equivalence or bitwise identity. H20 and H100 results differ substantially and Blackwell FP32/TMEM is future work. The measured kernel and end-to-end denominators differ; no universal 2x serving claim is supported. Serving uses one GPU and two trace/model pairs, with no comprehensively reported independent repeats or confidence intervals. Yield-only ablation can regress, and all concurrency ablations share storage/precision optimizations. No independent reproduction or author-code execution."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-06",
+      "report_path": "reports/2026/12/2026-12-06.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.05654",
+      "title": "TensorLean: Formal Verification of Production GPU Kernels",
+      "category": "3.5",
+      "tags": [
+        "Formal Verification",
+        "PTX Semantics",
+        "Kernel Correctness"
+      ],
+      "published_on": "2026-11-20",
+      "first_seen_at": "2026-12-05T10:59:37.966+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.05654",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.05654",
+        "blog": "https://tensorlean.ai/",
+        "code": "https://github.com/TensorLean/TensorLean"
+      },
+      "novelty": "material-update",
+      "update_note": "2026-12-04: https://raw.githubusercontent.com/TensorLean/TensorLean/417941995bcbce5c61881d09c8814aed127efca7/README.md expands the dated evaluation from the Nov28 README's 149 instances/83 verified/48 bugs to 2,078 instances/1,180 verified/72 total reports, and https://api.github.com/repos/TensorLean/TensorLean/commits/b188b44a43ddc45266a624f66f84c7ab43dabe59 changes 187 files (186 added and one modified) to release specifications and public proof-checking infrastructure. This is an expanded study and artifact release of the method announced Nov20, not a new invention or a claim that all reported bugs first appeared Dec4.",
+      "summary": [
+        "TensorLean translates compiled GPU kernels into a symbolic model and checks memory safety, termination, tensor-level behavior and floating-point error under explicit preconditions.",
+        "Its expanded evaluation and released verification artifacts provide a practical route for auditing production attention and matrix kernels beyond a handful of test inputs, while the guarantees remain conditional on the specification and trusted execution model."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Freshly read all scientific pp.1–29, including weak-memory/termination/compositional theorems, floating-point bounds, inferred invariants, experiments, manual effort and limitations; bibliography pp.29–38 was not independently audited. Personally inspected original pp.22/26. Full current Nov20-dated technical article was also read. Tensor specifications define real arithmetic, mutation, layouts, floating tolerances and legal inputs/launches. Symbolic happens-before reasoning, data-race freedom, fair-execution termination and ownership decomposition support conditional verification across symbolic runtime shapes. It checks 2,078 compiled instances from 143 FlashAttention/DeepGEMM/Liger kernels, reports 1,180 verified and 888 affected by 66 unique bugs, with 10 unsupported instances; six extra compiler/library reports give the 72 total. Of the 66, 57 have demonstrated corruption/crashes and nine are latent undefined/racy cases, not all observed failures. Per-instance median verification is 40s, maximum 78min on a 16-core Ryzen 9 9950X/128GB host; bug confirmation also uses H100/B200. The 91-bug comparison suite includes its own discoveries and provided bug-triggering configurations, so it is not an unbiased universal verifier ranking. Immutable initial/Nov28 README versions establish a prior 149-instance/83-verified study and older bug inventories; Dec4 dated commits expand counts and release specifications/proof infrastructure. The manuscript was submitted Dec3 and original cs.PL Friday Dec4 NEW/RECENT agrees with the official schedule, but the original method date remains Nov20 and no precise first-global-public instant is inferred from commit clocks. Raw dated commit evidence and immutable README/code bytes are pinned. Current release files, selected proof-core boundaries and recent release/acquire/proxy-fence fixes were statically inspected only; the complete Lean proof base was not rechecked or executed. Earliest actual title discovery remains the successful Dec5 Recipe LG NEW completion.",
+        "limitations": "This is a reported conditional verification study, not an independent proof certificate for all deployed kernels. Trusted tensor specifications and host preconditions, PTX semantics/rounding model, compiler and GPU behavior, implementation, Lean and SMT tools matter. Fair scheduling is assumed for termination; single-GPU deterministic kernels only, not distributed collectives, random sampling or arbitrary dynamic barriers. Compile-time combinations are sampled when large. Conservative numerical bounds can reject correct kernels, and failures/timeouts alone do not prove bugs. Layout specifications and proof hints require manual work. Current Dec6 commits change release/acquire and proof semantics, so the public implementation is still evolving; no claim that every current or historic theorem was independently established, no author code executed, and no exact historical public-visibility timestamp asserted from commit dates. Public proof/specification artifacts exclude the private analysis/discovery engine; the complete verifier is not claimed released."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-06",
+      "report_path": "reports/2026/12/2026-12-06.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.04683",
       "title": "Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models",
@@ -18404,14 +18673,14 @@
       "group": "llm-recipe",
       "title": "Data Curation & Tokenization",
       "path": "topics/llm-recipe/data-curation-tokenization/README.md",
-      "count": 14
+      "count": 15
     },
     {
       "id": "1.2",
       "group": "llm-recipe",
       "title": "Model Architecture & Scaling Laws",
       "path": "topics/llm-recipe/model-architecture-scaling-laws/README.md",
-      "count": 23
+      "count": 24
     },
     {
       "id": "1.3",
@@ -18432,7 +18701,7 @@
       "group": "llm-recipe",
       "title": "Supervised Fine-tuning & Adaptation",
       "path": "topics/llm-recipe/supervised-finetuning-adaptation/README.md",
-      "count": 6
+      "count": 7
     },
     {
       "id": "1.6",
@@ -18523,14 +18792,14 @@
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 60
+      "count": 61
     },
     {
       "id": "3.1",
       "group": "ai-training-inference-infra",
       "title": "Distributed Training Systems",
       "path": "topics/ai-training-inference-infra/distributed-training-systems/README.md",
-      "count": 17
+      "count": 18
     },
     {
       "id": "3.2",
@@ -18558,7 +18827,7 @@
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 29
+      "count": 31
     },
     {
       "id": "3.6",

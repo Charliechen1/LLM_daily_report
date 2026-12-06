@@ -5,6 +5,22 @@ Data/tensor/pipeline/expert/context parallelism, sharding and communication over
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-06](../../../reports/2026/12/2026-12-06.md) — PARTIAL SEARCH
+
+### [ScaleWeave: Unified 2D Scaling for Large Model Training in Scale-up Domains](<https://arxiv.org/abs/2612.04762>)
+
+ScaleWeave organizes dense and mixture-of-experts training over a two-dimensional device mesh, then chooses communication patterns and overlaps transfers to reduce bottlenecks. It gives training-system designers a way to combine tensor and expert parallelism in large scale-up domains, while showing why the best layout depends on model shape and communication balance.
+
+**Published:** 2026-12-03 · **First seen:** 2026-12-05T11:00:23.734+00:00 · **Novelty:** newly-discovered · **Tags:** Distributed Training, Expert Parallelism, Scale-up Networks
+
+**Public availability:** 2026-12-04T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.04762>)
+
+**Evidence:** research-paper; full-text. Freshly read all scientific pp.1–12 and personally viewed pp.10/11; bibliographic references pp.12–14 were not independently audited. This is delayed selection of the Dec4 original announcement, previously proposed privately but not included in the published Dec4 report. Retain the actual earliest matching successful Dec5 DC NEW completion, with copied raw catalog and receipt. ScaleWeave extends 2D tensor parallelism with expert tensor parallelism: token dispatch within columns, expert-weight gathering within rows, alternate stationary dataflows and attention/MoE layout conversions. Communication-cost filtering retains candidates for an existing Alpa planner; independent weight transfers overlap computation, and token redistribution balances rows without moving expert parameters. Tests use 64 HiSilicon Ascend 910 NPUs with 128GB HBM each, Huawei CloudMatrix UB links providing 392GB/s aggregate unidirectional bandwidth, Megatron/MindSpeed-LLM/torch-npu, CANN 8.3.RC1 and driver 25.3.rc1.2. The source generically calls these devices GPUs. Weak scaling changes model dimensions across Qwen3/Llama-MoE/GPT architectural variants of 7B–32B and reports up to 1.53x throughput over 1D strategies. Separate strong-scaling experiments fix a workload fitting four devices and report up to 40.6% lower iteration time versus 1D EP. Table I at 16 devices reports search time 634.3→428.1s and 1086.1→738.9s, while forward times slightly worsen 261.1→267.1ms and 434.9→442.5ms. Original primary DC Friday Dec4 NEW/RECENT plus official Eastern 20:00 schedule support inferred Dec4T01Z availability; original Dec3 submission date is preserved. No author implementation was verified by supplied source links or bounded repository/title search.
+
+**Limitations:** One 64-NPU scale-up fabric and 1D TP/EP baselines do not establish the best configuration across modern stacks or scale-out domains. Weak-scaling and fixed-workload gains are separate; batch/sequence settings, precision, repetitions, uncertainty and convergence-quality evidence are incompletely reported. Small meshes and small-hidden-size balancing can regress because of extra communication. Planner filtering is heuristic, not a global optimum; planning cost is separate from execution. No author code or experiments executed.
+
 ## [2026-12-02](../../../reports/2026/12/2026-12-02.md) — PARTIAL SEARCH
 
 ### [Preserving Optimizer Updates When Experts Move in MoE Training](<https://arxiv.org/abs/2612.01222>)
