@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-08](../../../reports/2026/12/2026-12-08.md) — PARTIAL SEARCH
+
+### [Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill](<https://arxiv.org/abs/2612.11674>)
+
+Sieve converts only the FP8 cache entries that a sparse-attention request actually needs, choosing between that shared subset and the full context for each request. A persistent GPU kernel overlaps conversion with attention and bounds temporary memory with a reusable ring, reducing attention-call time while preserving the output of the same BF16 computation.
+
+**Published:** 2026-12-07 · **First seen:** 2026-12-08T11:00:14.230+00:00 · **Novelty:** new · **Tags:** FP8 KV Cache, Sparse Attention, Persistent Kernels
+
+**Public availability:** 2026-12-08T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.11674>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific pp.1–11, including producer/consumer correctness, partial residency, implementation, controls and conclusion; the p.11 external bibliography was not independently audited. Personally viewed original pp.8/10. The studied sparse-MLA cache stores512 NoPE dimensions in FP8 with scales and64 RoPE dimensions in BF16,656B per entry versus1152B BF16. On short appends many queries select the same entries. Batch dispatch bypasses planning for short contexts; otherwise a GPU per-request policy chooses full extent or exact union. A sampled linear-count estimate only selects the conversion mode; it does not approximate the selected entries. A converter warpgroup shares a persistent kernel with attention workers, writes a fixed-size HBM ring and publishes readiness with explicit fences; slots are reused only after consumers finish their final reads. Ordered work claiming supports partial residency, with eventual residency needed for final cleanup. Results use one unspecified eight-datacenter-GPU node, Hy4 attention with64 query heads per GPU, topk2048 and CP8. Actual model selections from an agentic trace are replayed as one attention call per prefill step; CUDA-graph medians use30 rounds. Total attention-call time, including planning/conversion, is1.32x faster than whole-context conversion plus FlashMLA across all steps and1.43x on the56% append-only steps. Whole conversion plus the authors' same BF16 kernel already gives1.25x overall, so the full32% gain is not solely selective materialization. Request-shape sweeps reach5.1x only for synthetic256-token appends to400K contexts. It converts a median22% of whole-context bytes, not a fixed fraction; whole-conversion workspace peaks1.81x the fixed ring. Batch dispatch avoids cases where the fused path would be slower; without it4% of steps regress over10% versus whole conversion with the same kernel. Output bit identity is checked against whole conversion of the same FP8 cache followed by the same BF16 arithmetic, not against the original higher-precision cache. The paper distinguishes older SGLang/FlashInfer/vLLM selective-conversion paths from its per-request fused/ring scheduling. No linked author implementation was verified. Native original DC TuesdayDec8 batch, v1 Monday receipt18:49:45Z and official Monday20EST schedule support inferred Dec8T01Z. Actual earliest matching successful discovery is own DC RECENT11:00:14.230280Z; earlier Recipe catalogs do not contain the exact ID and Agent matches are later.
+
+**Limitations:** This is attention-call replay on one proprietary-model trace and an unnamed GPU type, not end-to-end serving throughput, TTFT, independent task-quality validation or a universal5.1x speedup. BF16 conversion does not reverse FP8 cache quantization. Much of the gain comes from the replacement attention kernel; one trace and30 timing rounds do not establish independent multi-run uncertainty. Ring ordering, visibility fences and eventual GPU residency are required; concurrency cannot starve blocks forever. No author release or code execution is claimed.
+
 ## [2026-12-02](../../../reports/2026/12/2026-12-02.md) — PARTIAL SEARCH
 
 ### [AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k](<https://arxiv.org/abs/2612.01233>)

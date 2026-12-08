@@ -5,6 +5,20 @@ Capability evaluation, contamination, generalization, robustness, safety and mec
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-07](../../../reports/2026/12/2026-12-07.md) — PARTIAL SEARCH
+
+### [How Much of Post-Training Is an Input?](<https://arxiv.org/abs/2612.08718>)
+
+This study measures how much of a post-training stage can be reproduced by conditioning its earlier checkpoint on text or learned input vectors. It separates improvements in benchmark behavior from changes in the output distribution, showing that small learned adapters approximate the tested preference-training stages much better than the text prompts searched here.
+
+**Published:** 2026-12-05 · **First seen:** 2026-12-08T11:00:07.071+00:00 · **Novelty:** newly-discovered · **Tags:** Post-Training, Soft Prompts, Distributional Evaluation
+
+[Paper](<https://arxiv.org/abs/2612.08718>) · [Code](<https://github.com/zedong-peng/post-training-as-input>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–11 and complete relevant Appendices A–D pp.17–22, including local Fisher analysis, additional stages/temperatures, synthetic controls and full fitting protocol; references pp.11–16 were not independently audited. Personally viewed original Tables1–3 pp.4–5. The diagnostic is R(c)=1-KL(T\|\|P\_c)/KL(T\|\|P), estimated from target-model responses, with 95% prompt-bootstrap intervals. On SFT-to-DPO pool holdouts for OLMo2 1B/32B and Tulu3 8B, tested text conditions recover at most 0.02 while 16 fitted input vectors recover 0.64/0.67/0.66 respectively; this is a distributional recovery fraction, not accuracy. At 8B the fitted vectors’ reward/math scores lie within paired intervals around real DPO, but sampled IFEval remains 0.67 versus 0.72; at 32B reward/IFEval also remain lower. Search and discrete-token optimization were performed only at 1B, with 96 searched prompts and up to 8 length-limited demonstrations. A synthetic sentence-distillation control is text-recoverable, while small DPO stages built from about 2.8k sentence-conditioned preference pairs are not recovered nearly as well by that sentence. Learned rungs fit target responses for two epochs on about 3,000 prompts, with 300 held out from fitting; those pool holdouts were themselves in target training at 1B/8B, while benchmark sets test transfer. Immutable initial commit 9a5d4cee6444c732a1b061716f2a42f5202f4d3a dated 2026-12-05T09:11:45Z already contains code, summary results and the full reported comparisons. This earlier dated complete study, inside Dec7’s lookback, is retained instead of treating the Dec8 arXiv announcement as a new Dec8 release. Exact historical global visibility is not inferred solely from Git timestamps. Current and immutable initial README bytes match; tree and selected scoring/bootstrap scripts were statically inspected, with no author code execution.
+
+**Limitations:** Finite text search is not an impossibility theorem for prompting. Most fits use one seed; only the 1B sixteen-vector fit and synthetic DPO stages have three. Intervals describe prompts/sampling rather than broad training replication. The32B models use 4-bit NF4 and the 1B preference pool. Target samples and behavior use one response per prompt, with 1,024-token response caps hit by 7–14% of holdout responses; long demonstration contexts can omit rows. Sixteen vectors are learned from target outputs, not a free natural-language substitute for training. The one1B RLVR trajectory and small synthetic stages do not explain every post-training mechanism; residual capability gaps remain.
+
 ## [2026-12-02](../../../reports/2026/12/2026-12-02.md) — PARTIAL SEARCH
 
 ### [Delivered Sooner: Learned Brevity Travels With a Reasoning Model's Feed-Forward Weights](<https://arxiv.org/abs/2612.01699>)

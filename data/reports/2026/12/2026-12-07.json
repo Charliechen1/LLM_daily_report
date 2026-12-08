@@ -1,0 +1,1083 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-08T11:26:59.645+00:00",
+  "coverage": {
+    "start": "2026-12-06T03:00:00-08:00",
+    "end": "2026-12-07T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "Retrospective backfill of December 6 03:00 PST to December 7 03:00 PST; the total 72-hour discovery lookback is December 4 11:00 UTC through December 7 11:00 UTC. All 35 baseline entries, the complete 491-record registry and all 68 prior daily JSON sources were read before selection; prior source and delivery hashes remained unchanged. Fresh native original/recent CL,AI,LG,DC,AR,SE,MA,CR,HC and PF catalogs, the official Eastern announcement rules, research-organization/venue indexes and engineering blogs were checked across all three areas and 26 topics. Selection is bounded and evidence-based, without a minimum or category quota. Original submission/publication dates are preserved. Exact arXiv availability is inferred only from an original dated batch plus the official EST schedule, never a later cross-list. first_seen retains the earliest known successful completed team retrieval on December 8, not a request start or an invented earlier discovery. Immutable older complete studies are distinguished from generic project descriptions, later manuscripts and new evaluation evidence; Git commit clocks alone are not asserted as exact first-ever global public visibility. DWC already has the full study/code dated December 4; Input has immutable initial quantitative results dated December 5; both belong in the December 7 catch-up lookback rather than becoming new research solely with later arXiv posts. SamePath preserves its detailed December 7 README and is not called a first-ever December 8 release. Selected scientific claims include full methods, relevant appendices/protocols and actual critical figures/tables; no author code or experiment was independently executed. Five previously unreported contributions are selected. CORA/CompactSkills/DepthPivot have original December 4 receipts and verified Monday December 7 announcements; earlier dates are retained rather than reset. This report was actually prepared after the cutoff, on December 8. Search is partial: OpenReview API 403 and canonical NeurIPS 2026 proceedings 404 persist despite reachable home/download catalogs. An older HiLD PDF also returned 403; accessible primary indexed excerpts established an earlier complete CBS framework but not a defensible dated new delta, so it is not selected. HHH Robots still has only a primary publication month and remains unselected. Commitment tuning repeats an April paper revised in October; old WeaveProfiler already contains its core method and case; neither is promoted as a new method. The December 5 cryptography statement withholds technical methods. CellGemma, Gemini 4 Live and Antigravity literature releases predate both lookbacks; Vernier weather downscaling is outside the agreed taxonomy. OAK-Forge, HF adapter experiments and vendor/runtime blog leads remain bounded reserves without a completed historical/scientific comparison, not claims that they are absent or low quality. This is successful partial retrieval, not total failure or an assertion of exhaustive coverage.",
+    "sources_checked": [
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hf-blog.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel-blog.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther.html",
+        "url": "https://www.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07110-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.07110",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07110-source.html",
+        "url": "https://arxiv.org/html/2612.07110",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07110-abs.html",
+        "url": "https://arxiv.org/abs/2612.07110",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07748-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.07748",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07748-source.html",
+        "url": "https://arxiv.org/html/2612.07748",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07748-abs.html",
+        "url": "https://arxiv.org/abs/2612.07748",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08718-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.08718",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08718-source.html",
+        "url": "https://arxiv.org/html/2612.08718",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08718-abs.html",
+        "url": "https://arxiv.org/abs/2612.08718",
+        "status": "ok"
+      },
+      {
+        "name": "2612.10927-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.10927",
+        "status": "ok"
+      },
+      {
+        "name": "2612.10927-source.html",
+        "url": "https://arxiv.org/html/2612.10927",
+        "status": "ok"
+      },
+      {
+        "name": "2612.10927-abs.html",
+        "url": "https://arxiv.org/abs/2612.10927",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06757-abs.html",
+        "url": "https://arxiv.org/abs/2612.06757",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07534-abs.html",
+        "url": "https://arxiv.org/abs/2612.07534",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07026-abs.html",
+        "url": "https://arxiv.org/abs/2612.07026",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07240-abs.html",
+        "url": "https://arxiv.org/abs/2612.07240",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06556-abs.html",
+        "url": "https://arxiv.org/abs/2612.06556",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07395-abs.html",
+        "url": "https://arxiv.org/abs/2612.07395",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08728-abs.html",
+        "url": "https://arxiv.org/abs/2612.08728",
+        "status": "ok"
+      },
+      {
+        "name": "cbs-old-hild.pdf",
+        "url": "https://openreview.net/pdf/9a04423fd1b077b12701fb7cd2e10d326c6d70d0.pdf",
+        "status": "unavailable"
+      },
+      {
+        "name": "dwc-repo.json",
+        "url": "https://api.github.com/repos/dwe-lab/DWC",
+        "status": "ok"
+      },
+      {
+        "name": "dwc-commits.json",
+        "url": "https://api.github.com/repos/dwe-lab/DWC/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "dwc-readme.md",
+        "url": "https://raw.githubusercontent.com/dwe-lab/DWC/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "input-repo.json",
+        "url": "https://api.github.com/repos/zedong-peng/post-training-as-input",
+        "status": "ok"
+      },
+      {
+        "name": "input-commits.json",
+        "url": "https://api.github.com/repos/zedong-peng/post-training-as-input/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "input-readme.md",
+        "url": "https://raw.githubusercontent.com/zedong-peng/post-training-as-input/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dwc-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/dwe-lab/DWC/afd53fd7176366207b86e6708128c2dae1b638e0/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dwc-tree.json",
+        "url": "https://api.github.com/repos/dwe-lab/DWC/git/trees/afd53fd7176366207b86e6708128c2dae1b638e0?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "dwc-github.html",
+        "url": "https://github.com/dwe-lab/DWC",
+        "status": "ok"
+      },
+      {
+        "name": "input-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/zedong-peng/post-training-as-input/9a5d4cee6444c732a1b061716f2a42f5202f4d3a/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "input-tree.json",
+        "url": "https://api.github.com/repos/zedong-peng/post-training-as-input/git/trees/9a5d4cee6444c732a1b061716f2a42f5202f4d3a?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "input-github.html",
+        "url": "https://github.com/zedong-peng/post-training-as-input",
+        "status": "ok"
+      },
+      {
+        "name": "dwc-kway.py",
+        "url": "https://raw.githubusercontent.com/dwe-lab/DWC/afd53fd7176366207b86e6708128c2dae1b638e0/dwc/algorithm/kway.py",
+        "status": "ok"
+      },
+      {
+        "name": "dwc-config.toml",
+        "url": "https://raw.githubusercontent.com/dwe-lab/DWC/afd53fd7176366207b86e6708128c2dae1b638e0/configs/dwc.toml",
+        "status": "ok"
+      },
+      {
+        "name": "dwc-full-config.toml",
+        "url": "https://raw.githubusercontent.com/dwe-lab/DWC/afd53fd7176366207b86e6708128c2dae1b638e0/configs/full-opd.toml",
+        "status": "ok"
+      },
+      {
+        "name": "input-rtable.py",
+        "url": "https://raw.githubusercontent.com/zedong-peng/post-training-as-input/9a5d4cee6444c732a1b061716f2a42f5202f4d3a/code/rtable.py",
+        "status": "ok"
+      },
+      {
+        "name": "input-score.py",
+        "url": "https://raw.githubusercontent.com/zedong-peng/post-training-as-input/9a5d4cee6444c732a1b061716f2a42f5202f4d3a/code/score.py",
+        "status": "ok"
+      },
+      {
+        "name": "input-initial-ladder-1b.txt",
+        "url": "https://raw.githubusercontent.com/zedong-peng/post-training-as-input/9a5d4cee6444c732a1b061716f2a42f5202f4d3a/results/ladder-olmo1b.txt",
+        "status": "ok"
+      },
+      {
+        "name": "input-initial-beh-8b.json",
+        "url": "https://raw.githubusercontent.com/zedong-peng/post-training-as-input/9a5d4cee6444c732a1b061716f2a42f5202f4d3a/figures/data/beh-8b.json",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-new.html",
+        "url": "https://arxiv.org/list/cs.CR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-recent.html",
+        "url": "https://arxiv.org/list/cs.CR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "claude-blog.html",
+        "url": "https://claude.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07560-abs.html",
+        "url": "https://arxiv.org/abs/2612.07560",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07560-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.07560v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07560-paper.html",
+        "url": "https://arxiv.org/html/2612.07560v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07134-abs.html",
+        "url": "https://arxiv.org/abs/2612.07134",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07134-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.07134v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07134-paper.html",
+        "url": "https://arxiv.org/html/2612.07134v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11614-abs.html",
+        "url": "https://arxiv.org/abs/2612.11614",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11614-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.11614v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11614-paper.html",
+        "url": "https://arxiv.org/html/2612.11614v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.09760-abs.html",
+        "url": "https://arxiv.org/abs/2612.09760",
+        "status": "ok"
+      },
+      {
+        "name": "2612.09760-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.09760v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.09760-paper.html",
+        "url": "https://arxiv.org/html/2612.09760v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06816-abs.html",
+        "url": "https://arxiv.org/abs/2612.06816",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11711-abs.html",
+        "url": "https://arxiv.org/abs/2612.11711",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07503-abs.html",
+        "url": "https://arxiv.org/abs/2612.07503",
+        "status": "ok"
+      },
+      {
+        "name": "oak-repo.html",
+        "url": "https://github.com/OpenSparX/OAK-Forge",
+        "status": "ok"
+      },
+      {
+        "name": "oak-api.json",
+        "url": "https://api.github.com/repos/OpenSparX/OAK-Forge",
+        "status": "ok"
+      },
+      {
+        "name": "oak-commits.json",
+        "url": "https://api.github.com/repos/OpenSparX/OAK-Forge/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "oak-readme.md",
+        "url": "https://raw.githubusercontent.com/OpenSparX/OAK-Forge/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "harness-all-blog.html",
+        "url": "https://huggingface.co/blog/harness-adapters-for-all",
+        "status": "ok"
+      },
+      {
+        "name": "cora-repository-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22Learning%20an%20Independent%20Repair%20Agent%22",
+        "status": "ok"
+      },
+      {
+        "name": "compactskills-repository-search.json",
+        "url": "https://api.github.com/search/repositories?q=CompactSkills",
+        "status": "ok"
+      },
+      {
+        "name": "memoryrepair-repository-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22WebArena-Drift%22",
+        "status": "ok"
+      },
+      {
+        "name": "ticketing-blog.html",
+        "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+        "status": "ok"
+      },
+      {
+        "name": "oak-old-readme.md",
+        "url": "https://raw.githubusercontent.com/OpenSparX/OAK-Forge/f80697c14905f17c6b12560fd406119133230877/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "oak-old-tree.json",
+        "url": "https://api.github.com/repos/OpenSparX/OAK-Forge/git/trees/f80697c14905f17c6b12560fd406119133230877?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "oak-reportlink-commit.json",
+        "url": "https://api.github.com/repos/OpenSparX/OAK-Forge/commits/aa88f27f2c282951dd090d6a9f7690af2229bc94",
+        "status": "ok"
+      },
+      {
+        "name": "oak-techrepo.html",
+        "url": "https://github.com/OpenSparX/OAK-Forge-Technical-Report",
+        "status": "ok"
+      },
+      {
+        "name": "oak-techapi.json",
+        "url": "https://api.github.com/repos/OpenSparX/OAK-Forge-Technical-Report",
+        "status": "ok"
+      },
+      {
+        "name": "oak-techcommits.json",
+        "url": "https://api.github.com/repos/OpenSparX/OAK-Forge-Technical-Report/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "oak-techreadme.md",
+        "url": "https://raw.githubusercontent.com/OpenSparX/OAK-Forge-Technical-Report/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "oak-techtree.json",
+        "url": "https://api.github.com/repos/OpenSparX/OAK-Forge-Technical-Report/git/trees/main?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "oak-original-report.pdf",
+        "url": "https://raw.githubusercontent.com/OpenSparX/OAK-Forge-Technical-Report/e9624bdd97821461c264a0acd31c42fb47587a89/docs/OAK-Forge-Technical-Report.pdf",
+        "status": "ok"
+      },
+      {
+        "name": "oak-dec5-report.pdf",
+        "url": "https://raw.githubusercontent.com/OpenSparX/OAK-Forge-Technical-Report/7cde5b00e2e36602a8aeebd60e7228ec3ec70992/docs/OAK-Forge-Technical-Report.pdf",
+        "status": "ok"
+      },
+      {
+        "name": "oak-original-readme.md",
+        "url": "https://raw.githubusercontent.com/OpenSparX/OAK-Forge-Technical-Report/e9624bdd97821461c264a0acd31c42fb47587a89/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "oak-initial-report-commit.json",
+        "url": "https://api.github.com/repos/OpenSparX/OAK-Forge-Technical-Report/commits/e9624bdd97821461c264a0acd31c42fb47587a89",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06664-abs.html",
+        "url": "https://arxiv.org/abs/2612.06664",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06990-abs.html",
+        "url": "https://arxiv.org/abs/2612.06990",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07221-abs.html",
+        "url": "https://arxiv.org/abs/2612.07221",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07902-abs.html",
+        "url": "https://arxiv.org/abs/2612.07902",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11196-abs.html",
+        "url": "https://arxiv.org/abs/2612.11196",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11575-abs.html",
+        "url": "https://arxiv.org/abs/2612.11575",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11674-abs.html",
+        "url": "https://arxiv.org/abs/2612.11674",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11707-abs.html",
+        "url": "https://arxiv.org/abs/2612.11707",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08817-abs.html",
+        "url": "https://arxiv.org/abs/2612.08817",
+        "status": "ok"
+      },
+      {
+        "name": "sleep-blog.html",
+        "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+        "status": "ok"
+      },
+      {
+        "name": "salt-repo.html",
+        "url": "https://github.com/Dreamer-HIT/SALT",
+        "status": "ok"
+      },
+      {
+        "name": "salt-repo.json",
+        "url": "https://api.github.com/repos/Dreamer-HIT/SALT",
+        "status": "ok"
+      },
+      {
+        "name": "salt-readme.md",
+        "url": "https://raw.githubusercontent.com/Dreamer-HIT/SALT/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "salt-commits.json",
+        "url": "https://api.github.com/repos/Dreamer-HIT/SALT/commits?per_page=30",
+        "status": "ok"
+      },
+      {
+        "name": "samepath-repo.html",
+        "url": "https://github.com/Afterglow231/SamePath",
+        "status": "ok"
+      },
+      {
+        "name": "samepath-repo.json",
+        "url": "https://api.github.com/repos/Afterglow231/SamePath",
+        "status": "ok"
+      },
+      {
+        "name": "samepath-readme.md",
+        "url": "https://raw.githubusercontent.com/Afterglow231/SamePath/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "samepath-commits.json",
+        "url": "https://api.github.com/repos/Afterglow231/SamePath/commits?per_page=30",
+        "status": "ok"
+      },
+      {
+        "name": "depthpivot-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=DepthPivot",
+        "status": "ok"
+      },
+      {
+        "name": "weaveprofiler-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=WeaveProfiler",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-holiday.html",
+        "url": "https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.lmsys.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/posts/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "weaveprofiler-old-readme-en.md",
+        "url": "https://raw.githubusercontent.com/ziyuhuang123/WeaveProfiler/ef5e0600e1dd7e709231a9e0bbd06ff4a85deb5d/README_EN.md",
+        "status": "ok"
+      },
+      {
+        "name": "weaveprofiler-old-tree.json",
+        "url": "https://api.github.com/repos/ziyuhuang123/WeaveProfiler/git/trees/ef5e0600e1dd7e709231a9e0bbd06ff4a85deb5d?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06990-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.06990v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06990-source.html",
+        "url": "https://arxiv.org/html/2612.06990v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07221-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.07221v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.07221-source.html",
+        "url": "https://arxiv.org/html/2612.07221v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11196-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.11196v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11196-source.html",
+        "url": "https://arxiv.org/html/2612.11196v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11575-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.11575v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11575-source.html",
+        "url": "https://arxiv.org/html/2612.11575v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11674-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.11674v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.11674-source.html",
+        "url": "https://arxiv.org/html/2612.11674v1",
+        "status": "ok"
+      },
+      {
+        "name": "weaveprofiler-repo.html",
+        "url": "https://github.com/ziyuhuang123/WeaveProfiler",
+        "status": "ok"
+      },
+      {
+        "name": "weaveprofiler-readme.md",
+        "url": "https://raw.githubusercontent.com/ziyuhuang123/WeaveProfiler/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "weaveprofiler-commits.json",
+        "url": "https://api.github.com/repos/ziyuhuang123/WeaveProfiler/commits?per_page=30",
+        "status": "ok"
+      },
+      {
+        "name": "old-weave-docs-case_studies-h20_megamoe_optimization.md",
+        "url": "https://raw.githubusercontent.com/ziyuhuang123/WeaveProfiler/ef5e0600e1dd7e709231a9e0bbd06ff4a85deb5d/docs/case_studies/h20_megamoe_optimization.md",
+        "status": "ok"
+      },
+      {
+        "name": "old-weave-docs-case_studies-sm86_wddm_preemption.md",
+        "url": "https://raw.githubusercontent.com/ziyuhuang123/WeaveProfiler/ef5e0600e1dd7e709231a9e0bbd06ff4a85deb5d/docs/case_studies/sm86_wddm_preemption.md",
+        "status": "ok"
+      },
+      {
+        "name": "old-weave-experiments-direct_probe_agent.py",
+        "url": "https://raw.githubusercontent.com/ziyuhuang123/WeaveProfiler/ef5e0600e1dd7e709231a9e0bbd06ff4a85deb5d/experiments/direct_probe_agent.py",
+        "status": "ok"
+      },
+      {
+        "name": "old-weave-experiments-verify.py",
+        "url": "https://raw.githubusercontent.com/ziyuhuang123/WeaveProfiler/ef5e0600e1dd7e709231a9e0bbd06ff4a85deb5d/experiments/verify.py",
+        "status": "ok"
+      },
+      {
+        "name": "old-weave-tests-test_paper_v3_contract.py",
+        "url": "https://raw.githubusercontent.com/ziyuhuang123/WeaveProfiler/ef5e0600e1dd7e709231a9e0bbd06ff4a85deb5d/tests/test_paper_v3_contract.py",
+        "status": "ok"
+      },
+      {
+        "name": "acl-index.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-research.html",
+        "url": "https://allenai.org/research",
+        "status": "ok"
+      },
+      {
+        "name": "alignment-index.html",
+        "url": "https://alignment.anthropic.com/",
+        "status": "ok"
+      },
+      {
+        "name": "citation-verification.html",
+        "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+        "status": "ok"
+      },
+      {
+        "name": "commitment-arxiv.html",
+        "url": "https://arxiv.org/abs/2604.25907",
+        "status": "ok"
+      },
+      {
+        "name": "commitment-blog.html",
+        "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+        "status": "ok"
+      },
+      {
+        "name": "crypto-statement.html",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-lead-4.html",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-news.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-publications.html",
+        "url": "https://deepmind.google/research/publications/",
+        "status": "ok"
+      },
+      {
+        "name": "emnlp-index.html",
+        "url": "https://aclanthology.org/events/emnlp-2026/",
+        "status": "ok"
+      },
+      {
+        "name": "gemini-4-live.html",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "status": "ok"
+      },
+      {
+        "name": "google-december.html",
+        "url": "https://research.google/blog/2026/12/",
+        "status": "ok"
+      },
+      {
+        "name": "google-neurips-paris.html",
+        "url": "https://research.google/conferences-and-events/google-at-neurips-2026-paris/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research-index.html",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "hhh-robots.html",
+        "url": "https://alignment.anthropic.com/2026/hhh-robots/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-download.html",
+        "url": "https://nips.cc/Downloads/2026",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-proceedings.html",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "openai-engineering.html",
+        "url": "https://openai.com/news/engineering/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-research.html",
+        "url": "https://openai.com/news/research/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-security.html",
+        "url": "https://openai.com/news/security/",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?invitation=ICLR.cc/2027/Conference/-/Submission&limit=20",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-home.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "stagegate-arxiv.html",
+        "url": "https://arxiv.org/abs/2612.06134",
+        "status": "ok"
+      },
+      {
+        "name": "stagegate-pub.html",
+        "url": "https://research.google/pubs/stagegate-rsi-stage-decoupled-attribution-and-statistically-gated-recursive-self-improvement-for-agentic-vulnerability-discovery/",
+        "status": "ok"
+      },
+      {
+        "name": "vernier.html",
+        "url": "https://allenai.org/blog/weather-downscaling",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.07748",
+      "title": "Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts",
+      "category": "1.8",
+      "tags": [
+        "On-Policy Distillation",
+        "Sparse Supervision",
+        "Windowed Rollouts"
+      ],
+      "published_on": "2026-12-04",
+      "first_seen_at": "2026-12-08T11:00:07.316+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.07748",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.07748",
+        "code": "https://github.com/dwe-lab/DWC"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Distillation Without Completion trains on short student-generated windows and a small set of candidate tokens, reusing earlier prefixes instead of waiting for every response to finish.",
+        "This combines sparse teacher supervision with a controlled cache lifecycle to make distillation cheaper in the tested single-GPU math-training setup."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp.1–13 and all theoretical, protocol and detailed-result Appendices A–C pp.18–24; bibliography pp.14–17 was not independently audited. Personally viewed original pp.9–10. DWC uses K=16 actor-sampled candidate sets, restricted forward KL, S=512-token windows, random boundary stopping at rho=0.1, prefix reuse and four-update actor cycles with termination at weight adoption. A connected candidate co-occurrence graph gives the same zero-loss teacher target at a fixed prefix; it does not give the same finite-sample gradient as full reverse KL. For Qwen3-4B-Instruct-2507 into Qwen3-1.7B, one H100 80GB, 12,800 DAPO-Math prompts and one training seed, final six-benchmark macro average rises from 53.41% for Full OPD to 55.02%; training time excluding evaluation falls from 5.36h to 3.32h. The reported 3,634 versus 2,814 observations/GPU-second counts fresh and reused supervision, not distinct generated tokens. Fresh observations fall from 54.27M to 28.22M and 15.17M prefix observations are reused. STOPD is faster at 3.06h but scores 51.75%; sparse K-way supervision alone takes 5.93h, so isolated vocabulary sparsification does not itself establish an end-to-end speedup. Initial immutable commit afd53fd7176366207b86e6708128c2dae1b638e0 dated 2026-12-04T15:53:10Z already contains the matching full study/results and implementation, within this report’s 72-hour lookback. The Dec7 native LG recent announcement therefore does not reset the earlier dated work; original Dec4 date and delayed-discovery framing are retained. Commit clocks alone do not establish the exact historical global public-visibility instant, so precise public_availability is omitted. Actual first_seen is the earliest matching successful native catalog completion, not request start. Current and immutable README bytes match, recursive code tree is complete, and selected loss/config files were statically inspected without executing author code.",
+        "limitations": "One teacher/student pair, one math prompt collection and one training seed; error bars are evaluation-round variation, not independent training replication. Full OPD and DWC optimize different losses and different prefix/observation weightings; stochastic stopping, reuse and bounded actor lag change training emphasis. Matching the same teacher distribution at a zero-loss limit requires connected support and does not prove finite-capacity equivalence. Throughput includes reused observations, wall-clock excludes evaluation and the same prompt budget is not an equal distinct-token or total-experiment budget. Multi-GPU deployment is a proposed interface, not a measured scaling result; no universal distillation or reliability claim is made."
+      }
+    },
+    {
+      "id": "arxiv:2612.08718",
+      "title": "How Much of Post-Training Is an Input?",
+      "category": "1.10",
+      "tags": [
+        "Post-Training",
+        "Soft Prompts",
+        "Distributional Evaluation"
+      ],
+      "published_on": "2026-12-05",
+      "first_seen_at": "2026-12-08T11:00:07.071+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.08718",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.08718",
+        "code": "https://github.com/zedong-peng/post-training-as-input"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "This study measures how much of a post-training stage can be reproduced by conditioning its earlier checkpoint on text or learned input vectors.",
+        "It separates improvements in benchmark behavior from changes in the output distribution, showing that small learned adapters approximate the tested preference-training stages much better than the text prompts searched here."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–11 and complete relevant Appendices A–D pp.17–22, including local Fisher analysis, additional stages/temperatures, synthetic controls and full fitting protocol; references pp.11–16 were not independently audited. Personally viewed original Tables1–3 pp.4–5. The diagnostic is R(c)=1-KL(T||P_c)/KL(T||P), estimated from target-model responses, with 95% prompt-bootstrap intervals. On SFT-to-DPO pool holdouts for OLMo2 1B/32B and Tulu3 8B, tested text conditions recover at most 0.02 while 16 fitted input vectors recover 0.64/0.67/0.66 respectively; this is a distributional recovery fraction, not accuracy. At 8B the fitted vectors’ reward/math scores lie within paired intervals around real DPO, but sampled IFEval remains 0.67 versus 0.72; at 32B reward/IFEval also remain lower. Search and discrete-token optimization were performed only at 1B, with 96 searched prompts and up to 8 length-limited demonstrations. A synthetic sentence-distillation control is text-recoverable, while small DPO stages built from about 2.8k sentence-conditioned preference pairs are not recovered nearly as well by that sentence. Learned rungs fit target responses for two epochs on about 3,000 prompts, with 300 held out from fitting; those pool holdouts were themselves in target training at 1B/8B, while benchmark sets test transfer. Immutable initial commit 9a5d4cee6444c732a1b061716f2a42f5202f4d3a dated 2026-12-05T09:11:45Z already contains code, summary results and the full reported comparisons. This earlier dated complete study, inside Dec7’s lookback, is retained instead of treating the Dec8 arXiv announcement as a new Dec8 release. Exact historical global visibility is not inferred solely from Git timestamps. Current and immutable initial README bytes match; tree and selected scoring/bootstrap scripts were statically inspected, with no author code execution.",
+        "limitations": "Finite text search is not an impossibility theorem for prompting. Most fits use one seed; only the 1B sixteen-vector fit and synthetic DPO stages have three. Intervals describe prompts/sampling rather than broad training replication. The32B models use 4-bit NF4 and the 1B preference pool. Target samples and behavior use one response per prompt, with 1,024-token response caps hit by 7–14% of holdout responses; long demonstration contexts can omit rows. Sixteen vectors are learned from target outputs, not a free natural-language substitute for training. The one1B RLVR trajectory and small synthetic stages do not explain every post-training mechanism; residual capability gaps remain."
+      }
+    },
+    {
+      "id": "arxiv:2612.07560",
+      "title": "Learning an Independent Repair Agent from Counterfactual Rollouts",
+      "category": "2.5",
+      "tags": [
+        "Agent Repair",
+        "Counterfactual Rollouts",
+        "Selective Intervention",
+        "Controlled Evaluation"
+      ],
+      "published_on": "2026-12-04",
+      "first_seen_at": "2026-12-08T11:00:41.034+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.07560",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.07560v1"
+      },
+      "summary": [
+        "CORA trains a separate repair agent to propose replacement actions and estimate whether intervening will help a fixed executor, using paired counterfactual rollouts collected offline.",
+        "Its matched online comparisons offer a practical way to improve long-horizon tool use while accounting for natural recovery, harmful edits and the extra cost of requesting repairs."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific main pp. 1–8 of the 10-page v1; pp. 9–10 contain references, whose external sources were not independently audited. Personally viewed actual Tables 1–3 on p. 6, Table 4/Figure 5 on p. 7 and Table 5/Figure 6 on p. 8. Locate chooses a proposal budget from {0,1,2,4}; Generate produces replacement actions; Anticipate estimates default-relative terminal gain and immediate execution-error risk, retaining the default if candidates fail its gates. Offline data use 678 source tasks and 10,080 base paired continuations, with three continuations per branch for AppWorld/BFCL/WebArena and two for OSWorld; independently confirmed positive actions use eight fresh continuations per branch. A teacher can replace the final candidate slot offline without expanding the bank. Four family-disjoint folds and refreshed process-value labels account for generation failures, rejection and executor recovery. Online repair uses neither hidden environment states nor counterfactual branching. In Table 3, frozen-executor CORA versus the matched editor reports AppWorld 50.4% versus 49.2% at about 300k full-task tokens, BFCL 70.6% versus 69.9% at 225k, WebArena 46.7% versus 44.4% at 296k and OSWorld 56.4% versus 54.0% at 826k. Tool experiments use a Qwen2.5-14B executor plus Qwen3-8B repair agent; visual experiments use separate post-trained Qwen3-VL-4B executors and 4B repair agents. Controlled variants share source data, model capacity, task manifests and stopping settings; the executor-only reference is cheaper. Table 1 combines online repair and optional executor distillation for tool tasks and imports external visual-agent references, so it is distinct from the matched online control. Leave-one-site-out WebArena reports 45.0% versus 42.6% for the editor on 764 single-site tasks, versus 812 tasks in the in-domain setting. Actual December 4 receipt is retained. Primary AI RECENT places the only v1 in the original Monday December 7 batch; the official Eastern schedule supports inferred December 7 01:00 UTC arXiv availability. This retrospective December 7 report selection was actually discovered on December 8; no earlier discovery is invented. Bounded exact-title/repository searches identified no matching author artifact; third-party model links are not presented as its code.",
+        "limitations": "The repair agent needs restorable training environments, a strong offline teacher for some positives, extensive branch verification and executor-specific calibration. Online token accounting includes Locate/proposals but excludes offline collection, teacher and verification costs; no total training-compute or end-to-end latency advantage is established. Tables report point estimates; three paired training/evaluation blocks and repeated task rollouts are described, but complete uncertainty for every table cell, training configuration, hardware and precision is not supplied. Small 1.2-point matched AppWorld gains should not be treated as universal significance or broad superiority. Published references in Table 1 differ in models and decoding budgets; 7B AppWorld CORA remains below AgentEvolver. Immediate execution-error gates and held-out marginal calibration do not establish semantic safety, authorization or guaranteed benefit under distribution shift. The fixed executor can recover without intervention, and harmful replacements remain possible. No matching author code, data or trained repair weights were verified; no code or experiment was executed."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-07T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://arxiv.org/abs/2612.07560",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.07134",
+      "title": "CompactSkills: From Textual Skills to Latent Steering for LLM Agents",
+      "category": "2.5",
+      "tags": [
+        "Skill Compression",
+        "Activation Steering",
+        "Context Distillation",
+        "Agent Efficiency"
+      ],
+      "published_on": "2026-12-04",
+      "first_seen_at": "2026-12-08T11:00:07.071+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.07134",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.07134v1"
+      },
+      "summary": [
+        "CompactSkills learns to compress written skills into reusable vectors and inject their guidance into a frozen language model through cross-attention.",
+        "The resulting modules reduce repeated skill-text processing while preserving much of its task benefit, with measured accuracy and latency tradeoffs rather than an exact replacement guarantee."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific main pp. 1–9 and Appendices A–D pp. 12–13 of the 13-page v1; reference-only material pp. 9–11 was not independently audited. Personally viewed actual Tables 1–2 on p. 6, Figures 3–4/Tables 3–4 on p. 7 and Tables 8–10 on p. 13. A shared compressor maps skill representations from a frozen decoder into 32 reusable vectors; independently parameterized infusers after every decoder layer cross-attend to those vectors and add residual activation updates. The default compressor has two 1024-wide blocks and the infusers use an eight-head, 256-wide bottleneck with zero-initialized output projection. Teacher and student initially share the same frozen base model; only the teacher reads full skill text, and token cross-entropy trains the compressor and infusers on its responses. Training uses 64 skill variants and 5,248 training/1,195 validation examples from six benchmark training splits. On Qwen3.5-9B, Table 1 mean accuracy is 45.93% for CompactSkills versus 38.29% without skills and 49.29% with full skill text; corresponding 27B means are 60.57/47.14/63.12 and 4B means 37.80/33.63/40.78. The six-task mean is unweighted and includes both single-turn QA/math and multi-turn ALFWorld, OfficeQA and spreadsheet interaction. Average skill length is 1,616 text tokens versus 32 vectors, a 50.5x representation-length ratio. Qwen3.5-9B total token consumption is 26.8k with text skills versus 20.4k with compact skills, including changed output lengths. Mean time to first token is 360.5ms versus 247.4ms across six benchmarks; Table 8 gives 1,000 repeated timing measurements per benchmark, with standard deviations rather than training-seed intervals. Single-task-trained modules often regress on other tasks; the shared six-task model is more consistent. Primary CL RECENT and the only v1/primary-subject metadata identify Monday December 7 original announcement; the official Eastern schedule supports inferred December 7 01:00 UTC availability while preserving December 4 receipt. Actual earliest team discovery is the copied December 8 successful Recipe CL RECENT completion, not a retrospective invented timestamp.",
+        "limitations": "Full-text skills retain higher mean accuracy on all three main backbones, and 4B SearchQA falls below the no-skill baseline for both full and compressed skills. The 50.5x ratio counts text tokens versus latent vectors, not equal-byte model storage, total KV memory or system FLOPs; trained per-layer infusers add parameters and computation. Timing is time to first token, not full-response latency or end-to-end training savings; hardware, precision and complete optimizer settings are insufficiently specified for independent replication. The 1,000 timing repeats do not establish independent training-seed robustness, and some timing variance is large. Task-specific skills, supervision and hyperparameter sweeps use the evaluated benchmark families; broad unseen-skill/task transfer is not established, and the default vector budget differs from the highest observed average score. Teacher-generated targets may transfer incorrect guidance, while freezing base weights does not freeze behavior after activation injection. No matching author code or trained modules were verified; the similarly named GitHub search hit is an unrelated 2025 mobile app. No author code was executed."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-07T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://arxiv.org/abs/2612.07134",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.07221",
+      "title": "DepthPivot: Moving the Prefill-Decode Boundary in LLM Serving",
+      "category": "3.3",
+      "tags": [
+        "Disaggregated Serving",
+        "Layer-Split Prefill",
+        "SLO Scheduling"
+      ],
+      "published_on": "2026-12-04",
+      "first_seen_at": "2026-12-08T11:00:14.230+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.07221",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.07221"
+      },
+      "novelty": "new",
+      "summary": [
+        "DepthPivot moves a request from the prompt-processing GPU pool to the decoding pool partway through the model, letting spare decoding capacity finish the prompt while protecting ongoing token generation.",
+        "Its load controller, deadline scheduler and layer-level preemption improve joint first-token and token-generation deadline attainment, with a median gain of 23 percentage points across 19 evaluated settings."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific pp.1–11, including implementation, controls and negative results; bibliographic references pp.11–12 were not independently audited. Personally viewed original pp.8/10. A per-admission controller chooses the layer boundary using load estimates, predicted costs and error margins. Boundary hidden states go first; earlier-layer KV transfer overlaps the suffix computation and must finish before the first decode. Feasibility-first EDF scheduling and layer-group preemption retain completed KV rather than recomputing it. The decode-side chunk budget uses predicted average TPOT slack; an anti-starvation minimum chunk can exceed that predicted margin. Two four-GPU testbeds use an NVLink-connected A100-SXM4-80GB server and four A30-24GB nodes linked by 200Gb/s RoCEv2; models range from Qwen3-4B/8B/14B to Mistral-Small-24B. Five production-derived/synthetic workload classes are replayed with matched arrivals, model, allocation and SLO definitions. Global attainment means satisfying both TTFT and TPOT targets. Three repetitions report means and standard deviations. Across 19 settings the gain over the strongest baseline is median23pp/max44pp, averaged over request-rate sweeps. Comparisons with vLLM0.26.0 and TaiChi0.6.4 mix runtime versions; same-engine PD/Kairos and Table4 ablations help separate effects. In the Qwen3-14B 2P2D ablation, FF-EDF alone adds27.6pp/48.7pp on ToolAgent/Synthetic, so headline gains are not attributable solely to moving the layer boundary. Table3 is2.7pp worse than the offline-best fixed split on AzureCode; some light-load settings favor another baseline. Original primary-DC v1 receipt Dec4T10:20:40Z appears in the dated MondayDec7 batch. The official Thursday14–Friday14 Eastern submission row announces Sunday20EST, supporting inferred Dec7T01Z for that original manuscript. Preserve the Dec4 original date and actual completed Dec8 DC RECENT discovery. Prior Dec5/6 native catalogs have no exact ID. The abstract promises source release; no author implementation was verified by linked sources or the bounded title/repository screen.",
+        "limitations": "This is online prediction and empirical deadline attainment, not a worst-case TPOT guarantee, a universal optimal scheduler or a quality/convergence result. FF-EDF, preemption and layer splitting jointly contribute; baseline versions differ. The offline fixed split and low-load counterexamples matter. Two small testbeds and four model sizes do not establish cluster-scale portability. No author code or independent experiment was executed."
+      },
+      "public_availability": {
+        "at": "2026-12-07T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    }
+  ]
+}

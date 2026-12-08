@@ -5,6 +5,22 @@ Objectives, optimizers, learning rates, batch sizes and training stability.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-08](../../../reports/2026/12/2026-12-08.md) — PARTIAL SEARCH
+
+### [When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches](<https://arxiv.org/abs/2612.10927>)
+
+This study finds that Muon can keep applying an old data source’s influence after a training-mixture switch even when the stored momentum has largely decayed. Controlled branches support clearing matrix momentum as a practical check at known stage boundaries, with benefits that shrink when old data is retained or training continues much longer.
+
+**Published:** 2026-12-07 · **First seen:** 2026-12-08T11:00:07.158+00:00 · **Novelty:** new · **Tags:** Muon, Optimizer State, Continual Pretraining
+
+**Public availability:** 2026-12-08T01:00:00+00:00 (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.10927>)
+
+**Evidence:** research-paper; full-text. Read all scientific main pp.1–12 and complete Appendices A–D pp.15–38, covering declared test decisions, orthogonal-block proposition, real-input diagnostics, every detailed result/negative control, public-checkpoint setup and practitioner checklist; references pp.12–14 were not independently audited. Personally viewed original pp.8/10/35. Muon’s Frobenius normalization plus finite Newton–Schulz map distinguishes a stored-history dose from its contribution after the nonlinear update map. Under ideal orthogonal blocks the proposition separates live/stale terms; measured real-input finite differences and paired intervention branches supply the empirical evidence. In the main 8-layer width 2048 model (405M non-embedding,610.8M total parameters), three seeds train 3B tokens with web-to-Python source removal; clearing only Muon matrix momentum at the known boundary lowers endpoint web loss by 0.125–0.130 nats/token after 300 annealing updates, with code loss slightly lower. It preserves AdamW state and schedules, unlike a full optimizer reset. Halving stored momentum leaves 0.61–0.63 of the damage versus 0.27–0.28 for halving its per-update contribution. Public-checkpoint pipelines at 360M/1.7B/7B repeat related benefits; 7B uses CPU optimizer-state offload and quarter learning rates after an unstable initial run, not an unchanged size sweep. The NS0-decay counterfactual recovers about 60% of the clearing benefit in the main configuration, but other decays give 49–83%, so that percentage is not unique mediation or the share of the Muon–AdamW gap. Clearing/resetting is explicitly an established operation; the contribution is this new quantitative mechanism study. Actual LG NEW places the paper in original Tuesday Dec8 submissions, not cross-listings; the fresh official schedule’s Monday20:00EST release gives inferred Dec8T01:00Z availability. Original Dec7 submission date and actual earliest matching retrieval completion are retained. No matching author implementation or raw registration logs were verified; the manuscript promises time-stamped registrations with future code/logs.
+
+**Limitations:** Small, stylized switches and few seeds/streams; the equal-progress excess over AdamW is confined to the main wide/shallow setup, with width/depth and data-mixture negative cases. The main learning rate is not retuned at width 2048; checkpoints differ beyond size and do not establish a scaling law. Replay is stronger, retaining a quarter old data makes the benefit small, long anneals shrink it, and automatic switch detectors fail. Only known boundaries or completed drifts are supported. Ideal orthogonal-block theory is not a theorem about arbitrary real inputs or endpoint loss, and the damage model ignores inter-update correlations. Declared pre-registration is author-reported because public timestamped records/code are promised, not independently inspected. Primary endpoints are loss, not a guarantee of downstream accuracy or universal optimizer superiority; no reproduction or new optimizer invention is claimed.
+
 ## [2026-12-04](../../../reports/2026/12/2026-12-04.md) — PARTIAL SEARCH
 
 ### [Thoughtful Prediction for Data-Efficient Pretraining](<https://arxiv.org/abs/2612.05253>)

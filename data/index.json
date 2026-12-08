@@ -2,6 +2,20 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-08",
+      "path": "reports/2026/12/2026-12-08.md",
+      "source": "data/reports/2026/12/2026-12-08.json",
+      "search_status": "partial",
+      "entries": 5
+    },
+    {
+      "date": "2026-12-07",
+      "path": "reports/2026/12/2026-12-07.md",
+      "source": "data/reports/2026/12/2026-12-07.json",
+      "search_status": "partial",
+      "entries": 5
+    },
+    {
       "date": "2026-12-06",
       "path": "reports/2026/12/2026-12-06.md",
       "source": "data/reports/2026/12/2026-12-06.json",
@@ -488,6 +502,382 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.10927",
+      "title": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
+      "category": "1.3",
+      "tags": [
+        "Muon",
+        "Optimizer State",
+        "Continual Pretraining"
+      ],
+      "published_on": "2026-12-07",
+      "first_seen_at": "2026-12-08T11:00:07.158+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.10927",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.10927"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-08T01:00:00+00:00",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study finds that Muon can keep applying an old data source’s influence after a training-mixture switch even when the stored momentum has largely decayed.",
+        "Controlled branches support clearing matrix momentum as a practical check at known stage boundaries, with benefits that shrink when old data is retained or training continues much longer."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main pp.1–12 and complete Appendices A–D pp.15–38, covering declared test decisions, orthogonal-block proposition, real-input diagnostics, every detailed result/negative control, public-checkpoint setup and practitioner checklist; references pp.12–14 were not independently audited. Personally viewed original pp.8/10/35. Muon’s Frobenius normalization plus finite Newton–Schulz map distinguishes a stored-history dose from its contribution after the nonlinear update map. Under ideal orthogonal blocks the proposition separates live/stale terms; measured real-input finite differences and paired intervention branches supply the empirical evidence. In the main 8-layer width 2048 model (405M non-embedding,610.8M total parameters), three seeds train 3B tokens with web-to-Python source removal; clearing only Muon matrix momentum at the known boundary lowers endpoint web loss by 0.125–0.130 nats/token after 300 annealing updates, with code loss slightly lower. It preserves AdamW state and schedules, unlike a full optimizer reset. Halving stored momentum leaves 0.61–0.63 of the damage versus 0.27–0.28 for halving its per-update contribution. Public-checkpoint pipelines at 360M/1.7B/7B repeat related benefits; 7B uses CPU optimizer-state offload and quarter learning rates after an unstable initial run, not an unchanged size sweep. The NS0-decay counterfactual recovers about 60% of the clearing benefit in the main configuration, but other decays give 49–83%, so that percentage is not unique mediation or the share of the Muon–AdamW gap. Clearing/resetting is explicitly an established operation; the contribution is this new quantitative mechanism study. Actual LG NEW places the paper in original Tuesday Dec8 submissions, not cross-listings; the fresh official schedule’s Monday20:00EST release gives inferred Dec8T01:00Z availability. Original Dec7 submission date and actual earliest matching retrieval completion are retained. No matching author implementation or raw registration logs were verified; the manuscript promises time-stamped registrations with future code/logs.",
+        "limitations": "Small, stylized switches and few seeds/streams; the equal-progress excess over AdamW is confined to the main wide/shallow setup, with width/depth and data-mixture negative cases. The main learning rate is not retuned at width 2048; checkpoints differ beyond size and do not establish a scaling law. Replay is stronger, retaining a quarter old data makes the benefit small, long anneals shrink it, and automatic switch detectors fail. Only known boundaries or completed drifts are supported. Ideal orthogonal-block theory is not a theorem about arbitrary real inputs or endpoint loss, and the damage model ignores inter-update correlations. Declared pre-registration is author-reported because public timestamped records/code are promised, not independently inspected. Primary endpoints are loss, not a guarantee of downstream accuracy or universal optimizer superiority; no reproduction or new optimizer invention is claimed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-08",
+      "report_path": "reports/2026/12/2026-12-08.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.11614",
+      "title": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
+      "category": "2.3",
+      "tags": [
+        "Agent Memory",
+        "Environment Drift",
+        "Memory Repair",
+        "Controlled Evaluation"
+      ],
+      "published_on": "2026-12-07",
+      "first_seen_at": "2026-12-08T11:00:07.071+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.11614",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.11614v1"
+      },
+      "summary": [
+        "WebArena-Drift tests how stored agent guidance ages when interface labels and workflows change, and MemoryRepair revisits the source tasks of memories implicated in failures.",
+        "This offers a concrete way to measure memory maintenance alongside accumulation, although the observed task-success gains remain uncertain on the small evaluation set."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific main pp. 1–9 and all scientific Appendices A–E pp. 11–19, including exact drift construction, cost accounting, paired tests, judge/tracer validation, case studies and prompts; reference-only pp. 9–10 were not independently audited. Personally viewed actual Tables 3–4 on p. 7, Tables 5–7 on p. 8, paired comparisons on p. 12 and judge/tracer validation on p. 14. Four WebArena sites contain 526 memory-construction tasks and 129 held-out evaluation tasks. A fixed Pro-derived reference bank and evaluation-query retrieval select 80 manually specified label/menu/confirmation changes; task goals and databases stay fixed. Each Gemini-2.5 Flash/Pro backbone builds its own pre-drift memory bank, retrieves one source-task experience per query and runs at temperature 0.7 with a 30-step limit. Failure-triggered AutoEval and MemoryTracer calls can re-explore the selected memory’s original training query without memory guidance, updating only later episodes; the failed evaluation task is not retried or inserted into memory. In the drifted environment, repair changes Flash success from 44.2% to 51.2% and Pro from 50.4% to 54.3%; these are observed gains of 7.0 and 3.9 points. Exact paired tests give p=.093/.442 and 95% intervals [-0.3,14.1]/[-4.1,11.7] points, both including zero. Final judged-stale entry rates fall from 25.9% to 20.5% and 23.1% to 20.3%. Full rebuild scores higher but costs $35.2/$179.0 versus $3.5/$21.1 for repair, counting maintenance calls only. The staleness judge agrees with human labels on 96.8% of 526 Flash memories, while tracer validation assesses association with staleness rather than causal attribution. Primary AI NEW explicitly lists this as an original submission; CL NEW/RECENT marks it as a cross-list from AI and is used only for discovery. Original December 7 18:18:53 UTC receipt is retained; dated Tuesday December 8 AI batch plus the official EST schedule supports inferred December 8 01:00 UTC arXiv availability. Actual first_seen retains the earlier successful team CL RECENT completion. The paper promises a future benchmark/code release, and bounded linked-source/title/repository checks found no matching released author artifact.",
+        "limitations": "A deliberately memory-targeted diagnostic stress test with 80 hand-curated changes, two older Gemini backbones and 129 tasks is not a representative sample of natural website evolution. Evaluation queries help target drift, and evaluation runs follow fixed ascending task-ID order while memories change online, so order and reuse matter; broad independent-seed robustness is not established. Both observed repair gains and measured memory-utility declines have intervals containing zero. Parenthesized Table 5 values are mean rollout steps, not standard deviations. MSR measures judge-defined instruction conflict, not direct causal harm; tracer flags 35/59 stale versus 22/67 non-stale failures, which does not validate causal failure attribution. Generic memories can be over-invalidated. MemoryRepair-Delete is close in success at lower maintenance cost, and full rebuild remains stronger. Dollar comparisons omit ordinary evaluation actor calls and depend on provider pricing; there is no end-to-end tenfold savings claim. No matching released code or benchmark was verified, and no experiment was independently reproduced."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-08T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-08",
+      "report_path": "reports/2026/12/2026-12-08.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.11196",
+      "title": "SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload",
+      "category": "3.3",
+      "tags": [
+        "Session Admission",
+        "Prefix Caching",
+        "Overload Control"
+      ],
+      "published_on": "2026-12-07",
+      "first_seen_at": "2026-12-08T11:00:07.158+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.11196",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.11196",
+        "project": "https://github.com/Dreamer-HIT/SALT"
+      },
+      "novelty": "new",
+      "summary": [
+        "SALT admits or rejects an entire serving session at its first request, then sizes the active-session window from online estimates of the memory each session occupies over its lifetime.",
+        "This prevents prefix-cache collapse after temporary overload in the reported tests, while exposing a practical tradeoff: fast rejection improves prompt starts but can sacrifice eventual throughput on long sessions."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific pp.1–11, including queueing assumptions, GPU protocol, ablations and adverse cases; references pp.12–13 were not independently audited. Personally viewed original pp.7/10. A life table estimates turn-index survival, duration and KV footprint; lifetime-weighted occupancy avoids the cold-start bias of the currently active mean. Idle contexts are weighted by a15s return horizon, and a Gaussian independence approximation supplies a nominal10% margin, not a certified risk bound. Constants were fixed on synthetic simulation before GPU evaluation, not chosen without calibration. An emergency brake may pause admitted sessions30s when cache-hit/queue conditions deteriorate; it never triggered in GPU runs. Explicit session IDs and end notifications come from the generator; timeout inference is tested only in simulation. Tests use one A80080GB with Llama3.1-8B/Qwen2.5-14B and a four-A10080GB PCIe-connected Llama3.1-70B TP4 node, unmodified vLLM0.31 and gateway implementations. Runs overload for15min, then lower load for30min; goodput requires TTFT≤3s and TPOT≤100ms. The Copilot trace replays10,459 sessions with input lengths scaled0.25, no prefix edits/cross-session sharing. Original seeds2/4/6 were selected because the simulator predicted default collapse, with extra seeds also tested. In23 paired runs, default vLLM collapses22 times and SALT never does; other session-window policies also prevent collapse. SALT reports6.7x post-overload goodput but2.7x whole-run goodput versus default. It starts82% of Synth sessions within3s versus24–33% for parking controllers, rejecting17%; parking eventually serves more and has9–16% higher post-overload goodput on Synth. On the real trace SALT is16% and35% below the tuned window in the two seed sets. Basin/Mooncake/CONCUR baselines are gateway ports with omitted capabilities, not full-stack original implementations. The100 correctly predicted outcomes use final simulator calibration picked after early GPU outcomes; ten earliest runs preceded registration. Some secondary metrics were defined after observing data. The Dec7 project README describes the idea but has no evaluation and promises code; current full v1 scientific paper is an original TuesdayDec8 DC announcement with Monday receipt before14EST, giving inferred Dec8T01Z. The earliest successful matching team discovery is Recipe LG NEW completion11:00:07.158998Z, copied with raw bytes/receipt; other roles are later. Project repository is verified HTTP200, not released implementation.",
+        "limitations": "Fail-fast admission rejects real work and can lose to parking or a tuned window; no universal throughput, fairness or zero-delay promise is supported. The restricted queueing theorem assumes Poisson arrivals and admission-independent lifetimes; the Gaussian margin, fixed simulator constants, chosen collapse seeds, shortened trace contexts and45min horizon limit generality. The brake can delay admitted sessions, and long-lived sessions make the lifetime budget conservative. Model/task quality and broad real-service reliability were not independently reproduced. No author implementation was verified or executed."
+      },
+      "public_availability": {
+        "at": "2026-12-08T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-08",
+      "report_path": "reports/2026/12/2026-12-08.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.11674",
+      "title": "Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill",
+      "category": "3.4",
+      "tags": [
+        "FP8 KV Cache",
+        "Sparse Attention",
+        "Persistent Kernels"
+      ],
+      "published_on": "2026-12-07",
+      "first_seen_at": "2026-12-08T11:00:14.230+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.11674",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.11674"
+      },
+      "novelty": "new",
+      "summary": [
+        "Sieve converts only the FP8 cache entries that a sparse-attention request actually needs, choosing between that shared subset and the full context for each request.",
+        "A persistent GPU kernel overlaps conversion with attention and bounds temporary memory with a reusable ring, reducing attention-call time while preserving the output of the same BF16 computation."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific pp.1–11, including producer/consumer correctness, partial residency, implementation, controls and conclusion; the p.11 external bibliography was not independently audited. Personally viewed original pp.8/10. The studied sparse-MLA cache stores512 NoPE dimensions in FP8 with scales and64 RoPE dimensions in BF16,656B per entry versus1152B BF16. On short appends many queries select the same entries. Batch dispatch bypasses planning for short contexts; otherwise a GPU per-request policy chooses full extent or exact union. A sampled linear-count estimate only selects the conversion mode; it does not approximate the selected entries. A converter warpgroup shares a persistent kernel with attention workers, writes a fixed-size HBM ring and publishes readiness with explicit fences; slots are reused only after consumers finish their final reads. Ordered work claiming supports partial residency, with eventual residency needed for final cleanup. Results use one unspecified eight-datacenter-GPU node, Hy4 attention with64 query heads per GPU, topk2048 and CP8. Actual model selections from an agentic trace are replayed as one attention call per prefill step; CUDA-graph medians use30 rounds. Total attention-call time, including planning/conversion, is1.32x faster than whole-context conversion plus FlashMLA across all steps and1.43x on the56% append-only steps. Whole conversion plus the authors' same BF16 kernel already gives1.25x overall, so the full32% gain is not solely selective materialization. Request-shape sweeps reach5.1x only for synthetic256-token appends to400K contexts. It converts a median22% of whole-context bytes, not a fixed fraction; whole-conversion workspace peaks1.81x the fixed ring. Batch dispatch avoids cases where the fused path would be slower; without it4% of steps regress over10% versus whole conversion with the same kernel. Output bit identity is checked against whole conversion of the same FP8 cache followed by the same BF16 arithmetic, not against the original higher-precision cache. The paper distinguishes older SGLang/FlashInfer/vLLM selective-conversion paths from its per-request fused/ring scheduling. No linked author implementation was verified. Native original DC TuesdayDec8 batch, v1 Monday receipt18:49:45Z and official Monday20EST schedule support inferred Dec8T01Z. Actual earliest matching successful discovery is own DC RECENT11:00:14.230280Z; earlier Recipe catalogs do not contain the exact ID and Agent matches are later.",
+        "limitations": "This is attention-call replay on one proprietary-model trace and an unnamed GPU type, not end-to-end serving throughput, TTFT, independent task-quality validation or a universal5.1x speedup. BF16 conversion does not reverse FP8 cache quantization. Much of the gain comes from the replacement attention kernel; one trace and30 timing rounds do not establish independent multi-run uncertainty. Ring ordering, visibility fences and eventual GPU residency are required; concurrency cannot starve blocks forever. No author release or code execution is claimed."
+      },
+      "public_availability": {
+        "at": "2026-12-08T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-08",
+      "report_path": "reports/2026/12/2026-12-08.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.11575",
+      "title": "SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors",
+      "category": "3.5",
+      "tags": [
+        "Deterministic Inference",
+        "Numerical Contracts",
+        "Cross-Vendor GPUs"
+      ],
+      "published_on": "2026-12-07",
+      "first_seen_at": "2026-12-08T11:00:14.230+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.11575",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.11575",
+        "project": "https://github.com/Afterglow231/SamePath"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "SamePath fixes the arithmetic sequence and sampling decisions of an inference request independently of batching, kernel layout and GPU vendor, then checks each execution variant against a reference.",
+        "It reproduces identical generated tokens and log-probabilities within its numerical tiers on tested NVIDIA and AMD GPUs, making evaluation more reproducible while paying substantial throughput, prefill and memory costs."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific pp.1–20, including numerical plans, integer products, attention/GDN state, compiler checks, task quality, performance and failures; references pp.20–23 were not independently audited. Personally viewed original pp.14/15/17. Three distinct plans trade trusted operations for hardware reach: Family uses native BF16 units within Hopper/Blackwell; Cross uses exact int8 products across NVIDIA generations; XV also replaces vendor-specific nonlinear/reduction behavior for AMD parity. Equality is within a plan, not across tiers or with default BF16 arithmetic. The bal8 path decomposes128-wide blocks into three signed base256 planes and omits the lowest-plane product, so it is a specified approximation. Fixed logical K/key/recurrent-block order, position-seeded Gumbel sampling, reference-matching speculative decoding and fixed TP reduction cells isolate execution from scheduling. An SGLang0.5.21 fork is tested on four Qwen-family BF16 models and eight GPU types: six NVIDIA models from A100/L40S through B200/RTX PRO6000, plus MI325X/MI300X. Table3 reports13,881/13,881 exact token/log-probability comparisons across different subsets of models/features, not13,881 independent tasks or a complete factorial matrix. The long4096-token evaluation covers all1819 MATH500/GSM8K problems on Qwen3.5-4B; baseline0/1819 cross-vendor equality also reflects unseeded default sampling, while a separate seeded comparison still differs. XV4B MATH50087.2 versus defaultAMD87.8 is−0.6pp with95%CI[−3.1,+1.9]; teacher-forced log-probability error against FP32 rises2.8%[+1.1,+4.6] for4B. At concurrency64, Family retains about60–80% H100/64–74% B200 default throughput; XV reaches up to55% but long8K prefill is only14–18% of default. Precomputed integer planes cost1.5x BF16 weight storage. Speculative results of69–112% compare against a non-speculative default; with the same MTP default XV retains46% on MI300X. The author repository HTTP200 and one immutable Dec7 commit already contain detailed headline counts/results; implementation is explicitly coming later. Therefore this entry preserves Dec7 published_on and is Dec8 newly-discovered work within72h, without claiming the headlines or method first became public in the Dec8 arXiv batch or that commit clocks prove precise historical public visibility. The Dec8 original paper supplies detailed protocols/controls beyond the README. No exact public_availability timestamp is asserted. Own DC RECENT completed11:00:14.230280Z is the earliest matching completed catalog found; earlier Recipe catalogs contain no exact ID and Agent matches are later.",
+        "limitations": "Within-plan bit identity does not establish equality to the original unquantized computation, cross-tier identity, accuracy gains or RL backward/training equivalence. Numerical approximations, sampling coupling, fixed tile/reduction contracts and compiler/backend checks are material. Performance varies strongly with GPU, concurrency, prefill and memory headroom; speculative denominators differ. Four related Qwen-family BF16 models, TP1/2/4 and tested feature subsets do not cover arbitrary architectures, FP4/FP8 checkpoints, long chunked prefill, EP or pipeline parallelism. The tested implementation is not verified released; the public project is currently a README, and no source code was executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-08",
+      "report_path": "reports/2026/12/2026-12-08.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.07748",
+      "title": "Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts",
+      "category": "1.8",
+      "tags": [
+        "On-Policy Distillation",
+        "Sparse Supervision",
+        "Windowed Rollouts"
+      ],
+      "published_on": "2026-12-04",
+      "first_seen_at": "2026-12-08T11:00:07.316+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.07748",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.07748",
+        "code": "https://github.com/dwe-lab/DWC"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Distillation Without Completion trains on short student-generated windows and a small set of candidate tokens, reusing earlier prefixes instead of waiting for every response to finish.",
+        "This combines sparse teacher supervision with a controlled cache lifecycle to make distillation cheaper in the tested single-GPU math-training setup."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp.1–13 and all theoretical, protocol and detailed-result Appendices A–C pp.18–24; bibliography pp.14–17 was not independently audited. Personally viewed original pp.9–10. DWC uses K=16 actor-sampled candidate sets, restricted forward KL, S=512-token windows, random boundary stopping at rho=0.1, prefix reuse and four-update actor cycles with termination at weight adoption. A connected candidate co-occurrence graph gives the same zero-loss teacher target at a fixed prefix; it does not give the same finite-sample gradient as full reverse KL. For Qwen3-4B-Instruct-2507 into Qwen3-1.7B, one H100 80GB, 12,800 DAPO-Math prompts and one training seed, final six-benchmark macro average rises from 53.41% for Full OPD to 55.02%; training time excluding evaluation falls from 5.36h to 3.32h. The reported 3,634 versus 2,814 observations/GPU-second counts fresh and reused supervision, not distinct generated tokens. Fresh observations fall from 54.27M to 28.22M and 15.17M prefix observations are reused. STOPD is faster at 3.06h but scores 51.75%; sparse K-way supervision alone takes 5.93h, so isolated vocabulary sparsification does not itself establish an end-to-end speedup. Initial immutable commit afd53fd7176366207b86e6708128c2dae1b638e0 dated 2026-12-04T15:53:10Z already contains the matching full study/results and implementation, within this report’s 72-hour lookback. The Dec7 native LG recent announcement therefore does not reset the earlier dated work; original Dec4 date and delayed-discovery framing are retained. Commit clocks alone do not establish the exact historical global public-visibility instant, so precise public_availability is omitted. Actual first_seen is the earliest matching successful native catalog completion, not request start. Current and immutable README bytes match, recursive code tree is complete, and selected loss/config files were statically inspected without executing author code.",
+        "limitations": "One teacher/student pair, one math prompt collection and one training seed; error bars are evaluation-round variation, not independent training replication. Full OPD and DWC optimize different losses and different prefix/observation weightings; stochastic stopping, reuse and bounded actor lag change training emphasis. Matching the same teacher distribution at a zero-loss limit requires connected support and does not prove finite-capacity equivalence. Throughput includes reused observations, wall-clock excludes evaluation and the same prompt budget is not an equal distinct-token or total-experiment budget. Multi-GPU deployment is a proposed interface, not a measured scaling result; no universal distillation or reliability claim is made."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-07",
+      "report_path": "reports/2026/12/2026-12-07.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.08718",
+      "title": "How Much of Post-Training Is an Input?",
+      "category": "1.10",
+      "tags": [
+        "Post-Training",
+        "Soft Prompts",
+        "Distributional Evaluation"
+      ],
+      "published_on": "2026-12-05",
+      "first_seen_at": "2026-12-08T11:00:07.071+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.08718",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.08718",
+        "code": "https://github.com/zedong-peng/post-training-as-input"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "This study measures how much of a post-training stage can be reproduced by conditioning its earlier checkpoint on text or learned input vectors.",
+        "It separates improvements in benchmark behavior from changes in the output distribution, showing that small learned adapters approximate the tested preference-training stages much better than the text prompts searched here."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–11 and complete relevant Appendices A–D pp.17–22, including local Fisher analysis, additional stages/temperatures, synthetic controls and full fitting protocol; references pp.11–16 were not independently audited. Personally viewed original Tables1–3 pp.4–5. The diagnostic is R(c)=1-KL(T||P_c)/KL(T||P), estimated from target-model responses, with 95% prompt-bootstrap intervals. On SFT-to-DPO pool holdouts for OLMo2 1B/32B and Tulu3 8B, tested text conditions recover at most 0.02 while 16 fitted input vectors recover 0.64/0.67/0.66 respectively; this is a distributional recovery fraction, not accuracy. At 8B the fitted vectors’ reward/math scores lie within paired intervals around real DPO, but sampled IFEval remains 0.67 versus 0.72; at 32B reward/IFEval also remain lower. Search and discrete-token optimization were performed only at 1B, with 96 searched prompts and up to 8 length-limited demonstrations. A synthetic sentence-distillation control is text-recoverable, while small DPO stages built from about 2.8k sentence-conditioned preference pairs are not recovered nearly as well by that sentence. Learned rungs fit target responses for two epochs on about 3,000 prompts, with 300 held out from fitting; those pool holdouts were themselves in target training at 1B/8B, while benchmark sets test transfer. Immutable initial commit 9a5d4cee6444c732a1b061716f2a42f5202f4d3a dated 2026-12-05T09:11:45Z already contains code, summary results and the full reported comparisons. This earlier dated complete study, inside Dec7’s lookback, is retained instead of treating the Dec8 arXiv announcement as a new Dec8 release. Exact historical global visibility is not inferred solely from Git timestamps. Current and immutable initial README bytes match; tree and selected scoring/bootstrap scripts were statically inspected, with no author code execution.",
+        "limitations": "Finite text search is not an impossibility theorem for prompting. Most fits use one seed; only the 1B sixteen-vector fit and synthetic DPO stages have three. Intervals describe prompts/sampling rather than broad training replication. The32B models use 4-bit NF4 and the 1B preference pool. Target samples and behavior use one response per prompt, with 1,024-token response caps hit by 7–14% of holdout responses; long demonstration contexts can omit rows. Sixteen vectors are learned from target outputs, not a free natural-language substitute for training. The one1B RLVR trajectory and small synthetic stages do not explain every post-training mechanism; residual capability gaps remain."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-07",
+      "report_path": "reports/2026/12/2026-12-07.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.07560",
+      "title": "Learning an Independent Repair Agent from Counterfactual Rollouts",
+      "category": "2.5",
+      "tags": [
+        "Agent Repair",
+        "Counterfactual Rollouts",
+        "Selective Intervention",
+        "Controlled Evaluation"
+      ],
+      "published_on": "2026-12-04",
+      "first_seen_at": "2026-12-08T11:00:41.034+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.07560",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.07560v1"
+      },
+      "summary": [
+        "CORA trains a separate repair agent to propose replacement actions and estimate whether intervening will help a fixed executor, using paired counterfactual rollouts collected offline.",
+        "Its matched online comparisons offer a practical way to improve long-horizon tool use while accounting for natural recovery, harmful edits and the extra cost of requesting repairs."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific main pp. 1–8 of the 10-page v1; pp. 9–10 contain references, whose external sources were not independently audited. Personally viewed actual Tables 1–3 on p. 6, Table 4/Figure 5 on p. 7 and Table 5/Figure 6 on p. 8. Locate chooses a proposal budget from {0,1,2,4}; Generate produces replacement actions; Anticipate estimates default-relative terminal gain and immediate execution-error risk, retaining the default if candidates fail its gates. Offline data use 678 source tasks and 10,080 base paired continuations, with three continuations per branch for AppWorld/BFCL/WebArena and two for OSWorld; independently confirmed positive actions use eight fresh continuations per branch. A teacher can replace the final candidate slot offline without expanding the bank. Four family-disjoint folds and refreshed process-value labels account for generation failures, rejection and executor recovery. Online repair uses neither hidden environment states nor counterfactual branching. In Table 3, frozen-executor CORA versus the matched editor reports AppWorld 50.4% versus 49.2% at about 300k full-task tokens, BFCL 70.6% versus 69.9% at 225k, WebArena 46.7% versus 44.4% at 296k and OSWorld 56.4% versus 54.0% at 826k. Tool experiments use a Qwen2.5-14B executor plus Qwen3-8B repair agent; visual experiments use separate post-trained Qwen3-VL-4B executors and 4B repair agents. Controlled variants share source data, model capacity, task manifests and stopping settings; the executor-only reference is cheaper. Table 1 combines online repair and optional executor distillation for tool tasks and imports external visual-agent references, so it is distinct from the matched online control. Leave-one-site-out WebArena reports 45.0% versus 42.6% for the editor on 764 single-site tasks, versus 812 tasks in the in-domain setting. Actual December 4 receipt is retained. Primary AI RECENT places the only v1 in the original Monday December 7 batch; the official Eastern schedule supports inferred December 7 01:00 UTC arXiv availability. This retrospective December 7 report selection was actually discovered on December 8; no earlier discovery is invented. Bounded exact-title/repository searches identified no matching author artifact; third-party model links are not presented as its code.",
+        "limitations": "The repair agent needs restorable training environments, a strong offline teacher for some positives, extensive branch verification and executor-specific calibration. Online token accounting includes Locate/proposals but excludes offline collection, teacher and verification costs; no total training-compute or end-to-end latency advantage is established. Tables report point estimates; three paired training/evaluation blocks and repeated task rollouts are described, but complete uncertainty for every table cell, training configuration, hardware and precision is not supplied. Small 1.2-point matched AppWorld gains should not be treated as universal significance or broad superiority. Published references in Table 1 differ in models and decoding budgets; 7B AppWorld CORA remains below AgentEvolver. Immediate execution-error gates and held-out marginal calibration do not establish semantic safety, authorization or guaranteed benefit under distribution shift. The fixed executor can recover without intervention, and harmful replacements remain possible. No matching author code, data or trained repair weights were verified; no code or experiment was executed."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-07T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://arxiv.org/abs/2612.07560",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-07",
+      "report_path": "reports/2026/12/2026-12-07.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.07134",
+      "title": "CompactSkills: From Textual Skills to Latent Steering for LLM Agents",
+      "category": "2.5",
+      "tags": [
+        "Skill Compression",
+        "Activation Steering",
+        "Context Distillation",
+        "Agent Efficiency"
+      ],
+      "published_on": "2026-12-04",
+      "first_seen_at": "2026-12-08T11:00:07.071+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.07134",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.07134v1"
+      },
+      "summary": [
+        "CompactSkills learns to compress written skills into reusable vectors and inject their guidance into a frozen language model through cross-attention.",
+        "The resulting modules reduce repeated skill-text processing while preserving much of its task benefit, with measured accuracy and latency tradeoffs rather than an exact replacement guarantee."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific main pp. 1–9 and Appendices A–D pp. 12–13 of the 13-page v1; reference-only material pp. 9–11 was not independently audited. Personally viewed actual Tables 1–2 on p. 6, Figures 3–4/Tables 3–4 on p. 7 and Tables 8–10 on p. 13. A shared compressor maps skill representations from a frozen decoder into 32 reusable vectors; independently parameterized infusers after every decoder layer cross-attend to those vectors and add residual activation updates. The default compressor has two 1024-wide blocks and the infusers use an eight-head, 256-wide bottleneck with zero-initialized output projection. Teacher and student initially share the same frozen base model; only the teacher reads full skill text, and token cross-entropy trains the compressor and infusers on its responses. Training uses 64 skill variants and 5,248 training/1,195 validation examples from six benchmark training splits. On Qwen3.5-9B, Table 1 mean accuracy is 45.93% for CompactSkills versus 38.29% without skills and 49.29% with full skill text; corresponding 27B means are 60.57/47.14/63.12 and 4B means 37.80/33.63/40.78. The six-task mean is unweighted and includes both single-turn QA/math and multi-turn ALFWorld, OfficeQA and spreadsheet interaction. Average skill length is 1,616 text tokens versus 32 vectors, a 50.5x representation-length ratio. Qwen3.5-9B total token consumption is 26.8k with text skills versus 20.4k with compact skills, including changed output lengths. Mean time to first token is 360.5ms versus 247.4ms across six benchmarks; Table 8 gives 1,000 repeated timing measurements per benchmark, with standard deviations rather than training-seed intervals. Single-task-trained modules often regress on other tasks; the shared six-task model is more consistent. Primary CL RECENT and the only v1/primary-subject metadata identify Monday December 7 original announcement; the official Eastern schedule supports inferred December 7 01:00 UTC availability while preserving December 4 receipt. Actual earliest team discovery is the copied December 8 successful Recipe CL RECENT completion, not a retrospective invented timestamp.",
+        "limitations": "Full-text skills retain higher mean accuracy on all three main backbones, and 4B SearchQA falls below the no-skill baseline for both full and compressed skills. The 50.5x ratio counts text tokens versus latent vectors, not equal-byte model storage, total KV memory or system FLOPs; trained per-layer infusers add parameters and computation. Timing is time to first token, not full-response latency or end-to-end training savings; hardware, precision and complete optimizer settings are insufficiently specified for independent replication. The 1,000 timing repeats do not establish independent training-seed robustness, and some timing variance is large. Task-specific skills, supervision and hyperparameter sweeps use the evaluated benchmark families; broad unseen-skill/task transfer is not established, and the default vector budget differs from the highest observed average score. Teacher-generated targets may transfer incorrect guidance, while freezing base weights does not freeze behavior after activation injection. No matching author code or trained modules were verified; the similarly named GitHub search hit is an unrelated 2025 mobile app. No author code was executed."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-07T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://arxiv.org/abs/2612.07134",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-07",
+      "report_path": "reports/2026/12/2026-12-07.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.07221",
+      "title": "DepthPivot: Moving the Prefill-Decode Boundary in LLM Serving",
+      "category": "3.3",
+      "tags": [
+        "Disaggregated Serving",
+        "Layer-Split Prefill",
+        "SLO Scheduling"
+      ],
+      "published_on": "2026-12-04",
+      "first_seen_at": "2026-12-08T11:00:14.230+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.07221",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.07221"
+      },
+      "novelty": "new",
+      "summary": [
+        "DepthPivot moves a request from the prompt-processing GPU pool to the decoding pool partway through the model, letting spare decoding capacity finish the prompt while protecting ongoing token generation.",
+        "Its load controller, deadline scheduler and layer-level preemption improve joint first-token and token-generation deadline attainment, with a median gain of 23 percentage points across 19 evaluated settings."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific pp.1–11, including implementation, controls and negative results; bibliographic references pp.11–12 were not independently audited. Personally viewed original pp.8/10. A per-admission controller chooses the layer boundary using load estimates, predicted costs and error margins. Boundary hidden states go first; earlier-layer KV transfer overlaps the suffix computation and must finish before the first decode. Feasibility-first EDF scheduling and layer-group preemption retain completed KV rather than recomputing it. The decode-side chunk budget uses predicted average TPOT slack; an anti-starvation minimum chunk can exceed that predicted margin. Two four-GPU testbeds use an NVLink-connected A100-SXM4-80GB server and four A30-24GB nodes linked by 200Gb/s RoCEv2; models range from Qwen3-4B/8B/14B to Mistral-Small-24B. Five production-derived/synthetic workload classes are replayed with matched arrivals, model, allocation and SLO definitions. Global attainment means satisfying both TTFT and TPOT targets. Three repetitions report means and standard deviations. Across 19 settings the gain over the strongest baseline is median23pp/max44pp, averaged over request-rate sweeps. Comparisons with vLLM0.26.0 and TaiChi0.6.4 mix runtime versions; same-engine PD/Kairos and Table4 ablations help separate effects. In the Qwen3-14B 2P2D ablation, FF-EDF alone adds27.6pp/48.7pp on ToolAgent/Synthetic, so headline gains are not attributable solely to moving the layer boundary. Table3 is2.7pp worse than the offline-best fixed split on AzureCode; some light-load settings favor another baseline. Original primary-DC v1 receipt Dec4T10:20:40Z appears in the dated MondayDec7 batch. The official Thursday14–Friday14 Eastern submission row announces Sunday20EST, supporting inferred Dec7T01Z for that original manuscript. Preserve the Dec4 original date and actual completed Dec8 DC RECENT discovery. Prior Dec5/6 native catalogs have no exact ID. The abstract promises source release; no author implementation was verified by linked sources or the bounded title/repository screen.",
+        "limitations": "This is online prediction and empirical deadline attainment, not a worst-case TPOT guarantee, a universal optimal scheduler or a quality/convergence result. FF-EDF, preemption and layer splitting jointly contribute; baseline versions differ. The offline fixed split and low-load counterexamples matter. Two small testbeds and four model sizes do not establish cluster-scale portability. No author code or independent experiment was executed."
+      },
+      "public_availability": {
+        "at": "2026-12-07T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-07",
+      "report_path": "reports/2026/12/2026-12-07.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.05203",
       "title": "DECoR: Boosting Coding LLMs Through Disciplined and Scalable Code Pre-Training Data Comment Rewriting",
@@ -18687,7 +19077,7 @@
       "group": "llm-recipe",
       "title": "Pretraining & Optimization",
       "path": "topics/llm-recipe/pretraining-optimization/README.md",
-      "count": 22
+      "count": 23
     },
     {
       "id": "1.4",
@@ -18722,7 +19112,7 @@
       "group": "llm-recipe",
       "title": "Distillation & Model Compression",
       "path": "topics/llm-recipe/distillation-model-compression/README.md",
-      "count": 29
+      "count": 30
     },
     {
       "id": "1.9",
@@ -18736,7 +19126,7 @@
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 19
+      "count": 20
     },
     {
       "id": "2.1",
@@ -18757,7 +19147,7 @@
       "group": "ai-agent-dev",
       "title": "Context Engineering & Memory",
       "path": "topics/ai-agent-dev/context-engineering-memory/README.md",
-      "count": 26
+      "count": 27
     },
     {
       "id": "2.4",
@@ -18771,7 +19161,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Learning & Skill Acquisition",
       "path": "topics/ai-agent-dev/agent-learning-skill-acquisition/README.md",
-      "count": 23
+      "count": 25
     },
     {
       "id": "2.6",
@@ -18813,21 +19203,21 @@
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 33
+      "count": 35
     },
     {
       "id": "3.4",
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 29
+      "count": 30
     },
     {
       "id": "3.5",
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 31
+      "count": 32
     },
     {
       "id": "3.6",

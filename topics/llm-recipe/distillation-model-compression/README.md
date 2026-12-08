@@ -5,6 +5,20 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-07](../../../reports/2026/12/2026-12-07.md) — PARTIAL SEARCH
+
+### [Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts](<https://arxiv.org/abs/2612.07748>)
+
+Distillation Without Completion trains on short student-generated windows and a small set of candidate tokens, reusing earlier prefixes instead of waiting for every response to finish. This combines sparse teacher supervision with a controlled cache lifecycle to make distillation cheaper in the tested single-GPU math-training setup.
+
+**Published:** 2026-12-04 · **First seen:** 2026-12-08T11:00:07.316+00:00 · **Novelty:** newly-discovered · **Tags:** On-Policy Distillation, Sparse Supervision, Windowed Rollouts
+
+[Paper](<https://arxiv.org/abs/2612.07748>) · [Code](<https://github.com/dwe-lab/DWC>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific main pp.1–13 and all theoretical, protocol and detailed-result Appendices A–C pp.18–24; bibliography pp.14–17 was not independently audited. Personally viewed original pp.9–10. DWC uses K=16 actor-sampled candidate sets, restricted forward KL, S=512-token windows, random boundary stopping at rho=0.1, prefix reuse and four-update actor cycles with termination at weight adoption. A connected candidate co-occurrence graph gives the same zero-loss teacher target at a fixed prefix; it does not give the same finite-sample gradient as full reverse KL. For Qwen3-4B-Instruct-2507 into Qwen3-1.7B, one H100 80GB, 12,800 DAPO-Math prompts and one training seed, final six-benchmark macro average rises from 53.41% for Full OPD to 55.02%; training time excluding evaluation falls from 5.36h to 3.32h. The reported 3,634 versus 2,814 observations/GPU-second counts fresh and reused supervision, not distinct generated tokens. Fresh observations fall from 54.27M to 28.22M and 15.17M prefix observations are reused. STOPD is faster at 3.06h but scores 51.75%; sparse K-way supervision alone takes 5.93h, so isolated vocabulary sparsification does not itself establish an end-to-end speedup. Initial immutable commit afd53fd7176366207b86e6708128c2dae1b638e0 dated 2026-12-04T15:53:10Z already contains the matching full study/results and implementation, within this report’s 72-hour lookback. The Dec7 native LG recent announcement therefore does not reset the earlier dated work; original Dec4 date and delayed-discovery framing are retained. Commit clocks alone do not establish the exact historical global public-visibility instant, so precise public\_availability is omitted. Actual first\_seen is the earliest matching successful native catalog completion, not request start. Current and immutable README bytes match, recursive code tree is complete, and selected loss/config files were statically inspected without executing author code.
+
+**Limitations:** One teacher/student pair, one math prompt collection and one training seed; error bars are evaluation-round variation, not independent training replication. Full OPD and DWC optimize different losses and different prefix/observation weightings; stochastic stopping, reuse and bounded actor lag change training emphasis. Matching the same teacher distribution at a zero-loss limit requires connected support and does not prove finite-capacity equivalence. Throughput includes reused observations, wall-clock excludes evaluation and the same prompt budget is not an equal distinct-token or total-experiment budget. Multi-GPU deployment is a proposed interface, not a measured scaling result; no universal distillation or reliability claim is made.
+
 ## [2026-12-04](../../../reports/2026/12/2026-12-04.md) — PARTIAL SEARCH
 
 ### [Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation](<https://arxiv.org/abs/2612.04920>)
