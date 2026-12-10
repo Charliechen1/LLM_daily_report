@@ -1,0 +1,937 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-10T11:31:16.386+00:00",
+  "coverage": {
+    "start": "2026-12-09T03:00:00-08:00",
+    "end": "2026-12-10T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "This is a reviewed delta against the unchanged September 29 landscape (35 entries) and complete prior registry (501 records across 70 daily reports), not a restatement of established work. Both fixed daily windows were researched during the actual December 10 run; first_seen_at remains the actual retained successful retrieval completion rather than a backdated historical observation. Publication/availability eligibility is evaluated separately for each report within its total 72-hour lookback. The source list is the union of actual checks for this two-date batch; a later source check does not place that source or its contribution inside both windows. All 26 taxonomy topics were screened through the three specialist areas and supplementary primary catalogs, with no obligation to fill each topic. Selected sources were read with explicit method/result/appendix scopes and author results were not reproduced. The December 10 window is December 9 local 03 to December 10 local 03, and discovery lookback starts December 7 local 03. Three contributions are selected: ReaDMi, BiTonic and the inference energy/water accounting study. BiTonic retains its December 8 manuscript receipt while its verified original AR announcement plus the official Eastern-US schedule support inferred December 10 at 01:00 UTC public availability. ReaDMi uses its original dated announcement similarly; arXiv versions or crosslists alone do not create novelty. No additional Agent entry met the evidence/timing bar after earlier qualified studies were assigned to December 9; this is not a field-wide absence claim. Search remains partial: fresh OpenReview API returned 403 and its forum route presented a challenge; the canonical NeurIPS 2026 proceedings path returned 404 despite accessible home/catalog pages. FlashInfer /blog and TensorRT /blogs returned 404; their homepages recovered 200 without establishing a fresh canonical dated feed. Some LMSYS paths were thin/404 while the www landing recovered. HHH Robots still lacks a verified original publication day. These gaps are not treated as evidence of no new research. Unmatched author code/project releases are not invented. DMO and LigerMoE were deferred after older complete implementation/study evidence and unresolved current scientific delta; reserve abstracts, incomplete PGVR protocol/code and the simulation-only second-check study were not padded into the report.",
+    "sources_checked": [
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hf-blog.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel-blog.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-blog.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12169-abs.html",
+        "url": "https://arxiv.org/abs/2612.12169",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12169-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.12169v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12169-paper.html",
+        "url": "https://arxiv.org/html/2612.12169v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13385-abs.html",
+        "url": "https://arxiv.org/abs/2612.13385",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13385-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.13385v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13385-paper.html",
+        "url": "https://arxiv.org/html/2612.13385v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14712-abs.html",
+        "url": "https://arxiv.org/abs/2612.14712",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14712-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.14712v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14712-paper.html",
+        "url": "https://arxiv.org/html/2612.14712v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14277-abs.html",
+        "url": "https://arxiv.org/abs/2612.14277",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14277-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.14277v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14277-paper.html",
+        "url": "https://arxiv.org/html/2612.14277v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13575-abs.html",
+        "url": "https://arxiv.org/abs/2612.13575",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14253-abs.html",
+        "url": "https://arxiv.org/abs/2612.14253",
+        "status": "ok"
+      },
+      {
+        "name": "content-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22Content%20Clipping%22",
+        "status": "ok"
+      },
+      {
+        "name": "loop-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22MiMiMo%22",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22Direct%20Mixture%20Optimization%22",
+        "status": "ok"
+      },
+      {
+        "name": "readmi-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=ReaDMi",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-repo.html",
+        "url": "https://github.com/weizq7/dmo",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-repo.json",
+        "url": "https://api.github.com/repos/weizq7/dmo",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-readme.md",
+        "url": "https://raw.githubusercontent.com/weizq7/dmo/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-commits.json",
+        "url": "https://api.github.com/repos/weizq7/dmo/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "readmi-exact-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22ReaDMi%22%20in%3Aname%2Cdescription",
+        "status": "ok"
+      },
+      {
+        "name": "loop-exact-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22Scaling%20Looped%20Language%20Models%22",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/weizq7/dmo/cb6989c636310be3a1b0f413eea8892c8624e312/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-initial-tree.json",
+        "url": "https://api.github.com/repos/weizq7/dmo/git/trees/cb6989c636310be3a1b0f413eea8892c8624e312?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-update-commit.json",
+        "url": "https://api.github.com/repos/weizq7/dmo/commits/e32573ce570eac60445543597f311adeb157b72d",
+        "status": "ok"
+      },
+      {
+        "name": "dmo-blog.html",
+        "url": "https://weizq7.notion.site/dmo",
+        "status": "unavailable"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-new.html",
+        "url": "https://arxiv.org/list/cs.CR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-recent.html",
+        "url": "https://arxiv.org/list/cs.CR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13437-abs.html",
+        "url": "https://arxiv.org/abs/2612.13437",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13437-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.13437v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13437-source.html",
+        "url": "https://arxiv.org/html/2612.13437v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12564-abs.html",
+        "url": "https://arxiv.org/abs/2612.12564",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12564-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.12564v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12564-source.html",
+        "url": "https://arxiv.org/html/2612.12564v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14219-abs.html",
+        "url": "https://arxiv.org/abs/2612.14219",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14219-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.14219v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14219-source.html",
+        "url": "https://arxiv.org/html/2612.14219v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13974-abs.html",
+        "url": "https://arxiv.org/abs/2612.13974",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13974-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.13974v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13974-source.html",
+        "url": "https://arxiv.org/html/2612.13974v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15113-abs.html",
+        "url": "https://arxiv.org/abs/2612.15113",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15113-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.15113v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15113-source.html",
+        "url": "https://arxiv.org/html/2612.15113v1",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-blog.html",
+        "url": "https://allenai.org/blog/specter3",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-paper.html",
+        "url": "https://allenai.org/papers/specter3",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-rct.html",
+        "url": "https://www.anthropic.com/research/social-science-rct",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-collection.json",
+        "url": "https://huggingface.co/api/collections/allenai/specter3",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-repo.html",
+        "url": "https://github.com/allenai/specter3",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-repo-api.json",
+        "url": "https://api.github.com/repos/allenai/specter3",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-commits.json",
+        "url": "https://api.github.com/repos/allenai/specter3/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "pgvr-repo.html",
+        "url": "https://github.com/AstorYH/PGVR",
+        "status": "unavailable"
+      },
+      {
+        "name": "specter3-base-api.json",
+        "url": "https://huggingface.co/api/models/allenai/specter3-base",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-base-commits.json",
+        "url": "https://huggingface.co/api/models/allenai/specter3-base/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/allenai/specter3/8cb349e16193a843c765f9faf76ff0a41dce97d5/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "tmerge-repo.html",
+        "url": "https://github.com/WukLab/merge4agent",
+        "status": "ok"
+      },
+      {
+        "name": "tmerge-repo-api.json",
+        "url": "https://api.github.com/repos/WukLab/merge4agent",
+        "status": "ok"
+      },
+      {
+        "name": "tmerge-commits.json",
+        "url": "https://api.github.com/repos/WukLab/merge4agent/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "revocation-repo.html",
+        "url": "https://github.com/xch3177-publicrepo/llm-memory-revocation",
+        "status": "ok"
+      },
+      {
+        "name": "revocation-repo-api.json",
+        "url": "https://api.github.com/repos/xch3177-publicrepo/llm-memory-revocation",
+        "status": "ok"
+      },
+      {
+        "name": "revocation-commits.json",
+        "url": "https://api.github.com/repos/xch3177-publicrepo/llm-memory-revocation/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "blackbox-repo.html",
+        "url": "https://anonymous.4open.science/r/agentblackbox-paper-133F/",
+        "status": "unavailable"
+      },
+      {
+        "name": "tmerge-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/WukLab/merge4agent/9ebd4a8dba83a4c56a11bed5d5bed04db50a2141/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "tmerge-tree.json",
+        "url": "https://api.github.com/repos/WukLab/merge4agent/git/trees/9ebd4a8dba83a4c56a11bed5d5bed04db50a2141?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-initial-card.md",
+        "url": "https://huggingface.co/allenai/specter3-base/raw/a07c50e3ad59334f55675ed6e80dde47d6aa67f2/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-final-card.md",
+        "url": "https://huggingface.co/allenai/specter3-base/raw/1b79b9054a70f6cacc28d382effe222a424f7631/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-collection.html",
+        "url": "https://huggingface.co/collections/allenai/specter3",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-release-tree.json",
+        "url": "https://api.github.com/repos/allenai/specter3/git/trees/32eacec942ae5aac02faf9accc5d6d7c88fb4205?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "tmerge-replay.py",
+        "url": "https://raw.githubusercontent.com/WukLab/merge4agent/9ebd4a8dba83a4c56a11bed5d5bed04db50a2141/tmerge/runtime/replay.py",
+        "status": "ok"
+      },
+      {
+        "name": "tmerge-reply-cache.py",
+        "url": "https://raw.githubusercontent.com/WukLab/merge4agent/9ebd4a8dba83a4c56a11bed5d5bed04db50a2141/tmerge/harness/reply_cache.py",
+        "status": "ok"
+      },
+      {
+        "name": "tmerge-architecture.md",
+        "url": "https://raw.githubusercontent.com/WukLab/merge4agent/9ebd4a8dba83a4c56a11bed5d5bed04db50a2141/docs/architecture.md",
+        "status": "ok"
+      },
+      {
+        "name": "tmerge-blog.html",
+        "url": "https://mlsys.wuklab.io/posts/tmerge/",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-release-config.yaml",
+        "url": "https://raw.githubusercontent.com/allenai/specter3/32eacec942ae5aac02faf9accc5d6d7c88fb4205/configs/train/specter3-base.yaml",
+        "status": "ok"
+      },
+      {
+        "name": "specter3-release-losses.py",
+        "url": "https://raw.githubusercontent.com/allenai/specter3/32eacec942ae5aac02faf9accc5d6d7c88fb4205/src/specter3/losses.py",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-research.html",
+        "url": "https://allenai.org/research",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13607-abs.html",
+        "url": "https://arxiv.org/abs/2612.13607",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13541-abs.html",
+        "url": "https://arxiv.org/abs/2612.13541",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12992-abs.html",
+        "url": "https://arxiv.org/abs/2612.12992",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12468-abs.html",
+        "url": "https://arxiv.org/abs/2612.12468",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13720-abs.html",
+        "url": "https://arxiv.org/abs/2612.13720",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13790-abs.html",
+        "url": "https://arxiv.org/abs/2612.13790",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14743-abs.html",
+        "url": "https://arxiv.org/abs/2612.14743",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15109-abs.html",
+        "url": "https://arxiv.org/abs/2612.15109",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14411-abs.html",
+        "url": "https://arxiv.org/abs/2612.14411",
+        "status": "ok"
+      },
+      {
+        "name": "2612.14344-abs.html",
+        "url": "https://arxiv.org/abs/2612.14344",
+        "status": "ok"
+      },
+      {
+        "name": "nim-blog.html",
+        "url": "https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference",
+        "status": "ok"
+      },
+      {
+        "name": "tract-old-abs.html",
+        "url": "https://arxiv.org/abs/2512.18194",
+        "status": "ok"
+      },
+      {
+        "name": "tract-old.pdf",
+        "url": "https://arxiv.org/pdf/2512.18194v1",
+        "status": "ok"
+      },
+      {
+        "name": "liger-openreview.json",
+        "url": "https://api2.openreview.net/notes?id=36SjAIT42G",
+        "status": "unavailable"
+      },
+      {
+        "name": "liger-repo.json",
+        "url": "https://api.github.com/repos/linkedin/Liger-Kernel",
+        "status": "ok"
+      },
+      {
+        "name": "liger-tree.json",
+        "url": "https://api.github.com/repos/linkedin/Liger-Kernel/contents/liger_cute_kernels",
+        "status": "ok"
+      },
+      {
+        "name": "liger-commits.json",
+        "url": "https://api.github.com/repos/linkedin/Liger-Kernel/commits?path=liger_cute_kernels&per_page=15",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://lmsys.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/blog/",
+        "status": "unavailable"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/blogs/",
+        "status": "unavailable"
+      },
+      {
+        "name": "flashinfer-home.html",
+        "url": "https://flashinfer.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-home.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "liger-old-readme.md",
+        "url": "https://raw.githubusercontent.com/linkedin/Liger-Kernel/cb6462b60d348da8675709433b4569406ce84196/liger_cute_kernels/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "liger-current-readme.md",
+        "url": "https://raw.githubusercontent.com/linkedin/Liger-Kernel/48edc7003b9abffa75bae2fd1e595ac16971d1f0/liger_cute_kernels/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "liger-paper-forum.html",
+        "url": "https://openreview.net/forum?id=36SjAIT42G",
+        "status": "unavailable"
+      },
+      {
+        "name": "2612.13607-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.13607v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13607-source.html",
+        "url": "https://arxiv.org/html/2612.13607v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12992-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.12992v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.12992-source.html",
+        "url": "https://arxiv.org/html/2612.12992v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13720-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.13720v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13720-source.html",
+        "url": "https://arxiv.org/html/2612.13720v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13790-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.13790v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.13790-source.html",
+        "url": "https://arxiv.org/html/2612.13790v1",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-www-index.html",
+        "url": "https://www.lmsys.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-qwen38.html",
+        "url": "https://www.lmsys.org/blog/2026-12-08-qwen38-flash-next-mi355x/",
+        "status": "unavailable"
+      },
+      {
+        "name": "acl-index.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "alignment-index.html",
+        "url": "https://alignment.anthropic.com/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-news.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-publications.html",
+        "url": "https://deepmind.google/research/publications/",
+        "status": "ok"
+      },
+      {
+        "name": "emnlp-index.html",
+        "url": "https://aclanthology.org/events/emnlp-2026/",
+        "status": "ok"
+      },
+      {
+        "name": "energy-blog.html",
+        "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+        "status": "ok"
+      },
+      {
+        "name": "energy.pdf",
+        "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "status": "ok"
+      },
+      {
+        "name": "google-december.html",
+        "url": "https://research.google/blog/2026/12/",
+        "status": "ok"
+      },
+      {
+        "name": "google-neurips-paris.html",
+        "url": "https://research.google/conferences-and-events/google-at-neurips-2026-paris/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research-index.html",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "hhh-robots.html",
+        "url": "https://alignment.anthropic.com/2026/hhh-robots/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-download.html",
+        "url": "https://nips.cc/Downloads/2026",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-proceedings.html",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "openai-engineering.html",
+        "url": "https://openai.com/news/engineering/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-research.html",
+        "url": "https://openai.com/news/research/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-security.html",
+        "url": "https://openai.com/news/security/",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?invitation=ICLR.cc/2027/Conference/-/Submission&limit=20",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-home.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "safety-index.html",
+        "url": "https://openai.com/safety-alignment/",
+        "status": "ok"
+      },
+      {
+        "name": "update-aware.html",
+        "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+        "status": "ok"
+      },
+      {
+        "name": "vulnerability.html",
+        "url": "https://openai.com/index/vulnerability-response-with-ai/",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.14277",
+      "title": "ReaDMi: Task-Aware Optimization of Reasoning Data Mixtures for Large Language Model Post-Training",
+      "category": "1.1",
+      "tags": [
+        "Data Mixtures",
+        "Proxy Training",
+        "Reasoning Post-Training"
+      ],
+      "published_on": "2026-12-09",
+      "first_seen_at": "2026-12-10T11:03:01.389+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.14277",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.14277"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-10T01:00:00+00:00",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "ReaDMi searches for a separate reasoning-data mixture for each target task using domain, difficulty and response-length weights.",
+        "A regressor trained on 225 small-model fine-tuning runs guides the search, and the resulting mixtures improve reported average scores when transferred to larger Qwen models, while several individual tasks still favor simpler baselines."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp. 1–9 and complete AppendicesA–D pp. 13–18, covering factorization, search/feasibility, baseline construction, all training/validation protocols and result details; reference-only pp. 10–12 were not independently audited. Personally inspected original Tables 3/4 and Figure3 pp. 8–9. OpenThoughts3 contains 1.2M traces over 75k problems; ten domains, three difficulty levels and three length bins yield90 cells. A product-of-attributes factorization reduces89 free weights to 13. The pipeline trains 225 Qwen2.5-7B proxy SFT models on 20k examples, fits task-specific LightGBM predictors of validation cross-entropy on teacher traces, scores 100M sampled weight vectors and averages the top100 feasible candidates. Different validation subsets produce different task-targeted mixtures; this is not one universal model attaining all reported columns. Table 3’s six-column pass@1 averages are 50.74 vs50.26 manual at 14B/20k,69.42 vs68.78 at 32B/20k, and 53.67 vs53.02 at 14B/40k. The 14B/20k manual baseline remains better on AIME 25,MATH,LCB andGPQA;32B GPQA is 63.29% versus 65.03% for random, and 40k GPQA 52.21% versus 54.26% manual. Sixteen stochastic responses per evaluation question estimate pass@1, not pass@16. Table 2 standard deviations come from 32 regression train/test splits, not32 replicated language-model training runs. Training usesBF16,FSDP,AdamW and completion-only loss with 16,384-token truncation; evaluation usesMI250X/ROCm6.3.1. No matching own code/checkpoint release was verified. Original submission date is retained; the dated native primary-subject original listing and the official Eastern-US schedule support the stated inferred announcement time. Earliest matching successful catalog completion is actual discovery on Dec10, after the fixed cutoff, not an invented earlier observation. Bounded exact-title/artifact checks did not verify an earlier matching complete study or matching author release for this selected item; this is not a first-ever-public proof.",
+        "limitations": "The average is over six benchmark columns, including three AIME years, with a different optimized mixture for each target task; improvements are small and not uniform. No independent final-training replication or confidence interval establishes significance of those aggregate gaps. Fixed example counts do not fix tokens/FLOPs because response lengths differ and long traces are truncated.225 proxy fits, tagging and candidate search are additional unreported total cost. Factorization removes cross-attribute interactions and relies on model-generated labels and teacher-dependent validation losses. Transfer is within Qwen2.5 sizes7B/14B/32B, not broad cross-family generalization. Domain-only mixtures already capture much of the predictive signal; Chameleon is an adapted comparator, and no universal optimum or reproduction is established."
+      }
+    },
+    {
+      "id": "arxiv:2612.13790",
+      "title": "BiTonic: Unlocking NVFP4 KV Cache for Long-Context LLM Decoding on FP8 Tensor Cores",
+      "category": "3.6",
+      "tags": [
+        "KV Quantization",
+        "Hopper",
+        "Attention Kernels"
+      ],
+      "published_on": "2026-12-08",
+      "first_seen_at": "2026-12-10T11:03:01.335+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.13790",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.13790"
+      },
+      "novelty": "new",
+      "summary": [
+        "BiTonic stores a compact NVFP4-derived KV cache but reconstructs FP8 operands for Hopper tensor cores, combining fixed calibration, incremental layout-aware packing and a transposed attention pipeline.",
+        "On H100 it reports a 2.60× geometric-mean decode-kernel speedup over BF16 and 1.36–1.53× serving throughput over the same-bit-width NVFP4 baseline at the highest tested concurrency, with small average quality losses on the evaluated Qwen models."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific pp.1–7, including full numerical preparation, data layout, serving protocol, TableI and ablations; bibliography p.7 not independently traced. Personally viewed source pp.5/6. Fixed per-layer/head channel offsets are calibrated offline and per-tensor global scales remain fixed across growing requests; smaller scales trade saturation against entire-group flushing. Simulated dequantization approximately reconstructs FP4-derived values into FP8. The custom paged cache is explicitly not byte-compatible with native vLLM NVFP4. Transposed KQ and V-transpose times P-transpose place reconstructed K directly in registers, retain V writeback and split work across two warpgroups. H100 PCIe80GB with CUDA12.9/PyTorch2.11 evaluates45 kernel shapes, including decode plus combine, giving geometric means2.60×vsFA3BF16 and2.54×vsFlashInferNVFP4; unsupported-baseline cells are excluded. Serving uses Qwen3-8B/14B/30B-A3B and Llama3.1-8B,2048input/6144output tokens, batch1–256, TP2 for30B andTP1 otherwise, one warmup then five runs. At batch256 output-token throughput including prefill/writes/decode/combine is1.36–1.53×vsFlashInferNVFP4,1.08–1.29×vsFP8 and1.83–2.07×vsBF16. BF16 can preempt under the same KV-memory budget; these maxima are not fixed-batch decode-only ratios or TTFT/SLO results. TableI six-task means fall0.29/0.60percentage points versusBF16 onQwen3-8B/30B; individualAIME25 drops are1.30/1.36points. Olmo3.1-32B mean improves; no universal quality-preservation claim. Calibration ablation uses100GSM8K training examples and1319greedy test questions, and an unsuitable global scale nearly destroys accuracy. Native AR NEW original ThursdayDecember10 and AR RECENT same date establish the delayed announcement batch; preserve December8T11:47:30Z receipt rather than infer first publicity solely from receipt. Official Wednesday20EST schedule supports inferred December10T01Z for this observed original batch. Earlier Recipe AI NEW completed11:03:01.335484Z and contains its AR crosslist, establishing discovery only; original AR supplies timing. No matching author code/project release was verified from inspected primary sources or bounded exact-title search.",
+        "limitations": "This is approximate, calibrated quantization on Hopper, not exact NVFP4 arithmetic or a drop-in native-cache representation. Fixed scales can saturate/flush groups; quality varies by task and calibration. Decode-kernel means differ from five-run serving maxima, whose BF16 comparison includes capacity/preemption effects. No broad SLO, portability or model-quality guarantee, author implementation release or independent execution is claimed."
+      },
+      "public_availability": {
+        "at": "2026-12-10T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "title": "Inference Water and Energy Use",
+      "category": "3.8",
+      "tags": [
+        "Inference Accounting",
+        "Energy",
+        "Water",
+        "Production Telemetry"
+      ],
+      "published_on": "2026-12-09",
+      "first_seen_at": "2026-12-10T11:07:57.317+00:00",
+      "canonical_url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "links": {
+        "paper": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "blog": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+      },
+      "novelty": "new",
+      "summary": [
+        "OpenAI links production queries to hourly accelerator telemetry and monthly data-center accounts to estimate inference electricity, direct water use, and U.S. grid-related water and emissions.",
+        "The method gives infrastructure researchers an accounting reference that includes idle capacity, while distinguishing a 0.33 Wh median from a 2.9 Wh mean across the sampled July 2026 query mix."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the entire 18-page primary report, including methodology Sections 3.1–3.5, results Table 1, both efficiency figures, limitations and AppendixA grid-factor construction; personally viewed actual PDF pages 11 and 13 and read the linked official December 9 blog. A 0.1% July 2026 sample of ChatGPT/Codex queries is joined to hourly engine GPU energy and monthly site IT totals from three providers covering over 27% of inference capacity. Active tokens (uncached context plus generated tokens) allocate energy within engine-hours; site scaling amortizes idle/spare/unavailable capacity and non-GPU IT, PUE adds facility energy, and WUE estimates direct water. Summing all inference requests produces a user-query footprint, including multimodal work. Model-family/GPU-count-controlled regression explains 86% of engine energy variation, supporting a proxy rather than exact request metering. Table 1 reports median/mean electricity 0.33/2.9 Wh and direct water 0.002/0.97 mL; U.S.-only indirect-water medians are 0.91 mL with primary-purpose hydro allocation versus 0.55 mL with zero-hydro accounting. These are distinct marginal distributions, not additive parts of one median query. Firstseen is the timestamped native PDF retrieval completion and the original December 9 publication date is retained. No study-specific public code or underlying operational records were verified; referenced third-party Water IMPACT code is not presented as an OpenAI implementation release.",
+        "limitations": "Single-month, provider-supplied observational estimate with Codex reweighting; hardware/model-specific query results are not disclosed. Active-token allocation and linear scaling of other IT energy are assumptions, and 76% of compute-capacity-weighted WUE data uses regional averages. It measures allocated operating footprint rather than marginal energy, total fleet footprint, or local community impact. Grid water/emissions are U.S.-only, location-based and depend on 2024 water factors plus hydro allocation choices, which are accounting scenarios rather than confidence intervals. API traffic, post-training, embodied manufacturing/construction and end-user devices are excluded; the separately unfinished pretraining amortization should not be added to headline inference numbers. The external reviewer saw methodology, not underlying data/code, and did not independently verify results; no causal software-efficiency ablation or current-model/provider ranking is established."
+      }
+    }
+  ]
+}

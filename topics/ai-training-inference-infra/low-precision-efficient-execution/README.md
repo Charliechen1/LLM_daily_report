@@ -5,6 +5,22 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-10](../../../reports/2026/12/2026-12-10.md) — PARTIAL SEARCH
+
+### [BiTonic: Unlocking NVFP4 KV Cache for Long-Context LLM Decoding on FP8 Tensor Cores](<https://arxiv.org/abs/2612.13790>)
+
+BiTonic stores a compact NVFP4-derived KV cache but reconstructs FP8 operands for Hopper tensor cores, combining fixed calibration, incremental layout-aware packing and a transposed attention pipeline. On H100 it reports a 2.60× geometric-mean decode-kernel speedup over BF16 and 1.36–1.53× serving throughput over the same-bit-width NVFP4 baseline at the highest tested concurrency, with small average quality losses on the evaluated Qwen models.
+
+**Published:** 2026-12-08 · **First seen:** 2026-12-10T11:03:01.335+00:00 · **Novelty:** new · **Tags:** KV Quantization, Hopper, Attention Kernels
+
+**Public availability:** 2026-12-10T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AR/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.13790>)
+
+**Evidence:** research-paper; full-text. Read all scientific pp.1–7, including full numerical preparation, data layout, serving protocol, TableI and ablations; bibliography p.7 not independently traced. Personally viewed source pp.5/6. Fixed per-layer/head channel offsets are calibrated offline and per-tensor global scales remain fixed across growing requests; smaller scales trade saturation against entire-group flushing. Simulated dequantization approximately reconstructs FP4-derived values into FP8. The custom paged cache is explicitly not byte-compatible with native vLLM NVFP4. Transposed KQ and V-transpose times P-transpose place reconstructed K directly in registers, retain V writeback and split work across two warpgroups. H100 PCIe80GB with CUDA12.9/PyTorch2.11 evaluates45 kernel shapes, including decode plus combine, giving geometric means2.60×vsFA3BF16 and2.54×vsFlashInferNVFP4; unsupported-baseline cells are excluded. Serving uses Qwen3-8B/14B/30B-A3B and Llama3.1-8B,2048input/6144output tokens, batch1–256, TP2 for30B andTP1 otherwise, one warmup then five runs. At batch256 output-token throughput including prefill/writes/decode/combine is1.36–1.53×vsFlashInferNVFP4,1.08–1.29×vsFP8 and1.83–2.07×vsBF16. BF16 can preempt under the same KV-memory budget; these maxima are not fixed-batch decode-only ratios or TTFT/SLO results. TableI six-task means fall0.29/0.60percentage points versusBF16 onQwen3-8B/30B; individualAIME25 drops are1.30/1.36points. Olmo3.1-32B mean improves; no universal quality-preservation claim. Calibration ablation uses100GSM8K training examples and1319greedy test questions, and an unsuitable global scale nearly destroys accuracy. Native AR NEW original ThursdayDecember10 and AR RECENT same date establish the delayed announcement batch; preserve December8T11:47:30Z receipt rather than infer first publicity solely from receipt. Official Wednesday20EST schedule supports inferred December10T01Z for this observed original batch. Earlier Recipe AI NEW completed11:03:01.335484Z and contains its AR crosslist, establishing discovery only; original AR supplies timing. No matching author code/project release was verified from inspected primary sources or bounded exact-title search.
+
+**Limitations:** This is approximate, calibrated quantization on Hopper, not exact NVFP4 arithmetic or a drop-in native-cache representation. Fixed scales can saturate/flush groups; quality varies by task and calibration. Decode-kernel means differ from five-run serving maxima, whose BF16 comparison includes capacity/preemption effects. No broad SLO, portability or model-quality guarantee, author implementation release or independent execution is claimed.
+
 ## [2026-12-04](../../../reports/2026/12/2026-12-04.md) — PARTIAL SEARCH
 
 ### [Dovetail: Enabling FP4 KV Cache for Efficient LLM Serving on FP8-Capable GPUs](<https://arxiv.org/abs/2612.04377>)

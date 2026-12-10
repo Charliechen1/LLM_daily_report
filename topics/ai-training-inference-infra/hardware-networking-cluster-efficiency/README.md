@@ -5,6 +5,20 @@ Accelerators, interconnects, cluster scheduling, profiling, utilization, cost an
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-10](../../../reports/2026/12/2026-12-10.md) — PARTIAL SEARCH
+
+### [Inference Water and Energy Use](<https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf>)
+
+OpenAI links production queries to hourly accelerator telemetry and monthly data-center accounts to estimate inference electricity, direct water use, and U.S. grid-related water and emissions. The method gives infrastructure researchers an accounting reference that includes idle capacity, while distinguishing a 0.33 Wh median from a 2.9 Wh mean across the sampled July 2026 query mix.
+
+**Published:** 2026-12-09 · **First seen:** 2026-12-10T11:07:57.317+00:00 · **Novelty:** new · **Tags:** Inference Accounting, Energy, Water, Production Telemetry
+
+[Paper](<https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf>) · [Blog](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>)
+
+**Evidence:** technical-report; full-text. Read the entire 18-page primary report, including methodology Sections 3.1–3.5, results Table 1, both efficiency figures, limitations and AppendixA grid-factor construction; personally viewed actual PDF pages 11 and 13 and read the linked official December 9 blog. A 0.1% July 2026 sample of ChatGPT/Codex queries is joined to hourly engine GPU energy and monthly site IT totals from three providers covering over 27% of inference capacity. Active tokens (uncached context plus generated tokens) allocate energy within engine-hours; site scaling amortizes idle/spare/unavailable capacity and non-GPU IT, PUE adds facility energy, and WUE estimates direct water. Summing all inference requests produces a user-query footprint, including multimodal work. Model-family/GPU-count-controlled regression explains 86% of engine energy variation, supporting a proxy rather than exact request metering. Table 1 reports median/mean electricity 0.33/2.9 Wh and direct water 0.002/0.97 mL; U.S.-only indirect-water medians are 0.91 mL with primary-purpose hydro allocation versus 0.55 mL with zero-hydro accounting. These are distinct marginal distributions, not additive parts of one median query. Firstseen is the timestamped native PDF retrieval completion and the original December 9 publication date is retained. No study-specific public code or underlying operational records were verified; referenced third-party Water IMPACT code is not presented as an OpenAI implementation release.
+
+**Limitations:** Single-month, provider-supplied observational estimate with Codex reweighting; hardware/model-specific query results are not disclosed. Active-token allocation and linear scaling of other IT energy are assumptions, and 76% of compute-capacity-weighted WUE data uses regional averages. It measures allocated operating footprint rather than marginal energy, total fleet footprint, or local community impact. Grid water/emissions are U.S.-only, location-based and depend on 2024 water factors plus hydro allocation choices, which are accounting scenarios rather than confidence intervals. API traffic, post-training, embodied manufacturing/construction and end-user devices are excluded; the separately unfinished pretraining amortization should not be added to headline inference numbers. The external reviewer saw methodology, not underlying data/code, and did not independently verify results; no causal software-efficiency ablation or current-model/provider ranking is established.
+
 ## [2026-11-20](../../../reports/2026/11/2026-11-20.md) — PARTIAL SEARCH
 
 ### [Berth: SLO-Preserving GPU Sharing Without New Preemption](<https://arxiv.org/abs/2611.25091>)

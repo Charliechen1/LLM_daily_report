@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
+
+### [TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale](<https://arxiv.org/abs/2612.13607>)
+
+A new evaluation of the existing TraCT system tests shared CXL memory for both prefill-to-decode KV handoff and prefix reuse, using software locks, explicit visibility rules and portable offsets on non-coherent hardware. On small physical A6000 testbeds, it improves deadline-qualified conversation goodput and agent-trace throughput against the tested network-backed caches; the study separates those gains from largely unchanged raw conversation throughput.
+
+**Published:** 2026-12-08 · **First seen:** 2026-12-10T11:05:31.979+00:00 · **Novelty:** new · **Tags:** CXL Shared Memory, KV Cache, Disaggregated Serving
+
+**Public availability:** 2026-12-09T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.13607>)
+
+**Evidence:** research-paper; full-text. Read current scientific pp.1–13, all methods, results and limitations; references pp.13–15 were inspected but not independently traced. Personally viewed source pp.9/10/11. This is a new quantitative study of an existing system, not a new CXL invention: the prior primary arXiv:2512.18194v1 (December 2025) already disclosed the core two-tier lock, flush visibility, offset allocator and direct GPU–CXL handoff. Its pp.1–2 and complete evaluation pp.9–12 cover two hosts, static/synthetic requests and the older 9.8× TTFT headline. Current §§5.1–5.5 instead add 500 multi-turn ShareGPT conversations, 32 replayed agent sessions with 2P2D and MooncakeStore, and explicit grouped-lock scaling. Each physical server has one A6000 48GB, 512GB host DRAM and a 100Gb/s NIC; a 128GB Niagara2.0 CXL device provides measured CPU access latency 640ns and bandwidth 10.1GB/s. Tests use DeepSeek-R1-Distill-Llama-8B, Dynamo0.5.0/vLLM0.10.1.1, matched aggregate cache capacity and byte-identical traces, GPU prefix caching disabled. At 100 ShareGPT sessions mean TTFT is 422ms versus LMCache1086ms, P99 1.61s versus4.86s, and goodput meeting TTFT≤400ms and ITL≤100ms is 1.9× higher; raw request throughput differs by under3% and ITL is similar. At16 agent sessions in the four-server 2P2D test, throughput is1.4× and mean TTFT is lower by3.1× versus MooncakeStore. NIXL stages through host DRAM, LMCache inserts synchronously, and load-only routing need not affect local/shared caches equally. The16-logical-node lock microbenchmark uses two physical servers. Current original DC dated WednesdayDecember9 plus official Tuesday20EST schedule supports inferred December9T01Z announcement; preserve December8 receipt. No author implementation/project URL was verified in the inspected paper/HTML and bounded exact-title discovery; reference framework links are not represented as TraCT code.
+
+**Limitations:** The contribution selected here is the newly disclosed workload/baseline/lock evaluation of the 2025 system. Two/four physical servers and one small model do not establish full-rack scaling. This is not a GPU-direct NIXL baseline, a large-model quality test or an agent task-success result. The paper does not report independent end-to-end repeated-run confidence intervals; logical-node scaling is not a sixteen-host serving measurement. No author code or experiment was executed.
+
 ## [2026-12-08](../../../reports/2026/12/2026-12-08.md) — PARTIAL SEARCH
 
 ### [Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill](<https://arxiv.org/abs/2612.11674>)

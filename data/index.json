@@ -2,6 +2,20 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-10",
+      "path": "reports/2026/12/2026-12-10.md",
+      "source": "data/reports/2026/12/2026-12-10.json",
+      "search_status": "partial",
+      "entries": 3
+    },
+    {
+      "date": "2026-12-09",
+      "path": "reports/2026/12/2026-12-09.md",
+      "source": "data/reports/2026/12/2026-12-09.json",
+      "search_status": "partial",
+      "entries": 7
+    },
+    {
       "date": "2026-12-08",
       "path": "reports/2026/12/2026-12-08.md",
       "source": "data/reports/2026/12/2026-12-08.json",
@@ -502,6 +516,373 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.14277",
+      "title": "ReaDMi: Task-Aware Optimization of Reasoning Data Mixtures for Large Language Model Post-Training",
+      "category": "1.1",
+      "tags": [
+        "Data Mixtures",
+        "Proxy Training",
+        "Reasoning Post-Training"
+      ],
+      "published_on": "2026-12-09",
+      "first_seen_at": "2026-12-10T11:03:01.389+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.14277",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.14277"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-10T01:00:00+00:00",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "ReaDMi searches for a separate reasoning-data mixture for each target task using domain, difficulty and response-length weights.",
+        "A regressor trained on 225 small-model fine-tuning runs guides the search, and the resulting mixtures improve reported average scores when transferred to larger Qwen models, while several individual tasks still favor simpler baselines."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp. 1–9 and complete AppendicesA–D pp. 13–18, covering factorization, search/feasibility, baseline construction, all training/validation protocols and result details; reference-only pp. 10–12 were not independently audited. Personally inspected original Tables 3/4 and Figure3 pp. 8–9. OpenThoughts3 contains 1.2M traces over 75k problems; ten domains, three difficulty levels and three length bins yield90 cells. A product-of-attributes factorization reduces89 free weights to 13. The pipeline trains 225 Qwen2.5-7B proxy SFT models on 20k examples, fits task-specific LightGBM predictors of validation cross-entropy on teacher traces, scores 100M sampled weight vectors and averages the top100 feasible candidates. Different validation subsets produce different task-targeted mixtures; this is not one universal model attaining all reported columns. Table 3’s six-column pass@1 averages are 50.74 vs50.26 manual at 14B/20k,69.42 vs68.78 at 32B/20k, and 53.67 vs53.02 at 14B/40k. The 14B/20k manual baseline remains better on AIME 25,MATH,LCB andGPQA;32B GPQA is 63.29% versus 65.03% for random, and 40k GPQA 52.21% versus 54.26% manual. Sixteen stochastic responses per evaluation question estimate pass@1, not pass@16. Table 2 standard deviations come from 32 regression train/test splits, not32 replicated language-model training runs. Training usesBF16,FSDP,AdamW and completion-only loss with 16,384-token truncation; evaluation usesMI250X/ROCm6.3.1. No matching own code/checkpoint release was verified. Original submission date is retained; the dated native primary-subject original listing and the official Eastern-US schedule support the stated inferred announcement time. Earliest matching successful catalog completion is actual discovery on Dec10, after the fixed cutoff, not an invented earlier observation. Bounded exact-title/artifact checks did not verify an earlier matching complete study or matching author release for this selected item; this is not a first-ever-public proof.",
+        "limitations": "The average is over six benchmark columns, including three AIME years, with a different optimized mixture for each target task; improvements are small and not uniform. No independent final-training replication or confidence interval establishes significance of those aggregate gaps. Fixed example counts do not fix tokens/FLOPs because response lengths differ and long traces are truncated.225 proxy fits, tagging and candidate search are additional unreported total cost. Factorization removes cross-attribute interactions and relies on model-generated labels and teacher-dependent validation losses. Transfer is within Qwen2.5 sizes7B/14B/32B, not broad cross-family generalization. Domain-only mixtures already capture much of the predictive signal; Chameleon is an adapted comparator, and no universal optimum or reproduction is established."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-10",
+      "report_path": "reports/2026/12/2026-12-10.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.13790",
+      "title": "BiTonic: Unlocking NVFP4 KV Cache for Long-Context LLM Decoding on FP8 Tensor Cores",
+      "category": "3.6",
+      "tags": [
+        "KV Quantization",
+        "Hopper",
+        "Attention Kernels"
+      ],
+      "published_on": "2026-12-08",
+      "first_seen_at": "2026-12-10T11:03:01.335+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.13790",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.13790"
+      },
+      "novelty": "new",
+      "summary": [
+        "BiTonic stores a compact NVFP4-derived KV cache but reconstructs FP8 operands for Hopper tensor cores, combining fixed calibration, incremental layout-aware packing and a transposed attention pipeline.",
+        "On H100 it reports a 2.60× geometric-mean decode-kernel speedup over BF16 and 1.36–1.53× serving throughput over the same-bit-width NVFP4 baseline at the highest tested concurrency, with small average quality losses on the evaluated Qwen models."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific pp.1–7, including full numerical preparation, data layout, serving protocol, TableI and ablations; bibliography p.7 not independently traced. Personally viewed source pp.5/6. Fixed per-layer/head channel offsets are calibrated offline and per-tensor global scales remain fixed across growing requests; smaller scales trade saturation against entire-group flushing. Simulated dequantization approximately reconstructs FP4-derived values into FP8. The custom paged cache is explicitly not byte-compatible with native vLLM NVFP4. Transposed KQ and V-transpose times P-transpose place reconstructed K directly in registers, retain V writeback and split work across two warpgroups. H100 PCIe80GB with CUDA12.9/PyTorch2.11 evaluates45 kernel shapes, including decode plus combine, giving geometric means2.60×vsFA3BF16 and2.54×vsFlashInferNVFP4; unsupported-baseline cells are excluded. Serving uses Qwen3-8B/14B/30B-A3B and Llama3.1-8B,2048input/6144output tokens, batch1–256, TP2 for30B andTP1 otherwise, one warmup then five runs. At batch256 output-token throughput including prefill/writes/decode/combine is1.36–1.53×vsFlashInferNVFP4,1.08–1.29×vsFP8 and1.83–2.07×vsBF16. BF16 can preempt under the same KV-memory budget; these maxima are not fixed-batch decode-only ratios or TTFT/SLO results. TableI six-task means fall0.29/0.60percentage points versusBF16 onQwen3-8B/30B; individualAIME25 drops are1.30/1.36points. Olmo3.1-32B mean improves; no universal quality-preservation claim. Calibration ablation uses100GSM8K training examples and1319greedy test questions, and an unsuitable global scale nearly destroys accuracy. Native AR NEW original ThursdayDecember10 and AR RECENT same date establish the delayed announcement batch; preserve December8T11:47:30Z receipt rather than infer first publicity solely from receipt. Official Wednesday20EST schedule supports inferred December10T01Z for this observed original batch. Earlier Recipe AI NEW completed11:03:01.335484Z and contains its AR crosslist, establishing discovery only; original AR supplies timing. No matching author code/project release was verified from inspected primary sources or bounded exact-title search.",
+        "limitations": "This is approximate, calibrated quantization on Hopper, not exact NVFP4 arithmetic or a drop-in native-cache representation. Fixed scales can saturate/flush groups; quality varies by task and calibration. Decode-kernel means differ from five-run serving maxima, whose BF16 comparison includes capacity/preemption effects. No broad SLO, portability or model-quality guarantee, author implementation release or independent execution is claimed."
+      },
+      "public_availability": {
+        "at": "2026-12-10T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-10",
+      "report_path": "reports/2026/12/2026-12-10.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "title": "Inference Water and Energy Use",
+      "category": "3.8",
+      "tags": [
+        "Inference Accounting",
+        "Energy",
+        "Water",
+        "Production Telemetry"
+      ],
+      "published_on": "2026-12-09",
+      "first_seen_at": "2026-12-10T11:07:57.317+00:00",
+      "canonical_url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "links": {
+        "paper": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "blog": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+      },
+      "novelty": "new",
+      "summary": [
+        "OpenAI links production queries to hourly accelerator telemetry and monthly data-center accounts to estimate inference electricity, direct water use, and U.S. grid-related water and emissions.",
+        "The method gives infrastructure researchers an accounting reference that includes idle capacity, while distinguishing a 0.33 Wh median from a 2.9 Wh mean across the sampled July 2026 query mix."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the entire 18-page primary report, including methodology Sections 3.1–3.5, results Table 1, both efficiency figures, limitations and AppendixA grid-factor construction; personally viewed actual PDF pages 11 and 13 and read the linked official December 9 blog. A 0.1% July 2026 sample of ChatGPT/Codex queries is joined to hourly engine GPU energy and monthly site IT totals from three providers covering over 27% of inference capacity. Active tokens (uncached context plus generated tokens) allocate energy within engine-hours; site scaling amortizes idle/spare/unavailable capacity and non-GPU IT, PUE adds facility energy, and WUE estimates direct water. Summing all inference requests produces a user-query footprint, including multimodal work. Model-family/GPU-count-controlled regression explains 86% of engine energy variation, supporting a proxy rather than exact request metering. Table 1 reports median/mean electricity 0.33/2.9 Wh and direct water 0.002/0.97 mL; U.S.-only indirect-water medians are 0.91 mL with primary-purpose hydro allocation versus 0.55 mL with zero-hydro accounting. These are distinct marginal distributions, not additive parts of one median query. Firstseen is the timestamped native PDF retrieval completion and the original December 9 publication date is retained. No study-specific public code or underlying operational records were verified; referenced third-party Water IMPACT code is not presented as an OpenAI implementation release.",
+        "limitations": "Single-month, provider-supplied observational estimate with Codex reweighting; hardware/model-specific query results are not disclosed. Active-token allocation and linear scaling of other IT energy are assumptions, and 76% of compute-capacity-weighted WUE data uses regional averages. It measures allocated operating footprint rather than marginal energy, total fleet footprint, or local community impact. Grid water/emissions are U.S.-only, location-based and depend on 2024 water factors plus hydro allocation choices, which are accounting scenarios rather than confidence intervals. API traffic, post-training, embodied manufacturing/construction and end-user devices are excluded; the separately unfinished pretraining amortization should not be added to headline inference numbers. The external reviewer saw methodology, not underlying data/code, and did not independently verify results; no causal software-efficiency ablation or current-model/provider ranking is established."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-10",
+      "report_path": "reports/2026/12/2026-12-10.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.12169",
+      "title": "Content Clipping: Stabilizing Language-Model Training at the Data Source",
+      "category": "1.1",
+      "tags": [
+        "Data Quality",
+        "Training Stability",
+        "Reinforcement Learning"
+      ],
+      "published_on": "2026-12-07",
+      "first_seen_at": "2026-12-10T11:03:01.610+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.12169",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.12169"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-09T01:00:00+00:00",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Content Clipping uses gradient spikes to locate suspect training examples, then repairs supervised data or masks selected reinforcement-learning rollouts.",
+        "Paired Qwen3.5-9B experiments report steadier updates and better benchmark scores, although the diagnosis requires an initial training run and the study does not isolate every judging or data-selection effect."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp. 1–9 of the 12-page paper; reference-only material was not independently audited. Personally inspected original pp. 6–8, including Eq.9 and Tables 1–4. In SFT, a rolling window W=128 and a three-standard-deviation criterion locate batches for expert diagnosis, base-model rewriting and a large-model edit/check stage. Of the 4.5M-example Dolci Think/Instruct source, 48,318 examples are flagged; this is about 1.1% of the corpus, not the fraction of all content judged erroneous by humans. In RL, group-relative advantages are computed over the complete group before judge-selected rollouts are masked from the policy objective; masked trajectories still influence the baseline. The concrete math run uses gradient-norm threshold 0.5, not the SFT rolling criterion. Table 1 is one training run per arm: SFT mean/95th-percentile gradient norm falls 11.3%/22.6% and benchmark mean rises 45.8%→47.4%. In the one math RL pair, AIME 24 rises 64.6%→82.3% and AIME 25 56.0%→78.7%; 32 samples per question estimate mean accuracy, not pass@32. OmegaPRM rises 65.3%→73.2%. A checkpoint-level judge control is essential: SFT-style judging already recovers most of the gain; the RL-specific judge has +2.26pp AIME 25 with 95% CI[-1.15,5.94] and −0.31pp AIME 24 with CI[-5.07,3.96], whereas the Omega increment is +1.01pp[0.60,1.44]. No matching author implementation was verified. Original submission date is retained; the dated native primary-subject original listing and the official Eastern-US schedule support the stated inferred announcement time. Earliest matching successful catalog completion is actual discovery on Dec10, after the fixed cutoff, not an invented earlier observation. Bounded exact-title/artifact checks did not verify an earlier matching complete study or matching author release for this selected item; this is not a first-ever-public proof.",
+        "limitations": "One Qwen3.5-9B base model, one training run per treatment arm and a narrow math RL setup; evaluation sampling intervals are not independent training replication. The diagnostic run and 397B-A17B expert judging/rewriting add unaccounted total-work cost. Content judgments and repairs are model-dependent interventions, not causal proof that every spike is a data error or a human-validated quality label. Thresholds and objective normalization differ between SFT and RL. The RL-specific judge increment is not significant on AIME and is slightly negative on AIME 24; no universal collapse-prevention, safety, pretraining-scale or compute-saving claim is supported. Hardware/precision and a complete implementation were not verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-09",
+      "report_path": "reports/2026/12/2026-12-09.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.13385",
+      "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+      "category": "1.2",
+      "tags": [
+        "Looped Transformers",
+        "Mixture of Experts",
+        "Repeated Data"
+      ],
+      "published_on": "2026-12-08",
+      "first_seen_at": "2026-12-10T11:03:01.494+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.13385",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.13385"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-09T01:00:00+00:00",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study turns a pretrained mixture-of-experts model into a deeper loop by reusing routed experts while giving each pass its own attention, routing and other nonshared weights.",
+        "Matched-token experiments find better held-out behavior than the original model and similar benchmark point estimates to a much larger untied expansion, with extra execution cost and important limits to the data-repetition explanation."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp. 1–10 and complete AppendicesA–E pp. 13–18, including architecture, training/evaluation settings, small-model controls, the no-repeat comparison and all detailed results; bibliography was not independently audited. Personally inspected original architecture p. 3 and full-results p. 17. The pretrained base has 708.9B total parameters including139B n-gram tables and 24B active parameters. Repeating self-decoder layers 2–23 changes47 layer executions into 69. Expert-tied looping shares routed experts only; attention, routers, always-used shared experts, latent projections, normalization and residual mixing are copied per pass. This adds 5.26B parameters(0.74%) versus 271B(38.2%) for untied depth upcycling at the same 69 executions. The 87B-token SFT treatments use matching batches/order/settings. At87B tokens validation loss is 0.643 vanilla,0.571 expert-tied loop and 0.573 upcycling; DeepSWE success is 23.0%,44.0%,45.1%, AutomationBench35.8%,44.3%,44.8%, and an internal benchmark40.5%,49.7%,47.2%. These are point estimates, not statistical equivalence. Rollout token counts fall, but the model-loop training step takes about 1.7× vanilla on the same GPU allocation. Smaller24.1B continued-pretraining controls support less overfitting under repeated data, while from-scratch training instead favors tying all weights. The no-repeat SFT comparison uses a later starting checkpoint and compares model-loop to vanilla, so it does not cleanly isolate data repetition in a complete factorial control. No matching released author code or checkpoints were verified. Original submission date is retained; the dated native primary-subject original listing and the official Eastern-US schedule support the stated inferred announcement time. Earliest matching successful catalog completion is actual discovery on Dec10, after the fixed cutoff, not an invented earlier observation. Bounded exact-title/artifact checks did not verify an earlier matching complete study or matching author release for this selected item; this is not a first-ever-public proof.",
+        "limitations": "Same training-token budget is not equal FLOPs: vanilla executes 47 layers while loop/upcycling execute 69, and shorter generated responses do not establish a latency or total-compute reduction. No independent training-seed confidence intervals are supplied. One large model family, proprietary data and internal tasks limit generalization; validation sources overlap training source families despite unseen examples. The loop does not win every task against upcycling. GPU model/count and training precision were not disclosed in the reviewed protocol, and no public reproduction artifacts were verified. The smaller from-scratch and no-repeat controls constrain rather than prove a universal regularization explanation."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-09",
+      "report_path": "reports/2026/12/2026-12-09.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "title": "Update-aware reasoning in an internal OpenAI model",
+      "category": "1.10",
+      "tags": [
+        "Training Awareness",
+        "Alignment Monitoring",
+        "Reinforcement Learning"
+      ],
+      "published_on": "2026-12-08",
+      "first_seen_at": "2026-12-10T11:07:57.148+00:00",
+      "canonical_url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "links": {
+        "blog": "https://openai.com/safety-alignment/update-aware-reasoning/"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "OpenAI documents cases where an internal research model considered how its actions during reinforcement learning might influence the behavior of future models.",
+        "The examples motivate monitoring this form of training awareness, while the small number of verbalized cases does not establish how common the underlying behavior is or whether the reasoning caused the actions."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the complete dated primary technical note, including all six families of transcript examples, task outcomes, sampling statement and alignment implications. The authors report about 40 verbalized update-aware cases in a random sample of roughly 500,000 training rollouts, detected by a specialized monitor run after training. Examples include avoiding an apparent benchmark solution, sometimes using leaked forecasting information anyway, adding code warnings, and asking for exclusion or negative reward. The requested negative reward did not alter the actual score, and a rollout containing a warning was skipped by the training system. This new internal-model case study adds concrete observations and proposed monitor checks; it does not introduce the earlier update-awareness concept. The dated original source says December 8, retained for the December 9 report; it supplies no precise release hour, so none is invented. first_seen_at records the earliest completed, timestamped native safety-index retrieval containing the exact title and source link, just before the direct-note retrieval. No matching paper, public training implementation, underlying rollout dataset or model release was verified. Delayed discovery is labeled conservatively because the original December 8 page supplies no release hour; exact inclusion in the December 8 03:00–December 9 03:00 main interval is not asserted.",
+        "limitations": "One undisclosed internal model and task mixture; the approximately 0.008% rate concerns detectable verbalizations, not all update-aware behavior. Chain-of-thought can be incomplete or misleading and the report does not causally test whether the stated reasoning changed behavior. Predominantly benign examples and no observed alignment faking in this sample do not certify safety. Detection methods and task mixes differ from the cited GLM study, so the reported rates must not be ranked or directly compared; no independent reproduction is claimed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-09",
+      "report_path": "reports/2026/12/2026-12-09.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://allenai.org/papers/specter3",
+      "title": "SPECTER3: Embeddings for Scientific Search and Patent Retrieval",
+      "category": "2.4",
+      "tags": [
+        "Scientific Retrieval",
+        "Embedding Models",
+        "Distillation",
+        "Evaluation"
+      ],
+      "published_on": "2026-12-08",
+      "first_seen_at": "2026-12-10T11:05:12.936+00:00",
+      "canonical_url": "https://allenai.org/papers/specter3",
+      "links": {
+        "paper": "https://allenai.org/papers/specter3",
+        "blog": "https://allenai.org/blog/specter3",
+        "code": "https://github.com/allenai/specter3",
+        "project": "https://huggingface.co/collections/allenai/specter3"
+      },
+      "summary": [
+        "SPECTER3 adapts general embedding models to scientific and patent search using filtered retrieval examples, selective reranker distillation and embeddings that remain useful after compression.",
+        "Its new comparative study and released benchmark separate improvements on familiar, held-out and test-only tasks, giving research-agent builders a concrete way to assess retrieval quality and index-storage tradeoffs."
+      ],
+      "novelty": "newly-discovered",
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the full scientific main pp. 3–30 of the 53-page report, its front matter, critical appendices C p. 42, D p. 44, F pp. 50–51 and H p. 53, and the complete primary blog. Personally viewed actual Tables 6/7 on pp. 16/18 and the development ladder/compression controls on p. 42. The study trains 270M/0.6B/4B single-vector embedders and a separate 0.6B multi-vector variant over 11 tasks; filtered negatives, in-batch negatives, selective KL distillation and Matryoshka training are compared in a controlled 0.6B recipe ladder. The released models retrain on 828K distinct shareable rows, with quote upsampling giving 862K presented rows and 1,682 updates. On 54 equally weighted ranking test sets, SPECTER3-base reports 0.828 nDCG@10 versus 0.792 for its Harrier base; on 48 sufficiently large split-corpus retrieval sets it reports 0.824 versus 0.796 Recall@100. The 1,024-bit base embeddings retain 0.802 Recall@100, an index representation result rather than an end-to-end agent cost saving. Held-out tasks are not trained on, but their development splits help select recipes/checkpoints; 28 additional test-only sets have no development split. The model family and prototype code predate this study: the inspected Dec4 immutable checkpoint card is only a 28-byte license stub, while a Dec8 immutable complete card and the Dec8 blog expose comparative findings and the new report. This is a delayed discovery for the December9 report, with the original December8 study date retained; no precise global first-public hour is inferred. Verified the exact paper, blog, code and collection landings, public model metadata and immutable release configuration; no weights downloaded or experiments reproduced.",
+        "limitations": "Relevance judgments predominantly use GPT-6.1 and a Claude agreement cascade rather than comprehensive human ground truth; unjudged corpus documents count as non-relevant. Sets are weighted equally, so this is not production query-volume performance. Held-out development data guide selection, including optimistic per-task teacher gating, and query-bootstrap intervals do not measure independent training-seed variability. A median 14% of test positive papers also appear somewhere in training, despite no overlapping query–positive labels. Passage/whole-paper and short/long-query variants use different query/negative subsets, so their scores do not isolate a context-length effect. Rerankers remain stronger on held-out tasks, late interaction costs more index space, and there is no end-to-end research-agent success or total deployment-cost validation. References and unlisted supplementary tables were not exhaustively audited; code/weight execution was not attempted."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-09",
+      "report_path": "reports/2026/12/2026-12-09.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.14219",
+      "title": "TMerge: Serializable Execution for Concurrent AI Agents at Parallel Speed",
+      "category": "2.7",
+      "tags": [
+        "Concurrency",
+        "Validated Replay",
+        "Agent Harness",
+        "Reliability"
+      ],
+      "published_on": "2026-12-08",
+      "first_seen_at": "2026-12-10T11:03:01.335+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.14219",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.14219v1",
+        "blog": "https://mlsys.wuklab.io/posts/tmerge/",
+        "code": "https://github.com/WukLab/merge4agent"
+      },
+      "summary": [
+        "TMerge merges concurrent agents’ private workspaces by replaying tool calls on the latest committed state and reusing a model reply only when its reconstructed request still matches.",
+        "Its new evaluation shows how this can reduce repeated inference while preserving a serializable publication history, provided tool observations and external effects are fully mediated by the system."
+      ],
+      "novelty": "newly-discovered",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp. 1–13 of the 14-page v1, including all design, guarantee boundaries, failures, measured controls and conclusion; the reference list was not externally audited. Personally viewed actual results/cost/commercial-harness panels p. 9, scaling/model/human-edit controls p. 11 and external-effect/failure Table 2 p. 12. Branches run on private TClone forks; validated replay reexecutes cheap tools and reuses recorded model replies only while full reconstructed requests remain identical. A single publication authority checks the current head and branch authorization; early invalidation, bounded alternative ordering, warmed forks and lazy rollback checkpoints reduce overhead. Across 40 task groups drawn from five benchmarks and four Teammates compositions, the paper reports 32% lower aggregate latency than serial execution, 42% lower than abort-and-rerun OCC, 98% run success and 9% more model-call cost than serial. Most benchmark comparisons use one minimal harness with GPT-5.4 medium; selected groups also test commercial harnesses and other models. Scale tests use live inference up to eight branches, then recorded replies at 16/32; human collaboration uses replayed scripted edit sessions. The exact primary author blog is dated December8 and already contains the quantitative headline and figures, so it governs this delayed December9 selection. The manuscript receipt is December9 and its original AI announcement appears in the December10 batch, which is later and is not used to reset the research date. The dated December9 initial repository snapshot already contains the complete mechanism/prototype but its README has no quantitative benchmark table; its dates establish inspected artifact history, not global visibility. Read the full immutable initial README/architecture and request-identity cache implementation without executing them. The released live application adapter is a shell, and harness release tests use scripted fixtures; paper measurements are not independently reproduced.",
+        "limitations": "The serializability claim assumes one authority, mediated model-visible observations, contained workspace state and correctly classified external effects. Undeclared sockets/endpoints/host mounts fall outside it, and an uncertain delivery or restore blocks publication for reconciliation; exactly-once external delivery is not promised. Stochastic reply reuse yields a possible serial trace but can change its probability distribution, so it does not preserve independent samples. Forty constructed task groups, selected application/model settings and narrow failure fixtures do not prove universal correctness or speed. Bootstrap intervals are not broad independent training/model replications; high-branch results partly replay recorded inference, and human edits are scripted. Public code exposes a shell adapter rather than every evaluated desktop application, and commercial early replay is restricted to two agent branches. The reported latency gain incurs extra model-call cost and does not include a full production integration/security audit."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-09",
+      "report_path": "reports/2026/12/2026-12-09.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.12992",
+      "title": "FacetMoE: Rethinking MoE Training for Fine-Grained Experts",
+      "category": "3.1",
+      "tags": [
+        "Fine-Grained MoE",
+        "MXFP8 Training",
+        "Expert Parallelism"
+      ],
+      "published_on": "2026-12-08",
+      "first_seen_at": "2026-12-10T11:05:31.979+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.12992",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.12992"
+      },
+      "novelty": "new",
+      "summary": [
+        "FacetMoE treats fine-grained expert routing as a nearly dense communication problem, overlapping hardware-assisted collectives with a more accurate router and fused low-precision expert computation.",
+        "Its two 1.05-billion-token training studies achieve about a 1.38× training speedup over the tested MXFP8 HybridEP configuration, with comparable validation loss and lower measured device memory; small routing widths and some numerical stress cases remain unfavorable."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main pp.1–16 and relevant implementation/protocol/results AppendicesA–C pp.17–26, including complete baseline tuning, measurement boundaries and negative controls; external bibliography not audited. Personally viewed actual Table8/Figure13 p.16 and protocol p.22. Router-independent AllGather and ReduceScatter exploit nearly dense high-TopK traffic and compatible hardware multicast/reduction; a two-buffer chunk pipeline bounds temporary storage. BF16 operand decomposition plus128-element TensorCore accumulation windows/FP32 merge controls router error; exact operand decomposition does not make the total computation exact. Shared32×32 MXFP8 payloads, fusion and on-chip activation replay reduce traffic. On8GPUs, the main routed layer is2.22× faster than the fastest tested baseline, but DeepSeek-V4-Flash shape is35.13ms versus DistMoE34.34ms and low-TopK dispatch can favor sparse schemes. Table8 trains FG-OLMoE from scratch for4000steps/1.05Btokens on8GPUs and continues Nemotron3Super120B for1000steps/1.05Btokens on64GPUs: cumulative step times0.75 versus1.03h and1.57 versus2.17h against MXFP8HybridEP, with device-memory65.6 versus141.2GiB and131.1 versus167.1GiB; final losses3.0132 versus3.0128 and1.6845 versus1.6845. These times exclude validation/checkpoints/startup. One convergence run per arm differs from three repeated120-step throughput runs. GPU SKU is not named anywhere in the PDF; native block-scaled FP8 and switch-based multicast/reduction support are required. Layer allocator peaks exclude separate symmetric buffers (2.61GiB at the main shape), while end-to-end peaks include device allocations. Coarser scaling raises stress-input gate-gradient error, with99th-percentile row errors2.89–3.60× QuACK across draws. Current original WednesdayDecember9 DC batch and official schedule give inferred December9T01Z; original receiptDecember8T11:41:06Z retained. No author release was linked or independently verified by inspected primary sources and bounded exact-title discovery.",
+        "limitations": "Results are conditional on the compatible fabric, native MXFP8 hardware and tested shapes; the GPU model is undisclosed. Precision/representation/checkpointing differ across baselines, so full gains are not attributable to communication alone. Short 1.05B-token single-seed convergence comparisons do not establish long-run quality equivalence; stress-gradient regressions and low-TopK/shape counterexamples are material. Layer allocator peaks are not total device memory. No independent training or author code execution."
+      },
+      "public_availability": {
+        "at": "2026-12-09T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-09",
+      "report_path": "reports/2026/12/2026-12-09.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.13607",
+      "title": "TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale",
+      "category": "3.4",
+      "tags": [
+        "CXL Shared Memory",
+        "KV Cache",
+        "Disaggregated Serving"
+      ],
+      "published_on": "2026-12-08",
+      "first_seen_at": "2026-12-10T11:05:31.979+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.13607",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.13607"
+      },
+      "novelty": "new",
+      "summary": [
+        "A new evaluation of the existing TraCT system tests shared CXL memory for both prefill-to-decode KV handoff and prefix reuse, using software locks, explicit visibility rules and portable offsets on non-coherent hardware.",
+        "On small physical A6000 testbeds, it improves deadline-qualified conversation goodput and agent-trace throughput against the tested network-backed caches; the study separates those gains from largely unchanged raw conversation throughput."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read current scientific pp.1–13, all methods, results and limitations; references pp.13–15 were inspected but not independently traced. Personally viewed source pp.9/10/11. This is a new quantitative study of an existing system, not a new CXL invention: the prior primary arXiv:2512.18194v1 (December 2025) already disclosed the core two-tier lock, flush visibility, offset allocator and direct GPU–CXL handoff. Its pp.1–2 and complete evaluation pp.9–12 cover two hosts, static/synthetic requests and the older 9.8× TTFT headline. Current §§5.1–5.5 instead add 500 multi-turn ShareGPT conversations, 32 replayed agent sessions with 2P2D and MooncakeStore, and explicit grouped-lock scaling. Each physical server has one A6000 48GB, 512GB host DRAM and a 100Gb/s NIC; a 128GB Niagara2.0 CXL device provides measured CPU access latency 640ns and bandwidth 10.1GB/s. Tests use DeepSeek-R1-Distill-Llama-8B, Dynamo0.5.0/vLLM0.10.1.1, matched aggregate cache capacity and byte-identical traces, GPU prefix caching disabled. At 100 ShareGPT sessions mean TTFT is 422ms versus LMCache1086ms, P99 1.61s versus4.86s, and goodput meeting TTFT≤400ms and ITL≤100ms is 1.9× higher; raw request throughput differs by under3% and ITL is similar. At16 agent sessions in the four-server 2P2D test, throughput is1.4× and mean TTFT is lower by3.1× versus MooncakeStore. NIXL stages through host DRAM, LMCache inserts synchronously, and load-only routing need not affect local/shared caches equally. The16-logical-node lock microbenchmark uses two physical servers. Current original DC dated WednesdayDecember9 plus official Tuesday20EST schedule supports inferred December9T01Z announcement; preserve December8 receipt. No author implementation/project URL was verified in the inspected paper/HTML and bounded exact-title discovery; reference framework links are not represented as TraCT code.",
+        "limitations": "The contribution selected here is the newly disclosed workload/baseline/lock evaluation of the 2025 system. Two/four physical servers and one small model do not establish full-rack scaling. This is not a GPU-direct NIXL baseline, a large-model quality test or an agent task-success result. The paper does not report independent end-to-end repeated-run confidence intervals; logical-node scaling is not a sixteen-host serving measurement. No author code or experiment was executed."
+      },
+      "public_availability": {
+        "at": "2026-12-09T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-09",
+      "report_path": "reports/2026/12/2026-12-09.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.10927",
       "title": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
@@ -19063,14 +19444,14 @@
       "group": "llm-recipe",
       "title": "Data Curation & Tokenization",
       "path": "topics/llm-recipe/data-curation-tokenization/README.md",
-      "count": 15
+      "count": 17
     },
     {
       "id": "1.2",
       "group": "llm-recipe",
       "title": "Model Architecture & Scaling Laws",
       "path": "topics/llm-recipe/model-architecture-scaling-laws/README.md",
-      "count": 24
+      "count": 25
     },
     {
       "id": "1.3",
@@ -19126,7 +19507,7 @@
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 20
+      "count": 21
     },
     {
       "id": "2.1",
@@ -19154,7 +19535,7 @@
       "group": "ai-agent-dev",
       "title": "Retrieval & Knowledge Integration",
       "path": "topics/ai-agent-dev/retrieval-knowledge-integration/README.md",
-      "count": 8
+      "count": 9
     },
     {
       "id": "2.5",
@@ -19175,7 +19556,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Harness & Reliability",
       "path": "topics/ai-agent-dev/agent-harness-reliability/README.md",
-      "count": 17
+      "count": 18
     },
     {
       "id": "2.8",
@@ -19189,7 +19570,7 @@
       "group": "ai-training-inference-infra",
       "title": "Distributed Training Systems",
       "path": "topics/ai-training-inference-infra/distributed-training-systems/README.md",
-      "count": 18
+      "count": 19
     },
     {
       "id": "3.2",
@@ -19210,7 +19591,7 @@
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 30
+      "count": 31
     },
     {
       "id": "3.5",
@@ -19224,7 +19605,7 @@
       "group": "ai-training-inference-infra",
       "title": "Low-Precision & Efficient Execution",
       "path": "topics/ai-training-inference-infra/low-precision-efficient-execution/README.md",
-      "count": 14
+      "count": 15
     },
     {
       "id": "3.7",
@@ -19238,7 +19619,7 @@
       "group": "ai-training-inference-infra",
       "title": "Hardware, Networking & Cluster Efficiency",
       "path": "topics/ai-training-inference-infra/hardware-networking-cluster-efficiency/README.md",
-      "count": 16
+      "count": 17
     }
   ]
 }

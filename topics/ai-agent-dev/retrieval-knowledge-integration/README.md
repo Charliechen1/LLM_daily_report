@@ -5,6 +5,20 @@ RAG, agentic search, query rewriting, knowledge bases and external grounding.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
+
+### [SPECTER3: Embeddings for Scientific Search and Patent Retrieval](<https://allenai.org/papers/specter3>)
+
+SPECTER3 adapts general embedding models to scientific and patent search using filtered retrieval examples, selective reranker distillation and embeddings that remain useful after compression. Its new comparative study and released benchmark separate improvements on familiar, held-out and test-only tasks, giving research-agent builders a concrete way to assess retrieval quality and index-storage tradeoffs.
+
+**Published:** 2026-12-08 · **First seen:** 2026-12-10T11:05:12.936+00:00 · **Novelty:** newly-discovered · **Tags:** Scientific Retrieval, Embedding Models, Distillation, Evaluation
+
+[Paper](<https://allenai.org/papers/specter3>) · [Blog](<https://allenai.org/blog/specter3>) · [Code](<https://github.com/allenai/specter3>) · [Project](<https://huggingface.co/collections/allenai/specter3>)
+
+**Evidence:** technical-report; full-text. Read the full scientific main pp. 3–30 of the 53-page report, its front matter, critical appendices C p. 42, D p. 44, F pp. 50–51 and H p. 53, and the complete primary blog. Personally viewed actual Tables 6/7 on pp. 16/18 and the development ladder/compression controls on p. 42. The study trains 270M/0.6B/4B single-vector embedders and a separate 0.6B multi-vector variant over 11 tasks; filtered negatives, in-batch negatives, selective KL distillation and Matryoshka training are compared in a controlled 0.6B recipe ladder. The released models retrain on 828K distinct shareable rows, with quote upsampling giving 862K presented rows and 1,682 updates. On 54 equally weighted ranking test sets, SPECTER3-base reports 0.828 nDCG@10 versus 0.792 for its Harrier base; on 48 sufficiently large split-corpus retrieval sets it reports 0.824 versus 0.796 Recall@100. The 1,024-bit base embeddings retain 0.802 Recall@100, an index representation result rather than an end-to-end agent cost saving. Held-out tasks are not trained on, but their development splits help select recipes/checkpoints; 28 additional test-only sets have no development split. The model family and prototype code predate this study: the inspected Dec4 immutable checkpoint card is only a 28-byte license stub, while a Dec8 immutable complete card and the Dec8 blog expose comparative findings and the new report. This is a delayed discovery for the December9 report, with the original December8 study date retained; no precise global first-public hour is inferred. Verified the exact paper, blog, code and collection landings, public model metadata and immutable release configuration; no weights downloaded or experiments reproduced.
+
+**Limitations:** Relevance judgments predominantly use GPT-6.1 and a Claude agreement cascade rather than comprehensive human ground truth; unjudged corpus documents count as non-relevant. Sets are weighted equally, so this is not production query-volume performance. Held-out development data guide selection, including optimistic per-task teacher gating, and query-bootstrap intervals do not measure independent training-seed variability. A median 14% of test positive papers also appear somewhere in training, despite no overlapping query–positive labels. Passage/whole-paper and short/long-query variants use different query/negative subsets, so their scores do not isolate a context-length effect. Rerankers remain stronger on held-out tasks, late interaction costs more index space, and there is no end-to-end research-agent success or total deployment-cost validation. References and unlisted supplementary tables were not exhaustively audited; code/weight execution was not attempted.
+
 ## [2026-11-28](../../../reports/2026/11/2026-11-28.md) — PARTIAL SEARCH
 
 ### [ConTra: A Training Framework for Effective Contextual Retrieval via Prefix Generation](<https://arxiv.org/abs/2611.34366>)

@@ -5,6 +5,22 @@ Data/tensor/pipeline/expert/context parallelism, sharding and communication over
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
+
+### [FacetMoE: Rethinking MoE Training for Fine-Grained Experts](<https://arxiv.org/abs/2612.12992>)
+
+FacetMoE treats fine-grained expert routing as a nearly dense communication problem, overlapping hardware-assisted collectives with a more accurate router and fused low-precision expert computation. Its two 1.05-billion-token training studies achieve about a 1.38× training speedup over the tested MXFP8 HybridEP configuration, with comparable validation loss and lower measured device memory; small routing widths and some numerical stress cases remain unfavorable.
+
+**Published:** 2026-12-08 · **First seen:** 2026-12-10T11:05:31.979+00:00 · **Novelty:** new · **Tags:** Fine-Grained MoE, MXFP8 Training, Expert Parallelism
+
+**Public availability:** 2026-12-09T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.12992>)
+
+**Evidence:** research-paper; full-text. Read all scientific main pp.1–16 and relevant implementation/protocol/results AppendicesA–C pp.17–26, including complete baseline tuning, measurement boundaries and negative controls; external bibliography not audited. Personally viewed actual Table8/Figure13 p.16 and protocol p.22. Router-independent AllGather and ReduceScatter exploit nearly dense high-TopK traffic and compatible hardware multicast/reduction; a two-buffer chunk pipeline bounds temporary storage. BF16 operand decomposition plus128-element TensorCore accumulation windows/FP32 merge controls router error; exact operand decomposition does not make the total computation exact. Shared32×32 MXFP8 payloads, fusion and on-chip activation replay reduce traffic. On8GPUs, the main routed layer is2.22× faster than the fastest tested baseline, but DeepSeek-V4-Flash shape is35.13ms versus DistMoE34.34ms and low-TopK dispatch can favor sparse schemes. Table8 trains FG-OLMoE from scratch for4000steps/1.05Btokens on8GPUs and continues Nemotron3Super120B for1000steps/1.05Btokens on64GPUs: cumulative step times0.75 versus1.03h and1.57 versus2.17h against MXFP8HybridEP, with device-memory65.6 versus141.2GiB and131.1 versus167.1GiB; final losses3.0132 versus3.0128 and1.6845 versus1.6845. These times exclude validation/checkpoints/startup. One convergence run per arm differs from three repeated120-step throughput runs. GPU SKU is not named anywhere in the PDF; native block-scaled FP8 and switch-based multicast/reduction support are required. Layer allocator peaks exclude separate symmetric buffers (2.61GiB at the main shape), while end-to-end peaks include device allocations. Coarser scaling raises stress-input gate-gradient error, with99th-percentile row errors2.89–3.60× QuACK across draws. Current original WednesdayDecember9 DC batch and official schedule give inferred December9T01Z; original receiptDecember8T11:41:06Z retained. No author release was linked or independently verified by inspected primary sources and bounded exact-title discovery.
+
+**Limitations:** Results are conditional on the compatible fabric, native MXFP8 hardware and tested shapes; the GPU model is undisclosed. Precision/representation/checkpointing differ across baselines, so full gains are not attributable to communication alone. Short 1.05B-token single-seed convergence comparisons do not establish long-run quality equivalence; stress-gradient regressions and low-TopK/shape counterexamples are material. Layer allocator peaks are not total device memory. No independent training or author code execution.
+
 ## [2026-12-06](../../../reports/2026/12/2026-12-06.md) — PARTIAL SEARCH
 
 ### [ScaleWeave: Unified 2D Scaling for Large Model Training in Scale-up Domains](<https://arxiv.org/abs/2612.04762>)

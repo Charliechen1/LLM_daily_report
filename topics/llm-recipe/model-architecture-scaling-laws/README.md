@@ -5,6 +5,22 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
+
+### [Scaling Looped Language Models: Regularization and Efficiency in Depth](<https://arxiv.org/abs/2612.13385>)
+
+This study turns a pretrained mixture-of-experts model into a deeper loop by reusing routed experts while giving each pass its own attention, routing and other nonshared weights. Matched-token experiments find better held-out behavior than the original model and similar benchmark point estimates to a much larger untied expansion, with extra execution cost and important limits to the data-repetition explanation.
+
+**Published:** 2026-12-08 · **First seen:** 2026-12-10T11:03:01.494+00:00 · **Novelty:** new · **Tags:** Looped Transformers, Mixture of Experts, Repeated Data
+
+**Public availability:** 2026-12-09T01:00:00+00:00 (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.13385>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp. 1–10 and complete AppendicesA–E pp. 13–18, including architecture, training/evaluation settings, small-model controls, the no-repeat comparison and all detailed results; bibliography was not independently audited. Personally inspected original architecture p. 3 and full-results p. 17. The pretrained base has 708.9B total parameters including139B n-gram tables and 24B active parameters. Repeating self-decoder layers 2–23 changes47 layer executions into 69. Expert-tied looping shares routed experts only; attention, routers, always-used shared experts, latent projections, normalization and residual mixing are copied per pass. This adds 5.26B parameters(0.74%) versus 271B(38.2%) for untied depth upcycling at the same 69 executions. The 87B-token SFT treatments use matching batches/order/settings. At87B tokens validation loss is 0.643 vanilla,0.571 expert-tied loop and 0.573 upcycling; DeepSWE success is 23.0%,44.0%,45.1%, AutomationBench35.8%,44.3%,44.8%, and an internal benchmark40.5%,49.7%,47.2%. These are point estimates, not statistical equivalence. Rollout token counts fall, but the model-loop training step takes about 1.7× vanilla on the same GPU allocation. Smaller24.1B continued-pretraining controls support less overfitting under repeated data, while from-scratch training instead favors tying all weights. The no-repeat SFT comparison uses a later starting checkpoint and compares model-loop to vanilla, so it does not cleanly isolate data repetition in a complete factorial control. No matching released author code or checkpoints were verified. Original submission date is retained; the dated native primary-subject original listing and the official Eastern-US schedule support the stated inferred announcement time. Earliest matching successful catalog completion is actual discovery on Dec10, after the fixed cutoff, not an invented earlier observation. Bounded exact-title/artifact checks did not verify an earlier matching complete study or matching author release for this selected item; this is not a first-ever-public proof.
+
+**Limitations:** Same training-token budget is not equal FLOPs: vanilla executes 47 layers while loop/upcycling execute 69, and shorter generated responses do not establish a latency or total-compute reduction. No independent training-seed confidence intervals are supplied. One large model family, proprietary data and internal tasks limit generalization; validation sources overlap training source families despite unseen examples. The loop does not win every task against upcycling. GPU model/count and training precision were not disclosed in the reviewed protocol, and no public reproduction artifacts were verified. The smaller from-scratch and no-repeat controls constrain rather than prove a universal regularization explanation.
+
 ## [2026-12-06](../../../reports/2026/12/2026-12-06.md) — PARTIAL SEARCH
 
 ### [Qwen4-35B-A3B: An Open Hybrid Multimodal Model with Sparse Attention and N-gram Memory](<https://huggingface.co/Qwen/Qwen4-35B-A3B>)
