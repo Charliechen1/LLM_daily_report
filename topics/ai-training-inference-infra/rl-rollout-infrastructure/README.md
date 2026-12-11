@@ -5,6 +5,22 @@ Distributed rollouts, asynchronous RL, generation/training coordination and weig
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
+
+### [CoRoll: Fast and Memory-Efficient Mixed-Version Rollout for Asynchronous RL Post-Training](<https://arxiv.org/abs/2612.16393>)
+
+CoRoll batches RL trajectories bound to different policy versions by sharing a dense weight anchor and reconstructing each version from exact sparse BF16 replacements. Its stage-specific kernels and version-aware scheduling improve consumed-token throughput on the tested math and coding workloads without switching policies inside a trajectory, although the gains depend on update sparsity and workload contention.
+
+**Published:** 2026-12-10 · **First seen:** 2026-12-11T11:01:47.587+00:00 · **Novelty:** new · **Tags:** Mixed-Version Rollout, Sparse Weight Updates, Asynchronous RL
+
+**Public availability:** 2026-12-11T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.16393>)
+
+**Evidence:** research-paper; full-text. Read complete scientific pp.1–12, including scheduling, update representation, kernels, migration, all evaluation and ablations; pp.13–16 are references, not independently audited external sources. Personally viewed pp.9/10/11. Updates are replacement values, not lossy arithmetic deltas: adjacent chains reconstruct BF16 snapshots exactly, prefill temporarily patches and reverses global-memory weights, and decode shares anchor-tile reads while applying per-version replacements in shared memory. Oldest-first queues retire anchors; compatible live KV migration and version-tagged prefix keys preserve trajectory policy binding. Experiments use Qwen3-VL-Instruct 2B/4B/8B, CodeContests and DAPO-Math-17k, 8–64 RTX A6000 GPUs on 200Gb/s InfiniBand with a 1:1 rollout/trainer split; H800 is an additional kernel test, not the distributed throughput platform. Baselines share vLLM0.22/FSDP2 with matched GRPO settings and staleness bounds. Across the reported16 configurations, consumed policy-token throughput is 1.22–2.90× Laminar and 1.01–2.53× PSRL. Adding sparse synchronization to baselines narrows the measured advantage to 1.19–1.22× over PSRL+Sparse in the two ablation workloads. In one 80-update 8B math comparison, final smoothed rewards are .473/.470/.483 for CoRoll/Laminar/PSRL; CoRoll reaches the partial-rollout reference peak in2.46h versus3.24h, excluding checkpoint I/O. Sparse BF16 weights reconstruct with zero bit error, but reordered GEMM reductions yield a mean token-log-probability difference of1.5e-3. No author project/code URL is linked in inspected paper/HTML; bounded exact-title search found the primary paper rather than a verified released implementation. Original LG NEW plus dated Friday RECENT and official schedule support December11T01Z announcement; original submission December10T09:15:43Z is retained as the paper date.
+
+**Limitations:** One model family, short math/coding runs and no reported multi-seed confidence intervals do not establish general convergence or universal policy-quality equivalence. Low BF16 update density is empirical, not guaranteed for other optimizers, precisions or training stages; prefill patching, padding and longer update chains add overhead. Exact weight reconstruction does not mean bit-identical floating-point outputs. The 24% time reduction excludes checkpoint I/O and uses a partial-rollout reward target; no author code or training experiment was executed.
+
 ## [2026-12-04](../../../reports/2026/12/2026-12-04.md) — PARTIAL SEARCH
 
 ### [Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4](<https://www.minimax.io/blog/forge-v2>)

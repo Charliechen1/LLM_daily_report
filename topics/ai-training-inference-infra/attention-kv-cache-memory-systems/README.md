@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
+
+### [BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving](<https://arxiv.org/abs/2612.16196>)
+
+BraidKV places cached prefixes across GPU memory, host memory and SSD according to how quickly the next turn must reload them, using tool-response history to estimate available prefill overlap. On replayed coding-agent traces, this placement and a pipelined write-back path lower time to first token against tested reuse-based policies, with results bounded to one server and predictive workload assumptions.
+
+**Published:** 2026-12-10 · **First seen:** 2026-12-11T11:01:47.587+00:00 · **Novelty:** new · **Tags:** Tiered KV Cache, Bandwidth-Aware Placement, Agentic Serving
+
+**Public availability:** 2026-12-11T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.16196>)
+
+**Evidence:** research-paper; full-text. Read all scientific pp.1–13, including prediction equations, both placement phases, exclusive-storage pipeline, full evaluation and ablations; references pp.14–16 were inspected for artifact links without independently auditing the bibliography. Personally viewed pp.10/11/12. A per-tool suffix histogram plus profiled compute/load models chooses a nominal95% overlap budget; a lower-tier-first split minimizes HBM then DRAM use, and marginal expected-stall penalties select demotions under contention. Global LRU still removes unlikely-to-be-reused blocks at95% total storage use. Three CUDA streams pipeline eviction, loading and compute while reserving one prefill chunk; exclusive storage removes persistent replicas but retains temporary copies during reuse. All tests use one eight-H20 96GB server with1.2TiB DRAM and two6.4TB SSDs, 13GB/s SSD bandwidth, vLLM0.23/LMCache0.4.6/Mooncake/Dynamo, 1P1D at TP2/EP2 or TP4/EP4. Qwen3-30B, Qwen3.6-35B and Qwen3.8-Flash-125B run SWE and TraceLab replay with Poisson arrivals preserving session order; storage-access optimizations are applied to every baseline. Mean-TTFT speedups are1.1–5.9× over vLLM,1.1–2.0× over Belady,1.1–3.1× over CachedAttention and1.1–3.9× over Strata. Time-model WAPE .9%/1.2% uses actual suffixes as oracle inputs and is distinct from predictive calibration: with disjoint-session tool histograms,4% of selected budgets exceed actual next-turn compute at nominalrho=.95. Exclusive versus inclusive BraidKV adds12% distinct cached blocks and reduces meanTTFT16% in one controlled scenario. No author implementation URL is supplied by the inspected primary/abstract; framework links are not BraidKV code. Original DC NEW plus Friday RECENT and official schedule support December11T01Z announcement; preserve December10T06:16:11Z submission.
+
+**Limitations:** This is physical single-server replay of two coding traces, not live agent task success or a distributed deployment study. The95% overlap target depends on historical tool types and profiled models, not a hard guarantee; reported oracle-suffix model error does not measure unknown-suffix prediction error. Temporary replicas and pipeline startup/staging costs remain, and no independent repeated-run confidence intervals or broad task-quality evaluation is reported. No author implementation, experiment or external code was executed.
+
 ## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
 
 ### [TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale](<https://arxiv.org/abs/2612.13607>)

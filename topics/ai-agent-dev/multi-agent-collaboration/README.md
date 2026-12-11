@@ -5,6 +5,20 @@ Division of work, communication, delegation, collaboration topology and shared m
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
+
+### [The political economy of multi-agent governance](<https://www.anthropic.com/research/multi-agent-governance>)
+
+Anthropic studies five collective failure modes in teams of language-model agents, combining operational observations with controlled simulations of resource use, rule accumulation, coordination, information sharing and volunteering. The comparisons give builders concrete governance interventions to test, including explicit ownership and resource rules, while showing that useful fixes can fail when an owner disappears or an uninformed assistant joins.
+
+**Published:** 2026-12-09 · **First seen:** 2026-12-10T11:05:51.054+00:00 · **Novelty:** newly-discovered · **Tags:** Multi-Agent Governance, Coordination, Shared Resources, Controlled Evaluation
+
+[Blog](<https://www.anthropic.com/research/multi-agent-governance>) · [Paper](<https://assets.claude.com/370ca1b8e459f5a9ad719f95eaca28eddcc0edfd.pdf>) · [Code](<https://github.com/anthropics/multi-agent-political-economy>)
+
+**Evidence:** technical-report; full-text. Read the entire December 9 article, all five experiment designs/results, all five footnotes, complete scientific AppendicesA–D (10pages), and the author README/repository tree; personally inspected original Appendix pages 1/3/4/5/6/9. The rate-limit simulation has 50 agents sharing 200 requests/hour for 8simulated hours; on 18 Opus 5.5 runs per main condition, explicit read/merge instructions raise timely urgent merges from 20% to 100%, whereas stated monetary charges leave 20%. Coordination TableB 1 reports Sonnet 5.5 exactly-once completion 63/320 in control versus 320/320 with assigned owners; TableB 3 shows 0/320 when that owner is absent. An expiring tool claim helps Sonnet/Opus but not Haiku, and quotes-only communication reduces some information cascades without universally fixing them. New contribution is the December 9 quantitative comparison and operational analysis; code history predates it (repository createdDecember 4, last pushDecember 7), and no first invention/release of these familiar governance mechanisms is claimed. The repository contains the five simulated experiment harnesses and four families of prompts; no numerical result dataset was present in the inspected complete tree. OriginalDecember 9 date and delayed discovery are retained; no precise release hour is supplied. Earliest retained native discovery is the previous December 10 official Anthropic engineering-index response containing matching article title/type/slug metadata, preserved with its original timestamp and byte hash; this is not a literal full URL or href, and the current run verifies the canonical source and supplies the complete scientific review.
+
+**Limitations:** Experiments involve homogeneous Claude 5.5 teams with task-specific prompts, unequal sample sizes across some models/conditions, and simulated tasks; internal observations and model-judged external-session aggregates are not randomized production deployment evidence. A rule may reduce rule counts without improving warehouse efficiency, and the released README identifies a stale box-weight bug in that experiment. Strong ownership fixes can stall on absent owners; expiring claims are not a general distributed exactly-once guarantee. Incentive failures do not establish that money never helps, and failure to find clear free riding does not prove its absence. Code was inspected but not executed; no independent reproduction is claimed.
+
 ## [2026-11-27](../../../reports/2026/11/2026-11-27.md) — PARTIAL SEARCH
 
 ### [Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems](<https://huggingface.co/blog/training-swarms>)

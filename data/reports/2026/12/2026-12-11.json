@@ -1,0 +1,959 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-11T11:22:44.916+00:00",
+  "coverage": {
+    "start": "2026-12-10T03:00:00-08:00",
+    "end": "2026-12-11T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "This daily delta compares the unchanged September 29 landscape (35 entries), the complete prior registry (511 records) and all 72 prior daily reports. Coverage is December 10 local 03:00 through December 11 local 03:00 in America/Los_Angeles; the total 72-hour discovery lookback starts December 8 local 03:00 and ends at the fixed cutoff, rather than at execution time. All 26 taxonomy topics were screened across the three areas, with no minimum or category quota. Eight fully inspected contributions were selected: language denoising, the pretraining-data misalignment study, EvidenceQuest, the multi-agent governance comparison, CryoAnalysisBench, vCheck, CoRoll and BraidKV. The three official studies with older December 9/10 publication dates are explicitly delayed discoveries; prior-run native observations are retained where available instead of resetting first_seen_at to today. Original arXiv submission dates remain separate from any verified original announcement plus official-schedule inference. Earlier code, posters and prototypes are distinguished from new quantitative studies, and no arXiv version or new blog date alone creates novelty. Activation Contexts was excluded after a pre-lookback historical report already contained its central held-out results; unrevealed new scientific value was not assumed. Other abstract-screened reserves and preliminary announcements were not added to fill the report. Full-text access and inspected author artifacts do not imply reproduced results. Search is partial: OpenReview API returned 403 and the canonical NeurIPS 2026 proceedings path returned 404 despite accessible landing/catalog pages. These failures do not establish an absence of research. EvidenceQuest advertised code and dataset endpoints were inaccessible, so its entry is limited to the inspected full paper and no accessible artifact release is claimed. Sources checked lists actual successful and unavailable retrievals, not planned searches. The attempted EleutherAI blog path returned 404; this limited discovery route is recorded rather than treated as a successful feed check.",
+    "sources_checked": [
+      {
+        "name": "2612.16107-abs.html",
+        "url": "https://arxiv.org/abs/2612.16107",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16107-paper.html",
+        "url": "https://arxiv.org/html/2612.16107v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16107-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.16107v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17319-abs.html",
+        "url": "https://arxiv.org/abs/2612.17319",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17319-paper.html",
+        "url": "https://arxiv.org/html/2612.17319v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17319-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.17319v1",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-fig5.png",
+        "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/fig5.png",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-fig6.png",
+        "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/fig6.png",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-fig9.png",
+        "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/fig9.png",
+        "status": "ok"
+      },
+      {
+        "name": "earliest-recipe-cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "crosstokenizer-abs.html",
+        "url": "https://arxiv.org/abs/2612.16905",
+        "status": "ok"
+      },
+      {
+        "name": "denoise-commits.json",
+        "url": "https://api.github.com/repos/justinlovelace/language-denoising-scaling/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "denoise-current-tree.json",
+        "url": "https://api.github.com/repos/justinlovelace/language-denoising-scaling/git/trees/637eab55d93cca7ba9b824237b366c483db768c4?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "denoise-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/justinlovelace/language-denoising-scaling/f23995ea0f94259cbc140be504b5f6af3a04df03/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "denoise-initial-tree.json",
+        "url": "https://api.github.com/repos/justinlovelace/language-denoising-scaling/git/trees/f23995ea0f94259cbc140be504b5f6af3a04df03?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "denoise-readme.md",
+        "url": "https://raw.githubusercontent.com/justinlovelace/language-denoising-scaling/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "denoise-repo.html",
+        "url": "https://github.com/justinlovelace/language-denoising-scaling",
+        "status": "ok"
+      },
+      {
+        "name": "denoise-repo.json",
+        "url": "https://api.github.com/repos/justinlovelace/language-denoising-scaling",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-blog-recovered.html",
+        "url": "https://www.eleuther.ai/research",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-blog.html",
+        "url": "https://www.eleuther.ai/blog",
+        "status": "unavailable"
+      },
+      {
+        "name": "hf-index.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "loopbit-abs.html",
+        "url": "https://arxiv.org/abs/2612.15928",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "opsd-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22On-Policy%20Self%20Distillation%20As%20Automatisation%22",
+        "status": "ok"
+      },
+      {
+        "name": "pretraining-misalignment.html",
+        "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel-blog.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "thinkingmachines-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-alignment.html",
+        "url": "https://alignment.anthropic.com/",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-new.html",
+        "url": "https://arxiv.org/list/cs.CR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-recent.html",
+        "url": "https://arxiv.org/list/cs.CR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://www.blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15697-abs.html",
+        "url": "https://arxiv.org/abs/2612.15697",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15697-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.15697v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15697-paper.html",
+        "url": "https://arxiv.org/html/2612.15697v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16826-abs.html",
+        "url": "https://arxiv.org/abs/2612.16826",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16826-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.16826v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16826-paper.html",
+        "url": "https://arxiv.org/html/2612.16826v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17333-abs.html",
+        "url": "https://arxiv.org/abs/2612.17333",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17333-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.17333v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17333-paper.html",
+        "url": "https://arxiv.org/html/2612.17333v1",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-goals.html",
+        "url": "https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine",
+        "status": "ok"
+      },
+      {
+        "name": "evidencequest-repo.html",
+        "url": "https://github.com/Polygl0t/EvidenceQuest",
+        "status": "unavailable"
+      },
+      {
+        "name": "evidencequest-repo.json",
+        "url": "https://api.github.com/repos/Polygl0t/EvidenceQuest",
+        "status": "unavailable"
+      },
+      {
+        "name": "evidencequest-commits.json",
+        "url": "https://api.github.com/repos/Polygl0t/EvidenceQuest/commits?per_page=100",
+        "status": "unavailable"
+      },
+      {
+        "name": "evidencequest-dataset.json",
+        "url": "https://huggingface.co/api/datasets/Polygl0t/EvidenceQuest",
+        "status": "unavailable"
+      },
+      {
+        "name": "evidencequest-dataset-commits.json",
+        "url": "https://huggingface.co/api/datasets/Polygl0t/EvidenceQuest/commits/main",
+        "status": "unavailable"
+      },
+      {
+        "name": "evidencequest-readme.md",
+        "url": "https://raw.githubusercontent.com/Polygl0t/EvidenceQuest/main/README.md",
+        "status": "unavailable"
+      },
+      {
+        "name": "evidencequest-dataset-card.md",
+        "url": "https://huggingface.co/datasets/Polygl0t/EvidenceQuest/raw/main/README.md",
+        "status": "unavailable"
+      },
+      {
+        "name": "activation-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22Activation+Contexts%22",
+        "status": "ok"
+      },
+      {
+        "name": "activation-repo.html",
+        "url": "https://github.com/amlatyrngom/activation_context",
+        "status": "ok"
+      },
+      {
+        "name": "activation-repo.json",
+        "url": "https://api.github.com/repos/amlatyrngom/activation_context",
+        "status": "ok"
+      },
+      {
+        "name": "activation-commits.json",
+        "url": "https://api.github.com/repos/amlatyrngom/activation_context/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "activation-readme.md",
+        "url": "https://raw.githubusercontent.com/amlatyrngom/activation_context/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "activation-tree.json",
+        "url": "https://api.github.com/repos/amlatyrngom/activation_context/git/trees/main?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "activation-readme-history.json",
+        "url": "https://api.github.com/repos/amlatyrngom/activation_context/commits?path=README.md&per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "activation-report-0.txt",
+        "url": "https://raw.githubusercontent.com/amlatyrngom/activation_context/f067bb3e51998bcbf02b7bdc501123dc167edce2/.gitmodules",
+        "status": "ok"
+      },
+      {
+        "name": "activation-report-1.txt",
+        "url": "https://raw.githubusercontent.com/amlatyrngom/activation_context/f067bb3e51998bcbf02b7bdc501123dc167edce2/IB/ARTIFACTS/PRE_REBUTTAL/math/CANONICAL_SPLIT.md",
+        "status": "ok"
+      },
+      {
+        "name": "activation-report-2.txt",
+        "url": "https://raw.githubusercontent.com/amlatyrngom/activation_context/f067bb3e51998bcbf02b7bdc501123dc167edce2/IB/ARTIFACTS/PRE_REBUTTAL/math/CANONICAL_TEST.md",
+        "status": "ok"
+      },
+      {
+        "name": "activation-report-3.txt",
+        "url": "https://raw.githubusercontent.com/amlatyrngom/activation_context/f067bb3e51998bcbf02b7bdc501123dc167edce2/IB/ARTIFACTS/PRE_REBUTTAL/sec35/SELECT_TEST.md",
+        "status": "ok"
+      },
+      {
+        "name": "activation-prewindow-report.md",
+        "url": "https://raw.githubusercontent.com/amlatyrngom/activation_context/c39fc0d45aba09619d597df50413848708d1f49d/IB/ARTIFACTS/PRE_REBUTTAL/math/CANONICAL_TEST.md",
+        "status": "ok"
+      },
+      {
+        "name": "activation-prewindow-commit.json",
+        "url": "https://api.github.com/repos/amlatyrngom/activation_context/commits/c39fc0d45aba09619d597df50413848708d1f49d",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.lmsys.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15803-abs.html",
+        "url": "https://arxiv.org/abs/2612.15803",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15803-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.15803",
+        "status": "ok"
+      },
+      {
+        "name": "2612.15803-source.html",
+        "url": "https://arxiv.org/html/2612.15803v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16393-abs.html",
+        "url": "https://arxiv.org/abs/2612.16393",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16393-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.16393",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16393-source.html",
+        "url": "https://arxiv.org/html/2612.16393v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16196-abs.html",
+        "url": "https://arxiv.org/abs/2612.16196",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16196-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.16196",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16196-source.html",
+        "url": "https://arxiv.org/html/2612.16196v1",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-tpu.html",
+        "url": "https://allenai.org/blog/google-cloud-neurips",
+        "status": "ok"
+      },
+      {
+        "name": "torchtitan.html",
+        "url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/",
+        "status": "ok"
+      },
+      {
+        "name": "vcheck-author.html",
+        "url": "https://www.qinyuxu.io/",
+        "status": "ok"
+      },
+      {
+        "name": "sosp-posters.html",
+        "url": "https://sigops.org/s/conferences/sosp/2026/posters.html",
+        "status": "ok"
+      },
+      {
+        "name": "vcheck-issue204632.html",
+        "url": "https://github.com/pytorch/pytorch/issues/204632",
+        "status": "ok"
+      },
+      {
+        "name": "vcheck-issue191391.html",
+        "url": "https://github.com/pytorch/pytorch/issues/191391",
+        "status": "ok"
+      },
+      {
+        "name": "torchtitan-pr6346.json",
+        "url": "https://api.github.com/repos/pytorch/torchtitan/pulls/6346",
+        "status": "ok"
+      },
+      {
+        "name": "torchtitan-pr6346.html",
+        "url": "https://github.com/pytorch/torchtitan/pull/6346",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-blog.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-releases.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-research.html",
+        "url": "https://openai.com/research/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-safety.html",
+        "url": "https://openai.com/safety/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-news.xml",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-research.html",
+        "url": "https://deepmind.google/research/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-blog.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research.html",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-research.html",
+        "url": "https://allenai.org/research",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-papers.html",
+        "url": "https://allenai.org/papers",
+        "status": "ok"
+      },
+      {
+        "name": "openreview.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?content.venueid=NeurIPS.cc/2026/Conference&limit=5",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-home.html",
+        "url": "https://neurips.cc/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-proceedings.html",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-catalog.html",
+        "url": "https://papers.nips.cc/",
+        "status": "ok"
+      },
+      {
+        "name": "acl.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "hf-papers.html",
+        "url": "https://huggingface.co/papers/date/2026-12-10",
+        "status": "ok"
+      },
+      {
+        "name": "openai-molecular.html",
+        "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+        "status": "ok"
+      },
+      {
+        "name": "openai-vulnresponse.html",
+        "url": "https://openai.com/index/vulnerability-response-with-ai",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-acceleration.html",
+        "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-governance.html",
+        "url": "https://www.anthropic.com/research/multi-agent-governance",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-kinome.html",
+        "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-rsp.html",
+        "url": "https://www.anthropic.com/responsible-scaling-policy",
+        "status": "ok"
+      },
+      {
+        "name": "cryo-source.pdf",
+        "url": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+        "status": "ok"
+      },
+      {
+        "name": "governance-appendix.pdf",
+        "url": "https://assets.claude.com/370ca1b8e459f5a9ad719f95eaca28eddcc0edfd.pdf",
+        "status": "ok"
+      },
+      {
+        "name": "governance-code.html",
+        "url": "https://github.com/anthropics/multi-agent-political-economy",
+        "status": "ok"
+      },
+      {
+        "name": "Author repository inspection",
+        "url": "https://raw.githubusercontent.com/anthropics/multi-agent-political-economy/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Author repository inspection",
+        "url": "https://api.github.com/repos/anthropics/multi-agent-political-economy",
+        "status": "ok"
+      },
+      {
+        "name": "Author repository inspection",
+        "url": "https://api.github.com/repos/anthropics/multi-agent-political-economy/contents/",
+        "status": "ok"
+      },
+      {
+        "name": "Author repository inspection",
+        "url": "https://api.github.com/repos/anthropics/multi-agent-political-economy/git/trees/main?recursive=1",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "title": "Pretraining Data Can Play a Large Role in Misalignment",
+      "category": "1.1",
+      "tags": [
+        "Pretraining Data",
+        "Alignment",
+        "Data Filtering"
+      ],
+      "published_on": "2026-12-09",
+      "first_seen_at": "2026-12-10T11:05:14.046+00:00",
+      "canonical_url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "links": {
+        "blog": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Anthropic trains research models with targeted pretraining-data filters and finds fewer elicited harmful continuations, with part of that reduction surviving post-training.",
+        "The controlled study separates these stress-test flags from broader agentic alignment, where the same filtering produces no consistent improvement."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the complete primary report sections1–7 and all AppendicesA–F, including protocol and example transcripts; directly inspected Figures5,6,9. The causal intervention replaces classifier-flagged documents with unflagged data while preserving token budgets, rather than simply training on fewer tokens. A narrow0.15% filter and broad3% filter reduce low-probability-prefill stress-test flags; broader filtering is stronger on the tested base models. At the second-largest research scale, three pretraining seeds each receive three post-training seeds. The spontaneous-misalignment reduction partly survives post-training, while separate reward-hacking, sandbox-escape and destructive-action evaluations do not consistently improve. Figure5 shading is prompt-bootstrap uncertainty; Figure6 error bars span pretraining-seed means. The primary header dates the report Dec9; its quantitative study is within the72-hour lookback but before the main window, hence newly-discovered. The exact URL already appears in Root’s successfully retrieved Dec10 catalog, so that earlier completed observation is preserved instead of today’s article GET. Existing system-card anecdotes are background, not a newly introduced model or newly isolated causal result.",
+        "limitations": "Research-model scales and hardware are anonymized. The four suites use selected rare prefills and model grading, so conditional flag rates are not natural deployment incidence. Production-model and goal-guarding examples have unresolved causes and different post-training conditions. A searched long-horizon example uses simulated tools and a chosen prefill; its conditional rate is not a real-world risk estimate. No general safety guarantee, blanket rejection of safety-related text or improvement on core agentic alignment follows."
+      }
+    },
+    {
+      "id": "arxiv:2612.16107",
+      "title": "Language Denoising Objectives Extend the Value of Limited Data",
+      "category": "1.3",
+      "tags": [
+        "Pretraining",
+        "Data Efficiency",
+        "Denoising"
+      ],
+      "published_on": "2026-12-10",
+      "first_seen_at": "2026-12-11T11:01:59.164+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.16107",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.16107",
+        "project": "https://github.com/justinlovelace/language-denoising-scaling"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-11T01:00:00+00:00",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Mixing causal language modeling with span-denoising objectives makes repeated training data useful for longer in controlled small-model experiments.",
+        "The study fits an objective-aware scaling law and finds better held-out perplexity and later-peaking math performance, although training duration, token overhead and tuning work vary across recipes."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–10 and all scientific AppendicesA–F pp.13–20; reference-only pp.11–12 were not independently audited. Directly inspected original pp.7,14,16,19. Across1176 sweep runs with nominal15M–1B models, unique50M–6B tokens and up to16 epochs,50% span masking fits an overfitting-penalty multiplier0.537, not a halving of total loss. Table1 improves all six500M/750M/1B×200M/400M validation settings: at1B/400M, perplexity18.58 versus19.35 forCLM, with5 versus4 prescribed epochs. Table7 retains gains after weight-decay tuning but does not match all search costs. A common OLMo-2-1B base repeated on250M/500M Dolmino pools reaches peak GSM8K17.7%/22.4% versus15.2%/20.2% CLM; these are duration-sweep peaks, not matched-compute improvements. Sentinel overhead is counted in estimated training compute:50% span masking processes1.0585× raw tokens. InitialNov5 repository contains only a title stub, license and gitignore; currentREADME says code coming soon. Original Dec10 submission date is retained; a FridayDec11 original cs.CL listing and official schedule support the stated inferred announcement. No earlier matching complete manuscript was established in bounded primary checks.",
+        "limitations": "Empirical scaling fits and configuration bootstraps are not independent training replications or universal laws. Model scales and downstream tasks are limited, duration/tuning budgets differ, and math improvements emerge after early CLM advantages. The optimal corruption fraction differs by objective;100% span masking regresses against90%. No measured wallclock saving, general capability gain or runnable author implementation is verified."
+      }
+    },
+    {
+      "id": "https://www.anthropic.com/research/multi-agent-governance",
+      "title": "The political economy of multi-agent governance",
+      "category": "2.6",
+      "tags": [
+        "Multi-Agent Governance",
+        "Coordination",
+        "Shared Resources",
+        "Controlled Evaluation"
+      ],
+      "published_on": "2026-12-09",
+      "first_seen_at": "2026-12-10T11:05:51.054+00:00",
+      "canonical_url": "https://www.anthropic.com/research/multi-agent-governance",
+      "links": {
+        "blog": "https://www.anthropic.com/research/multi-agent-governance",
+        "paper": "https://assets.claude.com/370ca1b8e459f5a9ad719f95eaca28eddcc0edfd.pdf",
+        "code": "https://github.com/anthropics/multi-agent-political-economy"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Anthropic studies five collective failure modes in teams of language-model agents, combining operational observations with controlled simulations of resource use, rule accumulation, coordination, information sharing and volunteering.",
+        "The comparisons give builders concrete governance interventions to test, including explicit ownership and resource rules, while showing that useful fixes can fail when an owner disappears or an uninformed assistant joins."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the entire December 9 article, all five experiment designs/results, all five footnotes, complete scientific AppendicesA–D (10pages), and the author README/repository tree; personally inspected original Appendix pages 1/3/4/5/6/9. The rate-limit simulation has 50 agents sharing 200 requests/hour for 8simulated hours; on 18 Opus 5.5 runs per main condition, explicit read/merge instructions raise timely urgent merges from 20% to 100%, whereas stated monetary charges leave 20%. Coordination TableB 1 reports Sonnet 5.5 exactly-once completion 63/320 in control versus 320/320 with assigned owners; TableB 3 shows 0/320 when that owner is absent. An expiring tool claim helps Sonnet/Opus but not Haiku, and quotes-only communication reduces some information cascades without universally fixing them. New contribution is the December 9 quantitative comparison and operational analysis; code history predates it (repository createdDecember 4, last pushDecember 7), and no first invention/release of these familiar governance mechanisms is claimed. The repository contains the five simulated experiment harnesses and four families of prompts; no numerical result dataset was present in the inspected complete tree. OriginalDecember 9 date and delayed discovery are retained; no precise release hour is supplied. Earliest retained native discovery is the previous December 10 official Anthropic engineering-index response containing matching article title/type/slug metadata, preserved with its original timestamp and byte hash; this is not a literal full URL or href, and the current run verifies the canonical source and supplies the complete scientific review.",
+        "limitations": "Experiments involve homogeneous Claude 5.5 teams with task-specific prompts, unequal sample sizes across some models/conditions, and simulated tasks; internal observations and model-judged external-session aggregates are not randomized production deployment evidence. A rule may reduce rule counts without improving warehouse efficiency, and the released README identifies a stale box-weight bug in that experiment. Strong ownership fixes can stall on absent owners; expiring claims are not a general distributed exactly-once guarantee. Incentive failures do not establish that money never helps, and failure to find clear free riding does not prove its absence. Code was inspected but not executed; no independent reproduction is claimed."
+      }
+    },
+    {
+      "id": "arxiv:2612.16826",
+      "title": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents",
+      "category": "2.8",
+      "tags": [
+        "Agent Evaluation",
+        "Web Agents",
+        "Deterministic Grading",
+        "Evaluation Infrastructure"
+      ],
+      "published_on": "2026-12-10",
+      "first_seen_at": "2026-12-11T11:01:59.164+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.16826",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.16826v1"
+      },
+      "summary": [
+        "EvidenceQuest combines multi-hop Portuguese web tasks, typed answer checking and a frozen tool-response environment to separate agent performance from grading and search-service failures.",
+        "Its paired live-versus-local study shows why evaluation infrastructure needs its own controls, while the narrow numeric task set and an unrerun closed-book revision limit broader conclusions."
+      ],
+      "novelty": "new",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp. 1–10 and all relevant Appendices B–I pp. 15–29 of the 29-page v1; personally viewed actual main results p. 6, human/synthetic grader audits pp. 18–19, paired live/local controls p. 25 and reasoning controls p. 27. TaskWeaving chains source facts and arithmetic into 120 Brazilian Portuguese tasks, all with numeric answers (116 integer, four float). A typed whole-answer grader and task-agnostic frozen tool backend separate score construction from model performance. Across 26 models and three attempts per task (9,360 attempts), reported local accuracy ranges from zero to 99.2%. Human review upheld 297/300 sampled verdicts; three false accepts exposed a null-answer harness bug subsequently fixed. Ten models each run once on 120 tasks in both environments give model-level Pearson r=0.99, but pooled local accuracy is 48.9% versus 45.7% live and five live runs have degraded search. The study's value is its explicit evaluation-instrument controls, rather than proof that every local model generation is deterministic. Original receipt December 10 at 14:25:45 UTC is retained. It is an original AI item in the dated Friday December 11 batch; the official Eastern-US announcement schedule implies December 11 at 01:00 UTC, explicitly a schedule inference rather than the submission time or a verified global first-release instant. Earliest retained team discovery is the successful completed Recipe CL NEW cross-list receipt at 11:01:59.164935 UTC; cross-list discovery does not establish the original category. A bounded exact-title search found the current primary manuscript and current secondary descriptions, not an earlier full study. Snapshot construction on November 6 and experiments in November are not publication evidence. Exact paper/abstract/HTML links were fetched successfully. Advertised GitHub landing/API/raw README return 404, and dataset API/history/card return 401; no usable code/data release, historical visibility or reproduction is verified.",
+        "limitations": "The 120 tasks cover six constructed families, one language and numeric outputs; several models nearly saturate the set. The 2.7% closed-book result uses an earlier task revision, subsequently made harder and not rerun, so it does not validate tool necessity or contamination resistance of the final release. Closed-book planning also differs from the main scaffold. The human audit is stratified and historical, and its selection description conflicts with the subsequently identified null-answer cases; its 99.0% agreement is not a certified current grader error rate. Synthetic numeric checks have 47/50 sensitivity and 49/50 specificity, including one false accept, so strict parsing is not a universal lower-bound guarantee. Live/local comparisons use one attempt per model/task; Qwen3.5-4B's 15-point difference has Holm p=0.058, whereas only lumi-4B is individually significant after correction. Provider defaults, budgets and model families differ; reasoning toggles also change budgets or checkpoints and trigger code-format failures. Deterministic snapshot tools do not make stochastic model generations bitwise reproducible. Public artifact checks failed, blocking code and historical release verification. References and the unselected Appendix A benchmark-comparison survey were not exhaustively audited; no source code was executed."
+      },
+      "public_availability": {
+        "at": "2026-12-11T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+      "title": "CryoAnalysisBench",
+      "category": "2.8",
+      "tags": [
+        "Scientific Agents",
+        "Long-Horizon Evaluation",
+        "Artifact Verification",
+        "Cryo-EM"
+      ],
+      "published_on": "2026-12-10",
+      "first_seen_at": "2026-12-11T11:02:08.741+00:00",
+      "canonical_url": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+      "links": {
+        "paper": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+        "blog": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "CryoAnalysisBench evaluates coding agents on 100 tasks that reconstruct molecular density maps, build atomic models and improve local resolution, grading their artifacts against expert references rather than relying on the agents’ own checks.",
+        "The reported successes demonstrate a useful test bed for long scientific workflows, while failures on small or asymmetric complexes and atomic geometry expose the importance of independent validation and revisiting early decisions."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the full scientific main text 1–14, complete Methods AppendixA 19–23 and all example-output AppendicesB/C 24–43; references 15–17 and contents 18 were located but cited works were not re-audited. Personally inspected primary pages 6/7/11/19/33. Runs use the standard Codex harness in isolated containers, without internet beyond the model API, with task-specific CPU/GPU/storage access and 10–20-hour map or 5-hour atomic-model budgets. AppendixA grades map structure/local structure/global/local/directional consistency against deposited references and combines atomic placement, density fit and chemical plausibility. In 30 atomic-model tasks, Astra mean reward rises 0.76→0.90 when the environment includes Coot and its associated restraint/validation programs; this improvement chiefly concerns geometry, not a general superiority of tool-free execution. Section 3.1 explicitly reports that more than 60% of map submissions show little/no reference resemblance despite selected expert-like successes. The original PDF/blog date isDecember 10; the verified official RSS lists the announcement atDecember 10T 08Z, before this report’s main window but within its 72-hour discovery lookback, so delayed discovery is explicit. No matching released benchmark implementation or full benchmark task dataset was verified, and none is invented.",
+        "limitations": "Reference-based evaluation of previously deposited complexes does not establish prospective discovery or general expert replacement, and substantial structural heterogeneity was not tested. Hardware allocations and full scoring weights are not specified sufficiently to claim a compute-matched agent/expert comparison or reproduce every score. Internal half-map agreement can be high for an incorrect structure; small/low-symmetry maps and chemically plausible side chains remain weaknesses. Some timing/resolution summaries differ between blog, main text and example appendices, so the digest avoids conflating raw half-map, corrected and reference-agreement resolutions or relying on disputed aggregates. No independent reproduction or new clinical-use claim is made."
+      }
+    },
+    {
+      "id": "arxiv:2612.16393",
+      "title": "CoRoll: Fast and Memory-Efficient Mixed-Version Rollout for Asynchronous RL Post-Training",
+      "category": "3.2",
+      "tags": [
+        "Mixed-Version Rollout",
+        "Sparse Weight Updates",
+        "Asynchronous RL"
+      ],
+      "published_on": "2026-12-10",
+      "first_seen_at": "2026-12-11T11:01:47.587+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.16393",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.16393"
+      },
+      "novelty": "new",
+      "summary": [
+        "CoRoll batches RL trajectories bound to different policy versions by sharing a dense weight anchor and reconstructing each version from exact sparse BF16 replacements.",
+        "Its stage-specific kernels and version-aware scheduling improve consumed-token throughput on the tested math and coding workloads without switching policies inside a trajectory, although the gains depend on update sparsity and workload contention."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read complete scientific pp.1–12, including scheduling, update representation, kernels, migration, all evaluation and ablations; pp.13–16 are references, not independently audited external sources. Personally viewed pp.9/10/11. Updates are replacement values, not lossy arithmetic deltas: adjacent chains reconstruct BF16 snapshots exactly, prefill temporarily patches and reverses global-memory weights, and decode shares anchor-tile reads while applying per-version replacements in shared memory. Oldest-first queues retire anchors; compatible live KV migration and version-tagged prefix keys preserve trajectory policy binding. Experiments use Qwen3-VL-Instruct 2B/4B/8B, CodeContests and DAPO-Math-17k, 8–64 RTX A6000 GPUs on 200Gb/s InfiniBand with a 1:1 rollout/trainer split; H800 is an additional kernel test, not the distributed throughput platform. Baselines share vLLM0.22/FSDP2 with matched GRPO settings and staleness bounds. Across the reported16 configurations, consumed policy-token throughput is 1.22–2.90× Laminar and 1.01–2.53× PSRL. Adding sparse synchronization to baselines narrows the measured advantage to 1.19–1.22× over PSRL+Sparse in the two ablation workloads. In one 80-update 8B math comparison, final smoothed rewards are .473/.470/.483 for CoRoll/Laminar/PSRL; CoRoll reaches the partial-rollout reference peak in2.46h versus3.24h, excluding checkpoint I/O. Sparse BF16 weights reconstruct with zero bit error, but reordered GEMM reductions yield a mean token-log-probability difference of1.5e-3. No author project/code URL is linked in inspected paper/HTML; bounded exact-title search found the primary paper rather than a verified released implementation. Original LG NEW plus dated Friday RECENT and official schedule support December11T01Z announcement; original submission December10T09:15:43Z is retained as the paper date.",
+        "limitations": "One model family, short math/coding runs and no reported multi-seed confidence intervals do not establish general convergence or universal policy-quality equivalence. Low BF16 update density is empirical, not guaranteed for other optimizers, precisions or training stages; prefill patching, padding and longer update chains add overhead. Exact weight reconstruction does not mean bit-identical floating-point outputs. The 24% time reduction excludes checkpoint I/O and uses a partial-rollout reward target; no author code or training experiment was executed."
+      },
+      "public_availability": {
+        "at": "2026-12-11T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.16196",
+      "title": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving",
+      "category": "3.4",
+      "tags": [
+        "Tiered KV Cache",
+        "Bandwidth-Aware Placement",
+        "Agentic Serving"
+      ],
+      "published_on": "2026-12-10",
+      "first_seen_at": "2026-12-11T11:01:47.587+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.16196",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.16196"
+      },
+      "novelty": "new",
+      "summary": [
+        "BraidKV places cached prefixes across GPU memory, host memory and SSD according to how quickly the next turn must reload them, using tool-response history to estimate available prefill overlap.",
+        "On replayed coding-agent traces, this placement and a pipelined write-back path lower time to first token against tested reuse-based policies, with results bounded to one server and predictive workload assumptions."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific pp.1–13, including prediction equations, both placement phases, exclusive-storage pipeline, full evaluation and ablations; references pp.14–16 were inspected for artifact links without independently auditing the bibliography. Personally viewed pp.10/11/12. A per-tool suffix histogram plus profiled compute/load models chooses a nominal95% overlap budget; a lower-tier-first split minimizes HBM then DRAM use, and marginal expected-stall penalties select demotions under contention. Global LRU still removes unlikely-to-be-reused blocks at95% total storage use. Three CUDA streams pipeline eviction, loading and compute while reserving one prefill chunk; exclusive storage removes persistent replicas but retains temporary copies during reuse. All tests use one eight-H20 96GB server with1.2TiB DRAM and two6.4TB SSDs, 13GB/s SSD bandwidth, vLLM0.23/LMCache0.4.6/Mooncake/Dynamo, 1P1D at TP2/EP2 or TP4/EP4. Qwen3-30B, Qwen3.6-35B and Qwen3.8-Flash-125B run SWE and TraceLab replay with Poisson arrivals preserving session order; storage-access optimizations are applied to every baseline. Mean-TTFT speedups are1.1–5.9× over vLLM,1.1–2.0× over Belady,1.1–3.1× over CachedAttention and1.1–3.9× over Strata. Time-model WAPE .9%/1.2% uses actual suffixes as oracle inputs and is distinct from predictive calibration: with disjoint-session tool histograms,4% of selected budgets exceed actual next-turn compute at nominalrho=.95. Exclusive versus inclusive BraidKV adds12% distinct cached blocks and reduces meanTTFT16% in one controlled scenario. No author implementation URL is supplied by the inspected primary/abstract; framework links are not BraidKV code. Original DC NEW plus Friday RECENT and official schedule support December11T01Z announcement; preserve December10T06:16:11Z submission.",
+        "limitations": "This is physical single-server replay of two coding traces, not live agent task success or a distributed deployment study. The95% overlap target depends on historical tool types and profiled models, not a hard guarantee; reported oracle-suffix model error does not measure unknown-suffix prediction error. Temporary replicas and pipeline startup/staging costs remain, and no independent repeated-run confidence intervals or broad task-quality evaluation is reported. No author implementation, experiment or external code was executed."
+      },
+      "public_availability": {
+        "at": "2026-12-11T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.15803",
+      "title": "vCheck: Formally Verified Checkpointing for LLM Training",
+      "category": "3.7",
+      "tags": [
+        "Asynchronous Checkpointing",
+        "Formal Verification",
+        "Fault Recovery"
+      ],
+      "published_on": "2026-12-09",
+      "first_seen_at": "2026-12-11T11:01:47.587+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.15803",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.15803"
+      },
+      "novelty": "new",
+      "summary": [
+        "vCheck separates asynchronous checkpointing from the training framework through a byte-level interface, then verifies its versioned replication and recovery protocol against the running Go implementation.",
+        "A new full study combines conditional recovery guarantees with small-cluster measurements, showing low dense-model checkpoint overhead while exposing the additional costs of disk persistence and communication-heavy MoE training."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp.1–13, including the complete protocol, proof boundary, RDMA model, implementation effort, bugs and evaluation; references pp.13–14 were inspected but not independently traced. Personally viewed source pp.5/11/12. A versioned Chandy–Lamport-style protocol retains a complete checkpoint through asynchronous ring-slot reuse, gossiped receipts and watermarks; disk writers pin slots, and recovery accepts a common complete version. The paper reports 3,017 verified Go lines and 35,858 Lean proof lines, with a separately modeled RDMA interface. The eight-GPU testbed has four nodes, each with two B200 GPUs, 32 EPYC9535 cores, 400Gb/s InfiniBand and shared all-flash NFS. Under ZeRO-3, PP4×DP2 and EP8, dense GPT-3 6.7B/LLaMA-2 7B/13B throughput stays within 2% of no checkpointing at per-iteration memory checkpointing; this Figure8 comparison does not persist vCheck or Gemini to disk. OLMoE-7B incurs 23% overhead every iteration, versus 0.6% every five iterations. Separate LLaMA-2 13B disk-persistence experiments achieve about 3% step-time overhead with a three-slot ring and persistence every two iterations; two-slot rings can cost 51% when persisting every iteration. A deterministic 150-step LLaMA-2 7B run with five injected failures reproduces full per-step states. The older author biography and SOSP2026 accepted-poster listing already name this project, so this is a new detailed proof/performance disclosure, not a claim that the project began today. Neither inspected older page links a full prior study or public implementation. Current paper says code will be open-sourced; referenced PyTorch issue pages were verified HTTP200, not reproduced. Original DC NEW plus dated Friday December11 RECENT and the official Thursday20EST schedule support inferred announcement December11T01Z; preserve original December9 submission.",
+        "limitations": "Exact run reproduction requires complete user-selected state, correct trusted serialization/handoff and the same nondeterministic choices. The training stack, compiler/runtime, OS/hardware and RDMA/FFI models remain trusted; this is not verification of all PyTorch or every hardware fault. The performance comparison has unequal persistence semantics, only four physical nodes and no reported independent repeated-run confidence intervals. No Lean proof, author code or fault experiment was executed; public implementation/proof artifacts were not verified released."
+      },
+      "public_availability": {
+        "at": "2026-12-11T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    }
+  ]
+}

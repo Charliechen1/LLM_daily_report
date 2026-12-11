@@ -5,6 +5,22 @@ Data loading, storage throughput, distributed checkpoints, recovery and fault to
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
+
+### [vCheck: Formally Verified Checkpointing for LLM Training](<https://arxiv.org/abs/2612.15803>)
+
+vCheck separates asynchronous checkpointing from the training framework through a byte-level interface, then verifies its versioned replication and recovery protocol against the running Go implementation. A new full study combines conditional recovery guarantees with small-cluster measurements, showing low dense-model checkpoint overhead while exposing the additional costs of disk persistence and communication-heavy MoE training.
+
+**Published:** 2026-12-09 · **First seen:** 2026-12-11T11:01:47.587+00:00 · **Novelty:** new · **Tags:** Asynchronous Checkpointing, Formal Verification, Fault Recovery
+
+**Public availability:** 2026-12-11T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.15803>)
+
+**Evidence:** research-paper; full-text. Read scientific pp.1–13, including the complete protocol, proof boundary, RDMA model, implementation effort, bugs and evaluation; references pp.13–14 were inspected but not independently traced. Personally viewed source pp.5/11/12. A versioned Chandy–Lamport-style protocol retains a complete checkpoint through asynchronous ring-slot reuse, gossiped receipts and watermarks; disk writers pin slots, and recovery accepts a common complete version. The paper reports 3,017 verified Go lines and 35,858 Lean proof lines, with a separately modeled RDMA interface. The eight-GPU testbed has four nodes, each with two B200 GPUs, 32 EPYC9535 cores, 400Gb/s InfiniBand and shared all-flash NFS. Under ZeRO-3, PP4×DP2 and EP8, dense GPT-3 6.7B/LLaMA-2 7B/13B throughput stays within 2% of no checkpointing at per-iteration memory checkpointing; this Figure8 comparison does not persist vCheck or Gemini to disk. OLMoE-7B incurs 23% overhead every iteration, versus 0.6% every five iterations. Separate LLaMA-2 13B disk-persistence experiments achieve about 3% step-time overhead with a three-slot ring and persistence every two iterations; two-slot rings can cost 51% when persisting every iteration. A deterministic 150-step LLaMA-2 7B run with five injected failures reproduces full per-step states. The older author biography and SOSP2026 accepted-poster listing already name this project, so this is a new detailed proof/performance disclosure, not a claim that the project began today. Neither inspected older page links a full prior study or public implementation. Current paper says code will be open-sourced; referenced PyTorch issue pages were verified HTTP200, not reproduced. Original DC NEW plus dated Friday December11 RECENT and the official Thursday20EST schedule support inferred announcement December11T01Z; preserve original December9 submission.
+
+**Limitations:** Exact run reproduction requires complete user-selected state, correct trusted serialization/handoff and the same nondeterministic choices. The training stack, compiler/runtime, OS/hardware and RDMA/FFI models remain trusted; this is not verification of all PyTorch or every hardware fault. The performance comparison has unequal persistence semantics, only four physical nodes and no reported independent repeated-run confidence intervals. No Lean proof, author code or fault experiment was executed; public implementation/proof artifacts were not verified released.
+
 ## [2026-11-24](../../../reports/2026/11/2026-11-24.md) — PARTIAL SEARCH
 
 ### [MoRI UMBP: New Equal-Capacity NVMe-versus-DRAM Evaluation for Agentic KV Caching](<https://vllm.ai/blog/2026-11-23-skip-the-dram-tier>)

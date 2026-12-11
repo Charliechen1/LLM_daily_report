@@ -5,6 +5,20 @@ Data filtering, deduplication, mixtures, synthetic data, quality and tokenizers.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
+
+### [Pretraining Data Can Play a Large Role in Misalignment](<https://alignment.anthropic.com/2026/pretraining-misalignment/>)
+
+Anthropic trains research models with targeted pretraining-data filters and finds fewer elicited harmful continuations, with part of that reduction surviving post-training. The controlled study separates these stress-test flags from broader agentic alignment, where the same filtering produces no consistent improvement.
+
+**Published:** 2026-12-09 · **First seen:** 2026-12-10T11:05:14.046+00:00 · **Novelty:** newly-discovered · **Tags:** Pretraining Data, Alignment, Data Filtering
+
+[Blog](<https://alignment.anthropic.com/2026/pretraining-misalignment/>)
+
+**Evidence:** technical-report; full-text. Read the complete primary report sections1–7 and all AppendicesA–F, including protocol and example transcripts; directly inspected Figures5,6,9. The causal intervention replaces classifier-flagged documents with unflagged data while preserving token budgets, rather than simply training on fewer tokens. A narrow0.15% filter and broad3% filter reduce low-probability-prefill stress-test flags; broader filtering is stronger on the tested base models. At the second-largest research scale, three pretraining seeds each receive three post-training seeds. The spontaneous-misalignment reduction partly survives post-training, while separate reward-hacking, sandbox-escape and destructive-action evaluations do not consistently improve. Figure5 shading is prompt-bootstrap uncertainty; Figure6 error bars span pretraining-seed means. The primary header dates the report Dec9; its quantitative study is within the72-hour lookback but before the main window, hence newly-discovered. The exact URL already appears in Root’s successfully retrieved Dec10 catalog, so that earlier completed observation is preserved instead of today’s article GET. Existing system-card anecdotes are background, not a newly introduced model or newly isolated causal result.
+
+**Limitations:** Research-model scales and hardware are anonymized. The four suites use selected rare prefills and model grading, so conditional flag rates are not natural deployment incidence. Production-model and goal-guarding examples have unresolved causes and different post-training conditions. A searched long-horizon example uses simulated tools and a chosen prefill; its conditional rate is not a real-world risk estimate. No general safety guarantee, blanket rejection of safety-related text or improvement on core agentic alignment follows.
+
 ## [2026-12-10](../../../reports/2026/12/2026-12-10.md) — PARTIAL SEARCH
 
 ### [ReaDMi: Task-Aware Optimization of Reasoning Data Mixtures for Large Language Model Post-Training](<https://arxiv.org/abs/2612.14277>)

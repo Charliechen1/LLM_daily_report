@@ -5,6 +5,22 @@ Objectives, optimizers, learning rates, batch sizes and training stability.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
+
+### [Language Denoising Objectives Extend the Value of Limited Data](<https://arxiv.org/abs/2612.16107>)
+
+Mixing causal language modeling with span-denoising objectives makes repeated training data useful for longer in controlled small-model experiments. The study fits an objective-aware scaling law and finds better held-out perplexity and later-peaking math performance, although training duration, token overhead and tuning work vary across recipes.
+
+**Published:** 2026-12-10 · **First seen:** 2026-12-11T11:01:59.164+00:00 · **Novelty:** new · **Tags:** Pretraining, Data Efficiency, Denoising
+
+**Public availability:** 2026-12-11T01:00:00+00:00 (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.16107>) · [Project](<https://github.com/justinlovelace/language-denoising-scaling>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–10 and all scientific AppendicesA–F pp.13–20; reference-only pp.11–12 were not independently audited. Directly inspected original pp.7,14,16,19. Across1176 sweep runs with nominal15M–1B models, unique50M–6B tokens and up to16 epochs,50% span masking fits an overfitting-penalty multiplier0.537, not a halving of total loss. Table1 improves all six500M/750M/1B×200M/400M validation settings: at1B/400M, perplexity18.58 versus19.35 forCLM, with5 versus4 prescribed epochs. Table7 retains gains after weight-decay tuning but does not match all search costs. A common OLMo-2-1B base repeated on250M/500M Dolmino pools reaches peak GSM8K17.7%/22.4% versus15.2%/20.2% CLM; these are duration-sweep peaks, not matched-compute improvements. Sentinel overhead is counted in estimated training compute:50% span masking processes1.0585× raw tokens. InitialNov5 repository contains only a title stub, license and gitignore; currentREADME says code coming soon. Original Dec10 submission date is retained; a FridayDec11 original cs.CL listing and official schedule support the stated inferred announcement. No earlier matching complete manuscript was established in bounded primary checks.
+
+**Limitations:** Empirical scaling fits and configuration bootstraps are not independent training replications or universal laws. Model scales and downstream tasks are limited, duration/tuning budgets differ, and math improvements emerge after early CLM advantages. The optimal corruption fraction differs by objective;100% span masking regresses against90%. No measured wallclock saving, general capability gain or runnable author implementation is verified.
+
 ## [2026-12-08](../../../reports/2026/12/2026-12-08.md) — PARTIAL SEARCH
 
 ### [When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches](<https://arxiv.org/abs/2612.10927>)
