@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-12](../../../reports/2026/12/2026-12-12.md) — PARTIAL SEARCH
+
+### [Unison: SLO-Driven Bandwidth Scheduling for Elastic LLM Serving](<https://arxiv.org/abs/2612.16457>)
+
+Unison dynamically shares network bandwidth between active LLM inference and loading a new replica, choosing allocations by predicted joint time-to-first-token and time-per-output-token attainment rather than always protecting incumbent inference. On a six-server testbed with small models and deliberately bandwidth-limited links, its best reported joint-SLO gains reach 1.58–1.59× over strict priority, while weaker gains at higher bandwidth and some token-latency regressions limit broader extrapolation.
+
+**Published:** 2026-12-10 · **First seen:** 2026-12-11T11:01:47.587+00:00 · **Novelty:** newly-discovered · **Tags:** Elastic Serving, Network Scheduling, Service-Level Objectives
+
+**Public availability:** 2026-12-11T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.16457>)
+
+**Evidence:** research-paper; full-text. Read all scientific pp.1–13; references pp.13–16 were not independently traced. Personally viewed actual source pp.8/9/10/12. A workload/performance analyzer combines offline bandwidth profiles, recent arrival rates and a quantile-regression-forest output-length estimate. An event-driven scheduler scores constant-share and one-switch plans, applying only the current action every 125 ms; NIC inference-rate caps reserve room for low-priority weight transfers, while an outstanding-byte window bounds drain delay. The physical setup is six servers, each with one 8 GiB Quadro RTX4000, Xeon E5-2620 v3 and a 200 Gbps RoCE NIC, with switch egress deliberately shaped to 5 Gbps per Qwen3-1.7B source or 10 Gbps per Llama-3.2-3B source to sustain contention. TP=2 instances span two servers; four BurstGPT windows have arrival rates scaled to this testbed. In PD Qwen at nominal SLOs, Table 1 joint attainment is 93.49% versus 58.85% strict priority and 80.02% EDF, the strongest baseline; P95 TTFT is 4.40 s versus 6.73 s strict priority, but P95 TPOT increases 24.58 ms versus 18.85 ms. Table 3 tight-SLO colocated Qwen gives 77.76% versus 49.22% strict priority and 58.37% fair sharing. These are attainment ratios/percentage points, not throughput speedups. A 128 KiB outstanding window delivers about 91% of the configured weight cap with maximum observed drain 1.33/1.10 ms at 5/10 Gbps across 12 withdrawals per setting. Current abstract/PDF/HTML are HTTP 200; no matching released author implementation or earlier complete study was established by bounded exact-title/primary repository searches. The original Friday batch and official schedule support December 11 at 01:00 UTC inferred availability, preserving December 10 submission and the successful December 11 DC discovery.
+
+**Limitations:** The physical experiment uses two small models, six older 8 GiB GPUs and artificially shaped 5/10 Gbps links, not a production 200 Gbps deployment. Four scaled trace windows and no reported independent whole-run confidence intervals limit generalization. At 10 Gbps the lead over the strongest baseline narrows to about 0.5 percentage points. On Llama, joint attainment 93.70% is only 0.52 points above Karuna 93.18%, and TPOT attainment falls from 100% under strict priority to 98.55%. The controller optimizes predicted binary joint SLOs, not a formal latency guarantee or answer quality; heterogeneous per-source allocation is proposed rather than evaluated. Nominal colocated attainment is described as 100% in p.10 but 99.78% in the p.11 ablation; that unreconciled detail is not used as a headline. No code, model or experiment was executed; public author implementation was not verified released.
+
 ## [2026-12-08](../../../reports/2026/12/2026-12-08.md) — PARTIAL SEARCH
 
 ### [SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload](<https://arxiv.org/abs/2612.11196>)

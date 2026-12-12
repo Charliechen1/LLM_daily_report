@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-12](../../../reports/2026/12/2026-12-12.md) — PARTIAL SEARCH
+
+### [KVCC: Compiling KV Cache Optimizations into Production Inference Engines](<https://arxiv.org/abs/2612.16243>)
+
+KVCC compiles compact cache-optimization programs into stage-aware plugins for unmodified vLLM and SGLang, separating cache algorithms from serving-engine memory management. Across 14 methods on H200 GPUs, the study reports much shorter per-method integration code and up to 3.28× output throughput for token eviction, with gains driven by memory capacity and cache reuse rather than uniformly faster decoding.
+
+**Published:** 2026-12-10 · **First seen:** 2026-12-11T11:01:47.587+00:00 · **Novelty:** newly-discovered · **Tags:** KV Cache, Compiler, Inference Runtime
+
+**Public availability:** 2026-12-11T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.LG/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.16243>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–12 and all methodological/DSL Appendices A–E pp.17–29; references pp.13–16 were not independently traced. Personally viewed actual source pp.10/11/18/27. A PyTorch-like virtual KV view lowers to eight computation operations and seven state operations. Dependency-based placement emits pre-prefill/write/attend/post-forward programs; plugins manage manifests, compaction/reclamation, auxiliary buffers and a request-specific prefix-cache boundary. Fusion, algebraic rewriting, redundant-work removal and layout-specific kernel selection are necessary: without these, four of eight eviction methods are slower than full KV. The evaluation uses H200 141 GB GPUs, Qwen3-8B, Qwen3.5-9B, four-GPU MiniMax-M2.7 and Mistral-7B for CacheBlend. LongBench repeats 128 sampled prompts four times under Poisson arrivals; MATH-500 and MuSiQue cover reasoning/non-prefix reuse. Fourteen methods run on both engines; the 22–631× code reduction compares per-method DSL functions of 8–48 lines with hand-written integrations, excluding the substantial reusable compiler/runtime/adapters/kernels. Hand-written integrations run on their supported engine versions and are normalized to each version's full-KV baseline, rather than all running on one matched version. LongBench eviction peaks at 3.28× vLLM and 3.05× SGLang output throughput; at 3 QPS its median TTFT stays below 0.3 s while full KV waits 24 s, largely because the repeated prompt set fits only after compression. Eviction budgets are the smallest retaining at least 97% of full-KV score on the tested tasks, not exact-output equivalence. Four-bit methods can still decode more slowly than BF16, with end-to-end gains coming from capacity. Current abs/PDF/HTML are HTTP 200. A similarly named MovingJu/KVCC repository has only an October GitHub-conventions template/tree, not a verified KVCC implementation or prior complete study; no code/project link is claimed. Original LG Friday announcement, not the DC cross-submission, supports inferred December 11 at 01:00 UTC availability; the earlier DC matching retrieval remains the discovery receipt.
+
+**Limitations:** This is a reusable integration/compiler study, not a new cache algorithm or verified universal semantics theorem. Results depend on the tested models, budgets, repeated-prefix workload and H200 setup; independent run confidence intervals and a public reproducible author implementation were not established. The PR study is keyword/title filtered and observational; unmerged does not mean rejected and intrusion is not proven causal. Framework implementation effort is excluded from the per-method code ratio. The paper labels KIVI 2-bit in §5.1/Figure 6 but Appendix E.3 p.27 explicitly lists kivi\_uint4/uint4 with range 15; that inconsistency is unresolved, so no KIVI-specific performance claim is used here. The public DSL listings were read statically, not executed or checked against released author runtime code.
+
 ## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
 
 ### [BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving](<https://arxiv.org/abs/2612.16196>)

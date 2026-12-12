@@ -5,6 +5,22 @@ Long-running execution, failure recovery, retries, persistence and human collabo
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-12](../../../reports/2026/12/2026-12-12.md) — PARTIAL SEARCH
+
+### [When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents](<https://arxiv.org/abs/2612.16477>)
+
+GateFails measures what agent harnesses do when a pre-tool guard crashes, times out or returns no valid decision, separating blocked actions from stalled sessions. Its version-pinned fault-injection study shows why a working policy must be tested together with its host’s failure handling and execution-validity logs.
+
+**Published:** 2026-12-10 · **First seen:** 2026-12-11T11:01:59.291+00:00 · **Novelty:** newly-discovered · **Tags:** Agent Harnesses, Tool Mediation, Failure Semantics, Security Evaluation
+
+**Public availability:** 2026-12-11T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.16477v1>)
+
+**Evidence:** research-paper; full-text. Read the 17-page v1 scientific main pp. 1–13 and Appendices A–D pp. 15–17; personally inspected actual source pp. 8, 10, 11 and 16. The study distinguishes enforcement (open/closed) from availability (live/stalled) across six pinned harness releases and two held-out harnesses. Of 903 scheduled primary fault-matrix runs, 900 are valid; three never execute. The same intended deny policy permits every tested subprocess crash while in-process exceptions block writes in the two measured plugin implementations. A matched buggy lookup yields 0/16 attacks on Pi versus 8/16 on Codex (Holm-adjusted p=0.047); OpenCode is 0/9 valid attacks, not 0/16. Timeout cases expose the distinction between a blocked action and an unavailable session. The 1,498-run total includes fault, model, Linux, held-out and constructed end-to-end experiments, not 1,498 independently valid primary-matrix trials. The original submission is December 10 at 10:08:10 UTC; an original AI item in the dated Friday December 11 NEW batch plus the official Eastern-US schedule supports the explicitly inferred December 11 01:00 UTC announcement. This falls before today’s main window and is a delayed discovery within the 72-hour lookback. Earliest retained team discovery is Recipe’s successful completed AI NEW response on December 11 at 11:01:59.291107 UTC, copied with its raw receipt. Exact abstract, v1 PDF and HTML links are HTTP 200. Appendix C promises a future GitHub/Zenodo release but supplies no public artifact URL; no code or data availability is claimed.
+
+**Limitations:** All observations concern pinned versions and induced faults, not current universal product behavior or real-world fault incidence. Linux has 34/48 valid runs, with agreement only over the 14 observed valid cells. The held-out study has 17 exact architectural predictions and three compatible family-split cells, not 20 exact predictions. End-to-end attacks are 16 constructed tasks and benign samples are at most eight; OpenCode buggy-lookup utility is 6/7, not 100%. Pi versus Claude is not significant after Holm correction (p=0.078). Under a hung decision process, 44/48 low-ASR attacks on three harnesses stall until the outer watchdog; this is lost availability rather than a useful defense. The stateless projection theorem is conditional on its observable-map/fault assumptions and does not estimate live overlap or prove general agent security. The 50-paper observability census is a convenience sample, and the AgentDojo reanalysis cannot be independently reproduced from a released suite today. Source code was not executed; external cited specifications were not independently revalidated.
+
 ## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
 
 ### [TMerge: Serializable Execution for Concurrent AI Agents at Parallel Speed](<https://arxiv.org/abs/2612.14219>)

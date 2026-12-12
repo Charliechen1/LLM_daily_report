@@ -5,6 +5,22 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-12](../../../reports/2026/12/2026-12-12.md) — PARTIAL SEARCH
+
+### [On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models](<https://arxiv.org/abs/2612.17319>)
+
+Controlled experiments vary the privileged context used by a model to supervise its own on-policy outputs, separating useful shortening from accuracy-damaging reasoning collapse. The study motivates auditing shorter traces on difficult unseen tasks and adversarial context, with the strongest regressions coming from self-generated rollout teachers in the tested model families.
+
+**Published:** 2026-12-10 · **First seen:** 2026-12-11T11:01:47.670+00:00 · **Novelty:** newly-discovered · **Tags:** On-Policy Distillation, Reasoning Efficiency, Context Reliance
+
+**Public availability:** 2026-12-11T01:00:00+00:00 (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.17319>)
+
+**Evidence:** research-paper; full-text. Read the scientific main pp.1–13 and all scientific Appendices A–C pp.15–40; bibliographic references were not independently audited. Personally viewed original pp.4,17,29,35,38,40. Qwen3-8B and Gemma-4-E4B train on the same selected 4,765 math problems with a frozen base teacher, full-logit symmetric Jensen–Shannon divergence, one epoch (about 74 updates), BF16 and seed 42. Answer, worked-solution, own-rollout, other-model, padded and length-matched contexts isolate several sources of shortening. In the matched-support Qwen comparison, own-rollout contexts cut AIME24 reasoning length 54–55% while reducing pass@1 by 27.3–27.7 percentage points; on ZebraLogic, easy puzzles remain near ceiling but XL accuracy falls from 38% to 5–7%. Length-matched own-rollout contexts still regress more than Gemma rollouts. Padded contexts and worked solutions also regress in some settings, so no context is universally safe. Forcing collapsed models to reason as long as the base model produces loops and does not restore accuracy under that intervention. Selected malicious-reference tests reveal additional context-following risk, whereas without such references safety changes are much smaller. Original Dec10 submission date is retained; the dated Friday Dec11 original LG listing and official schedule support inferred Dec11T01Z announcement. This is catch-up within 72 hours, not a new Saturday batch or new OPSD algorithm. Prior Infra catalog completion Dec11T11:01:47.670214Z is preserved as first\_seen. A matching author implementation was not verified from the primary links or bounded exact-title discovery.
+
+**Limitations:** Two small-model families, one stated training seed and a selected solvable math subset limit generalization. Evaluation bootstraps resample problems, not independent training runs. Main metrics skip unfinished traces and use paired support; counting truncations as failures retains the qualitative AIME25 result but changes effect sizes. Usable-information scores, base-length difficulty proxies and the cognitive automaticity account are diagnostics or interpretations, not proof of a hidden human-like mechanism. Forced continuation is itself an intervention that can loop. Harmful-reference sets are model-generated and judge-selected; results are conditional stress tests, not deployment incidence. No hardware timing, total-compute savings, universal safety claim or independent reproduction is established.
+
 ## [2026-12-07](../../../reports/2026/12/2026-12-07.md) — PARTIAL SEARCH
 
 ### [Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts](<https://arxiv.org/abs/2612.07748>)
