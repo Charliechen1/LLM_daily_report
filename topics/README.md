@@ -12,7 +12,7 @@
 - [1.5 Supervised Fine-tuning &amp; Adaptation](llm-recipe/supervised-finetuning-adaptation/README.md) — 7 item(s)
 - [1.6 Preference Alignment &amp; Reward Modeling](llm-recipe/preference-alignment-reward-modeling/README.md) — 4 item(s)
 - [1.7 Reinforcement Learning &amp; Reasoning](llm-recipe/reinforcement-learning-reasoning/README.md) — 25 item(s)
-- [1.8 Distillation &amp; Model Compression](llm-recipe/distillation-model-compression/README.md) — 31 item(s)
+- [1.8 Distillation &amp; Model Compression](llm-recipe/distillation-model-compression/README.md) — 32 item(s)
 - [1.9 Test-Time Scaling &amp; Inference Algorithms](llm-recipe/test-time-scaling-inference-algorithms/README.md) — 6 item(s)
 - [1.10 Model Evaluation, Safety &amp; Interpretability](llm-recipe/model-evaluation-safety-interpretability/README.md) — 21 item(s)
 
@@ -22,7 +22,7 @@
 - [2.2 Tool Use &amp; Environment Interaction](ai-agent-dev/tool-use-environment-interaction/README.md) — 14 item(s)
 - [2.3 Context Engineering &amp; Memory](ai-agent-dev/context-engineering-memory/README.md) — 27 item(s)
 - [2.4 Retrieval &amp; Knowledge Integration](ai-agent-dev/retrieval-knowledge-integration/README.md) — 9 item(s)
-- [2.5 Agent Learning &amp; Skill Acquisition](ai-agent-dev/agent-learning-skill-acquisition/README.md) — 25 item(s)
+- [2.5 Agent Learning &amp; Skill Acquisition](ai-agent-dev/agent-learning-skill-acquisition/README.md) — 26 item(s)
 - [2.6 Multi-Agent Collaboration](ai-agent-dev/multi-agent-collaboration/README.md) — 11 item(s)
 - [2.7 Agent Harness &amp; Reliability](ai-agent-dev/agent-harness-reliability/README.md) — 19 item(s)
 - [2.8 Agent Evaluation &amp; Security](ai-agent-dev/agent-evaluation-security/README.md) — 64 item(s)
@@ -36,4 +36,4 @@
 - [3.5 Kernels, Compilers &amp; Runtimes](ai-training-inference-infra/kernels-compilers-runtimes/README.md) — 32 item(s)
 - [3.6 Low-Precision &amp; Efficient Execution](ai-training-inference-infra/low-precision-efficient-execution/README.md) — 15 item(s)
 - [3.7 Data Pipelines, Storage &amp; Checkpointing](ai-training-inference-infra/data-pipelines-storage-checkpointing/README.md) — 8 item(s)
-- [3.8 Hardware, Networking &amp; Cluster Efficiency](ai-training-inference-infra/hardware-networking-cluster-efficiency/README.md) — 17 item(s)
+- [3.8 Hardware, Networking &amp; Cluster Efficiency](ai-training-inference-infra/hardware-networking-cluster-efficiency/README.md) — 18 item(s)

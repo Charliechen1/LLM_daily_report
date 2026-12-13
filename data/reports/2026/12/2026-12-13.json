@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-13T17:46:35.728+00:00",
+  "coverage": {
+    "start": "2026-12-12T03:00:00-08:00",
+    "end": "2026-12-13T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "This delta compares the unchanged September 29 landscape (35 entries), the complete 525-record registry and all 74 prior daily reports. Coverage runs from December 12 local 03:00 to December 13 local 03:00 in America/Los_Angeles; the total 72-hour discovery lookback begins December 10 local 03:00 and ends at the fixed December 13 cutoff. Generation occurred later and did not move those boundaries. There are no missing daily dates to backfill. All 26 topics were screened across the three areas without a quota. Three distinct full-text contributions were selected: cross-tokenizer sequence alignment and ghost-token distillation, new comparative evidence on ErrorBook regression control for agent improvement, and device-level memory-bandwidth gating in Edro. All retain their December 10 submission dates, explicitly inferred original Friday December 11 01:00 UTC announcement timing, and earlier retained successful team observations. They are delayed discoveries, not new Sunday releases. The current arXiv native NEW/RECENT bodies remain the dated Friday batch; the official schedule confirms there is no new weekend batch. ErrorBook experiment code was public on December 10 at 07:23 UTC, before this lookback; the selected delta is its subsequently available full quantitative audit and controlled manuscript results. Its immutable initial README and non-truncated tree omit generated agents, datasets, run logs and result payloads; the earlier framework itself is not presented as newly released. The papers were reviewed through relevant methods, full experiments and limitations; actual original source figures/tables were viewed. No author program, model training, proof checker or benchmark was executed, and full-text access/static inspection do not imply reproduction. Search is partial: OpenReview API notes returned 403 while its catalog home was accessible, and the canonical NeurIPS 2026 proceedings returned 404 while the proceedings catalog home was accessible. The exact footer-linked EleutherAI blog at blog.eleuther.ai and research library both returned 200, resolving the prior guessed-path gap; no continuing EleutherAI outage is claimed. Organizational visible-text indexes checked against December 12 were unchanged. Already-covered releases, older vendor recaps, archival how-to guides, unpaired game-building anecdotes and outside-taxonomy community posts were not padding. The new Partial Credit post was read but not promoted without a sufficiently verified qualifying original agent contribution. MemCtrl remained an abstract/intro-level reserve in this bounded pass; no uninspected experiment or current-product claim from it is published. A previously screened month-only robot-alignment lead retains an unresolved exact publication day and is not called already covered. No public author implementation was verified for tokenizer reduction or Edro; ErrorBook links its reachable partial code with the missing artifacts disclosed. Actual successful and unavailable source checks, including explicitly retained earlier chronology receipts, are listed rather than planned retrievals. These checks and gaps do not establish that no other qualifying research appeared.",
+    "sources_checked": [
+      {
+        "name": "retained-prior-recipe-cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "hf-index.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "EleutherAI research navigation",
+        "url": "https://www.eleuther.ai/research",
+        "status": "ok"
+      },
+      {
+        "name": "together.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "cohere.html",
+        "url": "https://cohere.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16905-abs.html",
+        "url": "https://arxiv.org/abs/2612.16905",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16905-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.16905",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16905-paper.html",
+        "url": "https://arxiv.org/html/2612.16905v1",
+        "status": "ok"
+      },
+      {
+        "name": "author-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22Sequence+Alignment+Maximization%22",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-new.html",
+        "url": "https://arxiv.org/list/cs.CR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-recent.html",
+        "url": "https://arxiv.org/list/cs.CR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "Anthropic primary research index",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "Anthropic engineering index",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://www.blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "hf-partial-credit.html",
+        "url": "https://huggingface.co/blog/Rockerleo/partial-credit",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16674-abs.html",
+        "url": "https://arxiv.org/abs/2612.16674",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16674-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.16674v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16674-paper.html",
+        "url": "https://arxiv.org/html/2612.16674v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16892-abs.html",
+        "url": "https://arxiv.org/abs/2612.16892",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16892-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.16892v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16892-paper.html",
+        "url": "https://arxiv.org/html/2612.16892v1",
+        "status": "ok"
+      },
+      {
+        "name": "errorbook-repo.json",
+        "url": "https://api.github.com/repos/zampttt/rsi-recursion-audit",
+        "status": "ok"
+      },
+      {
+        "name": "errorbook-readme.md",
+        "url": "https://raw.githubusercontent.com/zampttt/rsi-recursion-audit/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "errorbook-history.json",
+        "url": "https://api.github.com/repos/zampttt/rsi-recursion-audit/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "errorbook-tree.json",
+        "url": "https://api.github.com/repos/zampttt/rsi-recursion-audit/git/trees/d90efd26bbaa27fe97d58e01ce9d7a8afa548edd?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "errorbook-landing.html",
+        "url": "https://github.com/zampttt/rsi-recursion-audit",
+        "status": "ok"
+      },
+      {
+        "name": "errorbook-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/zampttt/rsi-recursion-audit/d90efd26bbaa27fe97d58e01ce9d7a8afa548edd/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "errorbook-env-core.py",
+        "url": "https://raw.githubusercontent.com/zampttt/rsi-recursion-audit/d90efd26bbaa27fe97d58e01ce9d7a8afa548edd/runs/_btr_mvp_20261125/meta_eb/env_core.py",
+        "status": "ok"
+      },
+      {
+        "name": "errorbook-m0.py",
+        "url": "https://raw.githubusercontent.com/zampttt/rsi-recursion-audit/d90efd26bbaa27fe97d58e01ce9d7a8afa548edd/runs/_btr_mvp_20261125/meta_eb/m0_baseline.py",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16178-abs.html",
+        "url": "https://arxiv.org/abs/2612.16178",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16178-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.16178",
+        "status": "ok"
+      },
+      {
+        "name": "2612.16178-source.html",
+        "url": "https://arxiv.org/html/2612.16178v1",
+        "status": "ok"
+      },
+      {
+        "name": "edro-repository-search.json",
+        "url": "https://api.github.com/search/repositories?q=Edro+GPU",
+        "status": "ok"
+      },
+      {
+        "name": "mps-doc.html",
+        "url": "https://docs.nvidia.com/deploy/mps/",
+        "status": "ok"
+      },
+      {
+        "name": "mig-doc.html",
+        "url": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/",
+        "status": "ok"
+      },
+      {
+        "name": "ACL Anthology catalog",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "Ai2 latest research index",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "Anthropic Alignment Science index",
+        "url": "https://alignment.anthropic.com/",
+        "status": "ok"
+      },
+      {
+        "name": "Google DeepMind primary blog index",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "EleutherAI exact linked research blog",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "EleutherAI research library",
+        "url": "https://www.eleuther.ai/papers/",
+        "status": "ok"
+      },
+      {
+        "name": "Google Research primary blog index",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "Canonical NeurIPS 2026 proceedings",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "NeurIPS proceedings catalog home",
+        "url": "https://papers.nips.cc/",
+        "status": "ok"
+      },
+      {
+        "name": "OpenAI official dated news RSS",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "OpenReview API notes discovery",
+        "url": "https://api2.openreview.net/notes?limit=10",
+        "status": "unavailable"
+      },
+      {
+        "name": "OpenReview catalog home",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.16905",
+      "title": "Improved Cross Tokenizer Distillation via Sequence Alignment Maximization",
+      "category": "1.8",
+      "tags": [
+        "Cross-Tokenizer Distillation",
+        "Vocabulary Alignment",
+        "Multilingual Learning"
+      ],
+      "published_on": "2026-12-10",
+      "first_seen_at": "2026-12-11T11:01:47.670+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.16905",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.16905"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-11T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "The researchers selectively split byte-pair vocabulary tokens so teacher and student models align on more text positions, then distill shared-token probabilities while grouping unmatched probability mass into a ghost token.",
+        "This improves multilingual transfer across the tested model families without replacing their original output vocabularies, while longer teacher sequences and a costly tokenizer search remain practical tradeoffs."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp.1–8 and all Appendices A–D pp.10–26, including algorithms, proofs, data generation, evaluation, baseline tuning and per-round search results; reference-only p.9 was read but bibliography was not externally audited. Personally viewed actual source pp.3/5/7/24. Exposure-closed, well-formed BPE merge deletions preserve demerge reachability under the paper's ordered canonical merge model, enabling cover-sum probability transfer and a tree-masked packed forward pass. Alternating greedy search improves normalization-aware Gemma4/Qwen3.5 alignment from 35.9% to 89.2%, at teacher/student sequence-length increases of 57.6%/2.4%; another pair doubles teacher length. Search uses 400 samples per language, 128 CPU cores and four H100 GPUs, reported under one hour. Distillation uses 225,000 teacher-generated completions from 25,000 Aya prompts, one epoch, 2,048-token training sequences, and learning-rate sweeps. On eleven selected languages, Gemma4-E2B to Qwen3.5-0.8B yields mean 1–7 LLM-judge scores of 3.30 versus SFT 2.93, ALM 2.79 and GOLD 2.92. Matched-loss controls separate tokenizer reduction from the ghost loss: GOLD 2.92→3.05 and ghost loss 3.10→3.30. Some individual GOLD languages regress. Main score standard deviations come from three evaluation runs, not independent training replication. Additional Granite and larger Qwen pairs support limited transfer beyond one student. Native original Friday availability is inferred within the 72-hour window; this is delayed discovery, not new Sunday publication. No author code/project release was verified from inspected primary links or bounded repository search.",
+        "limitations": "The exact transfer argument assumes well-formed exposure-closed reductions in the stated canonical ordered-BPE model; Gemma requires a canonicalization step. The greedy search is not a global optimum, O(1) forward invocations are not constant FLOPs, and extra sequence length/search hardware are real costs. Evaluation is an LLM-judged Aya subset using GPT-5.4-mini and a separate pairwise judge, not human validation or broad multilingual capability proof. Reported uncertainty repeats evaluation rather than training seeds. Full method versus prior methods changes both token alignment and the loss; the matched-loss ablation is the cleaner reduction comparison. Teacher-generated data costs and full training hardware/timing are not comprehensively established. No implementation, formal proof checker, model or benchmark was executed; no universal tokenizer compatibility or deployment-speed guarantee is claimed."
+      }
+    },
+    {
+      "id": "arxiv:2612.16674",
+      "title": "Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books",
+      "category": "2.5",
+      "tags": [
+        "Self-Improvement",
+        "Regression Control",
+        "Agent Learning",
+        "Evaluation"
+      ],
+      "published_on": "2026-12-10",
+      "first_seen_at": "2026-12-11T11:01:59.164+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.16674",
+      "public_availability": {
+        "at": "2026-12-11T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.16674v1",
+        "code": "https://github.com/zampttt/rsi-recursion-audit"
+      },
+      "summary": [
+        "ErrorBook-RSI audits agent edits by separating newly solved examples from regressions, then uses two diagnostic ledgers, targeted repair and a noise-calibrated acceptance rule.",
+        "Its controlled task-level study shows why improving an agent’s score and improving its ability to make reliable future edits require separate evaluation, while the small meta-level experiment remains preliminary."
+      ],
+      "novelty": "newly-discovered",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp. 1–9 and all relevant Appendices A–E pp. 11–15 of the 15-page v1; personally viewed actual source pp. 4, 7, 8 and 13. References were read as text, not externally re-audited. The new contribution selected here is the comparative audit and controlled results, not the first release of an already public code framework. A same-start HyperAgents audit on 100 proof-grading items and five runs per cell removes a broken-format initialization confound: the evolved improver reaches 58.8% versus 53.2% for the baseline, but both remain below the 62.7% repaired starting agent. ErrorBook-RSI then tracks candidate gains and collateral losses relative to repeated parent evaluations, performs a targeted repair and checks feasibility, gain retention and regression thresholds. Across ten paired two-generation IMO-Reserve trajectories, the final task controller reports 63.9% versus 60.3% greedy accuracy, with eight wins, two ties and no losses (+3.6 points, one-sided p=0.0039). A separate pre-registered 40-candidate Peer Review repair dissection reports full repair improving held-out accuracy from 66.4% to 68.7% (Holm-adjusted p=0.0113) and loss from 27.5% to 6.8%; the statistics-only control reaches 71.0%, exceeding the full-example variant. Meta evolution is explicitly a one-run, three-generation pilot trained on three parents and evaluated on four unseen review parents plus three proof-grading parents. Exact abstract/v1 PDF/HTML and repository landing are HTTP 200. The reachable repository has one initial December 10 at 07:23:09 UTC commit, before this lookback, containing experiment drivers and the algorithm infrastructure; its immutable README explicitly excludes generated agents, datasets, logs and results, and the complete non-truncated tree has no comparative report or result payload. Thus the later full quantitative manuscript is the selected evidence delta over earlier implementation code, with no claim of globally proven first-ever publication. The December 10 at 12:46:28 UTC manuscript submission is retained; the original CL Friday December 11 batch and official Eastern-US schedule support an explicitly inferred December 11 01:00 UTC announcement. This is delayed discovery in the current 72-hour lookback. Earliest retained team observation is Recipe’s successful completed December 11 CL NEW response at 11:01:59.164935 UTC; the raw catalog and receipt are copied and pinned.",
+        "limitations": "The experiments use one fixed improver/task-model pair, gpt-6.1-sol and gpt-6-luna at medium effort, two labeled judgment domains and short two/three-generation trajectories; no long-horizon or general coding-agent safety guarantee follows. The final task controller includes uniform rule refinements, and two IMO endpoints were newly evaluated after refinement; seven of nine Generation-2 review repairs were regenerated after return-format/validator tightening. These execution and pre-registration distinctions are disclosed rather than treated as an untouched prospective protocol. On Peer Review the ten-run loss reduction is significant, but the +1.7-point average accuracy gain over greedy has p=0.1211. Statistics-only repair outperforms the full examples on the 40 selected high-gain/high-loss candidates, so the experiment does not establish that example ledgers themselves are the cause of improvement. Candidate selection and item reuse constrain generalization; reviewer accept/reject labels are a benchmark proxy, not certified scientific quality. The meta stage has only one run per arm and seven blind parents: unseen-review mean accuracy remains below the parent baseline despite lower excess loss, so the reported roughly 90% reduction is not monotonic task improvement or broadly demonstrated recursive progress. Unchanged outputs have nonzero noisy raw changes and are separately denoised. Noise calibration and heuristic gates do not provide a formal risk guarantee. Meta call/evaluation caps exclude cached diagnostics and do not establish equal total tokens, wall time or compute. Public code is partial: generated agents, data, logs and results are omitted and dependencies are external; the complete study was not reproduced. Only the README, full tree, baseline module and relevant environment/budget/validation functions were inspected statically; no author code was imported or executed."
+      }
+    },
+    {
+      "id": "arxiv:2612.16178",
+      "title": "Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs",
+      "category": "3.8",
+      "tags": [
+        "GPU Sharing",
+        "Memory Bandwidth",
+        "Quality of Service"
+      ],
+      "published_on": "2026-12-10",
+      "first_seen_at": "2026-12-11T11:01:47.587+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.16178",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.16178"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Edro lets latency-critical LLM serving share a GPU with best-effort work by probing memory contention on the device and pausing memory-issuing background warps through automatically injected kernel gates.",
+        "Across the tested H100 and A100 co-location workloads, its controller increases useful background throughput while preserving measured primary token-latency targets, with overheads and uncovered binary-only kernels limiting generalization."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the full scientific main pp.1–13; reference-only pp.14–15 were not independently audited. Personally viewed actual source pp.6/9/11/12, including the reaction measurement, main throughput/SLO panels, tight-budget counterexample and overhead table. A persistent on-GPU sensor uses uncached 8-byte dependent memory probes; a hysteretic gate flag is replicated across cache lines. PTX rewriting inserts prefetched checks at background memory-issuing loop headers and an out-of-line nanosleep wait, while the primary process remains unmodified. A fitted host-side policy jointly chooses the background SM partition and contention threshold at step boundaries, with online latency-error correction and a primary-only fallback. The main testbed is an H100 80GB SXM with 132 SMs; two SMs are reserved for the sensor. Qwen3.5-9B serving is paired with same-model prefill, Qwen3.5-4B LoRA training or Qwen3.5-4B offline inference; Azure Conversation and Mooncake arrivals are replayed as Poisson traffic at specified rates, with saturated background work. An A100 80GB PCIe and Qwen3-8B check prefill/decode portability. For each arrival rate, the target is 1.05–1.30 times standalone P99 time-between-tokens; attainment counts decode steps, with 99% as the target, not every request passing every deadline. Reported H100 background gains reach 3.0× over the authors' reimplementation of MuxWise, 4.3× over Harli for LoRA fine-tuning, and 1.9× over a gate-disabled compute-only variant for multi-model inference. All arms use identical background kernels, reservations and candidate partitions; sensor-free baselines use all 132 H100 SMs (108 A100), whereas Edro workloads use 130 H100 SMs (106 A100) after reserving two for its sensor. The 3–5 microsecond gate response is a probe-latency recovery observation over 50 runs, not a universal preemption deadline. Current abstract/PDF/HTML and paper-linked NVIDIA documentation are HTTP200. No matching author implementation or earlier complete manuscript was established by bounded exact-title/author and GitHub repository searches; no public code link is invented. Original DC NEW plus dated Friday RECENT and the official Thursday announcement schedule support inferred Dec11T01Z availability; retain the Dec10 submission and successful Dec11 DC discovery.",
+        "limitations": "The main experiments are single-GPU H100/A100 studies on a few small Qwen models, with a continuously queued background workload. Multi-GPU and multiple-priority extensions are discussed rather than measured. The sensor needs two SMs, and a fixed-load 5% slowdown-budget experiment achieves only 0.62× compute-only background throughput; the method is not uniformly better. PTX must be available: binary-only libraries such as cuBLAS are left ungated, and the wrapper selects PyTorch Inductor CUTLASS GEMMs and FlashInfer attention to reach reported 97–99% background kernel-time coverage. This is not hardware isolation against arbitrary uncooperative tenants. Profiling costs 2.5–4 GPU-hours per scenario; each partition needs its own CUDA-graph capture. Held-out steps exceed predicted P99 latency 1.06–1.53% of the time, so empirical SLO compliance is not a formal deadline guarantee. No reported broad answer-quality or training-convergence evaluation, independent end-to-end repeated-run confidence intervals, released author runtime verification or reproduction was established. The paper argues semantics-preserving stalling; this review did not execute or formally verify its rewriter."
+      },
+      "public_availability": {
+        "at": "2026-12-11T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    }
+  ]
+}

@@ -5,6 +5,22 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-13](../../../reports/2026/12/2026-12-13.md) — PARTIAL SEARCH
+
+### [Improved Cross Tokenizer Distillation via Sequence Alignment Maximization](<https://arxiv.org/abs/2612.16905>)
+
+The researchers selectively split byte-pair vocabulary tokens so teacher and student models align on more text positions, then distill shared-token probabilities while grouping unmatched probability mass into a ghost token. This improves multilingual transfer across the tested model families without replacing their original output vocabularies, while longer teacher sequences and a costly tokenizer search remain practical tradeoffs.
+
+**Published:** 2026-12-10 · **First seen:** 2026-12-11T11:01:47.670+00:00 · **Novelty:** newly-discovered · **Tags:** Cross-Tokenizer Distillation, Vocabulary Alignment, Multilingual Learning
+
+**Public availability:** 2026-12-11T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.16905>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific main pp.1–8 and all Appendices A–D pp.10–26, including algorithms, proofs, data generation, evaluation, baseline tuning and per-round search results; reference-only p.9 was read but bibliography was not externally audited. Personally viewed actual source pp.3/5/7/24. Exposure-closed, well-formed BPE merge deletions preserve demerge reachability under the paper's ordered canonical merge model, enabling cover-sum probability transfer and a tree-masked packed forward pass. Alternating greedy search improves normalization-aware Gemma4/Qwen3.5 alignment from 35.9% to 89.2%, at teacher/student sequence-length increases of 57.6%/2.4%; another pair doubles teacher length. Search uses 400 samples per language, 128 CPU cores and four H100 GPUs, reported under one hour. Distillation uses 225,000 teacher-generated completions from 25,000 Aya prompts, one epoch, 2,048-token training sequences, and learning-rate sweeps. On eleven selected languages, Gemma4-E2B to Qwen3.5-0.8B yields mean 1–7 LLM-judge scores of 3.30 versus SFT 2.93, ALM 2.79 and GOLD 2.92. Matched-loss controls separate tokenizer reduction from the ghost loss: GOLD 2.92→3.05 and ghost loss 3.10→3.30. Some individual GOLD languages regress. Main score standard deviations come from three evaluation runs, not independent training replication. Additional Granite and larger Qwen pairs support limited transfer beyond one student. Native original Friday availability is inferred within the 72-hour window; this is delayed discovery, not new Sunday publication. No author code/project release was verified from inspected primary links or bounded repository search.
+
+**Limitations:** The exact transfer argument assumes well-formed exposure-closed reductions in the stated canonical ordered-BPE model; Gemma requires a canonicalization step. The greedy search is not a global optimum, O(1) forward invocations are not constant FLOPs, and extra sequence length/search hardware are real costs. Evaluation is an LLM-judged Aya subset using GPT-5.4-mini and a separate pairwise judge, not human validation or broad multilingual capability proof. Reported uncertainty repeats evaluation rather than training seeds. Full method versus prior methods changes both token alignment and the loss; the matched-loss ablation is the cleaner reduction comparison. Teacher-generated data costs and full training hardware/timing are not comprehensively established. No implementation, formal proof checker, model or benchmark was executed; no universal tokenizer compatibility or deployment-speed guarantee is claimed.
+
 ## [2026-12-12](../../../reports/2026/12/2026-12-12.md) — PARTIAL SEARCH
 
 ### [On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models](<https://arxiv.org/abs/2612.17319>)
