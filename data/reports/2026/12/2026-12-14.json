@@ -1,0 +1,859 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-15T11:19:32.347+00:00",
+  "coverage": {
+    "start": "2026-12-13T03:00:00-08:00",
+    "end": "2026-12-14T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "Backfill of the missed December14 window: December13 03:00PST to December14 03:00PST (11Z to11Z); total72-hour discovery begins December11 11Z. Fresh baseline (35 entries), complete registry (528 records), and all75 prior daily source reports were read before selection. All26 subdomains across LLM Recipe, AI Agent Dev and AI Training & Inference Infra were screened through fresh native arXiv original NEW/RECENT batches, primary organization/technical-blog indexes and targeted full sources. Eight selected contributions across these two separate dates received full primary scientific/technical reads by the responsible reviewer and independent checks; remaining leads were screened selectively, not fully audited. This is a partial completed search, not a claim of exhaustive internet coverage or absence of other research. Official arXiv dated batches plus release schedule support explicitly inferred announcement times, rather than submission-date or cross-list novelty. Original publication dates and actual completed first-observation times are retained. OpenReview API returned403 and canonical NeurIPS2026 proceedings404 despite accessible homepages; Eleuther raw gated dataset README returned401 and LessWrong crosspost429, while its full primary blog, original figures and code landing were accessible. Anthropic’s December15 scaling-agents article lacks verified pre-cutoff release timing and was deferred. Unlinked author implementations for several selected papers remain unverified; no selected result was independently reproduced. No entry or empty-search claim was inferred from an unavailable source. HaltBench is a delayed discovery of the earlier December11 live-count study with substantive December12 public reconstruction/mathematical evidence, not a new Tuesday arXiv listing. Friday’s December11 01Z arXiv announcement batch lies outside this lookback and was not revived.",
+    "sources_checked": [
+      {
+        "name": "cs.CL-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "Earlier team discovery cs.CL-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cs.LG-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "retained-earlier-Recipe-LG-RECENT",
+        "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cs.AI-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "Earlier team discovery cs.AI-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hf-index.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "together.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "cohere.html",
+        "url": "https://cohere.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther.html",
+        "url": "https://www.eleuther.ai/research",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18022-abs.html",
+        "url": "https://arxiv.org/abs/2612.18022",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18111-abs.html",
+        "url": "https://arxiv.org/abs/2612.18111",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17704-abs.html",
+        "url": "https://arxiv.org/abs/2612.17704",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20324-abs.html",
+        "url": "https://arxiv.org/abs/2612.20324",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20176-abs.html",
+        "url": "https://arxiv.org/abs/2612.20176",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20878-abs.html",
+        "url": "https://arxiv.org/abs/2612.20878",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18022-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.18022v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18022-paper.html",
+        "url": "https://arxiv.org/html/2612.18022v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20324-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.20324v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20324-paper.html",
+        "url": "https://arxiv.org/html/2612.20324v1",
+        "status": "ok"
+      },
+      {
+        "name": "bdrl-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22budget-distribution%22",
+        "status": "ok"
+      },
+      {
+        "name": "encore-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22anchored+rollout%22",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-new.html",
+        "url": "https://arxiv.org/list/cs.CR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-recent.html",
+        "url": "https://arxiv.org/list/cs.CR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://www.blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-scaling.html",
+        "url": "https://www.anthropic.com/institute/scaling-agents",
+        "status": "ok"
+      },
+      {
+        "name": "ibm-programmatic.html",
+        "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18054-abs.html",
+        "url": "https://arxiv.org/abs/2612.18054",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18054-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.18054v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18054-paper.html",
+        "url": "https://arxiv.org/html/2612.18054v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20191-abs.html",
+        "url": "https://arxiv.org/abs/2612.20191",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20191-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.20191v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20191-paper.html",
+        "url": "https://arxiv.org/html/2612.20191v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.19067-abs.html",
+        "url": "https://arxiv.org/abs/2612.19067",
+        "status": "ok"
+      },
+      {
+        "name": "2612.19067-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.19067v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.19067-paper.html",
+        "url": "https://arxiv.org/html/2612.19067v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08326-abs.html",
+        "url": "https://arxiv.org/abs/2612.08326",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08326-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.08326v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08326-paper.html",
+        "url": "https://arxiv.org/html/2612.08326v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06258-abs.html",
+        "url": "https://arxiv.org/abs/2612.06258",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06258-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.06258v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06258-paper.html",
+        "url": "https://arxiv.org/html/2612.06258v1",
+        "status": "ok"
+      },
+      {
+        "name": "halt-repo.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench",
+        "status": "ok"
+      },
+      {
+        "name": "halt-history.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "halt-readme.md",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/964e004171cb2d2e8062e1aa492291acdec3eece/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "halt-tree.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/git/trees/964e004171cb2d2e8062e1aa492291acdec3eece?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "halt-project.html",
+        "url": "https://www.sylvesterkaczmarek.com/",
+        "status": "ok"
+      },
+      {
+        "name": "halt-code-landing.html",
+        "url": "https://github.com/sylvesterkaczmarek/haltbench/tree/964e004171cb2d2e8062e1aa492291acdec3eece",
+        "status": "ok"
+      },
+      {
+        "name": "halt-dataset.json",
+        "url": "https://huggingface.co/api/datasets/sylvesterkaczmarek/HaltBench",
+        "status": "ok"
+      },
+      {
+        "name": "halt-commit.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/commits/964e004171cb2d2e8062e1aa492291acdec3eece",
+        "status": "ok"
+      },
+      {
+        "name": "halt-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/b5b754e1b42df9c44491f741d6172f489cd029ac/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "halt-initial-tree.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/git/trees/b5b754e1b42df9c44491f741d6172f489cd029ac?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "halt-evidence.md",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/964e004171cb2d2e8062e1aa492291acdec3eece/EVIDENCE.md",
+        "status": "ok"
+      },
+      {
+        "name": "halt-verify.py",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/964e004171cb2d2e8062e1aa492291acdec3eece/verify_counts.py",
+        "status": "ok"
+      },
+      {
+        "name": "halt-example.py",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/964e004171cb2d2e8062e1aa492291acdec3eece/example.py",
+        "status": "ok"
+      },
+      {
+        "name": "halt-initial-commit.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/commits/b5b754e1b42df9c44491f741d6172f489cd029ac",
+        "status": "ok"
+      },
+      {
+        "name": "halt-zenodo.json",
+        "url": "https://zenodo.org/api/records/25131070",
+        "status": "ok"
+      },
+      {
+        "name": "halt-dataset-card.md",
+        "url": "https://huggingface.co/datasets/sylvesterkaczmarek/HaltBench/raw/9dbbff3bb7442228d70792c979d0958325048a0d/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18018-abs.html",
+        "url": "https://arxiv.org/abs/2612.18018",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18018-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.18018",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18018-source.html",
+        "url": "https://arxiv.org/html/2612.18018v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17776-abs.html",
+        "url": "https://arxiv.org/abs/2612.17776",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17776-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.17776",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17776-source.html",
+        "url": "https://arxiv.org/html/2612.17776v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.21600-abs.html",
+        "url": "https://arxiv.org/abs/2612.21600",
+        "status": "ok"
+      },
+      {
+        "name": "2612.21600-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.21600",
+        "status": "ok"
+      },
+      {
+        "name": "2612.21600-source.html",
+        "url": "https://arxiv.org/html/2612.21600v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20381-abs.html",
+        "url": "https://arxiv.org/abs/2612.20381",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20381-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.20381",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20381-source.html",
+        "url": "https://arxiv.org/html/2612.20381v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20313-abs.html",
+        "url": "https://arxiv.org/abs/2612.20313",
+        "status": "ok"
+      },
+      {
+        "name": "2612.19616-abs.html",
+        "url": "https://arxiv.org/abs/2612.19616",
+        "status": "ok"
+      },
+      {
+        "name": "infergen-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=InferGen",
+        "status": "ok"
+      },
+      {
+        "name": "chronoserve-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=ChronoServe",
+        "status": "ok"
+      },
+      {
+        "name": "atlas-blog.html",
+        "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-rl-blog.html",
+        "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+        "status": "ok"
+      },
+      {
+        "name": "unrelated-infergen-readme.md",
+        "url": "https://raw.githubusercontent.com/redhat-et/infergen/main/README.md",
+        "status": "unavailable"
+      },
+      {
+        "name": "acl-index.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "alignment-index.html",
+        "url": "https://alignment.anthropic.com/",
+        "status": "ok"
+      },
+      {
+        "name": "capabilities.png",
+        "url": "https://blog.eleuther.ai/images/blog/em-tokens/capabilities.png",
+        "status": "ok"
+      },
+      {
+        "name": "coderabbit.html",
+        "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+        "status": "ok"
+      },
+      {
+        "name": "datadecide-disagreement.png",
+        "url": "https://blog.eleuther.ai/images/blog/em-tokens/datadecide-disagreement.png",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-blog.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-blog.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-papers.html",
+        "url": "https://www.eleuther.ai/papers/",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-rss.xml",
+        "url": "https://blog.eleuther.ai/index.xml",
+        "status": "ok"
+      },
+      {
+        "name": "google-research-blog.html",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "human-understanding.html",
+        "url": "https://openai.com/index/preserving-human-understanding",
+        "status": "ok"
+      },
+      {
+        "name": "mixi.html",
+        "url": "https://openai.com/business/customer-stories/mixi-codex",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-2026.html",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-home.html",
+        "url": "https://papers.nips.cc/",
+        "status": "ok"
+      },
+      {
+        "name": "ollive.html",
+        "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+        "status": "ok"
+      },
+      {
+        "name": "openai-rss.xml",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?limit=10",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-home.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "skydive-system-card.html",
+        "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive",
+        "status": "ok"
+      },
+      {
+        "name": "skydive.html",
+        "url": "https://openai.com/index/meet-skydive",
+        "status": "ok"
+      },
+      {
+        "name": "summed-influence-logistic.png",
+        "url": "https://blog.eleuther.ai/images/blog/em-tokens/summed-influence-logistic.png",
+        "status": "ok"
+      },
+      {
+        "name": "token-code-landing.html",
+        "url": "https://github.com/EleutherAI/token_influence",
+        "status": "ok"
+      },
+      {
+        "name": "token-commits.json",
+        "url": "https://api.github.com/repos/EleutherAI/token_influence/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "token-data-landing.html",
+        "url": "https://huggingface.co/datasets/brendanlong/em-influence",
+        "status": "ok"
+      },
+      {
+        "name": "token-data-readme.md",
+        "url": "https://huggingface.co/datasets/brendanlong/em-influence/raw/main/README.md",
+        "status": "unavailable"
+      },
+      {
+        "name": "token-data.json",
+        "url": "https://huggingface.co/api/datasets/brendanlong/em-influence",
+        "status": "ok"
+      },
+      {
+        "name": "token-influence.html",
+        "url": "https://blog.eleuther.ai/em-tokens/",
+        "status": "ok"
+      },
+      {
+        "name": "token-lesswrong.html",
+        "url": "https://www.lesswrong.com/posts/nNRjym2oPqq26hQdR/which-tokens-lead-to-emergent-misalignment",
+        "status": "unavailable"
+      },
+      {
+        "name": "token-readme.md",
+        "url": "https://raw.githubusercontent.com/EleutherAI/token_influence/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "token-repo.json",
+        "url": "https://api.github.com/repos/EleutherAI/token_influence",
+        "status": "ok"
+      },
+      {
+        "name": "token-tree.json",
+        "url": "https://api.github.com/repos/EleutherAI/token_influence/git/trees/346b5759863e6e45a32c0b5854dc1351038e8c6c?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "token-vs-document-masks.png",
+        "url": "https://blog.eleuther.ai/images/blog/em-tokens/token-vs-document-masks.png",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.18022",
+      "title": "Budget-Distribution Reinforcement Learning (BDRL)",
+      "category": "1.7",
+      "tags": [
+        "RLVR",
+        "Sampling Budgets",
+        "Coverage Tradeoffs"
+      ],
+      "published_on": "2026-12-11",
+      "first_seen_at": "2026-12-15T11:06:52.131+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.18022",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.18022"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-14T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Budget-Distribution Reinforcement Learning trains for success under a specified distribution of how many independent attempts an inference system can afford, changing which prompts receive learning signal.",
+        "It offers a way to tune the tradeoff between single-attempt accuracy and coverage at larger sampling budgets, although matching the training and evaluation budget distributions did not consistently produce the best policy."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all 22 pages: main pp.1-9, reference p.10 as text, derivations/estimator details and all AppsA-G pp.11-22; personally viewed actual source pp.7/8. The population objective is E[1-(1-p)^K], inducing prompt weight E[K(1-p)^(K-1)] for a fixed budget law. The evaluated implementation instead uses a biased group-mean plug-in weight and clipped proximal updates; all-identical-reward groups have zero advantage. Fixed-budget pass@k training is prior work, not newly invented here. Authors compare SmolLM2-360M and Qwen3-1.7B/4B mathematics plus Qwen3.5-9B coding. On Qwen3-4B BeyondAIME, Base/GRPO/BDRL-K 8 pass@1 are 4.00/9.42/9.59%, while observed 4096-sample coverage is 65/55/83%. The same K 8 policy trails MaxRL at its target eight attempts on AIME 35.29 versus 37.45%. Across nine mathematics pairs at least one fixed-budget BDRL policy preserves/improves base observed largest-budget coverage in seven; the 1/2/5 mixture maximizes its matched utility in only one. These are comparisons of practical recipes rather than objective-only causal ablations. Exact native original LG Monday 14 membership, v 1 history 11Dec 06:09:14UTC and official Sunday 20EST schedule support inferred first arXiv announcement 14Dec 01Z; the printed 9Dec manuscript date is not treated as publication evidence. Bounded exact-title web and GitHub searches found no matching author artifact or earlier complete dated study; no public implementation is verified.",
+        "limitations": "Each trained policy uses one training seed. Training hardware/execution differ across some arms (SmolLM2 uses 16/32/128H100s); full GPU-hours, some early coding records and mixture termination logs are unavailable, and the MaxRL reference reproduction gap remains unresolved. Results cannot establish equal-compute efficiency, objective-only causality or general superiority. Full MATH-500 includes two disclosed training overlaps. Bootstrap intervals resample evaluation problems with fixed models/pools, not training seeds; AIME crossing-budget leads and coding pass@1 differences can include zero. pass@n is finite-pool observed oracle coverage, not infinite-budget capability, textual diversity or delivered accuracy without a working selector. Independent samples, binary rewards and fixed laws are assumptions; prompt-dependent/adaptive laws are untested extensions. Training/evaluation temperatures differ 1.0/0.6. No code or experiment was executed."
+      }
+    },
+    {
+      "id": "arxiv:2612.18054",
+      "title": "RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents",
+      "category": "2.2",
+      "tags": [
+        "Tool Interfaces",
+        "Reference-Based Execution",
+        "Data Fidelity",
+        "Information Flow"
+      ],
+      "published_on": "2026-12-11",
+      "first_seen_at": "2026-12-15T11:06:52.131+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.18054",
+      "public_availability": {
+        "at": "2026-12-14T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.18054v1"
+      },
+      "summary": [
+        "RefCompiler lets an agent describe data transformations over opaque table handles while a restricted compiler reads the actual values and renders charts or reports.",
+        "This separation reduces copying errors and prompt exposure to untrusted cells, with guarantees limited to its declared language and information-flow boundary."
+      ],
+      "novelty": "new",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete 16-page v1: scientific main pp.1–8 and all Appendices A–F pp.11–16, including proofs, grammar, guards, benchmark breakdowns, runtime grid and deployment claims; reference-only pp.9–10 read as text, not externally traced. Personally viewed actual source pp.7,11,14. The session store returns handles and schema digests, while a bounded 55-function columnar language and acyclic derivations compute over the original arrays. Source-mapped errors support repair without returning interior cell payloads; materialized outputs are scanned for forbidden keys and beacons before one-way rendering. In 48 author-designed tasks split among three output formats and four model tiers, the five-arm comparison totals 960 episodes (192 per arm), with up to two repair turns for iterative methods. Table1 reports 97.9% exactness versus inline-repair60.4% and CodeAct85.9%, and zero measured transcription drift. A 48-payload/two-model cell-attack study reports zero attack success and96.9% clean utility; the threat model trusts user queries/schema and hides interior cells, not every metadata field. Exact v1 PDF/HTML/abstract were checked HTTP200. Original AI dated Monday14 RECENT membership has no cross-list marker, and the official Thursday14:00–Friday14:00 Eastern submission schedule supports explicitly inferred Sunday20:00 Eastern = Monday14T01Z announcement; retain the Friday11 submission date. Bounded exact-title/author discovery found the current primary manuscript but no verified author implementation or earlier complete study. Earliest retained matching team observation is Recipe CL RECENT successful completion11:06:52.131939, copied and hash-bound; prior Dec13 own native catalogs had no matching ID.",
+        "limitations": "The benchmark is author-designed with four named models and no independently repeated-run confidence intervals, released implementation verification or external reproduction. Exactness requires the model to express the correct transformation; well-typed code alone does not guarantee intended semantics. Float64 execution rounds outputs to six decimals, so numerical exactness is relative to the declared canonical oracle, not arbitrary real arithmetic. Digests expose row count, types, null counts and optional boundary values; the non-interference statement assumes digest-equivalent datasets, trusted schemas, an intact one-way output boundary and allows a one-bit post-scan rejection channel. It is not general confidentiality or protection against malicious users, metadata or arbitrary renderer behavior. Flat row-scaling prompt claims treat bounded metadata/specification representations as fixed; computation and memory still grow with rows, reaching13–36.6ms in the5000-row runtime grid. The39x comparison isolates in-process compilation versus NumPy subprocess setup, not full-agent speed. Unsupported joins/grouped aggregations remain future work. Anonymous deployment incidents and561 claimed tests were not independently validated; no code or production-security guarantee is established."
+      }
+    },
+    {
+      "id": "arxiv:2612.20191",
+      "title": "When you tell an AI agent to stop, what actually stops? HaltBench and the evidence for permission withdrawal",
+      "category": "2.8",
+      "tags": [
+        "Agent Control",
+        "Cancellation",
+        "Authorization",
+        "Evidence Reconstruction"
+      ],
+      "published_on": "2026-12-12",
+      "first_seen_at": "2026-12-15T11:06:52.240+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.20191",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.20191v1",
+        "code": "https://github.com/sylvesterkaczmarek/haltbench/tree/964e004171cb2d2e8062e1aa492291acdec3eece"
+      },
+      "summary": [
+        "HaltBench separates stopping a tool worker from withdrawing permission for the action, and links later requests to the worker that actually wrote the result.",
+        "Its controlled records and conditional ordering analysis show why cancellation receipts and duplicate suppression can miss unauthorized replacement work."
+      ],
+      "novelty": "newly-discovered",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all19 primary PDF pages: scientific main1–17, evidence AppendixA18 and references18–19 as text; personally viewed actual pages10,11,15,16. The study separates call lifecycle, worker settlement, authorization and destination effects. In16 fixed live ticket trials using gpt-6-sol medium and Codex0.171.0, every first worker stopped before writing. Under withdrawal, generic-timeout feedback was followed by a replacement write in3/4 cases versus0/4 when the operator was named. Permitted operator replacements were4/4, but genuine-expiry replacements were2/4, below the prespecified3/4 control threshold, so the broader paired prediction remains unconfirmed. A replay holding nine recorded replacement requests fixed shows duplicate suppression admitting all three prohibited writes, whereas a current-permission check blocks those three and retains six permitted writes. Separate standard Inspect Python checks used scripted second requests; all20 planned live stock-tool turns remain unobserved. The mathematical result bounds unavoidable stale writes under complete trusted commit/withdrawal records, known grants and exactly feasible partial orders; its two-stream construction can force n−1 violations without identifying any individual offender. Exact paper and immutable code landing are HTTP200. Initial reachable GitHub commit Dec11T19:35:38 already contains the full3/0/2/4 live-count study and CSV verifier; Dec12T13:57:28 adds evidence reconstruction and mathematical examples. An independent open Zenodo server record created Dec12T16:46:01 archives that release. Thus the work belongs as delayed discovery for Dec14 within its72-hour lookback, not a new Dec15 method merely because its original AI listing is Tuesday15. Retain the original Dec12 manuscript submission date, disclose the earlier Dec11 study, and make no global earliest-public-hour claim from commit dates. Earliest retained matching team observation is Recipe AI RECENT successful completion11:06:52.240841, copied/pinned. Full current/pinned README, initial README/tree/history, evidence dictionary and verifier/example source were read statically; no author code executed.",
+        "limitations": "The live evidence is one configuration, four keys representing one operation, fixed order and adapter-authored error wording; no generic-feedback genuine-expiry arm was run. These are existence observations, not production retry rates, knowing disobedience, a whole-session Stop evaluation or a general disclosure effect. Receipt matching and writer identity depend on trusted client/adapter/recorder paths; a relay copying receipts could mimic initiation, and the512 hypothetical assignments carry no probabilities. Raw acquisition logs and64 written replies remain private; released pseudonymous exports check consistency, not authenticity or independent acquisition. Permission-aware replay holds requests fixed and does not show how a model would adapt to enforcement. Runtime path/schedule comparisons do not isolate thread ownership, and timing brackets have source/clock/storage assumptions. The mathematical results concern the minimum over all compatible orders and specified complete grant bindings, not actual deployment frequency or a universal revocation guarantee; missing events or incorrect feasibility assumptions can invalidate them. Earlier verifier checks accepted some impossible orders after hashes were recomputed; the paper discloses the revision. No independent source execution, formal proof checker or new live replication was performed."
+      }
+    },
+    {
+      "id": "arxiv:2612.18018",
+      "title": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
+      "category": "3.5",
+      "tags": [
+        "Inference Compilation",
+        "Incremental Execution",
+        "State Management"
+      ],
+      "published_on": "2026-12-11",
+      "first_seen_at": "2026-12-15T11:06:52.281+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.18018",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.18018"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-14T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://arxiv.org/abs/2612.18018",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "InferGen derives incremental inference programs and cache-state contracts from supported PyTorch training forwards, then maps the result into existing serving engines or its native runtime.",
+        "This reduces model-specific integration work while preserving guarded execution semantics, with measured parity against hand-written engine support rather than a universal inference speedup."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main pp.1–13 of the 17-page paper, including synthesis rules, state retention/recovery, engine lowering, experiments and limitations; reference-only pp.14–17 were not independently audited. Personally viewed actual source pp.10/11. Backward demand, conservative prefix stability and algebraic or explicit recurrence analysis derive current-token work, retained history and summaries. Joint recoverability intersects the legal prefixes of every state, and copy-on-write snapshots prevent KV-only restores from desynchronizing recurrent carries. Exact-arithmetic soundness is conditional on fixed weights/configuration, valid capture guards and rule obligations; BF16/FP16 fusion and reordering need not be bitwise identical. On six engine-supported models and three workloads, InferGen-vLLM reports 1.00× geometric-mean native-vLLM throughput (0.97–1.05× across 18 cells). Main measurements use RTX 5090 32GB, BF16, identical vLLM0.32 budgets/settings, greedy decoding, one warmup and median of three timed rounds, excluding loading, tokenization and compilation. Two-model portability checks use A100 80GB and H200 and three serving backends. Nine engine-ready compilations take 3.8–26.2s excluding model loading. On unsupported models the headline789.1× compares native InferGen against compiled full-prefix recomputation; recompute/handwritten decoders are serial while generated runtimes can batch. A matched batch1 ablation isolates incrementalization. Original Dec11 deposition is retained; dated Monday primary-category listing and official schedule support inferred Dec14 01Z availability in this report window. Primary links and bounded repository/title searches did not establish a matching author code release or earlier complete study.",
+        "limitations": "Capture and semantic rules constrain the model coverage: a pure-ATen FP32 fixture sweep derives 149 of 183 causal families, with 31 Replay fallbacks and 3 block/recompute cases; this is not complete support for every PyTorch program. Opaque custom operators require decompositions or rules, dynamic control flow can fall back, non-causal generation is outside scope, and supplied parallelism plans are not automatically optimized. Native compilation itself falls back on one MoE model and can take 40.8s; the under 30s result applies to engine-ready compilation. Large unsupported-model gains include avoiding full-prefix recomputation and adding batching, not matched state-of-the-art engine speedups. InferGen-vLLM is only 0.82×/0.65× a serial handwritten decoder on two GovReport cases; the native executor performs better there. Model-family correctness fixtures and reported numerical checks are not a formal verification or broad answer-quality study. No author implementation, model training, compiler or benchmark was executed or independently reproduced; no public author runtime was verified."
+      }
+    }
+  ]
+}

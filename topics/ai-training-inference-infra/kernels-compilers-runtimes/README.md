@@ -5,6 +5,22 @@ GPU kernels, operator fusion, compilation, execution graphs and hardware adaptat
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-14](../../../reports/2026/12/2026-12-14.md) — PARTIAL SEARCH
+
+### [No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference](<https://arxiv.org/abs/2612.18018>)
+
+InferGen derives incremental inference programs and cache-state contracts from supported PyTorch training forwards, then maps the result into existing serving engines or its native runtime. This reduces model-specific integration work while preserving guarded execution semantics, with measured parity against hand-written engine support rather than a universal inference speedup.
+
+**Published:** 2026-12-11 · **First seen:** 2026-12-15T11:06:52.281+00:00 · **Novelty:** new · **Tags:** Inference Compilation, Incremental Execution, State Management
+
+**Public availability:** 2026-12-14T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://arxiv.org/abs/2612.18018>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.18018>)
+
+**Evidence:** research-paper; full-text. Read all scientific main pp.1–13 of the 17-page paper, including synthesis rules, state retention/recovery, engine lowering, experiments and limitations; reference-only pp.14–17 were not independently audited. Personally viewed actual source pp.10/11. Backward demand, conservative prefix stability and algebraic or explicit recurrence analysis derive current-token work, retained history and summaries. Joint recoverability intersects the legal prefixes of every state, and copy-on-write snapshots prevent KV-only restores from desynchronizing recurrent carries. Exact-arithmetic soundness is conditional on fixed weights/configuration, valid capture guards and rule obligations; BF16/FP16 fusion and reordering need not be bitwise identical. On six engine-supported models and three workloads, InferGen-vLLM reports 1.00× geometric-mean native-vLLM throughput (0.97–1.05× across 18 cells). Main measurements use RTX 5090 32GB, BF16, identical vLLM0.32 budgets/settings, greedy decoding, one warmup and median of three timed rounds, excluding loading, tokenization and compilation. Two-model portability checks use A100 80GB and H200 and three serving backends. Nine engine-ready compilations take 3.8–26.2s excluding model loading. On unsupported models the headline789.1× compares native InferGen against compiled full-prefix recomputation; recompute/handwritten decoders are serial while generated runtimes can batch. A matched batch1 ablation isolates incrementalization. Original Dec11 deposition is retained; dated Monday primary-category listing and official schedule support inferred Dec14 01Z availability in this report window. Primary links and bounded repository/title searches did not establish a matching author code release or earlier complete study.
+
+**Limitations:** Capture and semantic rules constrain the model coverage: a pure-ATen FP32 fixture sweep derives 149 of 183 causal families, with 31 Replay fallbacks and 3 block/recompute cases; this is not complete support for every PyTorch program. Opaque custom operators require decompositions or rules, dynamic control flow can fall back, non-causal generation is outside scope, and supplied parallelism plans are not automatically optimized. Native compilation itself falls back on one MoE model and can take 40.8s; the under 30s result applies to engine-ready compilation. Large unsupported-model gains include avoiding full-prefix recomputation and adding batching, not matched state-of-the-art engine speedups. InferGen-vLLM is only 0.82×/0.65× a serial handwritten decoder on two GovReport cases; the native executor performs better there. Model-family correctness fixtures and reported numerical checks are not a formal verification or broad answer-quality study. No author implementation, model training, compiler or benchmark was executed or independently reproduced; no public author runtime was verified.
+
 ## [2026-12-08](../../../reports/2026/12/2026-12-08.md) — PARTIAL SEARCH
 
 ### [SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors](<https://arxiv.org/abs/2612.11575>)

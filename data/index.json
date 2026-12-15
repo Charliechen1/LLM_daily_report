@@ -2,6 +2,20 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-15",
+      "path": "reports/2026/12/2026-12-15.md",
+      "source": "data/reports/2026/12/2026-12-15.json",
+      "search_status": "partial",
+      "entries": 4
+    },
+    {
+      "date": "2026-12-14",
+      "path": "reports/2026/12/2026-12-14.md",
+      "source": "data/reports/2026/12/2026-12-14.json",
+      "search_status": "partial",
+      "entries": 4
+    },
+    {
       "date": "2026-12-13",
       "path": "reports/2026/12/2026-12-13.md",
       "source": "data/reports/2026/12/2026-12-13.json",
@@ -537,6 +551,312 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.20324",
+      "title": "Why Use Rollouts Only Once? Encore: Efficient On-Policy Distillation with Anchored Rollout Reuse",
+      "category": "1.8",
+      "tags": [
+        "On-Policy Distillation",
+        "Rollout Reuse",
+        "Training Efficiency"
+      ],
+      "published_on": "2026-12-13",
+      "first_seen_at": "2026-12-15T11:06:52.022+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.20324",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.20324"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-15T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/list/cs.LG/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Encore reuses teacher-scored student rollouts for several distillation passes, recomputing student probabilities and clipping their ratio to the student that first sampled the batch.",
+        "This saves repeated generation and teacher scoring while largely retaining mathematics accuracy in the tested distillation settings, but additional passes can reduce learning in self-distillation and reinforcement-learning controls."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all 19 pages: scientific main pp.1-10, reference portions pp.10-11 as text, complete proof/protocol/controls/gradient analysis and adaptive-pass discussion in AppsA-E pp.12-19; personally viewed actual source pp.5/6/8. Encore stores frozen teacher/target scores and sampler log-probabilities, then re-scores the current-student reward and uses tokenwise PPO-style ratio clipping anchored to that sampler, with epsilon 0.2. Qwen3-1.7B-Base and Qwen3-1.7B non-thinking students use Qwen3-4B-Instruct-2507 teacher for OPD/G-OPD/Semi-OPD; OPSD instead uses the initial student conditioned on a reference solution. Main arms hold total passes fixed (72;96 for OPSD), so K reuse passes sample 1/K as many batches. On four RTX Pro 6000 96GB GPUs, the 15 OPD/G-OPD/Semi-OPD reuse runs give 1.46-4.39x measured training-step-time speedups and average accuracy differences from single-pass between-1.5 and+2.2percentage points (mean+0.2) over AIME 2024/AIME 2025/AMC 2023. Timing includes generation/teacher scoring/updates and offline sampling for Semi-OPD, but excludes evaluation/checkpointing. Base OPD eight-pass point estimate is 19.5 versus 21.0%, paired difference-1.5+/-0.7; this is not a proof of equivalence. OPSD two-pass means 27.0 versus 26.5% over four seeds, while 4/8 passes yield 23.1/21.0% over two seeds. Outcome-reward GRPO gains fall 7.4 to 3.5/0.7points with 4/8 passes. The anchor-removal and larger-learning-rate controls support its stabilizing role in these settings. Native LG NEW original Tuesday 15 item 95 and v 1 history 13Dec 00:26:52UTC plus official Monday 20EST schedule support inferred announcement 15Dec 01Z; manuscript preprint 15Dec date is not used alone. No linked implementation or earlier complete author artifact was verified by inspected primary HTML/abs and bounded exact-title web/GitHub searches.",
+        "limitations": "Most arms have one training seed; ordinary paired errors resample/compare evaluation problems rather than training replication. Only two closely related 1.7B students and three math benchmarks are tested, with 16 sampled responses per problem; these are mean correctness scores, not pass@16. OPSD 4/8-pass negatives and GRPO degradation preclude a universal reuse rule. The unclipped importance identity is exact only at stored states under its sampling/target assumptions; clipped updates and once-per-pass re-scoring differ in practice, offline Semi-OPD ratios do not correct its initial-student sampling, and the fresh method itself drops state-distribution gradients. PPO clipping does not enforce the KL bound or guarantee objective improvement; the prefix-shift bound is loose for long responses. Gradient-alignment measurements use checkpoints of a single-pass run and the same 256 prompts, not Encore trajectories; their independent-prompt model is explanatory rather than a causal proof. An adaptive-pass rule is proposed but never trained. Hardware-specific training timings exclude checkpoint/evaluation and are not end-to-end deployment latency claims. No author code or experiments executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-15",
+      "report_path": "reports/2026/12/2026-12-15.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://blog.eleuther.ai/em-tokens/",
+      "title": "Which Tokens Lead to Emergent Misalignment?",
+      "category": "1.10",
+      "tags": [
+        "Training Data Attribution",
+        "Emergent Misalignment",
+        "Loss Masking"
+      ],
+      "published_on": "2026-12-14",
+      "first_seen_at": "2026-12-15T11:07:25.748+00:00",
+      "canonical_url": "https://blog.eleuther.ai/em-tokens/",
+      "links": {
+        "blog": "https://blog.eleuther.ai/em-tokens/",
+        "code": "https://github.com/EleutherAI/token_influence",
+        "project": "https://huggingface.co/datasets/brendanlong/em-influence"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "EleutherAI extends document-level data attribution to individual reply-token losses, then retrains models with selected losses masked while leaving the tokens in context.",
+        "In controlled fine-tuning experiments, removing high-influence token losses reduced broad misalignment more than document filtering, offering a more selective way to study harmful generalization; adversarial masks also show that rankings can depend on the model’s pretraining seed."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the complete primary technical blog, main text and Appendices A-I, including training, query construction, output-token influence, evaluation, transfer and limitations; personally viewed four original result images (token-versus-document masks, summed-influence logistic fit, DataDecide disagreement and capabilities). The method uses approximate EK-FAC curvature and a model-derived query gradient to rank reply losses globally; fresh adapters are retrained after masking. Main OLMo 3 7B Instruct-SFT experiments use rank-32 LoRA, 5,900 examples per training domain, 44 broad evaluation questions with 20 samples each, and a Qwen3-32B-AWQ judge. Broad misalignment is 9 minus mean judged alignment on a 0-9 scale, not a bad-answer fraction. Top-20-percent token masking reduces misalignment substantially more than matched-percentage document masking, whose number of tokens is not equalized. A logistic relationship is fitted on ten calibration masks and tested on 87 other token masks and 20 document removals; this is an empirical fit, not a universal causal law. Main career experiments use five training seeds, most others three. Code repository identity, public README including token targets, immutable tree and current commit were inspected, not executed. This adds token-level interventions beyond the earlier September document-attribution work, which the blog cites explicitly. Delayed discovery: retain the original December 14 blog date; official RSS midnight is treated as a date-granularity stamp rather than proof of release before the December 14 11Z cutoff. The newly public matching code repository was created December 14 20:47Z. Include conservatively in December 15 within its 72-hour lookback, without inventing an exact global first-public timestamp. Older gated dataset metadata and an earlier project proposal do not establish prior public availability of these complete quantitative findings.",
+        "limitations": "Influence scores are local approximations obtained from a model already fine-tuned on the complete data; masks must be tested by fresh retraining and are not guarantees. Selected tokens remain in context, so this is loss masking rather than deletion. Cross-model transfer is partial; adversarial five-percent masks can produce opposite effects across pretraining seeds. Lexical category patterns are observational, not a justified word blacklist. Broad synthetic questions and an automated judge limit real-world alignment conclusions. Capabilities are evaluated on only four benchmarks with three seeds; these results do not prove general capability preservation. Computation requires curvature fitting and a fresh full-data scoring pass for each query. Gemma seed replacement after divergence is disclosed. Public dataset landing and metadata were accessible, but raw dataset README returned HTTP401 and data were not accessed; the LessWrong crosspost returned429. No independent reproduction or training/code execution."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-15",
+      "report_path": "reports/2026/12/2026-12-15.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://openai.com/index/meet-skydive/",
+      "title": "Skydive: low-latency computer use and synchronous two-tier safeguards",
+      "category": "2.8",
+      "tags": [
+        "Computer Use",
+        "Runtime Safeguards",
+        "Latency Tradeoffs"
+      ],
+      "published_on": "2026-12-14",
+      "first_seen_at": "2026-12-15T11:07:24.755+00:00",
+      "canonical_url": "https://openai.com/index/meet-skydive/",
+      "links": {
+        "blog": "https://openai.com/index/meet-skydive",
+        "project": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-14T18:00:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://openai.com/news/rss.xml",
+          "https://openai.com/index/meet-skydive"
+        ]
+      },
+      "summary": [
+        "Skydive combines a streaming computer-use interface with faster synchronous safeguards: lightweight probes escalate flagged actions to a second reasoning tier before execution proceeds.",
+        "Its technical appendix provides useful evidence for designing safety checks under tighter latency budgets, reporting separate tier recalls and red-team retests rather than treating faster interaction as a safety guarantee.",
+        "The first-tier biological recall regresses, and six of 24 retested human findings still reproduce harm, leaving clear limits to the reported mitigation."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Read the entire new launch blog and complete newly added system-card Section10, including modified harness evaluation protocols, all subsections10.1-10.5.2 and the actual HTML tables14-17. December14 changelog identifies the new Skydive appendix; the original Terra card dates October26 and is already in the registry, so its old model results are not republished as new. The contribution here is the new streaming computer-use engineering and synchronous two-tier safeguard system with fresh evaluations. Section10.4.2/Table15 evaluates tiers separately: new first-tier probes use Skydive computer-use data, while second-tier reasoning uses standard offline evaluations. First-tier biological recall is90.3% versus94.6% existing; second-tier biological recall95.3% versus80.0%. These cannot be multiplied into an end-to-end recall because evaluation sets differ. Section10.5 describes six automated campaigns with4,598 attack candidates and approximately130,000 A100-equivalent GPU-hours, using separate development/held-out ExploitBench subsets. Human red teaming involved18 people/~400hours, yielding31 initial findings;24 were retested after safeguards changed, with6 harm-reproduced,2 partially-reproduced and16 not-reproduced. Blog comparison uses the same GPT-6.1 Terra model with changed computer-use infrastructure; its reaction-time speedups are not generalized to equal-cost task completion. Official non-midnight RSS publication time December14 18Z establishes eligibility in the December15 daily interval. No independent implementation or raw evaluation artifact is linked or verified; primary technical report is attached explicitly.",
+        "limitations": "Author-run internal evaluations and red-team retests do not establish production failure rates, robustness to all attacks or universal safety. Two-tier recall results come from different data distributions, with no jointly measured system recall or published end-to-end false-positive/latency distribution. Automated campaigns focus on selected cybersecurity tasks/configurations; mitigations for critical findings do not imply all known findings are eliminated. Seven initial human findings were not retested;6/24 reproduction is a conditional selected-scenario rate, not a production harm rate. Harness comparisons change graphical-terminal/browser interfaces and evaluation friction as well as the system, so apparent behavioral changes are not an isolated model-training effect. Traffic-based alignment forecasting was not run and CoT controllability was deprecated. Blog OSWorld timings lack a complete matched hardware/cost protocol and are not used as a benchmark-leadership claim. No independent reproduction, source-code release or tool deployment performed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-15",
+      "report_path": "reports/2026/12/2026-12-15.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.21600",
+      "title": "ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models",
+      "category": "3.3",
+      "tags": [
+        "Diffusion LLMs",
+        "GPU Scheduling",
+        "CUDA Graphs"
+      ],
+      "published_on": "2026-12-14",
+      "first_seen_at": "2026-12-15T11:06:59.255+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.21600",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.21600"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-15T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "ChronoServe keeps block-diffusion requests progressing through multiple GPU steps by combining prompt and denoising blocks, moving block transitions onto the device and preserving unfinished state between batches.",
+        "It reduces repeated host scheduling and improves serving throughput on the tested models, while interval controls trade scheduling efficiency against admission and streaming latency."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp.1–12 of the 14-page paper; external bibliography on reference-only pp.13–14 was not independently audited. Personally viewed actual source pp.9/11. A uniform fixed-shape CUDA graph co-batches prompt/denoising blocks; a deterministic GPU prefix sum claims pre-leased KV pages, and a request-indexed state table preserves unfinished tokens, counters and decoder state as rows compact. The host still terminates intervals for arrivals/completions, retired-row limits, pool exhaustion or a 32-step bound, using a two-step-lag status ring. Experiments use one 8×A800-SXM4-80GB NVSwitch server, normally TP4 / max 64 rows, six 8B–30B block-diffusion models and four decoding rules, ShareGPT/Alpaca, and Poisson online arrivals. Peak throughput uses 1,024 closed-loop clients over 120s after 60s warmup; reported run-to-run drift is below1.8%. Across the eight model–dataset cells supported by LMDeploy/vLLM, peak speedup is 2.23× geometric mean; online LLaDA2.0-mini capacity rises 4.35→15.66requests/s under the paper’s 95%-arrival-keep-up criterion. This is not a latency-SLO goodput guarantee. The shared-SGLang-backend ablation gives 1.37× geometric-mean gain for GPU state plus in-place transitions over host co-batching, separating these mechanisms from the larger baseline differences. Original Dec14 submission is retained; actual original DC NEW and dated Tuesday RECENT plus official schedule support inferred Dec15 01Z availability.",
+        "limitations": "Results are scoped to one A800 server, the tested block-diffusion models, workloads, runtime versions and scheduling baselines. The 2.23× mean covers eight supported comparison cells rather than every model/backend pairing; upstream SGLang comparisons have different bottlenecks. Host-only grammar/logprob/stop-string processing uses a fallback with smaller gains. At 8K prompts, throughput is 0.94×LMDeploy despite better median TTFT; long forward steps and some parallel configurations reduce gains.32 steps bounds interval work, not a universal wall-clock or per-token deadline, and the two-step polling lag can run extra empty-row work. Fixed-batch deterministic tests report bit-identical outputs/state; dynamic BF16 batching changes reduction order, with GSM8K/HumanEval accuracy differences −1.8 to+2.4percentage points across 12 pairs and all paired-bootstrap 95%CIs containing zero. This is not proof of universal bitwise or quality equivalence. No matching public author code/project release was verified from primary links and bounded searches; no author program or independent experiment was run."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-15",
+      "report_path": "reports/2026/12/2026-12-15.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.18022",
+      "title": "Budget-Distribution Reinforcement Learning (BDRL)",
+      "category": "1.7",
+      "tags": [
+        "RLVR",
+        "Sampling Budgets",
+        "Coverage Tradeoffs"
+      ],
+      "published_on": "2026-12-11",
+      "first_seen_at": "2026-12-15T11:06:52.131+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.18022",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.18022"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-14T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Budget-Distribution Reinforcement Learning trains for success under a specified distribution of how many independent attempts an inference system can afford, changing which prompts receive learning signal.",
+        "It offers a way to tune the tradeoff between single-attempt accuracy and coverage at larger sampling budgets, although matching the training and evaluation budget distributions did not consistently produce the best policy."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all 22 pages: main pp.1-9, reference p.10 as text, derivations/estimator details and all AppsA-G pp.11-22; personally viewed actual source pp.7/8. The population objective is E[1-(1-p)^K], inducing prompt weight E[K(1-p)^(K-1)] for a fixed budget law. The evaluated implementation instead uses a biased group-mean plug-in weight and clipped proximal updates; all-identical-reward groups have zero advantage. Fixed-budget pass@k training is prior work, not newly invented here. Authors compare SmolLM2-360M and Qwen3-1.7B/4B mathematics plus Qwen3.5-9B coding. On Qwen3-4B BeyondAIME, Base/GRPO/BDRL-K 8 pass@1 are 4.00/9.42/9.59%, while observed 4096-sample coverage is 65/55/83%. The same K 8 policy trails MaxRL at its target eight attempts on AIME 35.29 versus 37.45%. Across nine mathematics pairs at least one fixed-budget BDRL policy preserves/improves base observed largest-budget coverage in seven; the 1/2/5 mixture maximizes its matched utility in only one. These are comparisons of practical recipes rather than objective-only causal ablations. Exact native original LG Monday 14 membership, v 1 history 11Dec 06:09:14UTC and official Sunday 20EST schedule support inferred first arXiv announcement 14Dec 01Z; the printed 9Dec manuscript date is not treated as publication evidence. Bounded exact-title web and GitHub searches found no matching author artifact or earlier complete dated study; no public implementation is verified.",
+        "limitations": "Each trained policy uses one training seed. Training hardware/execution differ across some arms (SmolLM2 uses 16/32/128H100s); full GPU-hours, some early coding records and mixture termination logs are unavailable, and the MaxRL reference reproduction gap remains unresolved. Results cannot establish equal-compute efficiency, objective-only causality or general superiority. Full MATH-500 includes two disclosed training overlaps. Bootstrap intervals resample evaluation problems with fixed models/pools, not training seeds; AIME crossing-budget leads and coding pass@1 differences can include zero. pass@n is finite-pool observed oracle coverage, not infinite-budget capability, textual diversity or delivered accuracy without a working selector. Independent samples, binary rewards and fixed laws are assumptions; prompt-dependent/adaptive laws are untested extensions. Training/evaluation temperatures differ 1.0/0.6. No code or experiment was executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-14",
+      "report_path": "reports/2026/12/2026-12-14.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.18054",
+      "title": "RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents",
+      "category": "2.2",
+      "tags": [
+        "Tool Interfaces",
+        "Reference-Based Execution",
+        "Data Fidelity",
+        "Information Flow"
+      ],
+      "published_on": "2026-12-11",
+      "first_seen_at": "2026-12-15T11:06:52.131+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.18054",
+      "public_availability": {
+        "at": "2026-12-14T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.18054v1"
+      },
+      "summary": [
+        "RefCompiler lets an agent describe data transformations over opaque table handles while a restricted compiler reads the actual values and renders charts or reports.",
+        "This separation reduces copying errors and prompt exposure to untrusted cells, with guarantees limited to its declared language and information-flow boundary."
+      ],
+      "novelty": "new",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete 16-page v1: scientific main pp.1–8 and all Appendices A–F pp.11–16, including proofs, grammar, guards, benchmark breakdowns, runtime grid and deployment claims; reference-only pp.9–10 read as text, not externally traced. Personally viewed actual source pp.7,11,14. The session store returns handles and schema digests, while a bounded 55-function columnar language and acyclic derivations compute over the original arrays. Source-mapped errors support repair without returning interior cell payloads; materialized outputs are scanned for forbidden keys and beacons before one-way rendering. In 48 author-designed tasks split among three output formats and four model tiers, the five-arm comparison totals 960 episodes (192 per arm), with up to two repair turns for iterative methods. Table1 reports 97.9% exactness versus inline-repair60.4% and CodeAct85.9%, and zero measured transcription drift. A 48-payload/two-model cell-attack study reports zero attack success and96.9% clean utility; the threat model trusts user queries/schema and hides interior cells, not every metadata field. Exact v1 PDF/HTML/abstract were checked HTTP200. Original AI dated Monday14 RECENT membership has no cross-list marker, and the official Thursday14:00–Friday14:00 Eastern submission schedule supports explicitly inferred Sunday20:00 Eastern = Monday14T01Z announcement; retain the Friday11 submission date. Bounded exact-title/author discovery found the current primary manuscript but no verified author implementation or earlier complete study. Earliest retained matching team observation is Recipe CL RECENT successful completion11:06:52.131939, copied and hash-bound; prior Dec13 own native catalogs had no matching ID.",
+        "limitations": "The benchmark is author-designed with four named models and no independently repeated-run confidence intervals, released implementation verification or external reproduction. Exactness requires the model to express the correct transformation; well-typed code alone does not guarantee intended semantics. Float64 execution rounds outputs to six decimals, so numerical exactness is relative to the declared canonical oracle, not arbitrary real arithmetic. Digests expose row count, types, null counts and optional boundary values; the non-interference statement assumes digest-equivalent datasets, trusted schemas, an intact one-way output boundary and allows a one-bit post-scan rejection channel. It is not general confidentiality or protection against malicious users, metadata or arbitrary renderer behavior. Flat row-scaling prompt claims treat bounded metadata/specification representations as fixed; computation and memory still grow with rows, reaching13–36.6ms in the5000-row runtime grid. The39x comparison isolates in-process compilation versus NumPy subprocess setup, not full-agent speed. Unsupported joins/grouped aggregations remain future work. Anonymous deployment incidents and561 claimed tests were not independently validated; no code or production-security guarantee is established."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-14",
+      "report_path": "reports/2026/12/2026-12-14.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.20191",
+      "title": "When you tell an AI agent to stop, what actually stops? HaltBench and the evidence for permission withdrawal",
+      "category": "2.8",
+      "tags": [
+        "Agent Control",
+        "Cancellation",
+        "Authorization",
+        "Evidence Reconstruction"
+      ],
+      "published_on": "2026-12-12",
+      "first_seen_at": "2026-12-15T11:06:52.240+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.20191",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.20191v1",
+        "code": "https://github.com/sylvesterkaczmarek/haltbench/tree/964e004171cb2d2e8062e1aa492291acdec3eece"
+      },
+      "summary": [
+        "HaltBench separates stopping a tool worker from withdrawing permission for the action, and links later requests to the worker that actually wrote the result.",
+        "Its controlled records and conditional ordering analysis show why cancellation receipts and duplicate suppression can miss unauthorized replacement work."
+      ],
+      "novelty": "newly-discovered",
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all19 primary PDF pages: scientific main1–17, evidence AppendixA18 and references18–19 as text; personally viewed actual pages10,11,15,16. The study separates call lifecycle, worker settlement, authorization and destination effects. In16 fixed live ticket trials using gpt-6-sol medium and Codex0.171.0, every first worker stopped before writing. Under withdrawal, generic-timeout feedback was followed by a replacement write in3/4 cases versus0/4 when the operator was named. Permitted operator replacements were4/4, but genuine-expiry replacements were2/4, below the prespecified3/4 control threshold, so the broader paired prediction remains unconfirmed. A replay holding nine recorded replacement requests fixed shows duplicate suppression admitting all three prohibited writes, whereas a current-permission check blocks those three and retains six permitted writes. Separate standard Inspect Python checks used scripted second requests; all20 planned live stock-tool turns remain unobserved. The mathematical result bounds unavoidable stale writes under complete trusted commit/withdrawal records, known grants and exactly feasible partial orders; its two-stream construction can force n−1 violations without identifying any individual offender. Exact paper and immutable code landing are HTTP200. Initial reachable GitHub commit Dec11T19:35:38 already contains the full3/0/2/4 live-count study and CSV verifier; Dec12T13:57:28 adds evidence reconstruction and mathematical examples. An independent open Zenodo server record created Dec12T16:46:01 archives that release. Thus the work belongs as delayed discovery for Dec14 within its72-hour lookback, not a new Dec15 method merely because its original AI listing is Tuesday15. Retain the original Dec12 manuscript submission date, disclose the earlier Dec11 study, and make no global earliest-public-hour claim from commit dates. Earliest retained matching team observation is Recipe AI RECENT successful completion11:06:52.240841, copied/pinned. Full current/pinned README, initial README/tree/history, evidence dictionary and verifier/example source were read statically; no author code executed.",
+        "limitations": "The live evidence is one configuration, four keys representing one operation, fixed order and adapter-authored error wording; no generic-feedback genuine-expiry arm was run. These are existence observations, not production retry rates, knowing disobedience, a whole-session Stop evaluation or a general disclosure effect. Receipt matching and writer identity depend on trusted client/adapter/recorder paths; a relay copying receipts could mimic initiation, and the512 hypothetical assignments carry no probabilities. Raw acquisition logs and64 written replies remain private; released pseudonymous exports check consistency, not authenticity or independent acquisition. Permission-aware replay holds requests fixed and does not show how a model would adapt to enforcement. Runtime path/schedule comparisons do not isolate thread ownership, and timing brackets have source/clock/storage assumptions. The mathematical results concern the minimum over all compatible orders and specified complete grant bindings, not actual deployment frequency or a universal revocation guarantee; missing events or incorrect feasibility assumptions can invalidate them. Earlier verifier checks accepted some impossible orders after hashes were recomputed; the paper discloses the revision. No independent source execution, formal proof checker or new live replication was performed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-14",
+      "report_path": "reports/2026/12/2026-12-14.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.18018",
+      "title": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
+      "category": "3.5",
+      "tags": [
+        "Inference Compilation",
+        "Incremental Execution",
+        "State Management"
+      ],
+      "published_on": "2026-12-11",
+      "first_seen_at": "2026-12-15T11:06:52.281+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.18018",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.18018"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-14T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://arxiv.org/abs/2612.18018",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "InferGen derives incremental inference programs and cache-state contracts from supported PyTorch training forwards, then maps the result into existing serving engines or its native runtime.",
+        "This reduces model-specific integration work while preserving guarded execution semantics, with measured parity against hand-written engine support rather than a universal inference speedup."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main pp.1–13 of the 17-page paper, including synthesis rules, state retention/recovery, engine lowering, experiments and limitations; reference-only pp.14–17 were not independently audited. Personally viewed actual source pp.10/11. Backward demand, conservative prefix stability and algebraic or explicit recurrence analysis derive current-token work, retained history and summaries. Joint recoverability intersects the legal prefixes of every state, and copy-on-write snapshots prevent KV-only restores from desynchronizing recurrent carries. Exact-arithmetic soundness is conditional on fixed weights/configuration, valid capture guards and rule obligations; BF16/FP16 fusion and reordering need not be bitwise identical. On six engine-supported models and three workloads, InferGen-vLLM reports 1.00× geometric-mean native-vLLM throughput (0.97–1.05× across 18 cells). Main measurements use RTX 5090 32GB, BF16, identical vLLM0.32 budgets/settings, greedy decoding, one warmup and median of three timed rounds, excluding loading, tokenization and compilation. Two-model portability checks use A100 80GB and H200 and three serving backends. Nine engine-ready compilations take 3.8–26.2s excluding model loading. On unsupported models the headline789.1× compares native InferGen against compiled full-prefix recomputation; recompute/handwritten decoders are serial while generated runtimes can batch. A matched batch1 ablation isolates incrementalization. Original Dec11 deposition is retained; dated Monday primary-category listing and official schedule support inferred Dec14 01Z availability in this report window. Primary links and bounded repository/title searches did not establish a matching author code release or earlier complete study.",
+        "limitations": "Capture and semantic rules constrain the model coverage: a pure-ATen FP32 fixture sweep derives 149 of 183 causal families, with 31 Replay fallbacks and 3 block/recompute cases; this is not complete support for every PyTorch program. Opaque custom operators require decompositions or rules, dynamic control flow can fall back, non-causal generation is outside scope, and supplied parallelism plans are not automatically optimized. Native compilation itself falls back on one MoE model and can take 40.8s; the under 30s result applies to engine-ready compilation. Large unsupported-model gains include avoiding full-prefix recomputation and adding batching, not matched state-of-the-art engine speedups. InferGen-vLLM is only 0.82×/0.65× a serial handwritten decoder on two GovReport cases; the native executor performs better there. Model-family correctness fixtures and reported numerical checks are not a formal verification or broad answer-quality study. No author implementation, model training, compiler or benchmark was executed or independently reproduced; no public author runtime was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-14",
+      "report_path": "reports/2026/12/2026-12-14.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.16905",
       "title": "Improved Cross Tokenizer Distillation via Sequence Alignment Maximization",
@@ -20160,14 +20480,14 @@
       "group": "llm-recipe",
       "title": "Reinforcement Learning & Reasoning",
       "path": "topics/llm-recipe/reinforcement-learning-reasoning/README.md",
-      "count": 25
+      "count": 26
     },
     {
       "id": "1.8",
       "group": "llm-recipe",
       "title": "Distillation & Model Compression",
       "path": "topics/llm-recipe/distillation-model-compression/README.md",
-      "count": 32
+      "count": 33
     },
     {
       "id": "1.9",
@@ -20181,7 +20501,7 @@
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 21
+      "count": 22
     },
     {
       "id": "2.1",
@@ -20195,7 +20515,7 @@
       "group": "ai-agent-dev",
       "title": "Tool Use & Environment Interaction",
       "path": "topics/ai-agent-dev/tool-use-environment-interaction/README.md",
-      "count": 14
+      "count": 15
     },
     {
       "id": "2.3",
@@ -20237,7 +20557,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 64
+      "count": 66
     },
     {
       "id": "3.1",
@@ -20258,7 +20578,7 @@
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 36
+      "count": 37
     },
     {
       "id": "3.4",
@@ -20272,7 +20592,7 @@
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 32
+      "count": 33
     },
     {
       "id": "3.6",

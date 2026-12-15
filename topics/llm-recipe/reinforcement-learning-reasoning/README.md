@@ -5,6 +5,22 @@ RLHF, RLVR, policy optimization, reasoning training, tool use and multi-turn age
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-14](../../../reports/2026/12/2026-12-14.md) — PARTIAL SEARCH
+
+### [Budget-Distribution Reinforcement Learning (BDRL)](<https://arxiv.org/abs/2612.18022>)
+
+Budget-Distribution Reinforcement Learning trains for success under a specified distribution of how many independent attempts an inference system can afford, changing which prompts receive learning signal. It offers a way to tune the tradeoff between single-attempt accuracy and coverage at larger sampling budgets, although matching the training and evaluation budget distributions did not consistently produce the best policy.
+
+**Published:** 2026-12-11 · **First seen:** 2026-12-15T11:06:52.131+00:00 · **Novelty:** new · **Tags:** RLVR, Sampling Budgets, Coverage Tradeoffs
+
+**Public availability:** 2026-12-14T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.18022>)
+
+**Evidence:** research-paper; full-text. Read all 22 pages: main pp.1-9, reference p.10 as text, derivations/estimator details and all AppsA-G pp.11-22; personally viewed actual source pp.7/8. The population objective is E\[1-(1-p)^K\], inducing prompt weight E\[K(1-p)^(K-1)\] for a fixed budget law. The evaluated implementation instead uses a biased group-mean plug-in weight and clipped proximal updates; all-identical-reward groups have zero advantage. Fixed-budget pass@k training is prior work, not newly invented here. Authors compare SmolLM2-360M and Qwen3-1.7B/4B mathematics plus Qwen3.5-9B coding. On Qwen3-4B BeyondAIME, Base/GRPO/BDRL-K 8 pass@1 are 4.00/9.42/9.59%, while observed 4096-sample coverage is 65/55/83%. The same K 8 policy trails MaxRL at its target eight attempts on AIME 35.29 versus 37.45%. Across nine mathematics pairs at least one fixed-budget BDRL policy preserves/improves base observed largest-budget coverage in seven; the 1/2/5 mixture maximizes its matched utility in only one. These are comparisons of practical recipes rather than objective-only causal ablations. Exact native original LG Monday 14 membership, v 1 history 11Dec 06:09:14UTC and official Sunday 20EST schedule support inferred first arXiv announcement 14Dec 01Z; the printed 9Dec manuscript date is not treated as publication evidence. Bounded exact-title web and GitHub searches found no matching author artifact or earlier complete dated study; no public implementation is verified.
+
+**Limitations:** Each trained policy uses one training seed. Training hardware/execution differ across some arms (SmolLM2 uses 16/32/128H100s); full GPU-hours, some early coding records and mixture termination logs are unavailable, and the MaxRL reference reproduction gap remains unresolved. Results cannot establish equal-compute efficiency, objective-only causality or general superiority. Full MATH-500 includes two disclosed training overlaps. Bootstrap intervals resample evaluation problems with fixed models/pools, not training seeds; AIME crossing-budget leads and coding pass@1 differences can include zero. pass@n is finite-pool observed oracle coverage, not infinite-budget capability, textual diversity or delivered accuracy without a working selector. Independent samples, binary rewards and fixed laws are assumptions; prompt-dependent/adaptive laws are untested extensions. Training/evaluation temperatures differ 1.0/0.6. No code or experiment was executed.
+
 ## [2026-12-01](../../../reports/2026/12/2026-12-01.md) — PARTIAL SEARCH
 
 ### [Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards](<https://arxiv.org/abs/2611.41862>)

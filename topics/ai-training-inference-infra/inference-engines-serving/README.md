@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-15](../../../reports/2026/12/2026-12-15.md) — PARTIAL SEARCH
+
+### [ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models](<https://arxiv.org/abs/2612.21600>)
+
+ChronoServe keeps block-diffusion requests progressing through multiple GPU steps by combining prompt and denoising blocks, moving block transitions onto the device and preserving unfinished state between batches. It reduces repeated host scheduling and improves serving throughput on the tested models, while interval controls trade scheduling efficiency against admission and streaming latency.
+
+**Published:** 2026-12-14 · **First seen:** 2026-12-15T11:06:59.255+00:00 · **Novelty:** new · **Tags:** Diffusion LLMs, GPU Scheduling, CUDA Graphs
+
+**Public availability:** 2026-12-15T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.21600>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific main pp.1–12 of the 14-page paper; external bibliography on reference-only pp.13–14 was not independently audited. Personally viewed actual source pp.9/11. A uniform fixed-shape CUDA graph co-batches prompt/denoising blocks; a deterministic GPU prefix sum claims pre-leased KV pages, and a request-indexed state table preserves unfinished tokens, counters and decoder state as rows compact. The host still terminates intervals for arrivals/completions, retired-row limits, pool exhaustion or a 32-step bound, using a two-step-lag status ring. Experiments use one 8×A800-SXM4-80GB NVSwitch server, normally TP4 / max 64 rows, six 8B–30B block-diffusion models and four decoding rules, ShareGPT/Alpaca, and Poisson online arrivals. Peak throughput uses 1,024 closed-loop clients over 120s after 60s warmup; reported run-to-run drift is below1.8%. Across the eight model–dataset cells supported by LMDeploy/vLLM, peak speedup is 2.23× geometric mean; online LLaDA2.0-mini capacity rises 4.35→15.66requests/s under the paper’s 95%-arrival-keep-up criterion. This is not a latency-SLO goodput guarantee. The shared-SGLang-backend ablation gives 1.37× geometric-mean gain for GPU state plus in-place transitions over host co-batching, separating these mechanisms from the larger baseline differences. Original Dec14 submission is retained; actual original DC NEW and dated Tuesday RECENT plus official schedule support inferred Dec15 01Z availability.
+
+**Limitations:** Results are scoped to one A800 server, the tested block-diffusion models, workloads, runtime versions and scheduling baselines. The 2.23× mean covers eight supported comparison cells rather than every model/backend pairing; upstream SGLang comparisons have different bottlenecks. Host-only grammar/logprob/stop-string processing uses a fallback with smaller gains. At 8K prompts, throughput is 0.94×LMDeploy despite better median TTFT; long forward steps and some parallel configurations reduce gains.32 steps bounds interval work, not a universal wall-clock or per-token deadline, and the two-step polling lag can run extra empty-row work. Fixed-batch deterministic tests report bit-identical outputs/state; dynamic BF16 batching changes reduction order, with GSM8K/HumanEval accuracy differences −1.8 to+2.4percentage points across 12 pairs and all paired-bootstrap 95%CIs containing zero. This is not proof of universal bitwise or quality equivalence. No matching public author code/project release was verified from primary links and bounded searches; no author program or independent experiment was run.
+
 ## [2026-12-12](../../../reports/2026/12/2026-12-12.md) — PARTIAL SEARCH
 
 ### [Unison: SLO-Driven Bandwidth Scheduling for Elastic LLM Serving](<https://arxiv.org/abs/2612.16457>)

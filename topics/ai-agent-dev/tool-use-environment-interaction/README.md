@@ -5,6 +5,22 @@ Tool selection/calling, APIs, code execution, browser/computer use and protocols
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-14](../../../reports/2026/12/2026-12-14.md) — PARTIAL SEARCH
+
+### [RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents](<https://arxiv.org/abs/2612.18054>)
+
+RefCompiler lets an agent describe data transformations over opaque table handles while a restricted compiler reads the actual values and renders charts or reports. This separation reduces copying errors and prompt exposure to untrusted cells, with guarantees limited to its declared language and information-flow boundary.
+
+**Published:** 2026-12-11 · **First seen:** 2026-12-15T11:06:52.131+00:00 · **Novelty:** new · **Tags:** Tool Interfaces, Reference-Based Execution, Data Fidelity, Information Flow
+
+**Public availability:** 2026-12-14T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.18054v1>)
+
+**Evidence:** research-paper; full-text. Read the complete 16-page v1: scientific main pp.1–8 and all Appendices A–F pp.11–16, including proofs, grammar, guards, benchmark breakdowns, runtime grid and deployment claims; reference-only pp.9–10 read as text, not externally traced. Personally viewed actual source pp.7,11,14. The session store returns handles and schema digests, while a bounded 55-function columnar language and acyclic derivations compute over the original arrays. Source-mapped errors support repair without returning interior cell payloads; materialized outputs are scanned for forbidden keys and beacons before one-way rendering. In 48 author-designed tasks split among three output formats and four model tiers, the five-arm comparison totals 960 episodes (192 per arm), with up to two repair turns for iterative methods. Table1 reports 97.9% exactness versus inline-repair60.4% and CodeAct85.9%, and zero measured transcription drift. A 48-payload/two-model cell-attack study reports zero attack success and96.9% clean utility; the threat model trusts user queries/schema and hides interior cells, not every metadata field. Exact v1 PDF/HTML/abstract were checked HTTP200. Original AI dated Monday14 RECENT membership has no cross-list marker, and the official Thursday14:00–Friday14:00 Eastern submission schedule supports explicitly inferred Sunday20:00 Eastern = Monday14T01Z announcement; retain the Friday11 submission date. Bounded exact-title/author discovery found the current primary manuscript but no verified author implementation or earlier complete study. Earliest retained matching team observation is Recipe CL RECENT successful completion11:06:52.131939, copied and hash-bound; prior Dec13 own native catalogs had no matching ID.
+
+**Limitations:** The benchmark is author-designed with four named models and no independently repeated-run confidence intervals, released implementation verification or external reproduction. Exactness requires the model to express the correct transformation; well-typed code alone does not guarantee intended semantics. Float64 execution rounds outputs to six decimals, so numerical exactness is relative to the declared canonical oracle, not arbitrary real arithmetic. Digests expose row count, types, null counts and optional boundary values; the non-interference statement assumes digest-equivalent datasets, trusted schemas, an intact one-way output boundary and allows a one-bit post-scan rejection channel. It is not general confidentiality or protection against malicious users, metadata or arbitrary renderer behavior. Flat row-scaling prompt claims treat bounded metadata/specification representations as fixed; computation and memory still grow with rows, reaching13–36.6ms in the5000-row runtime grid. The39x comparison isolates in-process compilation versus NumPy subprocess setup, not full-agent speed. Unsupported joins/grouped aggregations remain future work. Anonymous deployment incidents and561 claimed tests were not independently validated; no code or production-security guarantee is established.
+
 ## [2026-11-30](../../../reports/2026/11/2026-11-30.md) — PARTIAL SEARCH
 
 ### [Lightweight Tool Probing: Showing LLM Agents What Their Tools Return](<https://arxiv.org/abs/2611.36974>)

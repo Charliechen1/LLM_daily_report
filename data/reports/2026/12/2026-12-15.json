@@ -1,0 +1,861 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-15T11:19:32.356+00:00",
+  "coverage": {
+    "start": "2026-12-14T03:00:00-08:00",
+    "end": "2026-12-15T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "December15 window: December14 03:00PST to December15 03:00PST (11Z to11Z); total72-hour discovery begins December12 11Z. Actual delayed execution after the cutoff does not extend coverage. Fresh baseline (35 entries), complete registry (528 records), and all75 prior daily source reports were read before selection. All26 subdomains across LLM Recipe, AI Agent Dev and AI Training & Inference Infra were screened through fresh native arXiv original NEW/RECENT batches, primary organization/technical-blog indexes and targeted full sources. Eight selected contributions across these two separate dates received full primary scientific/technical reads by the responsible reviewer and independent checks; remaining leads were screened selectively, not fully audited. This is a partial completed search, not a claim of exhaustive internet coverage or absence of other research. Official arXiv dated batches plus release schedule support explicitly inferred announcement times, rather than submission-date or cross-list novelty. Original publication dates and actual completed first-observation times are retained. OpenReview API returned403 and canonical NeurIPS2026 proceedings404 despite accessible homepages; Eleuther raw gated dataset README returned401 and LessWrong crosspost429, while its full primary blog, original figures and code landing were accessible. Anthropic’s December15 scaling-agents article lacks verified pre-cutoff release timing and was deferred. Unlinked author implementations for several selected papers remain unverified; no selected result was independently reproduced. No entry or empty-search claim was inferred from an unavailable source. The Eleuther token-attribution blog retains its December14 date and is conservatively labeled delayed discovery here: its RSS midnight is date-level metadata, not verified pre-December14-cutoff availability; matching new code became public after that cutoff. Skydive’s December14 18Z release and newly added technical appendix supply fresh system evidence; previously covered October26 Terra model results are not repeated. No contribution is duplicated between the two dates.",
+    "sources_checked": [
+      {
+        "name": "cs.CL-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "Earlier team discovery cs.CL-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cs.LG-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "retained-earlier-Recipe-LG-RECENT",
+        "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cs.AI-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "Earlier team discovery cs.AI-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hf-index.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "together.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "cohere.html",
+        "url": "https://cohere.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther.html",
+        "url": "https://www.eleuther.ai/research",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18022-abs.html",
+        "url": "https://arxiv.org/abs/2612.18022",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18111-abs.html",
+        "url": "https://arxiv.org/abs/2612.18111",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17704-abs.html",
+        "url": "https://arxiv.org/abs/2612.17704",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20324-abs.html",
+        "url": "https://arxiv.org/abs/2612.20324",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20176-abs.html",
+        "url": "https://arxiv.org/abs/2612.20176",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20878-abs.html",
+        "url": "https://arxiv.org/abs/2612.20878",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18022-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.18022v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18022-paper.html",
+        "url": "https://arxiv.org/html/2612.18022v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20324-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.20324v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20324-paper.html",
+        "url": "https://arxiv.org/html/2612.20324v1",
+        "status": "ok"
+      },
+      {
+        "name": "bdrl-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22budget-distribution%22",
+        "status": "ok"
+      },
+      {
+        "name": "encore-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22anchored+rollout%22",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-new.html",
+        "url": "https://arxiv.org/list/cs.CR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cr-recent.html",
+        "url": "https://arxiv.org/list/cs.CR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://www.blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-scaling.html",
+        "url": "https://www.anthropic.com/institute/scaling-agents",
+        "status": "ok"
+      },
+      {
+        "name": "ibm-programmatic.html",
+        "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18054-abs.html",
+        "url": "https://arxiv.org/abs/2612.18054",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18054-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.18054v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18054-paper.html",
+        "url": "https://arxiv.org/html/2612.18054v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20191-abs.html",
+        "url": "https://arxiv.org/abs/2612.20191",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20191-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.20191v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20191-paper.html",
+        "url": "https://arxiv.org/html/2612.20191v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.19067-abs.html",
+        "url": "https://arxiv.org/abs/2612.19067",
+        "status": "ok"
+      },
+      {
+        "name": "2612.19067-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.19067v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.19067-paper.html",
+        "url": "https://arxiv.org/html/2612.19067v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08326-abs.html",
+        "url": "https://arxiv.org/abs/2612.08326",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08326-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.08326v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.08326-paper.html",
+        "url": "https://arxiv.org/html/2612.08326v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06258-abs.html",
+        "url": "https://arxiv.org/abs/2612.06258",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06258-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.06258v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.06258-paper.html",
+        "url": "https://arxiv.org/html/2612.06258v1",
+        "status": "ok"
+      },
+      {
+        "name": "halt-repo.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench",
+        "status": "ok"
+      },
+      {
+        "name": "halt-history.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "halt-readme.md",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/964e004171cb2d2e8062e1aa492291acdec3eece/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "halt-tree.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/git/trees/964e004171cb2d2e8062e1aa492291acdec3eece?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "halt-project.html",
+        "url": "https://www.sylvesterkaczmarek.com/",
+        "status": "ok"
+      },
+      {
+        "name": "halt-code-landing.html",
+        "url": "https://github.com/sylvesterkaczmarek/haltbench/tree/964e004171cb2d2e8062e1aa492291acdec3eece",
+        "status": "ok"
+      },
+      {
+        "name": "halt-dataset.json",
+        "url": "https://huggingface.co/api/datasets/sylvesterkaczmarek/HaltBench",
+        "status": "ok"
+      },
+      {
+        "name": "halt-commit.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/commits/964e004171cb2d2e8062e1aa492291acdec3eece",
+        "status": "ok"
+      },
+      {
+        "name": "halt-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/b5b754e1b42df9c44491f741d6172f489cd029ac/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "halt-initial-tree.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/git/trees/b5b754e1b42df9c44491f741d6172f489cd029ac?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "halt-evidence.md",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/964e004171cb2d2e8062e1aa492291acdec3eece/EVIDENCE.md",
+        "status": "ok"
+      },
+      {
+        "name": "halt-verify.py",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/964e004171cb2d2e8062e1aa492291acdec3eece/verify_counts.py",
+        "status": "ok"
+      },
+      {
+        "name": "halt-example.py",
+        "url": "https://raw.githubusercontent.com/sylvesterkaczmarek/haltbench/964e004171cb2d2e8062e1aa492291acdec3eece/example.py",
+        "status": "ok"
+      },
+      {
+        "name": "halt-initial-commit.json",
+        "url": "https://api.github.com/repos/sylvesterkaczmarek/haltbench/commits/b5b754e1b42df9c44491f741d6172f489cd029ac",
+        "status": "ok"
+      },
+      {
+        "name": "halt-zenodo.json",
+        "url": "https://zenodo.org/api/records/25131070",
+        "status": "ok"
+      },
+      {
+        "name": "halt-dataset-card.md",
+        "url": "https://huggingface.co/datasets/sylvesterkaczmarek/HaltBench/raw/9dbbff3bb7442228d70792c979d0958325048a0d/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18018-abs.html",
+        "url": "https://arxiv.org/abs/2612.18018",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18018-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.18018",
+        "status": "ok"
+      },
+      {
+        "name": "2612.18018-source.html",
+        "url": "https://arxiv.org/html/2612.18018v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17776-abs.html",
+        "url": "https://arxiv.org/abs/2612.17776",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17776-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.17776",
+        "status": "ok"
+      },
+      {
+        "name": "2612.17776-source.html",
+        "url": "https://arxiv.org/html/2612.17776v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.21600-abs.html",
+        "url": "https://arxiv.org/abs/2612.21600",
+        "status": "ok"
+      },
+      {
+        "name": "2612.21600-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.21600",
+        "status": "ok"
+      },
+      {
+        "name": "2612.21600-source.html",
+        "url": "https://arxiv.org/html/2612.21600v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20381-abs.html",
+        "url": "https://arxiv.org/abs/2612.20381",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20381-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.20381",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20381-source.html",
+        "url": "https://arxiv.org/html/2612.20381v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.20313-abs.html",
+        "url": "https://arxiv.org/abs/2612.20313",
+        "status": "ok"
+      },
+      {
+        "name": "2612.19616-abs.html",
+        "url": "https://arxiv.org/abs/2612.19616",
+        "status": "ok"
+      },
+      {
+        "name": "infergen-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=InferGen",
+        "status": "ok"
+      },
+      {
+        "name": "chronoserve-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=ChronoServe",
+        "status": "ok"
+      },
+      {
+        "name": "atlas-blog.html",
+        "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-rl-blog.html",
+        "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+        "status": "ok"
+      },
+      {
+        "name": "unrelated-infergen-readme.md",
+        "url": "https://raw.githubusercontent.com/redhat-et/infergen/main/README.md",
+        "status": "unavailable"
+      },
+      {
+        "name": "acl-index.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "alignment-index.html",
+        "url": "https://alignment.anthropic.com/",
+        "status": "ok"
+      },
+      {
+        "name": "capabilities.png",
+        "url": "https://blog.eleuther.ai/images/blog/em-tokens/capabilities.png",
+        "status": "ok"
+      },
+      {
+        "name": "coderabbit.html",
+        "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+        "status": "ok"
+      },
+      {
+        "name": "datadecide-disagreement.png",
+        "url": "https://blog.eleuther.ai/images/blog/em-tokens/datadecide-disagreement.png",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-blog.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-blog.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-papers.html",
+        "url": "https://www.eleuther.ai/papers/",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-rss.xml",
+        "url": "https://blog.eleuther.ai/index.xml",
+        "status": "ok"
+      },
+      {
+        "name": "google-research-blog.html",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "human-understanding.html",
+        "url": "https://openai.com/index/preserving-human-understanding",
+        "status": "ok"
+      },
+      {
+        "name": "mixi.html",
+        "url": "https://openai.com/business/customer-stories/mixi-codex",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-2026.html",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-home.html",
+        "url": "https://papers.nips.cc/",
+        "status": "ok"
+      },
+      {
+        "name": "ollive.html",
+        "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+        "status": "ok"
+      },
+      {
+        "name": "openai-rss.xml",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?limit=10",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-home.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "skydive-system-card.html",
+        "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive",
+        "status": "ok"
+      },
+      {
+        "name": "skydive.html",
+        "url": "https://openai.com/index/meet-skydive",
+        "status": "ok"
+      },
+      {
+        "name": "summed-influence-logistic.png",
+        "url": "https://blog.eleuther.ai/images/blog/em-tokens/summed-influence-logistic.png",
+        "status": "ok"
+      },
+      {
+        "name": "token-code-landing.html",
+        "url": "https://github.com/EleutherAI/token_influence",
+        "status": "ok"
+      },
+      {
+        "name": "token-commits.json",
+        "url": "https://api.github.com/repos/EleutherAI/token_influence/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "token-data-landing.html",
+        "url": "https://huggingface.co/datasets/brendanlong/em-influence",
+        "status": "ok"
+      },
+      {
+        "name": "token-data-readme.md",
+        "url": "https://huggingface.co/datasets/brendanlong/em-influence/raw/main/README.md",
+        "status": "unavailable"
+      },
+      {
+        "name": "token-data.json",
+        "url": "https://huggingface.co/api/datasets/brendanlong/em-influence",
+        "status": "ok"
+      },
+      {
+        "name": "token-influence.html",
+        "url": "https://blog.eleuther.ai/em-tokens/",
+        "status": "ok"
+      },
+      {
+        "name": "token-lesswrong.html",
+        "url": "https://www.lesswrong.com/posts/nNRjym2oPqq26hQdR/which-tokens-lead-to-emergent-misalignment",
+        "status": "unavailable"
+      },
+      {
+        "name": "token-readme.md",
+        "url": "https://raw.githubusercontent.com/EleutherAI/token_influence/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "token-repo.json",
+        "url": "https://api.github.com/repos/EleutherAI/token_influence",
+        "status": "ok"
+      },
+      {
+        "name": "token-tree.json",
+        "url": "https://api.github.com/repos/EleutherAI/token_influence/git/trees/346b5759863e6e45a32c0b5854dc1351038e8c6c?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "token-vs-document-masks.png",
+        "url": "https://blog.eleuther.ai/images/blog/em-tokens/token-vs-document-masks.png",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.20324",
+      "title": "Why Use Rollouts Only Once? Encore: Efficient On-Policy Distillation with Anchored Rollout Reuse",
+      "category": "1.8",
+      "tags": [
+        "On-Policy Distillation",
+        "Rollout Reuse",
+        "Training Efficiency"
+      ],
+      "published_on": "2026-12-13",
+      "first_seen_at": "2026-12-15T11:06:52.022+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.20324",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.20324"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-15T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/list/cs.LG/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Encore reuses teacher-scored student rollouts for several distillation passes, recomputing student probabilities and clipping their ratio to the student that first sampled the batch.",
+        "This saves repeated generation and teacher scoring while largely retaining mathematics accuracy in the tested distillation settings, but additional passes can reduce learning in self-distillation and reinforcement-learning controls."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all 19 pages: scientific main pp.1-10, reference portions pp.10-11 as text, complete proof/protocol/controls/gradient analysis and adaptive-pass discussion in AppsA-E pp.12-19; personally viewed actual source pp.5/6/8. Encore stores frozen teacher/target scores and sampler log-probabilities, then re-scores the current-student reward and uses tokenwise PPO-style ratio clipping anchored to that sampler, with epsilon 0.2. Qwen3-1.7B-Base and Qwen3-1.7B non-thinking students use Qwen3-4B-Instruct-2507 teacher for OPD/G-OPD/Semi-OPD; OPSD instead uses the initial student conditioned on a reference solution. Main arms hold total passes fixed (72;96 for OPSD), so K reuse passes sample 1/K as many batches. On four RTX Pro 6000 96GB GPUs, the 15 OPD/G-OPD/Semi-OPD reuse runs give 1.46-4.39x measured training-step-time speedups and average accuracy differences from single-pass between-1.5 and+2.2percentage points (mean+0.2) over AIME 2024/AIME 2025/AMC 2023. Timing includes generation/teacher scoring/updates and offline sampling for Semi-OPD, but excludes evaluation/checkpointing. Base OPD eight-pass point estimate is 19.5 versus 21.0%, paired difference-1.5+/-0.7; this is not a proof of equivalence. OPSD two-pass means 27.0 versus 26.5% over four seeds, while 4/8 passes yield 23.1/21.0% over two seeds. Outcome-reward GRPO gains fall 7.4 to 3.5/0.7points with 4/8 passes. The anchor-removal and larger-learning-rate controls support its stabilizing role in these settings. Native LG NEW original Tuesday 15 item 95 and v 1 history 13Dec 00:26:52UTC plus official Monday 20EST schedule support inferred announcement 15Dec 01Z; manuscript preprint 15Dec date is not used alone. No linked implementation or earlier complete author artifact was verified by inspected primary HTML/abs and bounded exact-title web/GitHub searches.",
+        "limitations": "Most arms have one training seed; ordinary paired errors resample/compare evaluation problems rather than training replication. Only two closely related 1.7B students and three math benchmarks are tested, with 16 sampled responses per problem; these are mean correctness scores, not pass@16. OPSD 4/8-pass negatives and GRPO degradation preclude a universal reuse rule. The unclipped importance identity is exact only at stored states under its sampling/target assumptions; clipped updates and once-per-pass re-scoring differ in practice, offline Semi-OPD ratios do not correct its initial-student sampling, and the fresh method itself drops state-distribution gradients. PPO clipping does not enforce the KL bound or guarantee objective improvement; the prefix-shift bound is loose for long responses. Gradient-alignment measurements use checkpoints of a single-pass run and the same 256 prompts, not Encore trajectories; their independent-prompt model is explanatory rather than a causal proof. An adaptive-pass rule is proposed but never trained. Hardware-specific training timings exclude checkpoint/evaluation and are not end-to-end deployment latency claims. No author code or experiments executed."
+      }
+    },
+    {
+      "id": "https://blog.eleuther.ai/em-tokens/",
+      "title": "Which Tokens Lead to Emergent Misalignment?",
+      "category": "1.10",
+      "tags": [
+        "Training Data Attribution",
+        "Emergent Misalignment",
+        "Loss Masking"
+      ],
+      "published_on": "2026-12-14",
+      "first_seen_at": "2026-12-15T11:07:25.748+00:00",
+      "canonical_url": "https://blog.eleuther.ai/em-tokens/",
+      "links": {
+        "blog": "https://blog.eleuther.ai/em-tokens/",
+        "code": "https://github.com/EleutherAI/token_influence",
+        "project": "https://huggingface.co/datasets/brendanlong/em-influence"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "EleutherAI extends document-level data attribution to individual reply-token losses, then retrains models with selected losses masked while leaving the tokens in context.",
+        "In controlled fine-tuning experiments, removing high-influence token losses reduced broad misalignment more than document filtering, offering a more selective way to study harmful generalization; adversarial masks also show that rankings can depend on the model’s pretraining seed."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the complete primary technical blog, main text and Appendices A-I, including training, query construction, output-token influence, evaluation, transfer and limitations; personally viewed four original result images (token-versus-document masks, summed-influence logistic fit, DataDecide disagreement and capabilities). The method uses approximate EK-FAC curvature and a model-derived query gradient to rank reply losses globally; fresh adapters are retrained after masking. Main OLMo 3 7B Instruct-SFT experiments use rank-32 LoRA, 5,900 examples per training domain, 44 broad evaluation questions with 20 samples each, and a Qwen3-32B-AWQ judge. Broad misalignment is 9 minus mean judged alignment on a 0-9 scale, not a bad-answer fraction. Top-20-percent token masking reduces misalignment substantially more than matched-percentage document masking, whose number of tokens is not equalized. A logistic relationship is fitted on ten calibration masks and tested on 87 other token masks and 20 document removals; this is an empirical fit, not a universal causal law. Main career experiments use five training seeds, most others three. Code repository identity, public README including token targets, immutable tree and current commit were inspected, not executed. This adds token-level interventions beyond the earlier September document-attribution work, which the blog cites explicitly. Delayed discovery: retain the original December 14 blog date; official RSS midnight is treated as a date-granularity stamp rather than proof of release before the December 14 11Z cutoff. The newly public matching code repository was created December 14 20:47Z. Include conservatively in December 15 within its 72-hour lookback, without inventing an exact global first-public timestamp. Older gated dataset metadata and an earlier project proposal do not establish prior public availability of these complete quantitative findings.",
+        "limitations": "Influence scores are local approximations obtained from a model already fine-tuned on the complete data; masks must be tested by fresh retraining and are not guarantees. Selected tokens remain in context, so this is loss masking rather than deletion. Cross-model transfer is partial; adversarial five-percent masks can produce opposite effects across pretraining seeds. Lexical category patterns are observational, not a justified word blacklist. Broad synthetic questions and an automated judge limit real-world alignment conclusions. Capabilities are evaluated on only four benchmarks with three seeds; these results do not prove general capability preservation. Computation requires curvature fitting and a fresh full-data scoring pass for each query. Gemma seed replacement after divergence is disclosed. Public dataset landing and metadata were accessible, but raw dataset README returned HTTP401 and data were not accessed; the LessWrong crosspost returned429. No independent reproduction or training/code execution."
+      }
+    },
+    {
+      "id": "https://openai.com/index/meet-skydive/",
+      "title": "Skydive: low-latency computer use and synchronous two-tier safeguards",
+      "category": "2.8",
+      "tags": [
+        "Computer Use",
+        "Runtime Safeguards",
+        "Latency Tradeoffs"
+      ],
+      "published_on": "2026-12-14",
+      "first_seen_at": "2026-12-15T11:07:24.755+00:00",
+      "canonical_url": "https://openai.com/index/meet-skydive/",
+      "links": {
+        "blog": "https://openai.com/index/meet-skydive",
+        "project": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-14T18:00:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://openai.com/news/rss.xml",
+          "https://openai.com/index/meet-skydive"
+        ]
+      },
+      "summary": [
+        "Skydive combines a streaming computer-use interface with faster synchronous safeguards: lightweight probes escalate flagged actions to a second reasoning tier before execution proceeds.",
+        "Its technical appendix provides useful evidence for designing safety checks under tighter latency budgets, reporting separate tier recalls and red-team retests rather than treating faster interaction as a safety guarantee.",
+        "The first-tier biological recall regresses, and six of 24 retested human findings still reproduce harm, leaving clear limits to the reported mitigation."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Read the entire new launch blog and complete newly added system-card Section10, including modified harness evaluation protocols, all subsections10.1-10.5.2 and the actual HTML tables14-17. December14 changelog identifies the new Skydive appendix; the original Terra card dates October26 and is already in the registry, so its old model results are not republished as new. The contribution here is the new streaming computer-use engineering and synchronous two-tier safeguard system with fresh evaluations. Section10.4.2/Table15 evaluates tiers separately: new first-tier probes use Skydive computer-use data, while second-tier reasoning uses standard offline evaluations. First-tier biological recall is90.3% versus94.6% existing; second-tier biological recall95.3% versus80.0%. These cannot be multiplied into an end-to-end recall because evaluation sets differ. Section10.5 describes six automated campaigns with4,598 attack candidates and approximately130,000 A100-equivalent GPU-hours, using separate development/held-out ExploitBench subsets. Human red teaming involved18 people/~400hours, yielding31 initial findings;24 were retested after safeguards changed, with6 harm-reproduced,2 partially-reproduced and16 not-reproduced. Blog comparison uses the same GPT-6.1 Terra model with changed computer-use infrastructure; its reaction-time speedups are not generalized to equal-cost task completion. Official non-midnight RSS publication time December14 18Z establishes eligibility in the December15 daily interval. No independent implementation or raw evaluation artifact is linked or verified; primary technical report is attached explicitly.",
+        "limitations": "Author-run internal evaluations and red-team retests do not establish production failure rates, robustness to all attacks or universal safety. Two-tier recall results come from different data distributions, with no jointly measured system recall or published end-to-end false-positive/latency distribution. Automated campaigns focus on selected cybersecurity tasks/configurations; mitigations for critical findings do not imply all known findings are eliminated. Seven initial human findings were not retested;6/24 reproduction is a conditional selected-scenario rate, not a production harm rate. Harness comparisons change graphical-terminal/browser interfaces and evaluation friction as well as the system, so apparent behavioral changes are not an isolated model-training effect. Traffic-based alignment forecasting was not run and CoT controllability was deprecated. Blog OSWorld timings lack a complete matched hardware/cost protocol and are not used as a benchmark-leadership claim. No independent reproduction, source-code release or tool deployment performed."
+      }
+    },
+    {
+      "id": "arxiv:2612.21600",
+      "title": "ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models",
+      "category": "3.3",
+      "tags": [
+        "Diffusion LLMs",
+        "GPU Scheduling",
+        "CUDA Graphs"
+      ],
+      "published_on": "2026-12-14",
+      "first_seen_at": "2026-12-15T11:06:59.255+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.21600",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.21600"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-15T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "ChronoServe keeps block-diffusion requests progressing through multiple GPU steps by combining prompt and denoising blocks, moving block transitions onto the device and preserving unfinished state between batches.",
+        "It reduces repeated host scheduling and improves serving throughput on the tested models, while interval controls trade scheduling efficiency against admission and streaming latency."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main pp.1–12 of the 14-page paper; external bibliography on reference-only pp.13–14 was not independently audited. Personally viewed actual source pp.9/11. A uniform fixed-shape CUDA graph co-batches prompt/denoising blocks; a deterministic GPU prefix sum claims pre-leased KV pages, and a request-indexed state table preserves unfinished tokens, counters and decoder state as rows compact. The host still terminates intervals for arrivals/completions, retired-row limits, pool exhaustion or a 32-step bound, using a two-step-lag status ring. Experiments use one 8×A800-SXM4-80GB NVSwitch server, normally TP4 / max 64 rows, six 8B–30B block-diffusion models and four decoding rules, ShareGPT/Alpaca, and Poisson online arrivals. Peak throughput uses 1,024 closed-loop clients over 120s after 60s warmup; reported run-to-run drift is below1.8%. Across the eight model–dataset cells supported by LMDeploy/vLLM, peak speedup is 2.23× geometric mean; online LLaDA2.0-mini capacity rises 4.35→15.66requests/s under the paper’s 95%-arrival-keep-up criterion. This is not a latency-SLO goodput guarantee. The shared-SGLang-backend ablation gives 1.37× geometric-mean gain for GPU state plus in-place transitions over host co-batching, separating these mechanisms from the larger baseline differences. Original Dec14 submission is retained; actual original DC NEW and dated Tuesday RECENT plus official schedule support inferred Dec15 01Z availability.",
+        "limitations": "Results are scoped to one A800 server, the tested block-diffusion models, workloads, runtime versions and scheduling baselines. The 2.23× mean covers eight supported comparison cells rather than every model/backend pairing; upstream SGLang comparisons have different bottlenecks. Host-only grammar/logprob/stop-string processing uses a fallback with smaller gains. At 8K prompts, throughput is 0.94×LMDeploy despite better median TTFT; long forward steps and some parallel configurations reduce gains.32 steps bounds interval work, not a universal wall-clock or per-token deadline, and the two-step polling lag can run extra empty-row work. Fixed-batch deterministic tests report bit-identical outputs/state; dynamic BF16 batching changes reduction order, with GSM8K/HumanEval accuracy differences −1.8 to+2.4percentage points across 12 pairs and all paired-bootstrap 95%CIs containing zero. This is not proof of universal bitwise or quality equivalence. No matching public author code/project release was verified from primary links and bounded searches; no author program or independent experiment was run."
+      }
+    }
+  ]
+}
