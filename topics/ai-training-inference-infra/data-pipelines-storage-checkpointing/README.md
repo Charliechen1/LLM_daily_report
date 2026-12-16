@@ -5,6 +5,22 @@ Data loading, storage throughput, distributed checkpoints, recovery and fault to
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
+
+### [FlashFix: Live Failure Recovery for Distributed Training via Node Hot-Swapping](<https://arxiv.org/abs/2612.24905>)
+
+FlashFix keeps standby training replicas current by mirroring reduced gradients through SmartNICs, then reverses an interrupted optimizer step and reconnects the failed rank to its replacement. This removes checkpoint restoration and whole-job restart from the tested recovery path, using spare compute capacity and recorded rounding corrections to resume consistently.
+
+**Published:** 2026-12-15 · **First seen:** 2026-12-16T11:02:38.561+00:00 · **Novelty:** new · **Tags:** Failure Recovery, SmartNICs, Distributed Training
+
+**Public availability:** 2026-12-16T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://arxiv.org/abs/2612.24905>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.24905>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–13 of the 16-page paper, including complete design, implementation, evaluation and conclusion; reference-only pp.13–16 were not independently audited. Personally viewed actual source pp.10/11/12. BlueField-3 packet mirroring and rate-controlled reliable forwarding supply reduced gradients to a hot standby. Acknowledgments before gradient overwrite bound state divergence; reversible SGD/Adam/AdamW use per-element ULP corrections plus exception values, and a resumable loader repeats the same interrupted data. A virtualized NCCL network layer rebinds rank membership and repairs affected connections. The primary testbed has four training nodes plus one standby, each with one A100 80GB, on 100Gb/s RoCE; two training nodes carry BlueField-3. Across three vision and three language models up to Qwen3 4B, with DP4 or DP2/PP2, injected process failure yields 0.4–14.1s recovery through completion of the interrupted iteration, reported 3.2–38× faster than tested baselines. Failure-free iteration overhead is at most 3.7% at the largest tested batch sizes. A separate 2–32-rank AWS A10G experiment measures recovery stages, reporting 0.13–0.14s FlashFix reconnection, not the full interrupted-iteration metric. A 100-iteration paired loss trace with a failure at iteration40 matches bit for bit. Original Dec15 submission and original Wednesday DC listing plus official schedule support inferred Dec16 01Z release. The paper promises future public code; bounded current title/repository searches did not verify a released implementation or earlier complete manuscript.
+
+**Limitations:** The reported 96% goodput at 131K GPUs is modeled from testbed costs and published production failure/restart assumptions, not a measured 131K-GPU deployment. Comparisons inject a failure just before a periodic checkpoint, causing those baselines to redo nine iterations; checkpoint frequency and compatibility differ. Hot standbys consume reserved hardware and must keep pace with optimizer updates; SmartNIC mirroring, a modified communication stack, supported reversible optimizers and data replay are prerequisites. Largest-batch overhead measurements favor overlap and do not establish every workload or topology. Small-model, single-failure/100-iteration bitwise-loss checks do not demonstrate long-run convergence, arbitrary optimizer support, repeated correlated failures or Byzantine tolerance. Memory-correction descriptions use differing denominators and are not treated here as a verified universal 4% memory bound. No independent experiment or author code execution was performed.
+
 ## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
 
 ### [vCheck: Formally Verified Checkpointing for LLM Training](<https://arxiv.org/abs/2612.15803>)

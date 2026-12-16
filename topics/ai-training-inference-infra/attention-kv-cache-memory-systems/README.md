@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
+
+### [CoKV: Accelerating Multi-Agent Serving with KV Page Ownership](<https://arxiv.org/abs/2612.23532>)
+
+CoKV separates a shared prefix directory from ownership of individual key-value cache pages, letting data-parallel serving ranks load pages cooperatively and redistribute them over fast GPU links. This allows request placement to follow compute load while reducing duplicated cache storage, with measured prefill gains on long-context coding-agent replays.
+
+**Published:** 2026-12-15 · **First seen:** 2026-12-16T11:01:51.502+00:00 · **Novelty:** new · **Tags:** KV Cache, Data-Parallel Serving, Memory Ownership
+
+**Public availability:** 2026-12-16T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://arxiv.org/abs/2612.23532>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.23532>)
+
+**Evidence:** research-paper; full-text. Read complete scientific main pp.1–12 of the 16-page paper; reference-only pp.13–16 were not independently audited. Personally viewed actual source pp.6/9/11. Every rank replicates a directory synchronized in deterministic order before scheduler steps, while hashing assigns each page one persistent owner across tiers. Owners pool PCIe loading and use a two-layer GPU staging pipeline; attention waits for prefix arrival and completion of the previous pull before buffer reuse. An offline-profiled attention-cost model and worker feedback guide dispatch and redispatch. Tests use one eight-B200 node and one eight-H200 node, GLM-5.3 753B with DP8/EP8, matched GPU/host cache capacities, and TraceLab/AgentX session replay. The client emulates decode at 100 tokens/s: these are prefill-instance throughput and p95 TTFT measurements, not full interactive decode or task success. Authors report up to 37% higher prefill throughput and fivefold lower p95 TTFT against HiCache and emulated LMCache MP Mode. B200 TraceLab reaches 15.3 requests/s at 192 sessions; ownership, peer transfer and load-balancing ablations separate their contributions. Original Dec15 submission is preserved; original Wednesday DC NEW membership, dated RECENT and the official Eastern-US release schedule support inferred Dec16 01Z availability. Bounded exact-title/repository searches found no matching public author implementation or earlier complete release.
+
+**Limitations:** Only one model and two single-node NVLink platforms are evaluated; cross-instance pooling, disaggregated transfers and integration with the storage tier remain extensions/future work. LMCache is emulated because its native implementation does not support this SGLang DP configuration. HiCache is tested only with sticky routing. CoKV slightly worsens TTFT at low load, and H200 load-balanced throughput is similar to emulated LMCache; beyond cache capacity, latency rises sharply. Peer transfers increase isolated forward latency by 6.0–12.4% at 128K context, and more at 384K transfer size. Directory synchronization and per-layer signaling have nonzero CPU costs that overlap execution; ownership balances probabilistically and can trigger cascade eviction. No repeated-run confidence intervals, broad answer-quality study, independent reproduction or verified released code is claimed.
+
 ## [2026-12-12](../../../reports/2026/12/2026-12-12.md) — PARTIAL SEARCH
 
 ### [KVCC: Compiling KV Cache Optimizations into Production Inference Engines](<https://arxiv.org/abs/2612.16243>)

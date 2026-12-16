@@ -5,6 +5,22 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
+
+### [Deep Latent State Propagation for Autoregressive Transformers](<https://arxiv.org/abs/2612.23076>)
+
+Deep Latent State Propagation passes a continuous state from one token's deeper layers to the next token's input while retaining causal attention, and pairs this architecture with an efficient approximate backward solver and an exact reference. Matched small-model experiments show better token efficiency and lower validation loss, while exposing the extra training and prompt-prefill cost that can be hidden by unchanged single-token decoding work.
+
+**Published:** 2026-12-13 · **First seen:** 2026-12-16T11:02:07.418+00:00 · **Novelty:** new · **Tags:** Latent Recurrence, Training Solvers, Controlled Ablations
+
+**Public availability:** 2026-12-16T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.LG/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.23076>)
+
+**Evidence:** research-paper; full-text. Read all scientific main pp.1-14 and complete AppsA-B pp.21-28, including training recipe, numerical solver checks and prefill negative cases; references pp.14-20 were not independently traced. Personally viewed actual source pp.8/10/12/27. A width-d Prelude and Coda surround a width-2 d Core: concatenate the previous token state, split out the next state, and reset at document boundaries. The matched NoState control has the same parameters and per-token forward FLOPs, with state input zeroed; 2.06-2.34% of its parameter capacity is unused and 0.56-0.64% has exactly zero gradient. Neumann-4 truncates to three carried-state backward hops, not a four-token attention window; each hop still differentiates full-document causal attention. Against exact reverse-time BPTT at context 2048, it retains nearly all validation-loss improvement while reducing measured full-context step time by 2.02-2.18 x on one RTX4090. At 35 M/125 M,20 B-token single-seed runs reduce pretraining perplexity by roughly 10.5-12.4% versus NoState. At 125 M the eight-task mean is 41.21% NoState,42.26% Neumann-4 and 42.49% exact BPTT; at 35 M Neumann-4 instead trails NoState 37.32 versus 37.90%. The 13% training-FLOP saving applies to reaching the constant-learning-rate Stage0 NoState loss, not the entire 20 B training run. Full runs cost 43.8 versus 16.6 GPU-hours at 35 M and 70.6 versus 29.4 at 125 M for Neumann-4 versus NoState, on RTX4090/RTX5090 respectively. v 1 submission 13 Dec 05:27:30 UTC is retained. Original LG NEW Wednesday 16 membership and dated LG RECENT 16 header, with official Tuesday 20 EST schedule, support inferred first arXiv announcement 16 Dec 01 Z; earlier receipt is not itself public availability. All six own Dec 15 catalogs lack this ID; no earlier matching team observation was identified. Exact-title web/GitHub checks found no matching author implementation or earlier complete dated artifact; no released code is claimed.
+
+**Limitations:** Only 35 M/125 M and one training seed 233, with some downstream tasks near chance; no frontier-scale or universal reasoning conclusion. NoState keeps small inactive boundary slices, so iso-parameter is not perfectly equal active capacity. Forward state recording uses approximate FP8 KV; exact-BPTT describes the backward reference, not bit-exact full-precision end-to-end training. On uniform 2048-token RTX4090 tests Neumann-4 steps take 2.47-2.69 x NoState. Single-prompt sequential prefill is 73-98 x slower; approximate Picard-12 reduces that gap but remains 3.6-6.3 x slower than NoState and does not reproduce exact token outputs. At 125 M/batch 32 exact sequential prefill beats Picard-12. Picard diverges at random initialization; long-context training/transparent latent-state safety are unvalidated extensions. Reported solver, hardware, analytic FLOPs, projected RTX4090 time and actual RTX5090 time are separate quantities. No author code or experiment was executed.
+
 ## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
 
 ### [Scaling Looped Language Models: Regularization and Efficiency in Depth](<https://arxiv.org/abs/2612.13385>)
