@@ -5,6 +5,20 @@ RLHF, RLVR, policy optimization, reasoning training, tool use and multi-turn age
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [Hydra: Scaling Multi-Agent Reinforcement Learning for Research](<https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research>)
+
+Perplexity post-trains a shared GLM-5.3-Flash policy for teams of web research agents using evidence verification, web tool fees, and modeled completion time in the reward. The WANDR experiments quantify how team size and reasoning effort change the tradeoff among research score, latency, and cost per task.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-17T10:56:56.487+00:00 · **Novelty:** newly-discovered · **Tags:** Multi-Agent Reinforcement Learning, Web Research, Latency Shaping, Open Weights
+
+[Paper](<https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf>) · [Blog](<https://www.perplexity.ai/en-GB/hub/blog/hydra-multi-agent-rl-for-research>) · [Code](<https://github.com/perplexityai/hydra>) · [Project](<https://huggingface.co/perplexity-ai/hydra-1-flash>)
+
+**Evidence:** technical-report; full-text. The team shares weights and a message board while each peer keeps a separate context. On a fixed 99-task WANDR subset, Figure 11 reports 73.8% reward and 38.4 modeled minutes for a four-peer low-effort team, versus 61.0% and 92.8 minutes for the pre-team solo policy at maximum effort, with an additional $0.32 per task. Vals AI separately reports 55.8% versus 47.6% all-pass accuracy for high-effort solo Hydra versus its base model on 208 private legal research tasks. The initial model card dated December 16 at 06:12 UTC already describes the method and results, supporting the delayed-discovery label.
+
+**Limitations:** The WANDR times come from latency replay. The comparison changes effort and checkpoint as well as team size. At the same effort, four peers still took longer on average than the pre-team solo policy. The paper audits answer-key lookup on public benchmarks, and the private legal result evaluates one agent.
+
 ## [2026-12-14](../../../reports/2026/12/2026-12-14.md) — PARTIAL SEARCH
 
 ### [Budget-Distribution Reinforcement Learning (BDRL)](<https://arxiv.org/abs/2612.18022>)

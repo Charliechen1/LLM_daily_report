@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading](<https://arxiv.org/abs/2612.22688>)
+
+Coda drafts tokens from a compact key-value cache and reloads evicted pages for full-attention verification, batching requests at different stages to spread transfers across decoding steps. This gives the engine capacity for more concurrent long-context requests in the reported experiments while preserving full-attention verification.
+
+**Published:** 2026-12-14 · **First seen:** 2026-12-15T11:06:52.022+00:00 · **Novelty:** newly-discovered · **Tags:** KV Offloading, Self-Speculative Decoding, Memory Bandwidth
+
+**Public availability:** 2026-12-15T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.LG/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.22688>)
+
+**Evidence:** research-paper; full-text. Coda combines sparse self-drafting and full-attention verification with compact DMA transfers and mixed draft and verify batches. Authors report 1.30–2.79 times default vLLM's maximum generation throughput on H100 NVL with BF16 models across three evaluated workloads. The GH200 comparison uses only AA-LCR. The delayed entry retains the December 14 submission date and original December 15 announcement, with the earlier first-seen record.
+
+**Limitations:** The figures compare peaks from concurrency sweeps. Gains depend on cache pressure and draft acceptance, and performance can approach vLLM when the cache fits. The paper describes a future code release.
+
 ## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
 
 ### [CoKV: Accelerating Multi-Agent Serving with KV Page Ownership](<https://arxiv.org/abs/2612.23532>)

@@ -5,6 +5,22 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [SkipStop: Self-Distilling Whether and How Long to Think without a Verifier](<https://arxiv.org/abs/2612.25461>)
+
+SkipStop teaches a reasoning model when to skip or end its thinking block by comparing the answer distributions of a frozen copy before and after it thinks. The trained model makes both decisions during ordinary generation and uses fewer tokens with a modest average accuracy loss on the reported tests.
+
+**Published:** 2026-12-15 · **First seen:** 2026-12-17T10:56:21.737+00:00 · **Novelty:** new · **Tags:** Self-Distillation, Reasoning Budgets, Stopping Policies
+
+**Public availability:** 2026-12-17T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.25461>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.25461>)
+
+**Evidence:** research-paper; full-text. A frozen teacher supplies skip and stop labels from changes in its answer distribution. Across 10,505 problems from 25 test sets, the Qwen3-8B adapter generates 40% fewer tokens than native thinking at 0.52 percentage points lower accuracy. An A100 experiment using single requests measures 24.9 versus 11.5 seconds to the first answer token on 100 easy examples. The original Thursday cs.CL announcement and official schedule place availability at 01:00 UTC on December 17.
+
+**Limitations:** The teacher can settle on an incorrect answer, and the training labels depend on estimated distributions and domain calibration. Qwen3-8B hard-code accuracy falls by 4.09 points. Batched serving, training-seed variation and long-horizon allocation remain open.
+
 ## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
 
 ### [SAFER: Saturation-Aware Supervision Allocation for Feedback-Conditioned Self-Distillation](<https://arxiv.org/abs/2612.23791>)

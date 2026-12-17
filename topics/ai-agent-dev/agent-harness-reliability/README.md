@@ -5,6 +5,22 @@ Long-running execution, failure recovery, retries, persistence and human collabo
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [Testing Agent Updates Against Saved Checkpoints: Detecting and Repairing Misassigned Results](<https://arxiv.org/abs/2612.25364>)
+
+This study checks whether an agent update can correctly consume work saved by an older version, even when fresh runs produce the same outputs. One research workflow attached valid caller identifiers to the wrong saved results, while checking the original topic before assigning identifiers restored all tested reordered continuations.
+
+**Published:** 2026-12-15 · **First seen:** 2026-12-17T10:56:47.544+00:00 · **Novelty:** new · **Tags:** Checkpoint Recovery, Workflow Updates, Result Provenance
+
+**Public availability:** 2026-12-17T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.SE/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.SE/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.25364v1>)
+
+**Evidence:** research-paper; full-text. The study uses native LangGraph checkpoints and fixed model and service responses. In one Open Deep Research workflow, five dispatch reorderings across six partial completion patterns all misassign content. Exposing and validating the original saved topic restores all 30 reordered cases and preserves six unchanged controls. Four malformed-topic cases are rejected. The original cs.SE batch and official schedule place availability at 01:00 UTC on December 17.
+
+**Limitations:** The repair assumes unique, unchanged and truthful topic provenance. The deterministic fixtures isolate orchestration and leave live answer quality and external side effects unmeasured. The linked replication artifact returned HTTP 401.
+
 ## [2026-12-12](../../../reports/2026/12/2026-12-12.md) — PARTIAL SEARCH
 
 ### [When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents](<https://arxiv.org/abs/2612.16477>)

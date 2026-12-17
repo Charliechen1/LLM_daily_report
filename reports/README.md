@@ -3,6 +3,7 @@
 
 [Repository overview](../README.md) · [Browse topics](../topics/README.md) · [Landscape baselines](../landscape/README.md)
 
+- [2026-12-17](2026/12/2026-12-17.md) — 9 selected item(s) — **PARTIAL SEARCH**
 - [2026-12-16](2026/12/2026-12-16.md) — 7 selected item(s) — **PARTIAL SEARCH**
 - [2026-12-15](2026/12/2026-12-15.md) — 4 selected item(s) — **PARTIAL SEARCH**
 - [2026-12-14](2026/12/2026-12-14.md) — 4 selected item(s) — **PARTIAL SEARCH**

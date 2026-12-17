@@ -5,6 +5,22 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [C-Bench: State-Conditional Rubric Compliance for Agent Trajectory Auditing](<https://arxiv.org/abs/2612.25888>)
+
+C-Bench tests whether an evaluator can tell when an agent action satisfies a rule, violates it, or falls outside its scope as the workflow state changes. The best evaluator correctly labeled both sides of only 18.6% of contrast pairs on average, showing why individual verdict accuracy can hide failures to track state.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-17T10:56:21.778+00:00 · **Novelty:** new · **Tags:** Agent Auditing, State-Dependent Evaluation, Contrast Pairs
+
+**Public availability:** 2026-12-17T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.AI/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.25888v1>)
+
+**Evidence:** research-paper; full-text. Pairs hold the action fixed and alter one state field that determines a rule's applicability. Table 5 reports highest item accuracy of 81.08% for Claude Opus 4.8 and highest pair agreement of 18.58% for Gemini 3.1 Pro. Supplying the correct state raises Gemini's pair agreement to 61.2%. The original cs.AI batch and official schedule place availability at 01:00 UTC on December 17.
+
+**Limitations:** Examples are predominantly synthetic, with audit labels for a stratified subset. The correct-state experiment isolates judge performance given known state. The checked repository contained a README describing a planned code and data release.
+
 ## [2026-12-15](../../../reports/2026/12/2026-12-15.md) — PARTIAL SEARCH
 
 ### [Skydive: low-latency computer use and synchronous two-tier safeguards](<https://openai.com/index/meet-skydive/>)

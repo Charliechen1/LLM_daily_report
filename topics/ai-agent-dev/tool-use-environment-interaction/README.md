@@ -5,6 +5,22 @@ Tool selection/calling, APIs, code execution, browser/computer use and protocols
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [Gemini Live Duplex 1](<https://deepmind.google/models/model-cards/gemini-live-duplex-1/>)
+
+Gemini Live Duplex 1 keeps processing incoming audio and video while speaking and supports asynchronous tool calls through its live API. Its evaluation separates voice task completion from handling pauses and interruptions, giving agent builders ways to measure responsiveness alongside successful execution.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-17T10:56:48.780+00:00 · **Novelty:** new · **Tags:** Voice Agents, Full-Duplex Interaction, Asynchronous Tool Use
+
+**Public availability:** 2026-12-16T20:00:00Z (dated primary source). [Timing source](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/>)
+
+[Blog](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/>) · [Paper](<https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/>)
+
+**Evidence:** technical-report; full-text. The model card and seven-page methodology report describe the production checkpoint at default medium thinking. It reaches 84.7% in 450 Tau-Voice 2.0 conversations and 82.0% in the separate Sierra Tau Voice 3.0 pass@1 evaluation. Full-Duplex-Bench v1.5 scores 88.4%, and mean time to first audio is 0.58 seconds in the reported evaluation. Google's dated launch article announces API availability at 20:00 UTC on December 16.
+
+**Limitations:** Voice tool benchmarks use audio only. Video interaction and production latency require separate testing. The card identifies English optimization and occasional timeouts.
+
 ## [2026-12-14](../../../reports/2026/12/2026-12-14.md) — PARTIAL SEARCH
 
 ### [RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents](<https://arxiv.org/abs/2612.18054>)

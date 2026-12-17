@@ -5,6 +5,22 @@ Data filtering, deduplication, mixtures, synthetic data, quality and tokenizers.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [Implicit Neural Tokenizers](<https://arxiv.org/abs/2612.26601>)
+
+Implicit Neural Tokenizers learn a continuous space of vocabularies and segmentation rules by imitating existing tokenizers, then search that space while adapting a standard subword language model. Controlled experiments show when task-specific segmentation helps character understanding and code completion, and when changing an already suitable tokenizer can hurt.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-17T10:56:21.737+00:00 · **Novelty:** new · **Tags:** Tokenization, Vocabulary Transfer, Policy Gradients
+
+**Public availability:** 2026-12-17T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.26601>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.26601>)
+
+**Evidence:** research-paper; full-text. A shared neural emulator learns from 1,000 reference tokenizers. Natural policy gradients search its embedding space while the language model adapts. Table 1 compares learned, fixed and reward-free tokenizers on matched task data across three seeds. Llama-3.2-1B code fill-in-the-middle pass@1 rises from 20.3% with the fixed tokenizer to 27.9% with reward-free exploration and 32.5% with learned segmentation. The original Thursday cs.CL announcement and official schedule place availability at 01:00 UTC on December 17.
+
+**Limitations:** The study uses two small backbones and short adaptation runs. Qwen math exact match drops from 44.6% to 42.4%, and Llama long-context accuracy shows no significant gain. Deployment fixes a vocabulary and caches scores, so the reported token compression measures a different outcome from serving latency. The linked GitHub and model collection returned HTTP 404 and 401.
+
 ## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
 
 ### [Pretraining Data Can Play a Large Role in Misalignment](<https://alignment.anthropic.com/2026/pretraining-misalignment/>)

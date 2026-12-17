@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-17",
+      "path": "reports/2026/12/2026-12-17.md",
+      "source": "data/reports/2026/12/2026-12-17.json",
+      "search_status": "partial",
+      "entries": 9
+    },
+    {
       "date": "2026-12-16",
       "path": "reports/2026/12/2026-12-16.md",
       "source": "data/reports/2026/12/2026-12-16.json",
@@ -558,6 +565,362 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.26601",
+      "title": "Implicit Neural Tokenizers",
+      "category": "1.1",
+      "tags": [
+        "Tokenization",
+        "Vocabulary Transfer",
+        "Policy Gradients"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-17T10:56:21.737+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.26601",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.26601"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-17T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/list/cs.CL/recent?show=2000",
+          "https://arxiv.org/abs/2612.26601",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Implicit Neural Tokenizers learn a continuous space of vocabularies and segmentation rules by imitating existing tokenizers, then search that space while adapting a standard subword language model.",
+        "Controlled experiments show when task-specific segmentation helps character understanding and code completion, and when changing an already suitable tokenizer can hurt."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "A shared neural emulator learns from 1,000 reference tokenizers. Natural policy gradients search its embedding space while the language model adapts. Table 1 compares learned, fixed and reward-free tokenizers on matched task data across three seeds. Llama-3.2-1B code fill-in-the-middle pass@1 rises from 20.3% with the fixed tokenizer to 27.9% with reward-free exploration and 32.5% with learned segmentation. The original Thursday cs.CL announcement and official schedule place availability at 01:00 UTC on December 17.",
+        "limitations": "The study uses two small backbones and short adaptation runs. Qwen math exact match drops from 44.6% to 42.4%, and Llama long-context accuracy shows no significant gain. Deployment fixes a vocabulary and caches scores, so the reported token compression measures a different outcome from serving latency. The linked GitHub and model collection returned HTTP 404 and 401."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research",
+      "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
+      "category": "1.7",
+      "tags": [
+        "Multi-Agent Reinforcement Learning",
+        "Web Research",
+        "Latency Shaping",
+        "Open Weights"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-17T10:56:56.487+00:00",
+      "canonical_url": "https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research",
+      "links": {
+        "paper": "https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf",
+        "blog": "https://www.perplexity.ai/en-GB/hub/blog/hydra-multi-agent-rl-for-research",
+        "code": "https://github.com/perplexityai/hydra",
+        "project": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+      },
+      "summary": [
+        "Perplexity post-trains a shared GLM-5.3-Flash policy for teams of web research agents using evidence verification, web tool fees, and modeled completion time in the reward.",
+        "The WANDR experiments quantify how team size and reasoning effort change the tradeoff among research score, latency, and cost per task."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The team shares weights and a message board while each peer keeps a separate context. On a fixed 99-task WANDR subset, Figure 11 reports 73.8% reward and 38.4 modeled minutes for a four-peer low-effort team, versus 61.0% and 92.8 minutes for the pre-team solo policy at maximum effort, with an additional $0.32 per task. Vals AI separately reports 55.8% versus 47.6% all-pass accuracy for high-effort solo Hydra versus its base model on 208 private legal research tasks. The initial model card dated December 16 at 06:12 UTC already describes the method and results, supporting the delayed-discovery label.",
+        "limitations": "The WANDR times come from latency replay. The comparison changes effort and checkpoint as well as team size. At the same effort, four peers still took longer on average than the pre-team solo policy. The paper audits answer-key lookup on public benchmarks, and the private legal result evaluates one agent."
+      },
+      "novelty": "newly-discovered",
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.25461",
+      "title": "SkipStop: Self-Distilling Whether and How Long to Think without a Verifier",
+      "category": "1.8",
+      "tags": [
+        "Self-Distillation",
+        "Reasoning Budgets",
+        "Stopping Policies"
+      ],
+      "published_on": "2026-12-15",
+      "first_seen_at": "2026-12-17T10:56:21.737+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.25461",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.25461"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-17T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/list/cs.CL/recent?show=2000",
+          "https://arxiv.org/abs/2612.25461",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "SkipStop teaches a reasoning model when to skip or end its thinking block by comparing the answer distributions of a frozen copy before and after it thinks.",
+        "The trained model makes both decisions during ordinary generation and uses fewer tokens with a modest average accuracy loss on the reported tests."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "A frozen teacher supplies skip and stop labels from changes in its answer distribution. Across 10,505 problems from 25 test sets, the Qwen3-8B adapter generates 40% fewer tokens than native thinking at 0.52 percentage points lower accuracy. An A100 experiment using single requests measures 24.9 versus 11.5 seconds to the first answer token on 100 easy examples. The original Thursday cs.CL announcement and official schedule place availability at 01:00 UTC on December 17.",
+        "limitations": "The teacher can settle on an incorrect answer, and the training labels depend on estimated distributions and domain calibration. Qwen3-8B hard-code accuracy falls by 4.09 points. Batched serving, training-seed variation and long-horizon allocation remain open."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+      "title": "Gemini Live Duplex 1",
+      "category": "2.2",
+      "tags": [
+        "Voice Agents",
+        "Full-Duplex Interaction",
+        "Asynchronous Tool Use"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-17T10:56:48.780+00:00",
+      "canonical_url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+      "links": {
+        "blog": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "paper": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-16T20:00:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        ]
+      },
+      "summary": [
+        "Gemini Live Duplex 1 keeps processing incoming audio and video while speaking and supports asynchronous tool calls through its live API.",
+        "Its evaluation separates voice task completion from handling pauses and interruptions, giving agent builders ways to measure responsiveness alongside successful execution."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The model card and seven-page methodology report describe the production checkpoint at default medium thinking. It reaches 84.7% in 450 Tau-Voice 2.0 conversations and 82.0% in the separate Sierra Tau Voice 3.0 pass@1 evaluation. Full-Duplex-Bench v1.5 scores 88.4%, and mean time to first audio is 0.58 seconds in the reported evaluation. Google's dated launch article announces API availability at 20:00 UTC on December 16.",
+        "limitations": "Voice tool benchmarks use audio only. Video interaction and production latency require separate testing. The card identifies English optimization and occasional timeouts."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.25364",
+      "title": "Testing Agent Updates Against Saved Checkpoints: Detecting and Repairing Misassigned Results",
+      "category": "2.7",
+      "tags": [
+        "Checkpoint Recovery",
+        "Workflow Updates",
+        "Result Provenance"
+      ],
+      "published_on": "2026-12-15",
+      "first_seen_at": "2026-12-17T10:56:47.544+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.25364",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.25364v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-17T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.SE/new?show=2000",
+          "https://arxiv.org/list/cs.SE/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study checks whether an agent update can correctly consume work saved by an older version, even when fresh runs produce the same outputs.",
+        "One research workflow attached valid caller identifiers to the wrong saved results, while checking the original topic before assigning identifiers restored all tested reordered continuations."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The study uses native LangGraph checkpoints and fixed model and service responses. In one Open Deep Research workflow, five dispatch reorderings across six partial completion patterns all misassign content. Exposing and validating the original saved topic restores all 30 reordered cases and preserves six unchanged controls. Four malformed-topic cases are rejected. The original cs.SE batch and official schedule place availability at 01:00 UTC on December 17.",
+        "limitations": "The repair assumes unique, unchanged and truthful topic provenance. The deterministic fixtures isolate orchestration and leave live answer quality and external side effects unmeasured. The linked replication artifact returned HTTP 401."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.25888",
+      "title": "C-Bench: State-Conditional Rubric Compliance for Agent Trajectory Auditing",
+      "category": "2.8",
+      "tags": [
+        "Agent Auditing",
+        "State-Dependent Evaluation",
+        "Contrast Pairs"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-17T10:56:21.778+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.25888",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.25888v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-17T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://arxiv.org/list/cs.AI/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "C-Bench tests whether an evaluator can tell when an agent action satisfies a rule, violates it, or falls outside its scope as the workflow state changes.",
+        "The best evaluator correctly labeled both sides of only 18.6% of contrast pairs on average, showing why individual verdict accuracy can hide failures to track state."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Pairs hold the action fixed and alter one state field that determines a rule's applicability. Table 5 reports highest item accuracy of 81.08% for Claude Opus 4.8 and highest pair agreement of 18.58% for Gemini 3.1 Pro. Supplying the correct state raises Gemini's pair agreement to 61.2%. The original cs.AI batch and official schedule place availability at 01:00 UTC on December 17.",
+        "limitations": "Examples are predominantly synthetic, with audit labels for a stratified subset. The correct-state experiment isolates judge performance given known state. The checked repository contained a README describing a planned code and data release."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.26085",
+      "title": "EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving",
+      "category": "3.3",
+      "tags": [
+        "Decode Scheduling",
+        "Capacity Admission",
+        "KV Cache Reuse"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-17T10:56:21.744+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.26085",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.26085"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-17T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "EvoDP checks whether a decode worker can hold the full prompt before binding a request, then uses estimated prefix reuse, remaining decode work, and wait age to place it.",
+        "On a five-node GLM-5.3 replay, the policy modestly raised the rate of requests meeting the first-token deadline over token balancing and reduced tail delays relative to cache-aware routing."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The router reserves a full prompt and an initial output allowance and accounts for reservations missing from asynchronous worker snapshots. In two 40-minute closed-loop replays per policy on five H200 nodes serving GLM-5.3, it delivers 5.42 versus 5.22 requests per second by a four-second first-token target and reduces logical key-value payload by 45.6% versus token balancing. Against the same-stack cache-routing baseline, mean p99 time to first token falls from 41.1 to 22.8 seconds, with more logical cache traffic.",
+        "limitations": "Results use a proprietary session sample and one model and topology. Traffic figures measure logical payload. Protecting the oldest request can delay followers, and longer outputs can trigger native retraction. The implementation and evaluation artifacts are described as a future release."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.26123",
+      "title": "Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading",
+      "category": "3.3",
+      "tags": [
+        "Hybrid Inference",
+        "Latency Objectives",
+        "Overflow Routing"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-17T10:57:03.529+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.26123",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.26123"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-17T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Nimbus uses a calibrated schedule to decide whether a request can stay on a local GPU after its profiled remote cutoff without delaying requests the system has already committed to serve.",
+        "On the authors’ coding trace, the router reduced both remote charges and missed latency targets relative to sending overflow to the remote provider immediately."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The router uses a profiled remote cutoff and a local plan for first-token and per-output-token targets. Across three runs of a 1,711-request H100 replay using FP8 Qwen3.6-35B-A3B, violations fall from 1.27% under eager overflow to 0.23%, while remote charges fall by 55.3%. The report also provides two consecutive days of live observations and a separate fixed-trajectory coding replay.",
+        "limitations": "Commitments depend on calibrated latency estimates. The main replay imposes recorded output lengths and excludes oversized prompts. The live comparison covers two consecutive days and measures violations for local requests only. Reported savings cover remote charges."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.22688",
+      "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
+      "category": "3.4",
+      "tags": [
+        "KV Offloading",
+        "Self-Speculative Decoding",
+        "Memory Bandwidth"
+      ],
+      "published_on": "2026-12-14",
+      "first_seen_at": "2026-12-15T11:06:52.022+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.22688",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.22688"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-15T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Coda drafts tokens from a compact key-value cache and reloads evicted pages for full-attention verification, batching requests at different stages to spread transfers across decoding steps.",
+        "This gives the engine capacity for more concurrent long-context requests in the reported experiments while preserving full-attention verification."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Coda combines sparse self-drafting and full-attention verification with compact DMA transfers and mixed draft and verify batches. Authors report 1.30–2.79 times default vLLM's maximum generation throughput on H100 NVL with BF16 models across three evaluated workloads. The GH200 comparison uses only AA-LCR. The delayed entry retains the December 14 submission date and original December 15 announcement, with the earlier first-seen record.",
+        "limitations": "The figures compare peaks from concurrency sweeps. Gains depend on cache pressure and draft acceptance, and performance can approach vLLM when the cache fits. The paper describes a future code release."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-17",
+      "report_path": "reports/2026/12/2026-12-17.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.23076",
       "title": "Deep Latent State Propagation for Autoregressive Transformers",
@@ -20696,7 +21059,7 @@
       "group": "llm-recipe",
       "title": "Data Curation & Tokenization",
       "path": "topics/llm-recipe/data-curation-tokenization/README.md",
-      "count": 18
+      "count": 19
     },
     {
       "id": "1.2",
@@ -20738,14 +21101,14 @@
       "group": "llm-recipe",
       "title": "Reinforcement Learning & Reasoning",
       "path": "topics/llm-recipe/reinforcement-learning-reasoning/README.md",
-      "count": 26
+      "count": 27
     },
     {
       "id": "1.8",
       "group": "llm-recipe",
       "title": "Distillation & Model Compression",
       "path": "topics/llm-recipe/distillation-model-compression/README.md",
-      "count": 34
+      "count": 35
     },
     {
       "id": "1.9",
@@ -20773,7 +21136,7 @@
       "group": "ai-agent-dev",
       "title": "Tool Use & Environment Interaction",
       "path": "topics/ai-agent-dev/tool-use-environment-interaction/README.md",
-      "count": 15
+      "count": 16
     },
     {
       "id": "2.3",
@@ -20808,14 +21171,14 @@
       "group": "ai-agent-dev",
       "title": "Agent Harness & Reliability",
       "path": "topics/ai-agent-dev/agent-harness-reliability/README.md",
-      "count": 19
+      "count": 20
     },
     {
       "id": "2.8",
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 66
+      "count": 67
     },
     {
       "id": "3.1",
@@ -20836,14 +21199,14 @@
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 37
+      "count": 39
     },
     {
       "id": "3.4",
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 34
+      "count": 35
     },
     {
       "id": "3.5",

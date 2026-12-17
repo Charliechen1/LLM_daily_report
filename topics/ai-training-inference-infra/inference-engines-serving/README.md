@@ -5,6 +5,38 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving](<https://arxiv.org/abs/2612.26085>)
+
+EvoDP checks whether a decode worker can hold the full prompt before binding a request, then uses estimated prefix reuse, remaining decode work, and wait age to place it. On a five-node GLM-5.3 replay, the policy modestly raised the rate of requests meeting the first-token deadline over token balancing and reduced tail delays relative to cache-aware routing.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-17T10:56:21.744+00:00 · **Novelty:** new · **Tags:** Decode Scheduling, Capacity Admission, KV Cache Reuse
+
+**Public availability:** 2026-12-17T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.26085>)
+
+**Evidence:** research-paper; full-text. The router reserves a full prompt and an initial output allowance and accounts for reservations missing from asynchronous worker snapshots. In two 40-minute closed-loop replays per policy on five H200 nodes serving GLM-5.3, it delivers 5.42 versus 5.22 requests per second by a four-second first-token target and reduces logical key-value payload by 45.6% versus token balancing. Against the same-stack cache-routing baseline, mean p99 time to first token falls from 41.1 to 22.8 seconds, with more logical cache traffic.
+
+**Limitations:** Results use a proprietary session sample and one model and topology. Traffic figures measure logical payload. Protecting the oldest request can delay followers, and longer outputs can trigger native retraction. The implementation and evaluation artifacts are described as a future release.
+
+## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
+
+### [Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading](<https://arxiv.org/abs/2612.26123>)
+
+Nimbus uses a calibrated schedule to decide whether a request can stay on a local GPU after its profiled remote cutoff without delaying requests the system has already committed to serve. On the authors’ coding trace, the router reduced both remote charges and missed latency targets relative to sending overflow to the remote provider immediately.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-17T10:57:03.529+00:00 · **Novelty:** new · **Tags:** Hybrid Inference, Latency Objectives, Overflow Routing
+
+**Public availability:** 2026-12-17T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.26123>)
+
+**Evidence:** research-paper; full-text. The router uses a profiled remote cutoff and a local plan for first-token and per-output-token targets. Across three runs of a 1,711-request H100 replay using FP8 Qwen3.6-35B-A3B, violations fall from 1.27% under eager overflow to 0.23%, while remote charges fall by 55.3%. The report also provides two consecutive days of live observations and a separate fixed-trajectory coding replay.
+
+**Limitations:** Commitments depend on calibrated latency estimates. The main replay imposes recorded output lengths and excludes oversized prompts. The live comparison covers two consecutive days and measures violations for local requests only. Reported savings cover remote charges.
+
 ## [2026-12-15](../../../reports/2026/12/2026-12-15.md) — PARTIAL SEARCH
 
 ### [ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models](<https://arxiv.org/abs/2612.21600>)
