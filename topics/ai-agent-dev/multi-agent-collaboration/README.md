@@ -5,6 +5,22 @@ Division of work, communication, delegation, collaboration topology and shared m
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [SmolSwarm: Learning to Collaborate Through Self-Distillation](<https://huggingface.co/blog/smolswarm>)
+
+Hugging Face fine-tuned Qwen3.5-9B on its own verified math trajectories from four-agent teams, keeping interactions where teammates shared and checked work. On 400 held-out competition math problems, a four-agent team reached 76.0% mean member accuracy versus 65.0% for a single SmolSwarm agent at the same total output-token budget. Fine-tuning on solo solutions improved individual scores but hurt teamwork in the study, making training data provenance important when designing a swarm.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T11:01:26.024+00:00 · **Novelty:** new · **Tags:** Multi-Agent Learning, Shared Message Board, Supervised Fine-Tuning, Math Reasoning
+
+**Public availability:** 2026-12-17T15:28:56Z (dated primary source). [Timing source](<https://github.com/huggingface/blog/commit/637391ccc41ef97267ce9d030c5a292e2351f9c5>) · [Timing source](<https://huggingface.co/blog/smolswarm>)
+
+[Blog](<https://huggingface.co/blog/smolswarm>) · [Code](<https://github.com/huggingface/smol-swarm>) · [Project](<https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B>)
+
+**Evidence:** technical-report; full-text. The authors retain 4,119 of 18,098 trajectories using answer correctness, trace quality, and collaborative behavior. Supervised loss applies to the focal agent's own responses. In the solo-tuning ablation using the same team prompt, base, solo-tuned, and collaboration-tuned teams scored 69.8%, 60.6%, and 76.0% mean member accuracy on AoPS Bench. The article reports a separate comparison with a token-matched serial agent. The released checkpoint, data card, and recipes are accessible. This is a released 9B model and a new cross-benchmark training comparison beyond the earlier Hugging Face dispatch and private-information studies.
+
+**Limitations:** The training and tests focus on competition math with one base checkpoint and a specific shared-board harness. The solo control uses the same problem pool but different filtering yields and more supervised tokens. Latency is derived from replay at fixed model speeds, and the reinforcement-learning follow-up is preliminary.
+
 ## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
 
 ### [More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows](<https://arxiv.org/abs/2612.24280>)

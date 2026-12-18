@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [Molmo 3: Serving Attention-Based Pointing and Segmentation in vLLM](<https://allenai.org/papers/molmo3>)
+
+Ai2 documents how its Molmo 3 plugin carries image features and per-request grounding state across decoding steps in vLLM-Omni so the model can return points and masks alongside text. The engineering report explains where this integration needs extra state and which serving features it gives up, and the updated training repository exposes fine-tuning code and both stages' checkpoints.
+
+**Published:** 2026-12-03 · **First seen:** 2026-12-18T11:01:26.233+00:00 · **Novelty:** material-update · **Tags:** Vision-Language Models, Structured Outputs, vLLM-Omni, Multimodal Serving
+
+[Paper](<https://allenai.org/papers/molmo3>) · [Blog](<https://allenai.org/blog/molmo3-vllm>) · [Code](<https://github.com/allenai/molmo3-vllm>) · [Project](<https://github.com/allenai/molmo3>)
+
+**Evidence:** engineering-report; full-text. The walkthrough follows the vision features from preprocessing to the grounding heads and returns decoded point coordinates and masks through the plugin's output path. The plugin README documents structured response formats and the separate Molmo 3 repository now includes a referring-expression segmentation fine-tuning example.
+
+**Limitations:** The in-depth port report does not establish a throughput or quality improvement. Its configuration lacks prefix caching, speculative decoding, pipeline parallelism, beam search, and the listed full compilation modes. Full original training scripts remain pending.
+
+**Update:** The 2026-12-17 Ai2 engineering report describes the serving integration stage by stage, including how the vLLM-Omni port preserves grounding state and returns structured masks and coordinates. Ai2's same-day repository update adds fine-tuning code and native checkpoints. The December 4 report covered the architecture, evaluations, and original model release.
+
 ## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
 
 ### [EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving](<https://arxiv.org/abs/2612.26085>)

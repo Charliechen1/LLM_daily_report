@@ -5,6 +5,20 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [Introducing Inkling Interaction](<https://thinkingmachines.ai/news/inkling-interaction/>)
+
+Inkling Interaction updates Thinking Machines Lab’s real-time model to use fewer audio tokens and carry out tool calls in parallel with a live conversation. The release separates standalone performance from performance with a second model, whose help is most visible on longer chains of tool calls.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T11:00:04.762+00:00 · **Novelty:** new · **Tags:** Full-Duplex Interaction, Multimodal Models, Parallel Decoding
+
+[Blog](<https://thinkingmachines.ai/news/inkling-interaction/>) · [Code](<https://github.com/sgl-project/sglang/pull/55135>) · [Project](<https://playground.thinkingmachines.ai/>)
+
+**Evidence:** technical-report; full-text. The December launch report describes a new 410B-total, 11.6B-active model. It halves the audio rate from 20 to 10 Hz, expands full-duplex pretraining data to 400B tokens and adds a 500B-token long-context mid-training stage. The May preview already described time-aligned micro-turns and delegation to a backend. The December model can fork several branches from live context to perform tool work or dispatch longer backend sessions, and merges returned results into the continuing conversation. In the launch table, τ-Voice 2.0 scores 78.9 standalone and 88.4 with the medium-effort Inkling 2 backend. τ-Banking moves from 12.4 to 34.0, while τ-Entity moves from 57.0 to 55.5. The two referenced SGLang contributions concern streaming-session forks and predate the model launch. The official article is dated December 17, and timestamped contemporary coverage at December 18 01:32 UTC places the release before the daily cutoff. Earliest retained matching timestamped native discovery completed December 18 at 11:00:04.762309 UTC.
+
+**Limitations:** The launch provides combined training and system results with limited evidence about each change’s individual contribution. Benchmark settings and reasoning budgets differ across models. The playground uses a different Inkling 2 Small backend at low effort and samples video at 1 frame per second. The lab reports frequent waits for the full request before issuing calls, difficulties with long chains of dependent calls, and errors on hard-to-read text. The API is a design-partner preview. Model weights and raw training traces were unavailable in checked sources.
+
 ## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
 
 ### [Deep Latent State Propagation for Autoregressive Transformers](<https://arxiv.org/abs/2612.23076>)

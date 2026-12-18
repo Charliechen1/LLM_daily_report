@@ -5,6 +5,22 @@ Data loading, storage throughput, distributed checkpoints, recovery and fault to
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [StallRelay: Separating Stall Detection from Recovery in Distributed Training](<https://arxiv.org/abs/2612.27823>)
+
+StallRelay reports what distributed-training monitors actually observed, including when evidence is unavailable, and lets the application decide whether to wait, diagnose the issue or request a restart. In a small A800 Transformer test, pause alerts arrived near the same two-second deadline as three baselines, while StallRelay also flagged a metrics-reduction mismatch in all ten trials.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T03:00:00.452-08:00 · **Novelty:** new · **Tags:** Fault Detection, Training Recovery, Observability
+
+**Public availability:** 2026-12-18T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.27823v1>)
+
+**Evidence:** research-paper; full-text. Complete scientific main text, Figure 2 and Tables 3–5 reviewed. The event contract carries run and process identity, evidence age and observation coverage, while separately scheduled handler processes let detection continue during a failed or blocked handler. In a 13M-parameter WikiText-2 Transformer comparison using ten independent launches per method and scenario, the progress timeout, NCCL watchdog and NVRx detected both injected pauses at about two seconds. StallRelay flagged the SUM/MAX disagreement at a median 68.6 ms while training continued, and the tested online baseline settings flagged 0/10. Fourteen group restarts on A800 and Ascend 910B4 reproduced matched small-MLP reference state. Paired monitoring overhead point estimates span 0.04–1.17%, with both A800 intervals overlapping zero. Native original DC and the official schedule support Dec 18 01:00 UTC for the paper.
+
+**Limitations:** The main comparison uses a small byte-level model, controlled software disturbances, narrow online baseline configurations and no full offline Flight Recorder analysis. Fault injection and the two-node/four-device checks do not measure production false-alarm rates or recovery from hardware faults, kernel deadlocks or link failures. Restart consistency assumes matched backend, precision, device count, seed and operators. A corresponding public author implementation was not verified.
+
 ## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
 
 ### [FlashFix: Live Failure Recovery for Distributed Training via Node Hot-Swapping](<https://arxiv.org/abs/2612.24905>)

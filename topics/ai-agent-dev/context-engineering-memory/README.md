@@ -5,6 +5,36 @@ Context organization/compression, working memory, long-term memory and state.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents](<https://arxiv.org/abs/2612.28038>)
+
+LazySweep schedules context edits by weighing the cost of rereading expired tool output against the cost of rebuilding the affected prompt cache. In recorded agent sessions, the rule kept input costs close to a hindsight optimum across a range of cache prices.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T11:00:04.242+00:00 · **Novelty:** new · **Tags:** Context Editing, Prefix Caching, Cost-Aware Scheduling
+
+**Public availability:** 2026-12-18T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.28038v1>)
+
+**Evidence:** research-paper; full-text. Read the scientific main text and the live protocol in Appendix E. With the default 10-call marking rule, the authors reprice 7,215 recorded sessions across nine trace sets and seven price ratios. Input cost stayed within 6.8% of the offline optimum across the 63 aggregate settings. In the first live comparison on 300 Django and SymPy issues, eager masking used 1.63 times the input cost at a 12.5-fold price ratio. LazySweep solved 1.4 percentage points fewer issues than eager masking, with a 95% interval of −3.4 to +0.6. Original Friday cs.CL listings and the official schedule support the inferred December 18 announcement.
+
+**Limitations:** Replay holds trajectories and expiration marks fixed. The first live comparison with overflow-only sweeping missed the five-point noninferiority margin, while the prespecified confirmation found +0.7 points with a 95% interval of −1.5 to +2.7. The pooled analysis across five runs is exploratory. The theoretical guarantee covers full sweeps and the tests under heavy cache eviction favor earlier editing. The source search found no matching public implementation.
+
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [Perplexity Harness: Asynchronous Compaction with Prefix Reuse](<https://www.perplexity.ai/hub/blog/intelligence-architecture>)
+
+Perplexity's harness starts summarizing at 70% of the context compaction threshold, reuses the current cached prefix, and carries forward messages that arrived while the summary ran. The team reports that live testing reduced the time the agent was blocked at compaction from 39 to 2.2 seconds and reduced cost per turn by 4.4%.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T11:01:27.021+00:00 · **Novelty:** new · **Tags:** Context Compaction, Prefix Caching, Agent Harnesses
+
+[Blog](<https://www.perplexity.ai/en-GB/hub/blog/intelligence-architecture>) · [Project](<https://www.perplexity.ai/en-GB/hub/blog/introducing-perplexity-for-engineering>)
+
+**Evidence:** engineering-report; full-text. The mutable-context section and Figure 9 separate producing a summary from installing it at the next model invocation. The foreground agent waits only if it reaches the hard threshold before the summary completes. The engineering report measures this harness behavior independently of the earlier Hydra work on multi-agent reinforcement learning.
+
+**Limitations:** The compaction figures are Perplexity's production measurements. The post does not provide the sample size, workload breakdown, or a recall-quality evaluation for the compaction comparison. The harness implementation is not released with the article.
+
 ## [2026-12-16](../../../reports/2026/12/2026-12-16.md) — PARTIAL SEARCH
 
 ### [CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers](<https://arxiv.org/abs/2612.24625>)

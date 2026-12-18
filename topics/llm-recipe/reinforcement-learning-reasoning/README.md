@@ -5,6 +5,22 @@ RLHF, RLVR, policy optimization, reasoning training, tool use and multi-turn age
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [Count the constraints, not the tests: verifier diversity in reinforcement learning from execution feedback](<https://arxiv.org/abs/2612.29096>)
+
+The authors group unit tests by whether they pass or fail on the same sampled programs, then select tests from distinct groups to reward a coding model during reinforcement learning. Keeping the number of reward tests fixed, the diverse selection raises single-attempt success from 9.5% to 11.0% on held-out synthetic Java tasks, with a much smaller change across twenty attempts.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T11:00:04.413+00:00 · **Novelty:** new · **Tags:** Verifiable Rewards, Code Generation, Test Diversity
+
+**Public availability:** 2026-12-18T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.AI/recent?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.29096>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.29096>)
+
+**Evidence:** research-paper; full-text. Sections 3–6 group tests by identical outcomes on distinct compiling programs among twenty samples from a fixed checkpoint. From 27,682 generated tasks, the within-task comparison retains 9,535 with at least three clusters of at least three tests, including 1,907 held-out tasks. Five arms start from the same warm Qwen2.5-Coder-1.5B-Instruct checkpoint and use the same prompt, training steps and three tests per task. They vary which tests contribute to the GRPO reward. With three seeds per arm, Table 2 reports pass@1 of 11.0% for three clusters, 9.5% for one cluster, 9.4% for the pass-rate-matched single cluster and 10.3% for random selection. Against the ordinary one-cluster arm, pass@20 moves from 15.6% to 16.0%, with the task-paired interval spanning zero in Appendix L. The v1 receipt is December 17 16:39:30 UTC. Friday's original cs.AI listing and dated RECENT batch, read with the official schedule, support inferred December 18 01:00 UTC availability. The earliest retained matching cs.LG RECENT retrieval completed at 11:00:04.413899 UTC.
+
+**Limitations:** Cluster identity depends on the fixed checkpoint and limited sample. The comparison uses a selected subset of generated Java tasks and 46.5% of held-out expected values come from a generator rule. On the 279 held-out suites without rule-written tests the diverse arm is statistically level with random selection. Similar reward-tie rates in training and the weight-space first-update control limit the mechanism claim. The anonymous repository landing returned HTTP 401, while its file API listed the analysis and training artifacts. Code and data were not executed or independently reproduced.
+
 ## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
 
 ### [Hydra: Scaling Multi-Agent Reinforcement Learning for Research](<https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research>)

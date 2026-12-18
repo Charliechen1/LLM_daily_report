@@ -5,6 +5,22 @@ GPU kernels, operator fusion, compilation, execution graphs and hardware adaptat
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads](<https://arxiv.org/abs/2612.28884>)
+
+SieveTok uses an exact lookup for common byte-pair encoding pieces, merges the remaining pieces separately and gives short online requests isolated resources on a GPU running bulk tokenization. The authors report matching plain-text reference token IDs across six tokenizer families and processing 195 GB/s continuously or 326 GB/s in short tests on one eight-GPU server.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T03:00:00.435-08:00 · **Novelty:** new · **Tags:** GPU Tokenization, Byte-Pair Encoding, Tail Latency
+
+**Public availability:** 2026-12-18T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.28884v1>)
+
+**Evidence:** research-paper; full-text. Complete scientific main text with Appendix B exactness ledger and Appendix G sustained-load measurements reviewed. Figures 6–10 and Tables 1–2 inspected. Bit-parallel regex splitting reconciles tile boundaries and resets at request seams, an offline fixed-point sieve handles eligible vocabulary hits, and per-batch deduplication and length-grouped merges handle misses. On eight RTX PRO 6000 Workstation GPUs, DeepSeek-V4.1-Flash tokenization of OpenWebText reached 194.8 GB/s continuously and 326.1 GB/s in short pinned-host-to-pinned-host tests, versus 24.1 GB/s from the 128-core Gigatoken comparison. A different single-card Llama-3.1 test sustained roughly 40,000 4 KiB requests/s at roughly 0.5 ms arrival p99 next to a 50 GB/s batch stream. Separate GPU-kernel-only measurements show 13.5–19.5× the prior exact GPU kernel. In a cached-prefix SGLang test on RTX 5090, Gigatoken and SieveTok both brought unloaded Qwen3-8B median time to first token from 46–48 ms to about 25 ms. Native original DC and the official schedule support Dec 18 01:00 UTC for the paper. The earliest successful catalog receipt is a cs.PF cross-list used only to date discovery.
+
+**Limitations:** Exactness concerns the supported plain-text input paths, with chat-template tokens and specified normalization handled on the host and certain unsupported inputs falling back to CPU. A warm CPU thread beat the GPU at 4 KiB. Long uninterrupted pieces reduced kernel throughput to 0.4–0.7 GB/s, and the sustained host bottleneck remained unexplained. Eight-card batch throughput is a single-server measurement and differs from integrated model serving. A corresponding public author implementation was not verified.
+
 ## [2026-12-14](../../../reports/2026/12/2026-12-14.md) — PARTIAL SEARCH
 
 ### [No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference](<https://arxiv.org/abs/2612.18018>)

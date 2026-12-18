@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-18",
+      "path": "reports/2026/12/2026-12-18.md",
+      "source": "data/reports/2026/12/2026-12-18.json",
+      "search_status": "partial",
+      "entries": 10
+    },
+    {
       "date": "2026-12-17",
       "path": "reports/2026/12/2026-12-17.md",
       "source": "data/reports/2026/12/2026-12-17.json",
@@ -565,6 +572,391 @@
     }
   ],
   "entries": [
+    {
+      "id": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "title": "Introducing Inkling Interaction",
+      "category": "1.2",
+      "tags": [
+        "Full-Duplex Interaction",
+        "Multimodal Models",
+        "Parallel Decoding"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T11:00:04.762+00:00",
+      "canonical_url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "links": {
+        "blog": "https://thinkingmachines.ai/news/inkling-interaction/",
+        "code": "https://github.com/sgl-project/sglang/pull/55135",
+        "project": "https://playground.thinkingmachines.ai/"
+      },
+      "novelty": "new",
+      "summary": [
+        "Inkling Interaction updates Thinking Machines Lab’s real-time model to use fewer audio tokens and carry out tool calls in parallel with a live conversation.",
+        "The release separates standalone performance from performance with a second model, whose help is most visible on longer chains of tool calls."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The December launch report describes a new 410B-total, 11.6B-active model. It halves the audio rate from 20 to 10 Hz, expands full-duplex pretraining data to 400B tokens and adds a 500B-token long-context mid-training stage. The May preview already described time-aligned micro-turns and delegation to a backend. The December model can fork several branches from live context to perform tool work or dispatch longer backend sessions, and merges returned results into the continuing conversation. In the launch table, τ-Voice 2.0 scores 78.9 standalone and 88.4 with the medium-effort Inkling 2 backend. τ-Banking moves from 12.4 to 34.0, while τ-Entity moves from 57.0 to 55.5. The two referenced SGLang contributions concern streaming-session forks and predate the model launch. The official article is dated December 17, and timestamped contemporary coverage at December 18 01:32 UTC places the release before the daily cutoff. Earliest retained matching timestamped native discovery completed December 18 at 11:00:04.762309 UTC.",
+        "limitations": "The launch provides combined training and system results with limited evidence about each change’s individual contribution. Benchmark settings and reasoning budgets differ across models. The playground uses a different Inkling 2 Small backend at low effort and samples video at 1 frame per second. The lab reports frequent waits for the full request before issuing calls, difficulties with long chains of dependent calls, and errors on hard-to-read text. The API is a design-partner preview. Model weights and raw training traces were unavailable in checked sources."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.29096",
+      "title": "Count the constraints, not the tests: verifier diversity in reinforcement learning from execution feedback",
+      "category": "1.7",
+      "tags": [
+        "Verifiable Rewards",
+        "Code Generation",
+        "Test Diversity"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T11:00:04.413+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.29096",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.29096"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-18T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://arxiv.org/list/cs.AI/recent?show=2000",
+          "https://arxiv.org/abs/2612.29096",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "The authors group unit tests by whether they pass or fail on the same sampled programs, then select tests from distinct groups to reward a coding model during reinforcement learning.",
+        "Keeping the number of reward tests fixed, the diverse selection raises single-attempt success from 9.5% to 11.0% on held-out synthetic Java tasks, with a much smaller change across twenty attempts."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Sections 3–6 group tests by identical outcomes on distinct compiling programs among twenty samples from a fixed checkpoint. From 27,682 generated tasks, the within-task comparison retains 9,535 with at least three clusters of at least three tests, including 1,907 held-out tasks. Five arms start from the same warm Qwen2.5-Coder-1.5B-Instruct checkpoint and use the same prompt, training steps and three tests per task. They vary which tests contribute to the GRPO reward. With three seeds per arm, Table 2 reports pass@1 of 11.0% for three clusters, 9.5% for one cluster, 9.4% for the pass-rate-matched single cluster and 10.3% for random selection. Against the ordinary one-cluster arm, pass@20 moves from 15.6% to 16.0%, with the task-paired interval spanning zero in Appendix L. The v1 receipt is December 17 16:39:30 UTC. Friday's original cs.AI listing and dated RECENT batch, read with the official schedule, support inferred December 18 01:00 UTC availability. The earliest retained matching cs.LG RECENT retrieval completed at 11:00:04.413899 UTC.",
+        "limitations": "Cluster identity depends on the fixed checkpoint and limited sample. The comparison uses a selected subset of generated Java tasks and 46.5% of held-out expected values come from a generator rule. On the 279 held-out suites without rule-written tests the diverse arm is statistically level with random selection. Similar reward-tie rates in training and the weight-space first-update control limit the mechanism claim. The anonymous repository landing returned HTTP 401, while its file API listed the analysis and training artifacts. Code and data were not executed or independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.28038",
+      "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents",
+      "category": "2.3",
+      "tags": [
+        "Context Editing",
+        "Prefix Caching",
+        "Cost-Aware Scheduling"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T11:00:04.242+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.28038",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.28038v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-18T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/list/cs.CL/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "LazySweep schedules context edits by weighing the cost of rereading expired tool output against the cost of rebuilding the affected prompt cache.",
+        "In recorded agent sessions, the rule kept input costs close to a hindsight optimum across a range of cache prices."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the scientific main text and the live protocol in Appendix E. With the default 10-call marking rule, the authors reprice 7,215 recorded sessions across nine trace sets and seven price ratios. Input cost stayed within 6.8% of the offline optimum across the 63 aggregate settings. In the first live comparison on 300 Django and SymPy issues, eager masking used 1.63 times the input cost at a 12.5-fold price ratio. LazySweep solved 1.4 percentage points fewer issues than eager masking, with a 95% interval of −3.4 to +0.6. Original Friday cs.CL listings and the official schedule support the inferred December 18 announcement.",
+        "limitations": "Replay holds trajectories and expiration marks fixed. The first live comparison with overflow-only sweeping missed the five-point noninferiority margin, while the prespecified confirmation found +0.7 points with a 95% interval of −1.5 to +2.7. The pooled analysis across five runs is exploratory. The theoretical guarantee covers full sweeps and the tests under heavy cache eviction favor earlier editing. The source search found no matching public implementation."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://www.perplexity.ai/hub/blog/intelligence-architecture",
+      "title": "Perplexity Harness: Asynchronous Compaction with Prefix Reuse",
+      "category": "2.3",
+      "tags": [
+        "Context Compaction",
+        "Prefix Caching",
+        "Agent Harnesses"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T11:01:27.021+00:00",
+      "canonical_url": "https://www.perplexity.ai/hub/blog/intelligence-architecture",
+      "links": {
+        "blog": "https://www.perplexity.ai/en-GB/hub/blog/intelligence-architecture",
+        "project": "https://www.perplexity.ai/en-GB/hub/blog/introducing-perplexity-for-engineering"
+      },
+      "summary": [
+        "Perplexity's harness starts summarizing at 70% of the context compaction threshold, reuses the current cached prefix, and carries forward messages that arrived while the summary ran.",
+        "The team reports that live testing reduced the time the agent was blocked at compaction from 39 to 2.2 seconds and reduced cost per turn by 4.4%."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "The mutable-context section and Figure 9 separate producing a summary from installing it at the next model invocation. The foreground agent waits only if it reaches the hard threshold before the summary completes. The engineering report measures this harness behavior independently of the earlier Hydra work on multi-agent reinforcement learning.",
+        "limitations": "The compaction figures are Perplexity's production measurements. The post does not provide the sample size, workload breakdown, or a recall-quality evaluation for the compaction comparison. The harness implementation is not released with the article."
+      },
+      "novelty": "new",
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://huggingface.co/blog/smolswarm",
+      "title": "SmolSwarm: Learning to Collaborate Through Self-Distillation",
+      "category": "2.6",
+      "tags": [
+        "Multi-Agent Learning",
+        "Shared Message Board",
+        "Supervised Fine-Tuning",
+        "Math Reasoning"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T11:01:26.024+00:00",
+      "canonical_url": "https://huggingface.co/blog/smolswarm",
+      "links": {
+        "blog": "https://huggingface.co/blog/smolswarm",
+        "code": "https://github.com/huggingface/smol-swarm",
+        "project": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+      },
+      "summary": [
+        "Hugging Face fine-tuned Qwen3.5-9B on its own verified math trajectories from four-agent teams, keeping interactions where teammates shared and checked work.",
+        "On 400 held-out competition math problems, a four-agent team reached 76.0% mean member accuracy versus 65.0% for a single SmolSwarm agent at the same total output-token budget.",
+        "Fine-tuning on solo solutions improved individual scores but hurt teamwork in the study, making training data provenance important when designing a swarm."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The authors retain 4,119 of 18,098 trajectories using answer correctness, trace quality, and collaborative behavior. Supervised loss applies to the focal agent's own responses. In the solo-tuning ablation using the same team prompt, base, solo-tuned, and collaboration-tuned teams scored 69.8%, 60.6%, and 76.0% mean member accuracy on AoPS Bench. The article reports a separate comparison with a token-matched serial agent. The released checkpoint, data card, and recipes are accessible. This is a released 9B model and a new cross-benchmark training comparison beyond the earlier Hugging Face dispatch and private-information studies.",
+        "limitations": "The training and tests focus on competition math with one base checkpoint and a specific shared-board harness. The solo control uses the same problem pool but different filtering yields and more supervised tokens. Latency is derived from replay at fixed model speeds, and the reinforcement-learning follow-up is preliminary."
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-17T15:28:56Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://github.com/huggingface/blog/commit/637391ccc41ef97267ce9d030c5a292e2351f9c5",
+          "https://huggingface.co/blog/smolswarm"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+      "title": "How we built raven-1 to evaluate million-token agent trajectories",
+      "category": "2.8",
+      "tags": [
+        "Trajectory Evaluation",
+        "Evidence Spans",
+        "Long Context"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-17T10:56:48.330+00:00",
+      "canonical_url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+      "links": {
+        "blog": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+        "project": "https://docs.langchain.com/langsmith/trajectory-model-openrouter"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-16T16:49:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+        ]
+      },
+      "summary": [
+        "Raven-1 uses a small model to select relevant chunks from an agent trace, then a decision model answers evaluation questions and points to supporting passages in the original trace.",
+        "This design lets developers inspect evidence from long runs while reserving most of the expensive computation for the selected text."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read both LangChain articles and checked the reported figures and provider documentation. A 70-million-parameter model ranks 128-token chunks against each question. A pruned Qwen mixture-of-experts model reads the resulting projection and shares its cache across questions. On 23,767 question-answer pairs from six internal agents, the authors report a score of 77.3 at a modeled $1.14 per thousand trajectories. Opus 5.5 scored 85.3 at $497. The December 16 launch falls within the discovery lookback, and the earlier December 17 index observation is retained.",
+        "limitations": "The score averages balanced accuracy or macro F1 over 27 questions. The benchmark comes from internal agents, and competing systems use deterministic preprocessing to fit their context windows. Costs use launch prices and logged inputs. The reported 74.8% evidence match measures agreement with reference spans conditional on a span being returned. Provider access is documented, while model weights, training implementation and benchmark data were unavailable in the inspected sources."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.27534",
+      "title": "IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems",
+      "category": "3.2",
+      "tags": [
+        "Deterministic Rollouts",
+        "Numerical Contracts",
+        "Cross-Runtime Verification"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-18T03:00:00.613-08:00",
+      "canonical_url": "https://arxiv.org/abs/2612.27534",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.27534v1",
+        "code": "https://github.com/FirstLight-org/IsoExec"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-18T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "The IsoExec paper shows how training and rollout engines can share the floating-point operations that determine each output while keeping independent choices about batching, placement and pipelining.",
+        "Across six reinforcement-learning workloads, the authors report matching sampled-token log probabilities at all 220 measured steps and 4.1–28.7% less end-to-end time per 1,000 generated tokens than their tuned native baselines."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Complete scientific main text, figures 4–6 and Table 2 reviewed. Regions express dtype and batching, reduction-sharding and cross-call invariants over declared domains. A static checker admits schedules, then a PTX checker compares compiled kernels to those schedules for supported shapes and launch plans. The four 50-step BF16 workloads used one 8-H100 node and the two 10-step workloads used three 8-B200 nodes. Five BF16 workload improvements are 4.1–21.5%. Separately, Megatron on four B200s reproduced vLLM on four H100s on 106,008 sampled Qwen3.8-27B GSM8K tokens, with rollout throughput 0.88× native and scoring throughput 1.93× native. This entry covers the new paper’s region-contract and verifier design, six-workload study and cross-generation scoring measurement. The same core library was already shipping as PyPI 0.1.0 on Nov 25. The older package description shows a unified numerical path and exact checks but does not report this paper’s evaluation. The current public repository history starts with a Dec 18 initial-release commit. Native original LG and the official schedule support Dec 18 01:00 UTC for the paper while retaining its Dec 16 submission date.",
+        "limitations": "Forward agreement holds for identical weights, inputs and scoring under the admitted schedule and compatible hardware operations. The study uses short 10–50-step runs and does not establish downstream learning or convergence improvements. The largest gain is for mixed-precision DeepSeek-V4.1-Flash, where the compared native trainer uses BF16 scoring and the native vLLM path lacks torch.compile. Several prefill kernels are slower, and the Qwen3.8 SkyRL rollout stage is 7.7% slower per 1,000 tokens."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://allenai.org/papers/molmo3",
+      "title": "Molmo 3: Serving Attention-Based Pointing and Segmentation in vLLM",
+      "category": "3.3",
+      "tags": [
+        "Vision-Language Models",
+        "Structured Outputs",
+        "vLLM-Omni",
+        "Multimodal Serving"
+      ],
+      "published_on": "2026-12-03",
+      "first_seen_at": "2026-12-18T11:01:26.233+00:00",
+      "canonical_url": "https://allenai.org/papers/molmo3",
+      "links": {
+        "paper": "https://allenai.org/papers/molmo3",
+        "blog": "https://allenai.org/blog/molmo3-vllm",
+        "code": "https://github.com/allenai/molmo3-vllm",
+        "project": "https://github.com/allenai/molmo3"
+      },
+      "summary": [
+        "Ai2 documents how its Molmo 3 plugin carries image features and per-request grounding state across decoding steps in vLLM-Omni so the model can return points and masks alongside text.",
+        "The engineering report explains where this integration needs extra state and which serving features it gives up, and the updated training repository exposes fine-tuning code and both stages' checkpoints."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "The walkthrough follows the vision features from preprocessing to the grounding heads and returns decoded point coordinates and masks through the plugin's output path. The plugin README documents structured response formats and the separate Molmo 3 repository now includes a referring-expression segmentation fine-tuning example.",
+        "limitations": "The in-depth port report does not establish a throughput or quality improvement. Its configuration lacks prefix caching, speculative decoding, pipeline parallelism, beam search, and the listed full compilation modes. Full original training scripts remain pending."
+      },
+      "novelty": "material-update",
+      "update_note": "The 2026-12-17 Ai2 engineering report describes the serving integration stage by stage, including how the vLLM-Omni port preserves grounding state and returns structured masks and coordinates. Ai2's same-day repository update adds fine-tuning code and native checkpoints. The December 4 report covered the architecture, evaluations, and original model release.",
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.28884",
+      "title": "SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads",
+      "category": "3.5",
+      "tags": [
+        "GPU Tokenization",
+        "Byte-Pair Encoding",
+        "Tail Latency"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T03:00:00.435-08:00",
+      "canonical_url": "https://arxiv.org/abs/2612.28884",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.28884v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-18T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "SieveTok uses an exact lookup for common byte-pair encoding pieces, merges the remaining pieces separately and gives short online requests isolated resources on a GPU running bulk tokenization.",
+        "The authors report matching plain-text reference token IDs across six tokenizer families and processing 195 GB/s continuously or 326 GB/s in short tests on one eight-GPU server."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Complete scientific main text with Appendix B exactness ledger and Appendix G sustained-load measurements reviewed. Figures 6–10 and Tables 1–2 inspected. Bit-parallel regex splitting reconciles tile boundaries and resets at request seams, an offline fixed-point sieve handles eligible vocabulary hits, and per-batch deduplication and length-grouped merges handle misses. On eight RTX PRO 6000 Workstation GPUs, DeepSeek-V4.1-Flash tokenization of OpenWebText reached 194.8 GB/s continuously and 326.1 GB/s in short pinned-host-to-pinned-host tests, versus 24.1 GB/s from the 128-core Gigatoken comparison. A different single-card Llama-3.1 test sustained roughly 40,000 4 KiB requests/s at roughly 0.5 ms arrival p99 next to a 50 GB/s batch stream. Separate GPU-kernel-only measurements show 13.5–19.5× the prior exact GPU kernel. In a cached-prefix SGLang test on RTX 5090, Gigatoken and SieveTok both brought unloaded Qwen3-8B median time to first token from 46–48 ms to about 25 ms. Native original DC and the official schedule support Dec 18 01:00 UTC for the paper. The earliest successful catalog receipt is a cs.PF cross-list used only to date discovery.",
+        "limitations": "Exactness concerns the supported plain-text input paths, with chat-template tokens and specified normalization handled on the host and certain unsupported inputs falling back to CPU. A warm CPU thread beat the GPU at 4 KiB. Long uninterrupted pieces reduced kernel throughput to 0.4–0.7 GB/s, and the sustained host bottleneck remained unexplained. Eight-card batch throughput is a single-server measurement and differs from integrated model serving. A corresponding public author implementation was not verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.27823",
+      "title": "StallRelay: Separating Stall Detection from Recovery in Distributed Training",
+      "category": "3.7",
+      "tags": [
+        "Fault Detection",
+        "Training Recovery",
+        "Observability"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T03:00:00.452-08:00",
+      "canonical_url": "https://arxiv.org/abs/2612.27823",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.27823v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-18T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "StallRelay reports what distributed-training monitors actually observed, including when evidence is unavailable, and lets the application decide whether to wait, diagnose the issue or request a restart.",
+        "In a small A800 Transformer test, pause alerts arrived near the same two-second deadline as three baselines, while StallRelay also flagged a metrics-reduction mismatch in all ten trials."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Complete scientific main text, Figure 2 and Tables 3–5 reviewed. The event contract carries run and process identity, evidence age and observation coverage, while separately scheduled handler processes let detection continue during a failed or blocked handler. In a 13M-parameter WikiText-2 Transformer comparison using ten independent launches per method and scenario, the progress timeout, NCCL watchdog and NVRx detected both injected pauses at about two seconds. StallRelay flagged the SUM/MAX disagreement at a median 68.6 ms while training continued, and the tested online baseline settings flagged 0/10. Fourteen group restarts on A800 and Ascend 910B4 reproduced matched small-MLP reference state. Paired monitoring overhead point estimates span 0.04–1.17%, with both A800 intervals overlapping zero. Native original DC and the official schedule support Dec 18 01:00 UTC for the paper.",
+        "limitations": "The main comparison uses a small byte-level model, controlled software disturbances, narrow online baseline configurations and no full offline Flight Recorder analysis. Fault injection and the two-node/four-device checks do not measure production false-alarm rates or recovery from hardware faults, kernel deadlocks or link failures. Restart consistency assumes matched backend, precision, device count, seed and operators. A corresponding public author implementation was not verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-18",
+      "report_path": "reports/2026/12/2026-12-18.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.26601",
       "title": "Implicit Neural Tokenizers",
@@ -21066,7 +21458,7 @@
       "group": "llm-recipe",
       "title": "Model Architecture & Scaling Laws",
       "path": "topics/llm-recipe/model-architecture-scaling-laws/README.md",
-      "count": 26
+      "count": 27
     },
     {
       "id": "1.3",
@@ -21101,7 +21493,7 @@
       "group": "llm-recipe",
       "title": "Reinforcement Learning & Reasoning",
       "path": "topics/llm-recipe/reinforcement-learning-reasoning/README.md",
-      "count": 27
+      "count": 28
     },
     {
       "id": "1.8",
@@ -21143,7 +21535,7 @@
       "group": "ai-agent-dev",
       "title": "Context Engineering & Memory",
       "path": "topics/ai-agent-dev/context-engineering-memory/README.md",
-      "count": 28
+      "count": 30
     },
     {
       "id": "2.4",
@@ -21164,7 +21556,7 @@
       "group": "ai-agent-dev",
       "title": "Multi-Agent Collaboration",
       "path": "topics/ai-agent-dev/multi-agent-collaboration/README.md",
-      "count": 13
+      "count": 14
     },
     {
       "id": "2.7",
@@ -21178,7 +21570,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 67
+      "count": 68
     },
     {
       "id": "3.1",
@@ -21192,14 +21584,14 @@
       "group": "ai-training-inference-infra",
       "title": "RL & Rollout Infrastructure",
       "path": "topics/ai-training-inference-infra/rl-rollout-infrastructure/README.md",
-      "count": 17
+      "count": 18
     },
     {
       "id": "3.3",
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 39
+      "count": 40
     },
     {
       "id": "3.4",
@@ -21213,7 +21605,7 @@
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 33
+      "count": 34
     },
     {
       "id": "3.6",
@@ -21227,7 +21619,7 @@
       "group": "ai-training-inference-infra",
       "title": "Data Pipelines, Storage & Checkpointing",
       "path": "topics/ai-training-inference-infra/data-pipelines-storage-checkpointing/README.md",
-      "count": 9
+      "count": 10
     },
     {
       "id": "3.8",

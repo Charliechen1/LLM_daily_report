@@ -5,6 +5,22 @@ Distributed rollouts, asynchronous RL, generation/training coordination and weig
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems](<https://arxiv.org/abs/2612.27534>)
+
+The IsoExec paper shows how training and rollout engines can share the floating-point operations that determine each output while keeping independent choices about batching, placement and pipelining. Across six reinforcement-learning workloads, the authors report matching sampled-token log probabilities at all 220 measured steps and 4.1–28.7% less end-to-end time per 1,000 generated tokens than their tuned native baselines.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-18T03:00:00.613-08:00 · **Novelty:** new · **Tags:** Deterministic Rollouts, Numerical Contracts, Cross-Runtime Verification
+
+**Public availability:** 2026-12-18T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.LG/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.27534v1>) · [Code](<https://github.com/FirstLight-org/IsoExec>)
+
+**Evidence:** research-paper; full-text. Complete scientific main text, figures 4–6 and Table 2 reviewed. Regions express dtype and batching, reduction-sharding and cross-call invariants over declared domains. A static checker admits schedules, then a PTX checker compares compiled kernels to those schedules for supported shapes and launch plans. The four 50-step BF16 workloads used one 8-H100 node and the two 10-step workloads used three 8-B200 nodes. Five BF16 workload improvements are 4.1–21.5%. Separately, Megatron on four B200s reproduced vLLM on four H100s on 106,008 sampled Qwen3.8-27B GSM8K tokens, with rollout throughput 0.88× native and scoring throughput 1.93× native. This entry covers the new paper’s region-contract and verifier design, six-workload study and cross-generation scoring measurement. The same core library was already shipping as PyPI 0.1.0 on Nov 25. The older package description shows a unified numerical path and exact checks but does not report this paper’s evaluation. The current public repository history starts with a Dec 18 initial-release commit. Native original LG and the official schedule support Dec 18 01:00 UTC for the paper while retaining its Dec 16 submission date.
+
+**Limitations:** Forward agreement holds for identical weights, inputs and scoring under the admitted schedule and compatible hardware operations. The study uses short 10–50-step runs and does not establish downstream learning or convergence improvements. The largest gain is for mixed-precision DeepSeek-V4.1-Flash, where the compared native trainer uses BF16 scoring and the native vLLM path lacks torch.compile. Several prefill kernels are slower, and the Qwen3.8 SkyRL rollout stage is 7.7% slower per 1,000 tokens.
+
 ## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
 
 ### [CoRoll: Fast and Memory-Efficient Mixed-Version Rollout for Asynchronous RL Post-Training](<https://arxiv.org/abs/2612.16393>)

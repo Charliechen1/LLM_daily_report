@@ -5,6 +5,22 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
+
+### [How we built raven-1 to evaluate million-token agent trajectories](<https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories>)
+
+Raven-1 uses a small model to select relevant chunks from an agent trace, then a decision model answers evaluation questions and points to supporting passages in the original trace. This design lets developers inspect evidence from long runs while reserving most of the expensive computation for the selected text.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-17T10:56:48.330+00:00 · **Novelty:** newly-discovered · **Tags:** Trajectory Evaluation, Evidence Spans, Long Context
+
+**Public availability:** 2026-12-16T16:49:00Z (dated primary source). [Timing source](<https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories>)
+
+[Blog](<https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories>) · [Project](<https://docs.langchain.com/langsmith/trajectory-model-openrouter>)
+
+**Evidence:** technical-report; full-text. Read both LangChain articles and checked the reported figures and provider documentation. A 70-million-parameter model ranks 128-token chunks against each question. A pruned Qwen mixture-of-experts model reads the resulting projection and shares its cache across questions. On 23,767 question-answer pairs from six internal agents, the authors report a score of 77.3 at a modeled $1.14 per thousand trajectories. Opus 5.5 scored 85.3 at $497. The December 16 launch falls within the discovery lookback, and the earlier December 17 index observation is retained.
+
+**Limitations:** The score averages balanced accuracy or macro F1 over 27 questions. The benchmark comes from internal agents, and competing systems use deterministic preprocessing to fit their context windows. Costs use launch prices and logged inputs. The reported 74.8% evidence match measures agreement with reference spans conditional on a span being returned. Provider access is documented, while model weights, training implementation and benchmark data were unavailable in the inspected sources.
+
 ## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
 
 ### [C-Bench: State-Conditional Rubric Compliance for Agent Trajectory Auditing](<https://arxiv.org/abs/2612.25888>)
