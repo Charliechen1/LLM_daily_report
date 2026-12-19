@@ -5,6 +5,22 @@ Domain continued pretraining, context extension, continual learning and forgetti
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [Tucano Trem3ndous: Even Better Open Source LLMs for Portuguese](<https://huggingface.co/blog/Polygl0t/tucano3>)
+
+Polyglot documents how it adapted four Qwen backbones for Portuguese by transplanting a tokenizer, continuing pretraining and making separate direct-answer and reasoning variants. The comparisons show gains on Portuguese instruction following and long-context retrieval alongside losses on some code tasks, with training records available for examining those trade-offs.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-19T10:59:33.785+00:00 · **Novelty:** newly-discovered · **Tags:** Continual Pretraining, Portuguese, Tokenizer Transfer
+
+**Public availability:** 2026-12-16T16:06:45.032Z (dated primary source). [Timing source](<https://huggingface.co/blog/Polygl0t/tucano3>)
+
+[Blog](<https://huggingface.co/blog/Polygl0t/tucano3>) · [Project](<https://huggingface.co/collections/Polygl0t/tucano-3-base>) · [Code](<https://github.com/Polygl0t/llm-foundry>)
+
+**Evidence:** technical-report; full-text. The December 16 technical report adds cross-generation comparisons, tokenizer efficiency measurements and a cross-stage account to earlier checkpoint cards. It describes the ResOMP transplant at a high level, followed by one 103B-token continual pretraining pass on 88.4% Portuguese, 5.8% English and 5.8% code. Only attention blocks and norms train during the subsequent context extension. Separate supervised and preference-tuned variants use direct answers or translated reasoning traces. On the ten-task zero-shot Portuguese normalized average, the 4B base scores 52.4 against 48.3 for Qwen3-4B and 50.3 for Tucano 2. At the same smaller starting sizes, the authors report that 4B Instruct's five-task Portuguese average rises from Tucano 2's 60.0 to 65.7. RULER-PT retrieval at 32K rises from 37.8 to 84.6, while HumanEval falls from 64.0 to 43.9. Checked model cards expose specifications and per-step records, and the project links its data and training code. The blog's structured publication timestamp is December 16 16:06:45.032 UTC. Matching December 9–12 checkpoint commits and earlier immutable cards include single-generation and some baseline scores. This entry is for the later comparative report. Earliest retained matching completed model card retrieval is December 19 10:59:33.785616 UTC.
+
+**Limitations:** The release changes tokenizer initialization, training stages and datasets together, so cross-generation gains do not isolate any one intervention. The author defers the exact ResOMP formulation and ablations. The reported tokenizer reduces Portuguese token counts relative to Qwen 3 and increases counts on English and code. The largest Think model trails its Qwen3.6 parent in the reported nine-task average, 79.7 versus 88.7. Source-side metrics and retrieved files were inspected without reproducing the runs.
+
 ## [2026-11-14](../../../reports/2026/11/2026-11-14.md) — PARTIAL SEARCH
 
 ### [daVinci-Prover: Agent-Native Mid-Training for Formal Theorem Proving](<https://arxiv.org/abs/2611.16433>)

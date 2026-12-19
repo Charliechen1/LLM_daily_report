@@ -5,6 +5,22 @@ Capability evaluation, contamination, generalization, robustness, safety and mec
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [GPT-Live-1.2: Full-Duplex Video and Video-Native Safety Evaluation](<https://deploymentsafety.openai.com/gpt-live-1-2>)
+
+GPT-Live-1.2 extends OpenAI’s simultaneous listening and speech system with continuously sampled video, and can pass frames to a reasoning backend when it delegates. OpenAI reports higher graded safety than its earlier Advanced Voice Mode across five pooled video categories, with a significant regression on one separately studied subset.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-19T11:00:02.547+00:00 · **Novelty:** newly-discovered · **Tags:** Full-Duplex Video, Multimodal Evaluation, Voice Agents
+
+**Public availability:** 2026-12-18T08:00:00Z (dated primary source). [Timing source](<https://openai.com/news/rss.xml>) · [Timing source](<https://openai.com/index/introducing-gpt-live-1-2/>)
+
+[Blog](<https://openai.com/index/introducing-gpt-live-1-2/>) · [Project](<https://developers.openai.com/api/docs/models/gpt-live-1.2>)
+
+**Evidence:** technical-report; full-text. The original GPT-Live architecture supported full-duplex audio. Sections 3.1 and 3.2 of the new model card describe fresh matched voice and video safety evaluations and separate runs with delegation enabled and disabled. Video examples came from filtered production conversations, deliberately filmed and synthesized clips, and prior red-team tests. The system card identifies a regression on the red-team eating disorder subset under both delegation conditions. The official newsroom feed dates the launch to December 18 at 08:00 UTC, before the daily coverage boundary, with the original release day retained.
+
+**Limitations:** Curated challenging prompts do not estimate everyday behavior. The models are proprietary, raw samples are not public, and deployment settings differ from the baseline voice system. OpenAI also reports misses on quick movements and errors reading small text.
+
 ## [2026-12-15](../../../reports/2026/12/2026-12-15.md) — PARTIAL SEARCH
 
 ### [Which Tokens Lead to Emergent Misalignment?](<https://blog.eleuther.ai/em-tokens/>)

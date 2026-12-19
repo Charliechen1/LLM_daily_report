@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-19",
+      "path": "reports/2026/12/2026-12-19.md",
+      "source": "data/reports/2026/12/2026-12-19.json",
+      "search_status": "partial",
+      "entries": 9
+    },
+    {
       "date": "2026-12-18",
       "path": "reports/2026/12/2026-12-18.md",
       "source": "data/reports/2026/12/2026-12-18.json",
@@ -572,6 +579,351 @@
     }
   ],
   "entries": [
+    {
+      "id": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "title": "Muse Glimmer 1.5",
+      "category": "1.2",
+      "tags": [
+        "Multimodal Models",
+        "Long Context",
+        "Open Weights"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-19T10:59:33.401+00:00",
+      "canonical_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "links": {
+        "blog": "https://research.meta.ai/blog/muse-glimmer-1-5",
+        "project": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+        "code": "https://github.com/meta-models/muse-inference"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-18T21:07:25Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B/commits/main",
+          "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B/tree/e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a"
+        ]
+      },
+      "summary": [
+        "Meta released Muse Glimmer 1.5, a 30-billion-parameter open-weight model for text, images and video that uses the Glimmer 1.0 architecture and supports a million-token context.",
+        "The release gives developers a locally deployable multimodal model with stronger reported coding and video scores and a choice of bfloat16 or 4-bit checkpoints."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The launch, technical model card and eight-page evaluation report cover a new checkpoint on the existing dense architecture. The card gives 52 layers with three local layers per global layer, and reports extended-context training and 1M+ context. BF16, INT4 and NVFP4 weights ship alongside a local runtime. Meta's internal DeepSWE v1.1 comparison runs 113 repository tasks with mini-swe-agent, averaging pass@1 over four attempts. The table reports 74.1 for Glimmer 1.5 and 4.4 for Glimmer 1.0, with xhigh and high reasoning effort respectively. Its internal Video-MME v2 test reports raw question accuracy of 66.0 versus 52.3 with sampled frames and subtitles. The report combines internal evals and separately indicated third-party measurements. Meta dated the launch December 18. The repository's first release commit, e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a, is dated 21:07:25 UTC and its immutable tree includes checkpoint shards and the card. That is the documented release artifact timestamp. First matching retained native model card retrieval completed December 19 at 10:59:33.401897 UTC.",
+        "limitations": "Reasoning settings differ between versions and some competitor rows come from provider reports, limiting causal and ranking claims. Inkling 2 Mini scores higher on ScreenSpot-Pro in both reported modes. The shorter-output comparison depends on the chosen peer and task. The launch's 22.1 GiB INT4 estimate for weights plus 1M-token cache excludes runtime compute and activation buffers. Meta reports that 24 GiB GPUs fit 512K or need vision encoder offloading to reach 1M. The card provides broad data provenance and selected deployment settings. Full training data and an end-to-end training recipe were unavailable in the checked sources."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://huggingface.co/blog/polygl0t/tucano3",
+      "title": "Tucano Trem3ndous: Even Better Open Source LLMs for Portuguese",
+      "category": "1.4",
+      "tags": [
+        "Continual Pretraining",
+        "Portuguese",
+        "Tokenizer Transfer"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-19T10:59:33.785+00:00",
+      "canonical_url": "https://huggingface.co/blog/Polygl0t/tucano3",
+      "links": {
+        "blog": "https://huggingface.co/blog/Polygl0t/tucano3",
+        "project": "https://huggingface.co/collections/Polygl0t/tucano-3-base",
+        "code": "https://github.com/Polygl0t/llm-foundry"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-16T16:06:45.032Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://huggingface.co/blog/Polygl0t/tucano3"
+        ]
+      },
+      "summary": [
+        "Polyglot documents how it adapted four Qwen backbones for Portuguese by transplanting a tokenizer, continuing pretraining and making separate direct-answer and reasoning variants.",
+        "The comparisons show gains on Portuguese instruction following and long-context retrieval alongside losses on some code tasks, with training records available for examining those trade-offs."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The December 16 technical report adds cross-generation comparisons, tokenizer efficiency measurements and a cross-stage account to earlier checkpoint cards. It describes the ResOMP transplant at a high level, followed by one 103B-token continual pretraining pass on 88.4% Portuguese, 5.8% English and 5.8% code. Only attention blocks and norms train during the subsequent context extension. Separate supervised and preference-tuned variants use direct answers or translated reasoning traces. On the ten-task zero-shot Portuguese normalized average, the 4B base scores 52.4 against 48.3 for Qwen3-4B and 50.3 for Tucano 2. At the same smaller starting sizes, the authors report that 4B Instruct's five-task Portuguese average rises from Tucano 2's 60.0 to 65.7. RULER-PT retrieval at 32K rises from 37.8 to 84.6, while HumanEval falls from 64.0 to 43.9. Checked model cards expose specifications and per-step records, and the project links its data and training code. The blog's structured publication timestamp is December 16 16:06:45.032 UTC. Matching December 9–12 checkpoint commits and earlier immutable cards include single-generation and some baseline scores. This entry is for the later comparative report. Earliest retained matching completed model card retrieval is December 19 10:59:33.785616 UTC.",
+        "limitations": "The release changes tokenizer initialization, training stages and datasets together, so cross-generation gains do not isolate any one intervention. The author defers the exact ResOMP formulation and ablations. The reported tokenizer reduces Portuguese token counts relative to Qwen 3 and increases counts on English and code. The largest Think model trails its Qwen3.6 parent in the reported nine-task average, 79.7 versus 88.7. Source-side metrics and retrieved files were inspected without reproducing the runs."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://deploymentsafety.openai.com/gpt-live-1-2",
+      "title": "GPT-Live-1.2: Full-Duplex Video and Video-Native Safety Evaluation",
+      "category": "1.10",
+      "tags": [
+        "Full-Duplex Video",
+        "Multimodal Evaluation",
+        "Voice Agents"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-19T11:00:02.547+00:00",
+      "canonical_url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+      "links": {
+        "blog": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "project": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+      },
+      "public_availability": {
+        "at": "2026-12-18T08:00:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://openai.com/news/rss.xml",
+          "https://openai.com/index/introducing-gpt-live-1-2/"
+        ]
+      },
+      "summary": [
+        "GPT-Live-1.2 extends OpenAI’s simultaneous listening and speech system with continuously sampled video, and can pass frames to a reasoning backend when it delegates.",
+        "OpenAI reports higher graded safety than its earlier Advanced Voice Mode across five pooled video categories, with a significant regression on one separately studied subset."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The original GPT-Live architecture supported full-duplex audio. Sections 3.1 and 3.2 of the new model card describe fresh matched voice and video safety evaluations and separate runs with delegation enabled and disabled. Video examples came from filtered production conversations, deliberately filmed and synthesized clips, and prior red-team tests. The system card identifies a regression on the red-team eating disorder subset under both delegation conditions. The official newsroom feed dates the launch to December 18 at 08:00 UTC, before the daily coverage boundary, with the original release day retained.",
+        "limitations": "Curated challenging prompts do not estimate everyday behavior. The models are proprietary, raw samples are not public, and deployment settings differ from the baseline voice system. OpenAI also reports misses on quick movements and errors reading small text."
+      },
+      "novelty": "newly-discovered",
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.28759",
+      "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
+      "category": "2.6",
+      "tags": [
+        "multi-agent systems",
+        "matched-budget evaluation",
+        "context isolation"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T11:00:04.242+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.28759",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.28759v1"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-18T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://arxiv.org/list/cs.AI/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "The study compares optimized single-agent and multi-agent designs, then reruns multi-agent workflows in one continuous context to isolate what separate contexts contribute.",
+        "In the tested document-search budgets, strong single agents often reached similar accuracy at lower cost, while parallel researchers could reduce tail latency."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Shared development budgets and separate test splits distinguish workflow optimization from adding contexts. On 368 BrowseComp-Plus queries at the 4× cap, single-context continuation and communicating teams scored 85.3% and 87.0% on Sonnet 5, respectively, and 90.5% and 90.2% on Gemini 3.8 Flash. Sonnet 5’s team cost $4.14 per query versus $3.10, with 90th-percentile latency of 1,170 versus 1,714 seconds. This is a catch-up from the December 18 original announcement of the December 17 submission.",
+        "limitations": "The tiers match caps. Actual tool and model calls, output tokens, and spend vary. On the extended 509-query test the 4× Sonnet 5 team led by 3.0 points, and older models also benefited from fresh contexts on this task. Search grading uses an LLM judge, cost uses provider list prices, and the mixed-model test covers one pairing. The paper and targeted repository search did not establish a release of the study implementation."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.25603",
+      "title": "Model Specializer: An Agentic System to Democratize LLM Fine-Tuning",
+      "category": "2.7",
+      "tags": [
+        "workflow verification",
+        "model adaptation",
+        "evaluation integrity"
+      ],
+      "published_on": "2026-12-15",
+      "first_seen_at": "2026-12-17T10:56:21.778+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.25603",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.25603v2",
+        "blog": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-17T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Model Specializer guides a user through data checks, metric selection and a verified baseline before it launches supervised fine-tuning or prompt optimization.",
+        "A separate reviewer compares reported results with execution logs, catching unsupported claims that step-completion checks can miss."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The prototype combines deterministic workflow prerequisites with an auditor that checks draft replies against tool receipts. Across 150 simulated interactions with three user personas, authors report trajectory failures of 14.7% with auditing disabled and 5.3% with it enabled. In the Confused Expert group both arms were at 4%, where workflow gates already blocked invalid steps. The original December 17 arXiv announcement governs this catch-up despite the December 18 blog and later revision.",
+        "limitations": "The ablation is based on scripted users, execution checks and six model-graded rubrics. Long legislative documents produced timeouts, tuning is single-pass, and reported retained gains floor declines at zero by keeping the untuned baseline. The preprint body and supplement describe 13 datasets while its abstract says 14. The prototype is described as experimental and only an early-access form was linked. No public implementation was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://openai.com/index/human-oversight-of-ai-research/",
+      "title": "Staying in the Loop: Measuring Human Oversight of Agent-Mediated AI Research",
+      "category": "2.8",
+      "tags": [
+        "Human Oversight",
+        "Research Agents",
+        "Empirical Evaluation"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-19T11:00:02.547+00:00",
+      "canonical_url": "https://openai.com/index/human-oversight-of-ai-research/",
+      "links": {
+        "blog": "https://openai.com/index/human-oversight-of-ai-research/"
+      },
+      "public_availability": {
+        "at": "2026-12-18T11:30:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://openai.com/news/rss.xml",
+          "https://openai.com/index/human-oversight-of-ai-research/"
+        ]
+      },
+      "summary": [
+        "OpenAI paired a classifier-based audit of research-agent decisions with a quiz that asked researchers what Codex had done in their own recent sessions.",
+        "Researchers correctly identified 51% of attempted decisions they rated most important, compared with 33% under random guessing among three options.",
+        "The design gives teams a way to measure whether researchers can reconstruct consequential choices from completed work."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The study audits 150,000 internal context windows using a five-level decision taxonomy. A separate retrospective quiz collected 540 questions from 94 researchers. Among the 266 questions attempted, overall accuracy was 45%. For decisions rated 7 out of 7, the authors report 51% accuracy among attempted questions, 9% unsure, and 60% agent disclosure. A separate infrastructure quiz and ten interviews provide complementary evidence. The December 18 study adds quantitative measurements to the earlier oversight position statement.",
+        "limitations": "The classifier, trace data and survey instruments are not released. The survey reflects one organization and recent sessions, omits unsure and skipped responses from the accuracy denominator, and cannot show what participants knew during the work or whether additional oversight changed outcomes."
+      },
+      "novelty": "new",
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo",
+      "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+      "category": "3.3",
+      "tags": [
+        "Serving Orchestration",
+        "Sidecar Deployment",
+        "gRPC"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-19T02:59:23.267-08:00",
+      "canonical_url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+      "links": {
+        "blog": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+        "code": "https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-18T17:00:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/"
+        ]
+      },
+      "summary": [
+        "Dynamo 1.8 moves request forwarding and token streaming into a Rust sidecar that talks to compatible inference engines over their public gRPC APIs.",
+        "Operators can upgrade engine containers independently, and NVIDIA reports about 20% more token throughput in a high-concurrency DeepSeek-V4.1-Flash test on GB200 NVL72."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Reviewed the complete NVIDIA article, OpenEngine API, release notes, sidecar migration guide and original Figures 4–5. A separate same-pod Rust process registers engine capabilities in Dynamo Discovery, translates native generation requests and returns token streams and KV-cache events. The versioned interfaces let current vLLM, SGLang and TensorRT-LLM containers keep their normal launch path. The article attributes its high-load AgentX result to the combined Rust sidecar and serving frontend, compared with an in-process Python backend. A separate measurement isolates 2 ms of work unique to the new path for one 200,000-token request. The earlier experimental sidecar and the Dec 18 06:50 UTC stable release are separate from the new public benchmark disclosed in the Dec 18 17:00 UTC engineering article. The Oct 8 session-aware Dynamo report in the registry concerns prefix and session management rather than this process-boundary comparison.",
+        "limitations": "The real GPU result is a vendor-reported high-concurrency AgentX comparison for one model and rack configuration. The labelled points in Figure 5 span different P90 interactivity levels. The article does not isolate the Rust language change from the new frontend, API and process boundary or provide uncertainty intervals. The larger mock-engine speedup is a separate CPU-path benchmark. Its caption says 2,048 concurrent sessions while the figure shows 4,096, so this entry omits the mock result from the headline. Deployment requires a compatible gRPC interface and supported modalities."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://www.anthropic.com/research/provable-inference",
+      "title": "FlashProve: New features and improved efficiency for provable inference",
+      "category": "3.5",
+      "tags": [
+        "Inference Attestation",
+        "Zero-Knowledge Proofs",
+        "Verification Runtime"
+      ],
+      "published_on": "2026-11-02",
+      "first_seen_at": "2026-12-19T02:59:50.110-08:00",
+      "canonical_url": "https://www.anthropic.com/research/provable-inference",
+      "links": {
+        "blog": "https://www.anthropic.com/research/progress-on-flashprove",
+        "code": "https://github.com/anthropics/FlashProve"
+      },
+      "novelty": "material-update",
+      "update_note": "Anthropic’s 2026-12-17 technical report and 2026-12-18 source update to version 0.20.0 add batched reply verification, optional architecture hiding and safeguard attestations, much longer contexts and higher reported proving throughput. The original FlashProve release was 2026-11-02.",
+      "summary": [
+        "FlashProve now lets a client verify that a reply stays within a declared deviation from a committed model and that a committed safeguard ran, while an optional mode hides the architecture within a public class.",
+        "In the authors’ fully batched Llama 4 Maverick benchmark, the architecture-hiding mode proved 2,900 tokens per second per H100 for 1,000-token requests, with reported proof time four to seven times that of vLLM prefill."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Reviewed the full update article, the original November release, the immutable 0.16.0 and 0.20.0 READMEs, the update commit and actual efficiency Figures 2–3. A provider recomputes prompt and reply in batches off the serving path, then proves a bound on the reply’s deviation and any disclosed result of the committed safeguard. The architecture-hiding mode confines private choices to supported building blocks and size bounds within a published class. On full Llama 4 Maverick batches at 1,000 total prompt-plus-reply tokens, the 10-bit fast path reports 3,680 tokens/s per H100 and the 12-bit architecture-hiding path 2,900. The current prover used eight H100s, versus one in the previous approximately 110 tokens/s test. The fast variant reaches 256K tokens with multi-GPU long mode. The author scope allows 128K for architecture hiding and public-architecture BF16. An independent client can verify the reported 1K proof in 0.3–0.6 s on a single CPU core depending on variant. The current repository commit is dated Dec 18 16:02:56 UTC, and the technical article is dated Dec 17 with a Dec 18 modification timestamp. This entry preserves Nov 2 as the original publication and does not treat page timestamps as exact first public visibility for every artifact.",
+        "limitations": "Proofs bound a deviation score rather than establishing an exact native token-for-token replay or provider-wide behavior. The comparison across versions changes batch sizes, GPU count and the proved statement. The article’s proving curves are largely one or two full-batch runs per point, with most measurements on an earlier build. Synthetic long agent sessions took 160–190 times the vLLM serving time. Architecture hiding covers a supported class rather than arbitrary models, and visible replies and timing can still disclose information. The proved Rust logic is only the verifier core, the GPU prover remains tested rather than formally verified, and the prototype has no independent security audit."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://openai.com/index/faster-inference-with-etched/",
+      "title": "From Better Models to Faster Inference with Etched",
+      "category": "3.5",
+      "tags": [
+        "Kernel Optimization",
+        "Inference Accelerators",
+        "Numerical Validation"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-19T11:00:02.563+00:00",
+      "canonical_url": "https://openai.com/index/faster-inference-with-etched/",
+      "links": {
+        "blog": "https://openai.com/index/faster-inference-with-etched/"
+      },
+      "summary": [
+        "OpenAI and Etched used model-generated code, hardware documentation, and measured feedback to build and tune inference kernels for Etched’s first-generation hardware.",
+        "The authors report that a new Kimi K3 attention kernel reached 97% of its estimated performance ceiling after 28 hours, and a separate optimization raised prefill throughput per chip by 14.2% over an already tuned Kimi K3 implementation."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "The from-scratch experiment and the prefill comparison are separate. Both report cosine similarity above 0.999 against their respective references. The article reports additional decode gains under particular model and concurrency settings. The contribution is measured inference software optimization on an accelerator, distinct from the earlier covered hardware design study. The official feed lists the article under December 18 with a midnight timestamp, while the article itself gives only the date. It is treated conservatively as a delayed discovery without adopting the feed's midnight as an exact release hour.",
+        "limitations": "The authors do not supply the generated kernels, run logs, model identity, full workload shapes, or a complete roofline derivation. Estimated kernel headroom and selected throughput comparisons do not establish production capacity or a matched comparison of engineer and agent development time."
+      },
+      "novelty": "newly-discovered",
+      "report_kind": "daily",
+      "report_date": "2026-12-19",
+      "report_path": "reports/2026/12/2026-12-19.md",
+      "search_status": "partial"
+    },
     {
       "id": "https://thinkingmachines.ai/news/inkling-interaction/",
       "title": "Introducing Inkling Interaction",
@@ -21458,7 +21810,7 @@
       "group": "llm-recipe",
       "title": "Model Architecture & Scaling Laws",
       "path": "topics/llm-recipe/model-architecture-scaling-laws/README.md",
-      "count": 27
+      "count": 28
     },
     {
       "id": "1.3",
@@ -21472,7 +21824,7 @@
       "group": "llm-recipe",
       "title": "Mid-training & Continual Learning",
       "path": "topics/llm-recipe/midtraining-continual-learning/README.md",
-      "count": 9
+      "count": 10
     },
     {
       "id": "1.5",
@@ -21514,7 +21866,7 @@
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 22
+      "count": 23
     },
     {
       "id": "2.1",
@@ -21556,21 +21908,21 @@
       "group": "ai-agent-dev",
       "title": "Multi-Agent Collaboration",
       "path": "topics/ai-agent-dev/multi-agent-collaboration/README.md",
-      "count": 14
+      "count": 15
     },
     {
       "id": "2.7",
       "group": "ai-agent-dev",
       "title": "Agent Harness & Reliability",
       "path": "topics/ai-agent-dev/agent-harness-reliability/README.md",
-      "count": 20
+      "count": 21
     },
     {
       "id": "2.8",
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 68
+      "count": 69
     },
     {
       "id": "3.1",
@@ -21591,7 +21943,7 @@
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 40
+      "count": 41
     },
     {
       "id": "3.4",
@@ -21605,7 +21957,7 @@
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 34
+      "count": 36
     },
     {
       "id": "3.6",

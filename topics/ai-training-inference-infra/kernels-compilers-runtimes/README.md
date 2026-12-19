@@ -5,6 +5,36 @@ GPU kernels, operator fusion, compilation, execution graphs and hardware adaptat
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [FlashProve: New features and improved efficiency for provable inference](<https://www.anthropic.com/research/provable-inference>)
+
+FlashProve now lets a client verify that a reply stays within a declared deviation from a committed model and that a committed safeguard ran, while an optional mode hides the architecture within a public class. In the authors’ fully batched Llama 4 Maverick benchmark, the architecture-hiding mode proved 2,900 tokens per second per H100 for 1,000-token requests, with reported proof time four to seven times that of vLLM prefill.
+
+**Published:** 2026-11-02 · **First seen:** 2026-12-19T02:59:50.110-08:00 · **Novelty:** material-update · **Tags:** Inference Attestation, Zero-Knowledge Proofs, Verification Runtime
+
+[Blog](<https://www.anthropic.com/research/progress-on-flashprove>) · [Code](<https://github.com/anthropics/FlashProve>)
+
+**Evidence:** technical-report; full-text. Reviewed the full update article, the original November release, the immutable 0.16.0 and 0.20.0 READMEs, the update commit and actual efficiency Figures 2–3. A provider recomputes prompt and reply in batches off the serving path, then proves a bound on the reply’s deviation and any disclosed result of the committed safeguard. The architecture-hiding mode confines private choices to supported building blocks and size bounds within a published class. On full Llama 4 Maverick batches at 1,000 total prompt-plus-reply tokens, the 10-bit fast path reports 3,680 tokens/s per H100 and the 12-bit architecture-hiding path 2,900. The current prover used eight H100s, versus one in the previous approximately 110 tokens/s test. The fast variant reaches 256K tokens with multi-GPU long mode. The author scope allows 128K for architecture hiding and public-architecture BF16. An independent client can verify the reported 1K proof in 0.3–0.6 s on a single CPU core depending on variant. The current repository commit is dated Dec 18 16:02:56 UTC, and the technical article is dated Dec 17 with a Dec 18 modification timestamp. This entry preserves Nov 2 as the original publication and does not treat page timestamps as exact first public visibility for every artifact.
+
+**Limitations:** Proofs bound a deviation score rather than establishing an exact native token-for-token replay or provider-wide behavior. The comparison across versions changes batch sizes, GPU count and the proved statement. The article’s proving curves are largely one or two full-batch runs per point, with most measurements on an earlier build. Synthetic long agent sessions took 160–190 times the vLLM serving time. Architecture hiding covers a supported class rather than arbitrary models, and visible replies and timing can still disclose information. The proved Rust logic is only the verifier core, the GPU prover remains tested rather than formally verified, and the prototype has no independent security audit.
+
+**Update:** Anthropic’s 2026-12-17 technical report and 2026-12-18 source update to version 0.20.0 add batched reply verification, optional architecture hiding and safeguard attestations, much longer contexts and higher reported proving throughput. The original FlashProve release was 2026-11-02.
+
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [From Better Models to Faster Inference with Etched](<https://openai.com/index/faster-inference-with-etched/>)
+
+OpenAI and Etched used model-generated code, hardware documentation, and measured feedback to build and tune inference kernels for Etched’s first-generation hardware. The authors report that a new Kimi K3 attention kernel reached 97% of its estimated performance ceiling after 28 hours, and a separate optimization raised prefill throughput per chip by 14.2% over an already tuned Kimi K3 implementation.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-19T11:00:02.563+00:00 · **Novelty:** newly-discovered · **Tags:** Kernel Optimization, Inference Accelerators, Numerical Validation
+
+[Blog](<https://openai.com/index/faster-inference-with-etched/>)
+
+**Evidence:** engineering-report; full-text. The from-scratch experiment and the prefill comparison are separate. Both report cosine similarity above 0.999 against their respective references. The article reports additional decode gains under particular model and concurrency settings. The contribution is measured inference software optimization on an accelerator, distinct from the earlier covered hardware design study. The official feed lists the article under December 18 with a midnight timestamp, while the article itself gives only the date. It is treated conservatively as a delayed discovery without adopting the feed's midnight as an exact release hour.
+
+**Limitations:** The authors do not supply the generated kernels, run logs, model identity, full workload shapes, or a complete roofline derivation. Estimated kernel headroom and selected throughput comparisons do not establish production capacity or a matched comparison of engineer and agent development time.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads](<https://arxiv.org/abs/2612.28884>)

@@ -5,6 +5,22 @@ Division of work, communication, delegation, collaboration topology and shared m
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [What Do Additional Agents Buy? A Controlled Comparison of Single- &amp; Multi-Agent Systems](<https://arxiv.org/abs/2612.28759>)
+
+The study compares optimized single-agent and multi-agent designs, then reruns multi-agent workflows in one continuous context to isolate what separate contexts contribute. In the tested document-search budgets, strong single agents often reached similar accuracy at lower cost, while parallel researchers could reduce tail latency.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T11:00:04.242+00:00 · **Novelty:** newly-discovered · **Tags:** multi-agent systems, matched-budget evaluation, context isolation
+
+**Public availability:** 2026-12-18T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.AI/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.28759v1>)
+
+**Evidence:** research-paper; full-text. Shared development budgets and separate test splits distinguish workflow optimization from adding contexts. On 368 BrowseComp-Plus queries at the 4× cap, single-context continuation and communicating teams scored 85.3% and 87.0% on Sonnet 5, respectively, and 90.5% and 90.2% on Gemini 3.8 Flash. Sonnet 5’s team cost $4.14 per query versus $3.10, with 90th-percentile latency of 1,170 versus 1,714 seconds. This is a catch-up from the December 18 original announcement of the December 17 submission.
+
+**Limitations:** The tiers match caps. Actual tool and model calls, output tokens, and spend vary. On the extended 509-query test the 4× Sonnet 5 team led by 3.0 points, and older models also benefited from fresh contexts on this task. Search grading uses an LLM judge, cost uses provider list prices, and the mixed-model test covers one pairing. The paper and targeted repository search did not establish a release of the study implementation.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [SmolSwarm: Learning to Collaborate Through Self-Distillation](<https://huggingface.co/blog/smolswarm>)

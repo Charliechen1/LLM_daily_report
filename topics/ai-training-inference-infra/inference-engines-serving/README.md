@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [Run Any Inference Engine in Its Own Container with a More Modular Dynamo](<https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/>)
+
+Dynamo 1.8 moves request forwarding and token streaming into a Rust sidecar that talks to compatible inference engines over their public gRPC APIs. Operators can upgrade engine containers independently, and NVIDIA reports about 20% more token throughput in a high-concurrency DeepSeek-V4.1-Flash test on GB200 NVL72.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-19T02:59:23.267-08:00 · **Novelty:** new · **Tags:** Serving Orchestration, Sidecar Deployment, gRPC
+
+**Public availability:** 2026-12-18T17:00:00Z (dated primary source). [Timing source](<https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/>)
+
+[Blog](<https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/>) · [Code](<https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0>)
+
+**Evidence:** engineering-report; full-text. Reviewed the complete NVIDIA article, OpenEngine API, release notes, sidecar migration guide and original Figures 4–5. A separate same-pod Rust process registers engine capabilities in Dynamo Discovery, translates native generation requests and returns token streams and KV-cache events. The versioned interfaces let current vLLM, SGLang and TensorRT-LLM containers keep their normal launch path. The article attributes its high-load AgentX result to the combined Rust sidecar and serving frontend, compared with an in-process Python backend. A separate measurement isolates 2 ms of work unique to the new path for one 200,000-token request. The earlier experimental sidecar and the Dec 18 06:50 UTC stable release are separate from the new public benchmark disclosed in the Dec 18 17:00 UTC engineering article. The Oct 8 session-aware Dynamo report in the registry concerns prefix and session management rather than this process-boundary comparison.
+
+**Limitations:** The real GPU result is a vendor-reported high-concurrency AgentX comparison for one model and rack configuration. The labelled points in Figure 5 span different P90 interactivity levels. The article does not isolate the Rust language change from the new frontend, API and process boundary or provide uncertainty intervals. The larger mock-engine speedup is a separate CPU-path benchmark. Its caption says 2,048 concurrent sessions while the figure shows 4,096, so this entry omits the mock result from the headline. Deployment requires a compatible gRPC interface and supported modalities.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [Molmo 3: Serving Attention-Based Pointing and Segmentation in vLLM](<https://allenai.org/papers/molmo3>)

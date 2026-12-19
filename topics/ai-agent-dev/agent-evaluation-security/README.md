@@ -5,6 +5,22 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [Staying in the Loop: Measuring Human Oversight of Agent-Mediated AI Research](<https://openai.com/index/human-oversight-of-ai-research/>)
+
+OpenAI paired a classifier-based audit of research-agent decisions with a quiz that asked researchers what Codex had done in their own recent sessions. Researchers correctly identified 51% of attempted decisions they rated most important, compared with 33% under random guessing among three options. The design gives teams a way to measure whether researchers can reconstruct consequential choices from completed work.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-19T11:00:02.547+00:00 · **Novelty:** new · **Tags:** Human Oversight, Research Agents, Empirical Evaluation
+
+**Public availability:** 2026-12-18T11:30:00Z (dated primary source). [Timing source](<https://openai.com/news/rss.xml>) · [Timing source](<https://openai.com/index/human-oversight-of-ai-research/>)
+
+[Blog](<https://openai.com/index/human-oversight-of-ai-research/>)
+
+**Evidence:** technical-report; full-text. The study audits 150,000 internal context windows using a five-level decision taxonomy. A separate retrospective quiz collected 540 questions from 94 researchers. Among the 266 questions attempted, overall accuracy was 45%. For decisions rated 7 out of 7, the authors report 51% accuracy among attempted questions, 9% unsure, and 60% agent disclosure. A separate infrastructure quiz and ten interviews provide complementary evidence. The December 18 study adds quantitative measurements to the earlier oversight position statement.
+
+**Limitations:** The classifier, trace data and survey instruments are not released. The survey reflects one organization and recent sessions, omits unsure and skipped responses from the accuracy denominator, and cannot show what participants knew during the work or whether additional oversight changed outcomes.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [How we built raven-1 to evaluate million-token agent trajectories](<https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories>)

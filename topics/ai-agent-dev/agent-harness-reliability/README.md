@@ -5,6 +5,22 @@ Long-running execution, failure recovery, retries, persistence and human collabo
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [Model Specializer: An Agentic System to Democratize LLM Fine-Tuning](<https://arxiv.org/abs/2612.25603>)
+
+Model Specializer guides a user through data checks, metric selection and a verified baseline before it launches supervised fine-tuning or prompt optimization. A separate reviewer compares reported results with execution logs, catching unsupported claims that step-completion checks can miss.
+
+**Published:** 2026-12-15 · **First seen:** 2026-12-17T10:56:21.778+00:00 · **Novelty:** newly-discovered · **Tags:** workflow verification, model adaptation, evaluation integrity
+
+**Public availability:** 2026-12-17T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.25603v2>) · [Blog](<https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/>)
+
+**Evidence:** research-paper; full-text. The prototype combines deterministic workflow prerequisites with an auditor that checks draft replies against tool receipts. Across 150 simulated interactions with three user personas, authors report trajectory failures of 14.7% with auditing disabled and 5.3% with it enabled. In the Confused Expert group both arms were at 4%, where workflow gates already blocked invalid steps. The original December 17 arXiv announcement governs this catch-up despite the December 18 blog and later revision.
+
+**Limitations:** The ablation is based on scripted users, execution checks and six model-graded rubrics. Long legislative documents produced timeouts, tuning is single-pass, and reported retained gains floor declines at zero by keeping the untuned baseline. The preprint body and supplement describe 13 datasets while its abstract says 14. The prototype is described as experimental and only an early-access form was linked. No public implementation was verified.
+
 ## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
 
 ### [Testing Agent Updates Against Saved Checkpoints: Detecting and Repairing Misassigned Results](<https://arxiv.org/abs/2612.25364>)

@@ -5,6 +5,22 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
+
+### [Muse Glimmer 1.5](<https://research.meta.ai/blog/muse-glimmer-1-5>)
+
+Meta released Muse Glimmer 1.5, a 30-billion-parameter open-weight model for text, images and video that uses the Glimmer 1.0 architecture and supports a million-token context. The release gives developers a locally deployable multimodal model with stronger reported coding and video scores and a choice of bfloat16 or 4-bit checkpoints.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-19T10:59:33.401+00:00 · **Novelty:** new · **Tags:** Multimodal Models, Long Context, Open Weights
+
+**Public availability:** 2026-12-18T21:07:25Z (dated primary source). [Timing source](<https://research.meta.ai/blog/muse-glimmer-1-5>) · [Timing source](<https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B/commits/main>) · [Timing source](<https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B/tree/e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a>)
+
+[Blog](<https://research.meta.ai/blog/muse-glimmer-1-5>) · [Project](<https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B>) · [Code](<https://github.com/meta-models/muse-inference>)
+
+**Evidence:** technical-report; full-text. The launch, technical model card and eight-page evaluation report cover a new checkpoint on the existing dense architecture. The card gives 52 layers with three local layers per global layer, and reports extended-context training and 1M+ context. BF16, INT4 and NVFP4 weights ship alongside a local runtime. Meta's internal DeepSWE v1.1 comparison runs 113 repository tasks with mini-swe-agent, averaging pass@1 over four attempts. The table reports 74.1 for Glimmer 1.5 and 4.4 for Glimmer 1.0, with xhigh and high reasoning effort respectively. Its internal Video-MME v2 test reports raw question accuracy of 66.0 versus 52.3 with sampled frames and subtitles. The report combines internal evals and separately indicated third-party measurements. Meta dated the launch December 18. The repository's first release commit, e1a4fc2f5a3efc1f167d4146ce521a2ecf64c48a, is dated 21:07:25 UTC and its immutable tree includes checkpoint shards and the card. That is the documented release artifact timestamp. First matching retained native model card retrieval completed December 19 at 10:59:33.401897 UTC.
+
+**Limitations:** Reasoning settings differ between versions and some competitor rows come from provider reports, limiting causal and ranking claims. Inkling 2 Mini scores higher on ScreenSpot-Pro in both reported modes. The shorter-output comparison depends on the chosen peer and task. The launch's 22.1 GiB INT4 estimate for weights plus 1M-token cache excludes runtime compute and activation buffers. Meta reports that 24 GiB GPUs fit 512K or need vision encoder offloading to reach 1M. The card provides broad data provenance and selected deployment settings. Full training data and an end-to-end training recipe were unavailable in the checked sources.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [Introducing Inkling Interaction](<https://thinkingmachines.ai/news/inkling-interaction/>)
