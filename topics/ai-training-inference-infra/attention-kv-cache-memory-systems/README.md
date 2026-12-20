@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
+
+### [vLLM-Ascend: Batched Mooncake Layer Reads and Earlier Cache Prefetch](<https://github.com/vllm-project/vllm-ascend/pull/27136>)
+
+vLLM-Ascend can group compatible Mooncake cache reads across adjacent layers and start the first layer’s read while the worker prepares other request metadata. The batching can reduce per-layer request overhead. An earlier two-layer prototype cut sampled storage calls from 42 to 23 and from 37 to 20 across two prefill stages on Ascend A5 hardware.
+
+**Published:** 2026-12-19 · **First seen:** 2026-12-20T02:58:08.042-08:00 · **Novelty:** newly-discovered · **Tags:** KV Cache, Prefetching, Ascend
+
+**Public availability:** 2026-12-19T03:51:41Z (dated primary source). [Timing source](<https://api.github.com/repos/vllm-project/vllm-ascend/pulls/27136>) · [Timing source](<https://github.com/vllm-project/vllm-ascend/pull/27136>)
+
+[Code](<https://github.com/vllm-project/vllm-ascend/commit/96e218c8f77652285c8b338e471a75f61b49c44e>) · [Project](<https://github.com/vllm-project/vllm-ascend>)
+
+**Evidence:** engineering-report; full-text. Read the contributor’s full engineering notes, benchmark table, review and main-branch commit. The merged feature is opt-in for eligible single-group block-key prefill, caps merging at the read-ahead window, and schedules the first read before remaining metadata work when eligible. The prototype comparison used GLM-5.3, 32 Ascend A5 NPUs, 128 requests, concurrency 16 and about 131K input tokens plus one output token per request. It uses ranges for the same requested cache keys, with sampled per-rank read counts of 42→23 and 37→20 at the two pipeline stages. The PR opened December 19 at 03:51:41 UTC before the main window. The combined feature merged at 14:38:03 UTC inside the window. This is the measured prototype and newly merged capability, distinct from prior work on cache compression or remote routing.
+
+**Limitations:** The hardware run covers only the two-layer batching prototype with an older key limit. The combined merge was tested using CPU mocks and requires Ascend end-to-end validation. Decode-side hit rates differed by 5.17 percentage points between prototype arms, so the reported time-to-first-token change cannot be attributed solely to the new reads. Fewer calls do not establish a reduction in transferred bytes. A post-merge maintainer discussion also identified two test cases whose fixture collided with another change.
+
 ## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
 
 ### [Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading](<https://arxiv.org/abs/2612.22688>)

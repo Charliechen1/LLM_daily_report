@@ -5,6 +5,22 @@ Instruction tuning, SFT data and mixtures, LoRA and parameter-efficient adaptati
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
+
+### [Can Qwen4 read DeepSeek's n-gram table? A tokeniser bridge, and the two controls that change the conclusion](<https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram>)
+
+A tokenizer bridge lets a small trained reader feed entries from DeepSeek's n-gram memory into a frozen Qwen4 model. The real table slightly improves perplexity over scrambled entries, but an equally sized adapter using Qwen4 alone performs better and the combined reader shows no clear overall gain.
+
+**Published:** 2026-12-19 · **First seen:** 2026-12-20T10:56:44.521+00:00 · **Novelty:** newly-discovered · **Tags:** Parameter-Efficient Adaptation, Cross-Model Transfer, N-gram Memory
+
+**Public availability:** 2026-12-19T10:04:56.510Z (dated primary source). [Timing source](<https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram>)
+
+[Blog](<https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram>) · [Code](<https://github.com/Vardaan97/engram-bridge>)
+
+**Evidence:** technical-report; full-text. The author report and archived experiments keep both the donor table and Qwen model frozen and align donor addresses to each byte prefix. The pilot's 18.14% perplexity reduction versus stock Qwen4 is nearly matched by scrambled addresses at 18.09%. At the selected early site, the two-seed Phase 2D confirmation over 824,320 labels from 696 held-out documents reports 0.53% lower perplexity for real versus scrambled addresses. The paired 95% interval on negative log-likelihood difference is −0.00601 to −0.00458 nats per token. At seed 311, a 14.2M-parameter Qwen-only adapter beats the real-table reader, whose perplexity is 2.75% higher. Phase 2E's equal-capacity combined reader changes perplexity by −0.009% versus the plain adapter, with its interval spanning zero. Checked the public code and both immutable primary result files. The blog's dated publication is December 19 at 10:04:56.510 UTC. The earlier Git commit dated 10:01:46 UTC already carries the result files, and exact historical repository visibility was not established. The report was discovered during the catch-up search, with the earliest retained successful article retrieval ending December 20 at 10:56:44.521191 UTC.
+
+**Limitations:** The comparison covers one donor-recipient pair and a selected injection site. The real-versus-permuted confirmation uses two seeds, the strongest adapter comparison and follow-up use one, and the interval reflects document sampling rather than training-seed variation. Qwen4 already uses its own memory table, the combined permuted arm was lost and the closed-book QA probe reuses screening questions. The code, manifests and result files are public. Original trained readers and prepared corpora are excluded from the release.
+
 ## [2026-12-06](../../../reports/2026/12/2026-12-06.md) — PARTIAL SEARCH
 
 ### [Introducing MedGemma 2: Our most capable open model for health AI developers](<https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/>)

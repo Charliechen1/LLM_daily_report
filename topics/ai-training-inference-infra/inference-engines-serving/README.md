@@ -5,6 +5,20 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
+
+### [Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB](<https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb>)
+
+vLLM Ascend estimates which mixture-of-experts layers are likely to overload individual devices, moves expert replicas in the background and activates each finished layer between inference steps. In one eight-device DeepSeek-V4.1-Flash serving test, the authors report 7.5% higher output throughput and a 7.8% lower 90th-percentile time to first token than with expert load balancing disabled.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-18T03:00:00.829-08:00 · **Novelty:** newly-discovered · **Tags:** Expert Parallelism, Asynchronous Placement, Ascend NPU
+
+[Blog](<https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb>) · [Code](<https://github.com/vllm-project/vllm-ascend/pull/22911>)
+
+**Evidence:** engineering-report; full-text. Read the complete Dec 18 article, the immutable original Markdown, source guide, September STAIR RFC and December fusion code PR, and inspected official figures 2, 4 and 6. STAIR uses load variability and expert co-activation to propose placements under hysteresis and migration budgets. The HIXL transport reads weights into a separate receive buffer in their native layout, then the runner commits a finished layer and refreshes its fixed-shape routing table between forward steps. The AISBench comparison uses one eight-A5 node, CANN 9.3.0, MXFP DeepSeek-V4.1-Flash, five-token speculative decoding, colocated prefill and decode, data parallelism 8 and expert parallelism 8, fixed concurrency 64, 16K input and 1K forced output for 256 requests. STAIR with HIXL raises output throughput from 562.5 to 604.5 tokens/s and reduces first-token P90 from 14.15 to 13.05 s relative to disabled balancing. Eleven rearrangement cycles committed during measurement. The separate A3 gating-fusion chart measures operator latency and already appeared in the code PR. The new item is the A5 end-to-end comparison and integration disclosure. The blog is dated Dec 18, its immutable source is dated Dec 18 02:38 UTC, and the team observed the link on Dec 18 at 11:00 UTC. This is a delayed selection from the discovery window.
+
+**Limitations:** One single-node model/configuration and fixed synthetic load, with no mix of production requests, independent seeds or uncertainty intervals reported. Comparing the full configuration against disabled balancing does not isolate covariance-aware placement, migration transport, routing fusion or the extra expert replicas. The A5 result does not measure cross-node scaling or the Gloo fallback. The cited code PR implements the gating component, with the native guide and RFC supplying the wider integration context.
+
 ## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
 
 ### [Run Any Inference Engine in Its Own Container with a More Modular Dynamo](<https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/>)

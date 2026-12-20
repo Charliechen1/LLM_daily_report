@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-20",
+      "path": "reports/2026/12/2026-12-20.md",
+      "source": "data/reports/2026/12/2026-12-20.json",
+      "search_status": "partial",
+      "entries": 8
+    },
+    {
       "date": "2026-12-19",
       "path": "reports/2026/12/2026-12-19.md",
       "source": "data/reports/2026/12/2026-12-19.json",
@@ -579,6 +586,305 @@
     }
   ],
   "entries": [
+    {
+      "id": "https://huggingface.co/blog/vardaan97/qwen4-reads-deepseek-engram",
+      "title": "Can Qwen4 read DeepSeek's n-gram table? A tokeniser bridge, and the two controls that change the conclusion",
+      "category": "1.5",
+      "tags": [
+        "Parameter-Efficient Adaptation",
+        "Cross-Model Transfer",
+        "N-gram Memory"
+      ],
+      "published_on": "2026-12-19",
+      "first_seen_at": "2026-12-20T10:56:44.521+00:00",
+      "canonical_url": "https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram",
+      "links": {
+        "blog": "https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram",
+        "code": "https://github.com/Vardaan97/engram-bridge"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-19T10:04:56.510Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram"
+        ]
+      },
+      "summary": [
+        "A tokenizer bridge lets a small trained reader feed entries from DeepSeek's n-gram memory into a frozen Qwen4 model.",
+        "The real table slightly improves perplexity over scrambled entries, but an equally sized adapter using Qwen4 alone performs better and the combined reader shows no clear overall gain."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The author report and archived experiments keep both the donor table and Qwen model frozen and align donor addresses to each byte prefix. The pilot's 18.14% perplexity reduction versus stock Qwen4 is nearly matched by scrambled addresses at 18.09%. At the selected early site, the two-seed Phase 2D confirmation over 824,320 labels from 696 held-out documents reports 0.53% lower perplexity for real versus scrambled addresses. The paired 95% interval on negative log-likelihood difference is −0.00601 to −0.00458 nats per token. At seed 311, a 14.2M-parameter Qwen-only adapter beats the real-table reader, whose perplexity is 2.75% higher. Phase 2E's equal-capacity combined reader changes perplexity by −0.009% versus the plain adapter, with its interval spanning zero. Checked the public code and both immutable primary result files. The blog's dated publication is December 19 at 10:04:56.510 UTC. The earlier Git commit dated 10:01:46 UTC already carries the result files, and exact historical repository visibility was not established. The report was discovered during the catch-up search, with the earliest retained successful article retrieval ending December 20 at 10:56:44.521191 UTC.",
+        "limitations": "The comparison covers one donor-recipient pair and a selected injection site. The real-versus-permuted confirmation uses two seeds, the strongest adapter comparison and follow-up use one, and the interval reflects document sampling rather than training-seed variation. Qwen4 already uses its own memory table, the combined permuted arm was lost and the closed-book QA probe reuses screening questions. The code, manifests and result files are public. Original trained readers and prepared corpora are excluded from the release."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-20",
+      "report_path": "reports/2026/12/2026-12-20.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.28608",
+      "title": "How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory",
+      "category": "1.10",
+      "tags": [
+        "Mechanistic Interpretability",
+        "Hybrid Models",
+        "In-Context Memory"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-18T11:00:00.613+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.28608",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.28608"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-18T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/list/cs.CL/recent?show=2000",
+          "https://arxiv.org/abs/2612.28608",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "The authors intervene separately on hybrid models' attention caches, recurrent states and short convolution buffers to see which components carry facts and instructions.",
+        "The experiments show that recurrent information can remain detectable after its influence on an answer weakens, and that rebuilding the state from recent tokens alone can lose an earlier language instruction."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The December paper extends earlier whole-cache attribution with real-context interventions that distinguish recurrent state from the convolution buffer, matched controls and softmax-layer comparisons. Across five 1.3B series, the control-subtracted effect of patching recurrent state on a factual answer margin falls below half of the pure linear-attention level by two softmax layers and to 0.05–0.15 at eight of 24 layers, with direct attention to the fact masked. In two probed series the answer remains linearly decodable from summed linear-attention outputs while its contribution to output logits weakens. In three instruction-tuned models, swapping only recurrent state switches the instructed language in 92–100% of the tested generations. With the exact attention cache retained, replaying the last 5% of context reduces language retention to 0.27 and 0.40 in Qwen3.5-4B and 9B, while three tested 27B models retain most or all of the instructed language. Friday's original cs.CL announcement, the dated RECENT catalog, the v1 receipt on December 17 at 13:07:59 UTC and the arXiv schedule support inferred December 18 01:00 UTC availability. This Friday item was retained as a delayed discovery with the earliest matching team catalog completion preserved at December 18 11:00:00.613288 UTC.",
+        "limitations": "The 1.3B comparisons change softmax layer count, positions and recurrent layer count together, with one trained checkpoint per setting. The ratio measures a margin intervention on selected prompts rather than exact recall accuracy. The detailed decoding probe covers two series. Tests use synthetic prompts or a single Wikipedia pool, and the larger-model attention masking check is exploratory. Authors state that prompt generators, interventions and analysis code will be released. No released matching repository was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-20",
+      "report_path": "reports/2026/12/2026-12-20.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.27329",
+      "title": "Toward Living Surveys: A Typed Relation Graph for Generating and Updating Literature Reviews",
+      "category": "2.4",
+      "tags": [
+        "Citation Grounding",
+        "Structured Synthesis",
+        "Incremental Updates"
+      ],
+      "published_on": "2026-12-16",
+      "first_seen_at": "2026-12-18T11:00:04.242+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.27329",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.27329v1",
+        "project": "https://github.com/minhhdvn/LiveSurvey"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-18T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/list/cs.CL/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "LiveSurvey builds a graph of papers, their page-level claims and their relationships, then uses it to structure a literature review and check cited statements.",
+        "Adding a paper triggers edits to affected sections, reducing the work of keeping a review current. Across 20 Bloom-Eval topics, a one-paper update took 9.7 minutes versus 38.7 minutes for a fresh LiveSurvey run, with similar benchmark scores."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Reviewed the full paper, original Figure 1, Algorithm 1 and Tables 1–5. The graph represents relations stated by a paper and similarities inferred from claims in both papers. Community proposals guide minimal outline edits, and the system checks changed cited statements against source pages. All generation baselines used the same Qwen3-VL-235B-A22B backbone and pools of up to 100 papers. On Table 4's 20-topic update test, a single update used 1.62M input and 39K output tokens versus 38.26M and 989K for a fresh run. Bloom-Eval averages were 0.622 versus 0.618, and 0.612 after 20 sequential insertions. The reference-only author repository predates the preprint but carries no research method or results. The original Friday cs.CL batch and official schedule place public release on December 18 at 01:00 UTC, before the daily window. The earliest retained native catalog match was December 18 at 11:00:04.242 UTC.",
+        "limitations": "The study uses existing reference bibliographies, so it does not assess retrieval recall or autonomous collection. Agreement and extraction precision are imperfect, and both main benchmarks use a model judge for part of the scoring. The incremental experiment adds papers and does not handle revisions, retractions or changes in scientific consensus. Concurrent graph-based survey systems are discussed without head-to-head evaluation. The verified author repository contains only a README promising code."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-20",
+      "report_path": "reports/2026/12/2026-12-20.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://www.primeintellect.ai/blog/intellect-4",
+      "title": "INTELLECT-4",
+      "category": "2.5",
+      "tags": [
+        "agent post-training",
+        "persistent state",
+        "recursive agents"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-20T10:56:58.080+00:00",
+      "canonical_url": "https://www.primeintellect.ai/blog/intellect-4",
+      "links": {
+        "paper": "https://www.primeintellect.ai/papers/intellect-4.pdf",
+        "blog": "https://www.primeintellect.ai/blog/intellect-4",
+        "code": "https://github.com/PrimeIntellect-ai/prime-agent",
+        "project": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Prime Intellect post-trained INTELLECT-4 for an agent harness that keeps Python state across turns, compacts its context and delegates subtasks.",
+        "The released weights and harness give researchers a system trained for long-running work. The authors report higher scores on two knowledge-work benchmarks than a separately post-trained DeepSeek model in its own harness."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The 284B-total, 13B-active mixture-of-experts checkpoint was post-trained from DeepSeek-V4-Flash-Base with supervised fine-tuning and asynchronous reinforcement learning. The training harness and Prime Agent share the recursive interaction pattern. Table 6 reports 74.5% versus 65.3% on AutomationBench v1.0.6 and 64.3% versus 55.3% pass@1 on APEX-Agents 1.1 for INTELLECT-4 with Prime Agent and DeepSeek-V4-Flash-0731 with DeepSeek Harness. Both checkpoints have the same base. The December 18 launch and the initial weights card dated December 19 at 03:58 UTC precede the main report window.",
+        "limitations": "Both checkpoints and evaluation harnesses differ, so the comparison does not isolate post-training or orchestration. The authors take the higher of published or in-house benchmark scores where both are available. Open weights and public runtime sources were verified without reproducing the results."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-20",
+      "report_path": "reports/2026/12/2026-12-20.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "category": "2.5",
+      "tags": [
+        "agent training",
+        "LoRA",
+        "reasoning effort"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-19T10:59:50.202+00:00",
+      "canonical_url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "links": {
+        "blog": "https://huggingface.co/blog/qwen4-harness-adapters",
+        "project": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Hugging Face trains one low-rank adapter for Qwen4 in the Pi coding harness by grouping attempts separately at low, high and extra-high reasoning effort and averaging their losses.",
+        "The released checkpoint uses fewer output tokens on tasks both models solved, while the reported solve-rate intervals leave accuracy changes uncertain."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Each effort uses the same 447 training tasks and an effort-scaled length penalty on passing rollouts. On 51 hard SWE-bench Pro tasks at high effort, both models averaged 69.3% over three attempts per task. For the 42 tasks both models solved, mean output tokens per solved attempt fell from 26.0k to 18.8k. The December 18 multi-effort weights and evaluation extend the earlier single-effort study.",
+        "limitations": "The authors selected the checkpoint on these evaluations. All six reported 95% bootstrap intervals for changes in task accuracy include zero. Output tokens are measured on mutually solved tasks and do not establish an end-to-end latency gain."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-20",
+      "report_path": "reports/2026/12/2026-12-20.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+      "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB",
+      "category": "3.3",
+      "tags": [
+        "Expert Parallelism",
+        "Asynchronous Placement",
+        "Ascend NPU"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-18T03:00:00.829-08:00",
+      "canonical_url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+      "links": {
+        "blog": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+        "code": "https://github.com/vllm-project/vllm-ascend/pull/22911"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "vLLM Ascend estimates which mixture-of-experts layers are likely to overload individual devices, moves expert replicas in the background and activates each finished layer between inference steps.",
+        "In one eight-device DeepSeek-V4.1-Flash serving test, the authors report 7.5% higher output throughput and a 7.8% lower 90th-percentile time to first token than with expert load balancing disabled."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Read the complete Dec 18 article, the immutable original Markdown, source guide, September STAIR RFC and December fusion code PR, and inspected official figures 2, 4 and 6. STAIR uses load variability and expert co-activation to propose placements under hysteresis and migration budgets. The HIXL transport reads weights into a separate receive buffer in their native layout, then the runner commits a finished layer and refreshes its fixed-shape routing table between forward steps. The AISBench comparison uses one eight-A5 node, CANN 9.3.0, MXFP DeepSeek-V4.1-Flash, five-token speculative decoding, colocated prefill and decode, data parallelism 8 and expert parallelism 8, fixed concurrency 64, 16K input and 1K forced output for 256 requests. STAIR with HIXL raises output throughput from 562.5 to 604.5 tokens/s and reduces first-token P90 from 14.15 to 13.05 s relative to disabled balancing. Eleven rearrangement cycles committed during measurement. The separate A3 gating-fusion chart measures operator latency and already appeared in the code PR. The new item is the A5 end-to-end comparison and integration disclosure. The blog is dated Dec 18, its immutable source is dated Dec 18 02:38 UTC, and the team observed the link on Dec 18 at 11:00 UTC. This is a delayed selection from the discovery window.",
+        "limitations": "One single-node model/configuration and fixed synthetic load, with no mix of production requests, independent seeds or uncertainty intervals reported. Comparing the full configuration against disabled balancing does not isolate covariance-aware placement, migration transport, routing fusion or the extra expert replicas. The A5 result does not measure cross-node scaling or the Gloo fallback. The cited code PR implements the gating component, with the native guide and RFC supplying the wider integration context."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-20",
+      "report_path": "reports/2026/12/2026-12-20.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://github.com/vllm-project/vllm-ascend/pull/27136",
+      "title": "vLLM-Ascend: Batched Mooncake Layer Reads and Earlier Cache Prefetch",
+      "category": "3.4",
+      "tags": [
+        "KV Cache",
+        "Prefetching",
+        "Ascend"
+      ],
+      "published_on": "2026-12-19",
+      "first_seen_at": "2026-12-20T02:58:08.042-08:00",
+      "canonical_url": "https://github.com/vllm-project/vllm-ascend/pull/27136",
+      "links": {
+        "code": "https://github.com/vllm-project/vllm-ascend/commit/96e218c8f77652285c8b338e471a75f61b49c44e",
+        "project": "https://github.com/vllm-project/vllm-ascend"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-19T03:51:41Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://api.github.com/repos/vllm-project/vllm-ascend/pulls/27136",
+          "https://github.com/vllm-project/vllm-ascend/pull/27136"
+        ]
+      },
+      "summary": [
+        "vLLM-Ascend can group compatible Mooncake cache reads across adjacent layers and start the first layer’s read while the worker prepares other request metadata.",
+        "The batching can reduce per-layer request overhead. An earlier two-layer prototype cut sampled storage calls from 42 to 23 and from 37 to 20 across two prefill stages on Ascend A5 hardware."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Read the contributor’s full engineering notes, benchmark table, review and main-branch commit. The merged feature is opt-in for eligible single-group block-key prefill, caps merging at the read-ahead window, and schedules the first read before remaining metadata work when eligible. The prototype comparison used GLM-5.3, 32 Ascend A5 NPUs, 128 requests, concurrency 16 and about 131K input tokens plus one output token per request. It uses ranges for the same requested cache keys, with sampled per-rank read counts of 42→23 and 37→20 at the two pipeline stages. The PR opened December 19 at 03:51:41 UTC before the main window. The combined feature merged at 14:38:03 UTC inside the window. This is the measured prototype and newly merged capability, distinct from prior work on cache compression or remote routing.",
+        "limitations": "The hardware run covers only the two-layer batching prototype with an older key limit. The combined merge was tested using CPU mocks and requires Ascend end-to-end validation. Decode-side hit rates differed by 5.17 percentage points between prototype arms, so the reported time-to-first-token change cannot be attributed solely to the new reads. Fewer calls do not establish a reduction in transferred bytes. A post-merge maintainer discussion also identified two test cases whose fixture collided with another change."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-20",
+      "report_path": "reports/2026/12/2026-12-20.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images",
+      "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
+      "category": "3.7",
+      "tags": [
+        "Container Infrastructure",
+        "Content-Defined Deduplication",
+        "Build Artifacts"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-19T02:59:23.250-08:00",
+      "canonical_url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/",
+      "links": {
+        "blog": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/",
+        "code": "https://github.com/huggingface/hf-containers",
+        "project": "https://huggingface.co/containers"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-18T18:57:04Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
+        ]
+      },
+      "summary": [
+        "The Hugging Face container registry deduplicates content-defined chunks within rebuilt image layers, which lets new PyTorch and vLLM nightlies reuse unchanged bytes even when their layer digests change.",
+        "Across six consecutive builds per project, the authors report 62% fewer upload bytes per new PyTorch nightly and 36% fewer for vLLM compared with the corresponding gzip layers."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Read the full PyTorch article and all three tables, the public Hugging Face container documentation, registry feature announcement and open-source client README. The registry stores uncompressed OCI layers so the client can split them into content-defined chunks before deduplication and compression. In separate empty repositories, six consecutive nightlies per project used 33.2 versus 85.0 GB of stored compressed bytes for PyTorch CUDA 13.4 cuDNN 9 devel and 37.9 versus 58.9 GB for vLLM. The classic-registry comparator counts the compressed gzip layers those same images would upload. The optional local chunk cache reduced transferred bytes versus the classic-registry client in the reported cases, at the cost of more on-disk space. Hugging Face announced Container Repos on Dec 4. The new contribution selected here is the comparative PyTorch and vLLM deployment measurement published Dec 18 at 18:57 UTC and first observed by the team on Dec 19.",
+        "limitations": "Six specific nightlies per project, with no repeat-run uncertainty and no controlled inference-throughput result. The one laptop pull-time comparison changes the client, registry and download concurrency together. In the separate local cache test, disk usage rose from 114 to 193 GB over four PyTorch pulls and from 211 to 405 GB over six vLLM pulls. Cache mode is experimental. Re-encoding compressed layers can change image digests, and preserving digests for existing signatures or pinned deployments gives up fine-grained deduplication of changed compressed layers."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-20",
+      "report_path": "reports/2026/12/2026-12-20.md",
+      "search_status": "partial"
+    },
     {
       "id": "https://research.meta.ai/blog/muse-glimmer-1-5",
       "title": "Muse Glimmer 1.5",
@@ -21831,7 +22137,7 @@
       "group": "llm-recipe",
       "title": "Supervised Fine-tuning & Adaptation",
       "path": "topics/llm-recipe/supervised-finetuning-adaptation/README.md",
-      "count": 7
+      "count": 8
     },
     {
       "id": "1.6",
@@ -21866,7 +22172,7 @@
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 23
+      "count": 24
     },
     {
       "id": "2.1",
@@ -21894,14 +22200,14 @@
       "group": "ai-agent-dev",
       "title": "Retrieval & Knowledge Integration",
       "path": "topics/ai-agent-dev/retrieval-knowledge-integration/README.md",
-      "count": 9
+      "count": 10
     },
     {
       "id": "2.5",
       "group": "ai-agent-dev",
       "title": "Agent Learning & Skill Acquisition",
       "path": "topics/ai-agent-dev/agent-learning-skill-acquisition/README.md",
-      "count": 26
+      "count": 28
     },
     {
       "id": "2.6",
@@ -21943,14 +22249,14 @@
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 41
+      "count": 42
     },
     {
       "id": "3.4",
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 35
+      "count": 36
     },
     {
       "id": "3.5",
@@ -21971,7 +22277,7 @@
       "group": "ai-training-inference-infra",
       "title": "Data Pipelines, Storage & Checkpointing",
       "path": "topics/ai-training-inference-infra/data-pipelines-storage-checkpointing/README.md",
-      "count": 10
+      "count": 11
     },
     {
       "id": "3.8",

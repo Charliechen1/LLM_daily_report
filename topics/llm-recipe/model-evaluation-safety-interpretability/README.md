@@ -5,6 +5,22 @@ Capability evaluation, contamination, generalization, robustness, safety and mec
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
+
+### [How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory](<https://arxiv.org/abs/2612.28608>)
+
+The authors intervene separately on hybrid models' attention caches, recurrent states and short convolution buffers to see which components carry facts and instructions. The experiments show that recurrent information can remain detectable after its influence on an answer weakens, and that rebuilding the state from recent tokens alone can lose an earlier language instruction.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-18T11:00:00.613+00:00 · **Novelty:** newly-discovered · **Tags:** Mechanistic Interpretability, Hybrid Models, In-Context Memory
+
+**Public availability:** 2026-12-18T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.28608>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.28608>)
+
+**Evidence:** research-paper; full-text. The December paper extends earlier whole-cache attribution with real-context interventions that distinguish recurrent state from the convolution buffer, matched controls and softmax-layer comparisons. Across five 1.3B series, the control-subtracted effect of patching recurrent state on a factual answer margin falls below half of the pure linear-attention level by two softmax layers and to 0.05–0.15 at eight of 24 layers, with direct attention to the fact masked. In two probed series the answer remains linearly decodable from summed linear-attention outputs while its contribution to output logits weakens. In three instruction-tuned models, swapping only recurrent state switches the instructed language in 92–100% of the tested generations. With the exact attention cache retained, replaying the last 5% of context reduces language retention to 0.27 and 0.40 in Qwen3.5-4B and 9B, while three tested 27B models retain most or all of the instructed language. Friday's original cs.CL announcement, the dated RECENT catalog, the v1 receipt on December 17 at 13:07:59 UTC and the arXiv schedule support inferred December 18 01:00 UTC availability. This Friday item was retained as a delayed discovery with the earliest matching team catalog completion preserved at December 18 11:00:00.613288 UTC.
+
+**Limitations:** The 1.3B comparisons change softmax layer count, positions and recurrent layer count together, with one trained checkpoint per setting. The ratio measures a margin intervention on selected prompts rather than exact recall accuracy. The detailed decoding probe covers two series. Tests use synthetic prompts or a single Wikipedia pool, and the larger-model attention masking check is exploratory. Authors state that prompt generators, interventions and analysis code will be released. No released matching repository was verified.
+
 ## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
 
 ### [GPT-Live-1.2: Full-Duplex Video and Video-Native Safety Evaluation](<https://deploymentsafety.openai.com/gpt-live-1-2>)

@@ -5,6 +5,22 @@ RAG, agentic search, query rewriting, knowledge bases and external grounding.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
+
+### [Toward Living Surveys: A Typed Relation Graph for Generating and Updating Literature Reviews](<https://arxiv.org/abs/2612.27329>)
+
+LiveSurvey builds a graph of papers, their page-level claims and their relationships, then uses it to structure a literature review and check cited statements. Adding a paper triggers edits to affected sections, reducing the work of keeping a review current. Across 20 Bloom-Eval topics, a one-paper update took 9.7 minutes versus 38.7 minutes for a fresh LiveSurvey run, with similar benchmark scores.
+
+**Published:** 2026-12-16 · **First seen:** 2026-12-18T11:00:04.242+00:00 · **Novelty:** newly-discovered · **Tags:** Citation Grounding, Structured Synthesis, Incremental Updates
+
+**Public availability:** 2026-12-18T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.27329v1>) · [Project](<https://github.com/minhhdvn/LiveSurvey>)
+
+**Evidence:** research-paper; full-text. Reviewed the full paper, original Figure 1, Algorithm 1 and Tables 1–5. The graph represents relations stated by a paper and similarities inferred from claims in both papers. Community proposals guide minimal outline edits, and the system checks changed cited statements against source pages. All generation baselines used the same Qwen3-VL-235B-A22B backbone and pools of up to 100 papers. On Table 4's 20-topic update test, a single update used 1.62M input and 39K output tokens versus 38.26M and 989K for a fresh run. Bloom-Eval averages were 0.622 versus 0.618, and 0.612 after 20 sequential insertions. The reference-only author repository predates the preprint but carries no research method or results. The original Friday cs.CL batch and official schedule place public release on December 18 at 01:00 UTC, before the daily window. The earliest retained native catalog match was December 18 at 11:00:04.242 UTC.
+
+**Limitations:** The study uses existing reference bibliographies, so it does not assess retrieval recall or autonomous collection. Agreement and extraction precision are imperfect, and both main benchmarks use a model judge for part of the scoring. The incremental experiment adds papers and does not handle revisions, retractions or changes in scientific consensus. Concurrent graph-based survey systems are discussed without head-to-head evaluation. The verified author repository contains only a README promising code.
+
 ## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
 
 ### [SPECTER3: Embeddings for Scientific Search and Patent Retrieval](<https://allenai.org/papers/specter3>)

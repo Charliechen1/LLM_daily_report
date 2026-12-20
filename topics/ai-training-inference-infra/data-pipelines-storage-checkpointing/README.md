@@ -5,6 +5,22 @@ Data loading, storage throughput, distributed checkpoints, recovery and fault to
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
+
+### [PyTorch and vLLM partner with Hugging Face on Xet-optimized container images](<https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/>)
+
+The Hugging Face container registry deduplicates content-defined chunks within rebuilt image layers, which lets new PyTorch and vLLM nightlies reuse unchanged bytes even when their layer digests change. Across six consecutive builds per project, the authors report 62% fewer upload bytes per new PyTorch nightly and 36% fewer for vLLM compared with the corresponding gzip layers.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-19T02:59:23.250-08:00 · **Novelty:** newly-discovered · **Tags:** Container Infrastructure, Content-Defined Deduplication, Build Artifacts
+
+**Public availability:** 2026-12-18T18:57:04Z (dated primary source). [Timing source](<https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/>)
+
+[Blog](<https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/>) · [Code](<https://github.com/huggingface/hf-containers>) · [Project](<https://huggingface.co/containers>)
+
+**Evidence:** engineering-report; full-text. Read the full PyTorch article and all three tables, the public Hugging Face container documentation, registry feature announcement and open-source client README. The registry stores uncompressed OCI layers so the client can split them into content-defined chunks before deduplication and compression. In separate empty repositories, six consecutive nightlies per project used 33.2 versus 85.0 GB of stored compressed bytes for PyTorch CUDA 13.4 cuDNN 9 devel and 37.9 versus 58.9 GB for vLLM. The classic-registry comparator counts the compressed gzip layers those same images would upload. The optional local chunk cache reduced transferred bytes versus the classic-registry client in the reported cases, at the cost of more on-disk space. Hugging Face announced Container Repos on Dec 4. The new contribution selected here is the comparative PyTorch and vLLM deployment measurement published Dec 18 at 18:57 UTC and first observed by the team on Dec 19.
+
+**Limitations:** Six specific nightlies per project, with no repeat-run uncertainty and no controlled inference-throughput result. The one laptop pull-time comparison changes the client, registry and download concurrency together. In the separate local cache test, disk usage rose from 114 to 193 GB over four PyTorch pulls and from 211 to 405 GB over six vLLM pulls. Cache mode is experimental. Re-encoding compressed layers can change image digests, and preserving digests for existing signatures or pinned deployments gives up fine-grained deduplication of changed compressed layers.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [StallRelay: Separating Stall Detection from Recovery in Distributed Training](<https://arxiv.org/abs/2612.27823>)

@@ -5,6 +5,34 @@ Learning from trajectories/feedback, skill generation/reuse, experience and self
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
+
+### [INTELLECT-4](<https://www.primeintellect.ai/blog/intellect-4>)
+
+Prime Intellect post-trained INTELLECT-4 for an agent harness that keeps Python state across turns, compacts its context and delegates subtasks. The released weights and harness give researchers a system trained for long-running work. The authors report higher scores on two knowledge-work benchmarks than a separately post-trained DeepSeek model in its own harness.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-20T10:56:58.080+00:00 · **Novelty:** newly-discovered · **Tags:** agent post-training, persistent state, recursive agents
+
+[Paper](<https://www.primeintellect.ai/papers/intellect-4.pdf>) · [Blog](<https://www.primeintellect.ai/blog/intellect-4>) · [Code](<https://github.com/PrimeIntellect-ai/prime-agent>) · [Project](<https://huggingface.co/PrimeIntellect/INTELLECT-4>)
+
+**Evidence:** technical-report; full-text. The 284B-total, 13B-active mixture-of-experts checkpoint was post-trained from DeepSeek-V4-Flash-Base with supervised fine-tuning and asynchronous reinforcement learning. The training harness and Prime Agent share the recursive interaction pattern. Table 6 reports 74.5% versus 65.3% on AutomationBench v1.0.6 and 64.3% versus 55.3% pass@1 on APEX-Agents 1.1 for INTELLECT-4 with Prime Agent and DeepSeek-V4-Flash-0731 with DeepSeek Harness. Both checkpoints have the same base. The December 18 launch and the initial weights card dated December 19 at 03:58 UTC precede the main report window.
+
+**Limitations:** Both checkpoints and evaluation harnesses differ, so the comparison does not isolate post-training or orchestration. The authors take the higher of published or in-house benchmark scores where both are available. Open weights and public runtime sources were verified without reproducing the results.
+
+## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
+
+### [The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level](<https://huggingface.co/blog/qwen4-harness-adapters>)
+
+Hugging Face trains one low-rank adapter for Qwen4 in the Pi coding harness by grouping attempts separately at low, high and extra-high reasoning effort and averaging their losses. The released checkpoint uses fewer output tokens on tasks both models solved, while the reported solve-rate intervals leave accuracy changes uncertain.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-19T10:59:50.202+00:00 · **Novelty:** newly-discovered · **Tags:** agent training, LoRA, reasoning effort
+
+[Blog](<https://huggingface.co/blog/qwen4-harness-adapters>) · [Project](<https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted>)
+
+**Evidence:** technical-report; full-text. Each effort uses the same 447 training tasks and an effort-scaled length penalty on passing rollouts. On 51 hard SWE-bench Pro tasks at high effort, both models averaged 69.3% over three attempts per task. For the 42 tasks both models solved, mean output tokens per solved attempt fell from 26.0k to 18.8k. The December 18 multi-effort weights and evaluation extend the earlier single-effort study.
+
+**Limitations:** The authors selected the checkpoint on these evaluations. All six reported 95% bootstrap intervals for changes in task accuracy include zero. Output tokens are measured on mutually solved tasks and do not establish an end-to-end latency gain.
+
 ## [2026-12-13](../../../reports/2026/12/2026-12-13.md) — PARTIAL SEARCH
 
 ### [Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books](<https://arxiv.org/abs/2612.16674>)
