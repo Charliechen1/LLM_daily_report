@@ -1,0 +1,1086 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-21T11:05:19.188+00:00",
+  "coverage": {
+    "start": "2026-12-20T03:00:00-08:00",
+    "end": "2026-12-21T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "Coverage runs from December 20 at 03:00 to December 21 at 03:00 Pacific. The 72-hour discovery lookback starts December 18 at 03:00 Pacific. Screening covered all 26 topics using native arXiv catalogs, primary research and engineering publications, and artifact repositories. Monday's original arXiv batch was confirmed after the cutoff and assigned its scheduled Sunday evening availability. Original submission dates are retained. The Epoch AI report is labeled as a delayed discovery using the publisher's timestamped announcement. Selection was compared with all 35 landscape entries and all 579 registry records through 82 prior reports. The OpenReview notes API returned HTTP 403 and the NeurIPS archival proceedings path returned HTTP 404. The NeurIPS downloads catalog was accessible. TriAD's project and code pages lacked release content, the persona induction paper's named code archive was unverified, and full public implementations were unverified for several other papers.",
+    "sources_checked": [
+      {
+        "name": "triad-project.html",
+        "url": "https://gatech-eic.github.io/TriAD/",
+        "status": "ok"
+      },
+      {
+        "name": "triad-code.html",
+        "url": "https://github.com/GATECH-EIC/TriAD",
+        "status": "ok"
+      },
+      {
+        "name": "triad-repo-meta.json",
+        "url": "https://api.github.com/repos/GATECH-EIC/TriAD",
+        "status": "ok"
+      },
+      {
+        "name": "triad-git-history.json",
+        "url": "https://api.github.com/repos/GATECH-EIC/TriAD/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "triad-collection.html",
+        "url": "https://huggingface.co/collections/GaTech-EIC/TriAD",
+        "status": "unavailable"
+      },
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-schedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "hf-blog.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "cutoff-tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "cutoff-together.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "after-snorkel.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "cutoff-cohere.html",
+        "url": "https://cohere.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "cutoff-eleuther.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "triad-immutable-readme.md",
+        "url": "https://raw.githubusercontent.com/GATECH-EIC/TriAD/ba558c5e6a252c9e0658fe58192ddfc29dcdba03/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "triad-immutable-tree.json",
+        "url": "https://api.github.com/repos/GATECH-EIC/TriAD/git/trees/ba558c5e6a252c9e0658fe58192ddfc29dcdba03?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29567-abs.html",
+        "url": "https://arxiv.org/abs/2612.29567",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29567-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.29567v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29567-html.html",
+        "url": "https://arxiv.org/html/2612.29567v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30244-abs.html",
+        "url": "https://arxiv.org/abs/2612.30244",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30244-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.30244v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30244-html.html",
+        "url": "https://arxiv.org/html/2612.30244v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29491-abs.html",
+        "url": "https://arxiv.org/abs/2612.29491",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29491-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.29491v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29491-html.html",
+        "url": "https://arxiv.org/html/2612.29491v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30317-abs.html",
+        "url": "https://arxiv.org/abs/2612.30317",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30317-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.30317v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30317-html.html",
+        "url": "https://arxiv.org/html/2612.30317v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30115-abs.html",
+        "url": "https://arxiv.org/abs/2612.30115",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30115-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.30115v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30115-html.html",
+        "url": "https://arxiv.org/html/2612.30115v1",
+        "status": "unavailable"
+      },
+      {
+        "name": "2612.30260-abs.html",
+        "url": "https://arxiv.org/abs/2612.30260",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30260-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.30260v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30260-html.html",
+        "url": "https://arxiv.org/html/2612.30260v1",
+        "status": "ok"
+      },
+      {
+        "name": "seed-datadecide-eval.html",
+        "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-results",
+        "status": "ok"
+      },
+      {
+        "name": "seed-datadecide-ppl.html",
+        "url": "https://huggingface.co/datasets/allenai/DataDecide-ppl-results",
+        "status": "ok"
+      },
+      {
+        "name": "seed-source-format.html",
+        "url": "https://arxiv.org/format/2612.30317v1",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-ro-new.html",
+        "url": "https://arxiv.org/list/cs.RO/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-ro-recent.html",
+        "url": "https://arxiv.org/list/cs.RO/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "after-langchain.html",
+        "url": "https://www.langchain.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "after-anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "after-anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "after-cognition.html",
+        "url": "https://cognition.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "after-google-research.html",
+        "url": "https://research.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "after-prime-blog.html",
+        "url": "https://www.primeintellect.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "after-hf-papers-21.html",
+        "url": "https://huggingface.co/papers/date/2026-12-21",
+        "status": "ok"
+      },
+      {
+        "name": "30799-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.30799v1",
+        "status": "ok"
+      },
+      {
+        "name": "30799-abs.html",
+        "url": "https://arxiv.org/abs/2612.30799",
+        "status": "ok"
+      },
+      {
+        "name": "30799-html.html",
+        "url": "https://arxiv.org/html/2612.30799v1",
+        "status": "ok"
+      },
+      {
+        "name": "30344-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.30344v1",
+        "status": "ok"
+      },
+      {
+        "name": "30344-abs.html",
+        "url": "https://arxiv.org/abs/2612.30344",
+        "status": "ok"
+      },
+      {
+        "name": "30344-html.html",
+        "url": "https://arxiv.org/html/2612.30344v1",
+        "status": "ok"
+      },
+      {
+        "name": "30293-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.30293v1",
+        "status": "ok"
+      },
+      {
+        "name": "30293-abs.html",
+        "url": "https://arxiv.org/abs/2612.30293",
+        "status": "ok"
+      },
+      {
+        "name": "30293-html.html",
+        "url": "https://arxiv.org/html/2612.30293v1",
+        "status": "ok"
+      },
+      {
+        "name": "30583-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.30583v1",
+        "status": "ok"
+      },
+      {
+        "name": "30583-abs.html",
+        "url": "https://arxiv.org/abs/2612.30583",
+        "status": "ok"
+      },
+      {
+        "name": "30583-html.html",
+        "url": "https://arxiv.org/html/2612.30583v1",
+        "status": "ok"
+      },
+      {
+        "name": "aicc-project.html",
+        "url": "https://sunggukcha.github.io/aicc-bench/",
+        "status": "ok"
+      },
+      {
+        "name": "aicc-dataset.html",
+        "url": "https://huggingface.co/datasets/sungguk/aicc-bench",
+        "status": "ok"
+      },
+      {
+        "name": "aicc-dataset-api.json",
+        "url": "https://huggingface.co/api/datasets/sungguk/aicc-bench",
+        "status": "ok"
+      },
+      {
+        "name": "aicc-dataset-commits.json",
+        "url": "https://huggingface.co/api/datasets/sungguk/aicc-bench/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "aicc-dataset-card.md",
+        "url": "https://huggingface.co/datasets/sungguk/aicc-bench/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "aicc-project-api.json",
+        "url": "https://api.github.com/repos/sunggukcha/aicc-bench",
+        "status": "ok"
+      },
+      {
+        "name": "aicc-project-commits.json",
+        "url": "https://api.github.com/repos/sunggukcha/aicc-bench/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "dyna-repo.html",
+        "url": "https://github.com/whyyyyy123/DynaCAST",
+        "status": "ok"
+      },
+      {
+        "name": "deeper-repository-search.json",
+        "url": "https://api.github.com/search/repositories?q=DeeperSWE+in%3Aname%2Cdescription",
+        "status": "ok"
+      },
+      {
+        "name": "matched-repository-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22Same+Question%2C+Different+Fault%22",
+        "status": "ok"
+      },
+      {
+        "name": "aicc-initial-project.html",
+        "url": "https://raw.githubusercontent.com/sunggukcha/aicc-bench/2d18009d0aa0f3d574b17dc9db6c6a66fe7a7a16/index.html",
+        "status": "unavailable"
+      },
+      {
+        "name": "aicc-initial-card.md",
+        "url": "https://huggingface.co/datasets/sungguk/aicc-bench/raw/10093ec4b1befe3fdd0468ddc0a5a4be5ebfcda1/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "matched-source.tar",
+        "url": "https://arxiv.org/src/2612.30344v1",
+        "status": "ok"
+      },
+      {
+        "name": "matched-ancillary.html",
+        "url": "https://arxiv.org/src/2612.30344v1/anc",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-blog.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "post-cutoff-trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29939.abs.html",
+        "url": "https://arxiv.org/abs/2612.29939",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29939.v1.pdf",
+        "url": "https://arxiv.org/pdf/2612.29939v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29939.v1.html",
+        "url": "https://arxiv.org/html/2612.29939v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30452.abs.html",
+        "url": "https://arxiv.org/abs/2612.30452",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30452.v1.pdf",
+        "url": "https://arxiv.org/pdf/2612.30452v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30452.v1.html",
+        "url": "https://arxiv.org/html/2612.30452v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29813.abs.html",
+        "url": "https://arxiv.org/abs/2612.29813",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29813.v1.pdf",
+        "url": "https://arxiv.org/pdf/2612.29813v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29813.v1.html",
+        "url": "https://arxiv.org/html/2612.29813v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29477.abs.html",
+        "url": "https://arxiv.org/abs/2612.29477",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29477.v1.pdf",
+        "url": "https://arxiv.org/pdf/2612.29477v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.29477.v1.html",
+        "url": "https://arxiv.org/html/2612.29477v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30744.abs.html",
+        "url": "https://arxiv.org/abs/2612.30744",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30744.v1.pdf",
+        "url": "https://arxiv.org/pdf/2612.30744v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.30744.v1.html",
+        "url": "https://arxiv.org/html/2612.30744v1",
+        "status": "ok"
+      },
+      {
+        "name": "swift5.html",
+        "url": "https://huggingface.co/blog/tastelikefeet/ms-swift-50-a-training-framework-for-speed-and-age",
+        "status": "ok"
+      },
+      {
+        "name": "winovae.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/blogs/tech_blog/blog38_WinoVAE_Faster_Video_Encoding_and_Decoding_in_TensorRT-LLM.html",
+        "status": "ok"
+      },
+      {
+        "name": "ada-mk-earlier.html",
+        "url": "https://arxiv.org/abs/2605.11581",
+        "status": "ok"
+      },
+      {
+        "name": "strata-baseline.html",
+        "url": "https://www.usenix.org/conference/osdi26/presentation/song",
+        "status": "ok"
+      },
+      {
+        "name": "swift5-project.html",
+        "url": "https://modelscope.github.io/ms-swift-space/en/",
+        "status": "ok"
+      },
+      {
+        "name": "candidates-history.json",
+        "url": "https://api.github.com/repos/Shawnpider/caesura-serving/commits?per_page=5",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "openai-news.xml",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "meta-research.html",
+        "url": "https://research.meta.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research.html",
+        "url": "https://research.google/blog/2026/12/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-blog.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?limit=10",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-archive.html",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-catalog.html",
+        "url": "https://neurips.cc/Downloads/2026",
+        "status": "ok"
+      },
+      {
+        "name": "acl.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "persona.pdf",
+        "url": "https://arxiv.org/pdf/2612.29581v1",
+        "status": "ok"
+      },
+      {
+        "name": "persona.html",
+        "url": "https://arxiv.org/html/2612.29581v1",
+        "status": "ok"
+      },
+      {
+        "name": "persona-abs.html",
+        "url": "https://arxiv.org/abs/2612.29581",
+        "status": "ok"
+      },
+      {
+        "name": "persona-anc.html",
+        "url": "https://arxiv.org/src/2612.29581v1/anc",
+        "status": "unavailable"
+      },
+      {
+        "name": "persona-archive.zip",
+        "url": "https://arxiv.org/src/2612.29581v1/anc/consilient_persona_experiments.zip",
+        "status": "unavailable"
+      },
+      {
+        "name": "persona-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=consilient+persona",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-report.html",
+        "url": "https://epoch.ai/publications/evidence-of-distillation",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-docs.html",
+        "url": "https://epoch.ai/data/model-similarity-documentation",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-methodology.html",
+        "url": "https://epoch.ai/data/model-similarity-documentation/methodology",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-appendices.html",
+        "url": "https://epoch.ai/data/model-similarity-documentation/appendices",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-data.html",
+        "url": "https://epoch.ai/data/model-similarity",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-newsletter.html",
+        "url": "https://epochai.substack.com/p/evidence-of-distillation-in-ai-models",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-newsletter.xml",
+        "url": "https://epochai.substack.com/feed",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-rss.xml",
+        "url": "https://epoch.ai/rss.xml",
+        "status": "unavailable"
+      },
+      {
+        "name": "persona-src.tar",
+        "url": "https://arxiv.org/src/2612.29581v1",
+        "status": "ok"
+      },
+      {
+        "name": "persona-eprint.tar",
+        "url": "https://arxiv.org/e-print/2612.29581v1",
+        "status": "ok"
+      },
+      {
+        "name": "persona-format.html",
+        "url": "https://arxiv.org/format/2612.29581v1",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-results.json",
+        "url": "https://epoch.ai/data/model-similarity/model_similarity.json",
+        "status": "ok"
+      },
+      {
+        "name": "epoch-code-search.json",
+        "url": "https://api.github.com/search/repositories?q=org%3Aepoch-research+model+similarity",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.29567",
+      "title": "TriAD: A Tri-Mode Autoregressive-Diffusion Language Model",
+      "category": "1.2",
+      "tags": [
+        "Diffusion Language Models",
+        "Low-Rank Adaptation",
+        "Speculative Decoding"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-21T10:56:49.197+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.29567",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.29567"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-21T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/list/cs.CL/recent?show=2000",
+          "https://arxiv.org/abs/2612.29567",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "TriAD adds switchable low-rank adapters to one frozen language model so it can generate token by token, generate blocks with diffusion, or draft blocks for the original model to verify.",
+        "In the authors' batch-one Qwen3-8B tests on one H200, the draft-and-verify mode averaged a 5.47× decode-only speedup and matched the original model's greedy outputs under the reported settings."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "TriAD freezes Qwen3-8B and trains low-rank adapters plus separate normalization parameters. Its draft reads the verified autoregressive prefix cache, executes the last 16 of 36 layers and skips every other feed-forward sublayer. The untouched full-depth model verifies drafts. Standalone diffusion trains adapters in the other 20 layers and directly commits denoised tokens. In Tables 1–2, standalone diffusion averages 70.7 versus 73.5 for autoregression across eight quality tasks with thinking disabled, while verified greedy decoding matches the latter. On one H200 in BF16 at batch size one, mean decode-only speedup across seven tasks is 5.47× over greedy autoregression and 4.38× at temperature one, both above the matched DFlash runs at 4.75× and 3.77×. The shallow adapters have 289.7M trainable parameters and use 15.7B adaptation tokens. The v1 receipt is December 17 19:21:01 UTC, after the Thursday 14:00 Eastern deadline. Monday's original cs.CL NEW and RECENT listing and the arXiv schedule support inferred December 21 01:00 UTC availability. The earlier December 17 repository snapshot contains only a coming-soon README and project site without release artifacts. The earliest retained matching catalog retrieval completed December 21 at 10:56:49.197968 UTC.",
+        "limitations": "Speed compares seven decode workloads on one GPU at batch size one. It excludes prefill, compilation, graph capture and warmup, and uses TriAD-specific kernels. Greedy output equivalence assumes matched verifier conditionals, tie-breaking and stopping. Standalone diffusion scores 79.3 versus 87.3 for the original model on IFEval. Some quality baselines come from another paper, and their training budgets differ. The linked project and repository were placeholders and the model collection returned 404, leaving release artifacts unavailable in checked sources."
+      }
+    },
+    {
+      "id": "arxiv:2612.30317",
+      "title": "Accounting for Seed Noise in Language Model Pretraining: From Checkpoint Spread to Proxy Recipe Rankings",
+      "category": "1.3",
+      "tags": [
+        "Pretraining",
+        "Seed Variance",
+        "Data Mixtures"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-21T10:56:49.251+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.30317",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.30317"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-21T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/list/cs.LG/recent?show=2000",
+          "https://arxiv.org/abs/2612.30317",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "The author tests shortcuts for estimating seed variance when small pretraining runs are used to choose data mixtures.",
+        "In DataDecide, a 150M-parameter proxy ordered 82.7% of recipe pairs the same way as the 1B target, yet the proxy's top recipe ranked 21st of 25 at the target scale."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The study combines four public suites with 54 new runs on a 20M OLMo setup. It repeats each cell of a four-initialization by four-data-order grid three times, plus six additional bundled-seed runs. In the DataDecide accuracy readouts, final-checkpoint spread from one run underestimates across-seed spread by a median factor of 1.47. On Paloma log-perplexity, it overestimates by 1.1–7× across scale medians, and linear detrending does not fix magnitude calibration. At 150M, the three-seed proxy orders 82.7% of recipe pairs as the 1B target does, yet its top choice ranks 21st of 25 at the target with a 4.7 percentage-point loss. Recipe-specific testing with dependent-comparison correction certifies no pairwise winners through 60M in this benchmark, even as agreement rises. OSCAR repetition is a counterexample where local separability is high but 2.8B and 4.2B proxies agree with only 9 of 21 target pairs at 8.7B. The paper was received December 18 08:50:35 UTC. Monday's original cs.LG NEW and RECENT listing and the official schedule support inferred December 21 01:00 UTC availability. The first retained matching catalog retrieval ended December 21 at 10:56:49.251278 UTC.",
+        "limitations": "Three-seed cells leave wide recipe-level variance estimates. The new crossed hardware-rerun design covers one 20M setting, and the 8.7B comparison has one target run per recipe. Training schedules and token repetition can themselves change scale transfer. The observed noise levels and ranking transitions apply to the reported setups. The underlying DataDecide results were reachable, while a separate accessible companion archive for the new analysis was not verified."
+      }
+    },
+    {
+      "id": "https://epoch.ai/publications/evidence-of-distillation",
+      "title": "Evidence of distillation in AI models’ outputs",
+      "category": "1.10",
+      "tags": [
+        "Model Similarity",
+        "Cross-Entropy",
+        "Training Provenance"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-21T10:59:16.030+00:00",
+      "canonical_url": "https://epoch.ai/publications/evidence-of-distillation",
+      "links": {
+        "blog": "https://epoch.ai/publications/evidence-of-distillation",
+        "project": "https://epoch.ai/data/model-similarity"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-18T18:42:55Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://epoch.ai/publications/evidence-of-distillation",
+          "https://epochai.substack.com/p/evidence-of-distillation-in-ai-models",
+          "https://epochai.substack.com/feed"
+        ]
+      },
+      "summary": [
+        "Epoch AI trained small analog models to score how predictable one language model’s output is from another’s and adjusted for each predictor’s general accuracy and each target’s text predictability.",
+        "The released comparison covers 131 models across four task types and gives researchers a way to flag unusual output similarities.",
+        "Resemblance alone cannot establish which data or models were used in training."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The authors sampled 70 common prompts across legal analysis, science, fiction and Python for models from 20 labs. They fit a shared four-layer transformer per task type and a rank-64 adapter per source model. For each prompt, they score off-diagonal predictor–target pairs and subtract fitted predictor and target effects from observed cross-entropy. In the public three-prose-task export, Claude Fable 5 has the lowest averaged standardized residual among eligible predecessors for both Kimi K3 and GLM-5.3 (−2.66 and −3.07, respectively). Eligibility requires an earlier release by at least 30 days. The publisher's newsletter metadata and RSS document availability of its linked date-only report by December 18 at 18:42:55 UTC, within the discovery lookback.",
+        "limitations": "Shared training data, task prompts and reward preferences can also produce similar outputs. The shared base sees outputs from all models and the comparisons reuse the sampled prompts. The paired scores describe relative resemblance. They provide neither a causal attribution nor a statistical significance test. The public export and appendix differ in the number of models in combined panels. The reported comparison follows the downloadable three-prose-task panel and its eligibility mask. An earlier first-publication time and an end-to-end implementation were unverified."
+      }
+    },
+    {
+      "id": "arxiv:2612.30344",
+      "title": "Same Question, Different Fault: Testing Agent Failure Attribution on Matched Traces",
+      "category": "2.8",
+      "tags": [
+        "failure attribution",
+        "paired evaluation",
+        "agent traces"
+      ],
+      "summary": [
+        "This study tests whether a model can locate faults in two agent traces from the same task and actor sequence when the marked event differs.",
+        "A separate classifier that sees one message at a time solves many of the same pairs, showing why paired scores alone provide limited evidence of reasoning across a trace."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.30344v1",
+        "code": "https://arxiv.org/src/2612.30344v1/anc"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "From 469 Who&When Pro traces the study forms 339 pairs and requires two correct fault locations per pair. Direct Gemma solves 192 pairs, Gemma with thinking enabled and a higher output cap solves 224, and a supervised single-message classifier solves 209. All four hosted settings fall within shuffled-hit reference ranges that preserve accuracy by framework and marked position.",
+        "limitations": "Only 155 of 799 queries admit these matches, traces can recur across pairs, and the reference marks a planted event rather than natural responsibility. Matching holds actor order fixed while downstream content can differ. The thinking comparison changes the output cap too. The public supplement includes offline scoring code and saved decisions."
+      },
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-21T10:56:49.197+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.30344",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-21T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.30583",
+      "title": "DeeperSWE: Same Repository, Deeper Tasks for Coding Agents",
+      "category": "2.8",
+      "tags": [
+        "coding agents",
+        "paired benchmark",
+        "test-based grading"
+      ],
+      "summary": [
+        "SWE-Carve uses passing patches and existing tests to identify and remove supporting code, creating a harder version of the same repository task.",
+        "The paired design measures how five coding agents handle more reconstruction while keeping the original issue wording and sandbox setup."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.30583v1"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Across 64 original and expanded task pairs, the five models’ first-attempt pass rates drop 17.2 to 32.8 percentage points in the same scaffold and under matched container limits. The team audits failed assertions for requirements that remain inferable after code removal. On 363 held-out seeds with complete four-rollout evaluations, the authors report 108 original tasks and 218 pooled variants with mixed outcomes.",
+        "limitations": "Test coverage limits which code can be removed. The authors exclude ungrounded assertions, and 1,268 of 1,278 identified false negatives in the main audit came from one parameterized Go test suite. Mixed outcomes are a training-signal proxy. The paper leaves downstream reinforcement-learning quality and artifact release to future work."
+      },
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-21T10:56:49.197+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.30583",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-21T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.29581",
+      "title": "Consilient persona induction from observed behaviour for user simulation by language models",
+      "category": "2.8",
+      "tags": [
+        "User Simulation",
+        "Persona Induction",
+        "Held-Out Evaluation"
+      ],
+      "published_on": "2026-12-17",
+      "first_seen_at": "2026-12-21T10:56:49.204+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.29581",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.29581"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-21T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://arxiv.org/list/cs.AI/recent?show=2000",
+          "https://arxiv.org/abs/2612.29581",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "The authors prompt a language model to infer a small set of user preferences, requiring each claim to explain behavior across multiple choices before using it in a simulator.",
+        "With the same history and a two-claim budget, the simulator predicted 78.78% of held-out synthetic review pairs versus 64.97% for the strongest baseline, showing how explicit evidence requirements can improve tests of persona induction."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The method requests short atomic claims supported by contrasts and allows fewer claims if evidence is weak. Table 1 compares matched induction histories and simulation settings over 768 held-out pairs from 48 synthetic CEBaB users. The strongest comparison uses GPG with the same two-claim budget. The 13.8 percentage-point difference has a paired pointwise bootstrap 95% interval of 9.24–18.75 points in Table S3. The v1 receipt is December 17 at 19:39:28 UTC after the Thursday deadline. Monday's native NEW and RECENT catalog plus the official schedule indicate December 21 at 01:00 UTC availability.",
+        "limitations": "The largest controlled gain comes from constructed user histories. The authors' Guardian comparison covers 22 authors and 109 pairs, with a difference interval that includes zero. The theoretical error bound assumes stable identification, invariance and conditional independence. A public copy of the named companion code archive was unverified."
+      }
+    },
+    {
+      "id": "arxiv:2612.29939",
+      "title": "Reducing KV Cache Restoration Stalls in LLM Serving",
+      "category": "3.4",
+      "tags": [
+        "KV Cache Restoration",
+        "PCIe Scheduling",
+        "Serving Latency"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-21T02:57:10.783-08:00",
+      "canonical_url": "https://arxiv.org/abs/2612.29939",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.29939v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-21T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Perry routes small inference inputs around the busy GPU copy engine and stages large key-value cache transfers before scattering pages to their final locations.",
+        "On long-context requests using one or two H100s, the authors report 18–96% lower mean time to first token than their vLLM baseline across the tested request rates."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the full seven-page scientific text and inspected the original design, serving curves and ablations on pages 4 and 6. The design separates host-side copy submission, direct-memory-access queue blocking and contention on GPU compute units. It moves small metadata copies onto one GPU streaming multiprocessor and double-buffers larger DMA transfers, using one copy per block and a GPU-local scatter of individual layer pages. In vLLM on a 6,000-request LooGLE sample, with Qwen2.5-7B on one 80 GB PCIe H100 and Phi-3-14B on two H100s, reported mean first-token latency falls 18–96% versus vLLM and 15–95% versus Strata. The largest reductions occur near the comparator saturation regimes. For Qwen, restoration averages 52.9 GB/s versus a measured 55.4 GB/s PCIe ceiling, with 224 MB of staging buffers in the evaluated setting. This is separate from the previously covered Ascend Mooncake layer-read batching, which used a different transfer path. Friday v1 submission and Monday native reporting are distinguished.",
+        "limitations": "One long-context dataset, two models and a PCIe H100 deployment. The zero-restore ideal is a constructed reference. Reported gains depend strongly on load, and Perry slightly increases GPU contention versus Strata at some low token counts. No corresponding full author implementation was verified beyond the paper’s kernel excerpts."
+      }
+    },
+    {
+      "id": "arxiv:2612.30452",
+      "title": "Spec-MK: Fusing the Draft and Target Models of Speculative Decoding in One Persistent MegaKernel",
+      "category": "3.5",
+      "tags": [
+        "Speculative Decoding",
+        "Persistent GPU Kernels",
+        "Critical-Path Scheduling"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-21T02:57:10.783-08:00",
+      "canonical_url": "https://arxiv.org/abs/2612.30452",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.30452v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-21T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Spec-MK runs draft and target verification work for the same request in one persistent GPU kernel by placing small pieces of drafting work into idle windows in the target schedule.",
+        "On one B200 at batch size one, the authors report 1.24–1.33× the end-to-end speed of SGLang across five short-context workloads, with advance drafting useful only on the workload where its guesses often hit."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific text on pages 1–14 and inspected the architecture and ablation figures on pages 5, 13 and 14. The authors build on their earlier Ada-MK execution model. They queue a skippable fallback in advance, fit candidate draft work into measured GPU idle windows, and make the verification and fallback decision on-device. The host reads the verdict and launches each next speculative step. On a single B200 with BF16 greedy decoding, batch one, three draft tokens and the same one-layer EAGLE3 drafter, Qwen3-1.7B and its business-fine-tuned variant run 1.24–1.33× as fast as SGLang 0.5.20 and 1.32–1.55× as fast as vLLM 0.31.0 for prefill plus 64 generated tokens. Table 11 reports the business-case result as 1.27× versus SGLang, versus a same-build serial kernel at 1.02×. The optional candidate chain improved the high-hit business case by 1.06×, but enabling it achieved 0.95–0.98× the speed of disabling it on four lower-hit public cases.",
+        "limitations": "One GPU, one small model architecture with two weight sets, short prompts and four interleaved timing rounds per comparison. The proprietary business data and a corresponding public Spec-MK implementation were not verified. Model transfers require remeasurement, and the greedy output regression check does not establish bitwise agreement. Results do not demonstrate speedup for larger batches, long contexts or other hardware."
+      }
+    },
+    {
+      "id": "arxiv:2612.29813",
+      "title": "QHub: A Cost-Efficient Model Hub for Quantized Models",
+      "category": "3.7",
+      "tags": [
+        "Model Distribution",
+        "Quantized Weight Storage",
+        "Byte-Exact Reconstruction"
+      ],
+      "published_on": "2026-12-18",
+      "first_seen_at": "2026-12-21T02:57:10.783-08:00",
+      "canonical_url": "https://arxiv.org/abs/2612.29813",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.29813v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-21T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "QHub stores a shared quantized model and keeps the original scales and rounding corrections needed to reconstruct each related GGUF file byte for byte.",
+        "The authors reduced a 9.6 TB test corpus to 2.3 TB and measured about 10 Gbps median throughput for reconstructed downloads in a one-hour cloud replay."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific text on pages 1–12, including measured end-to-end and trace-modeled results, and inspected original figures and tables on pages 8, 10 and 11. The system aligns chunks by weight index, stores original per-variant scales to avoid scale search, and keeps ranked corrections and exceptional codes to reproduce uploaded bytes. A storage-backed hot-variant cache and per-VM base-chunk cache bridge reconstruction and fast delivery. The 17-VM Google Cloud prototype replayed 10,812 requests across 80 groups from the most requested GGUF groups. Reconstructed downloads had 10.1 Gbps median and 9.8 Gbps p10 throughput under six-slice parallel streaming to a 10 GbE client. All 1,160 audited downloads matched their SHA-256 digests. In a separate modeled scenario using three months of Hub download counts and us-east1 list prices, monthly projected GGUF storage plus reconstruction cost was 63% lower. This models cross-precision weight variants, distinct from yesterday’s generic Xet container layer deduplication.",
+        "limitations": "The live replay covers one hour and roughly 0.5% of GGUF traffic with a special parallel client. Standard single-connection clients use a lower single-slice rate. Hub-wide cost and carbon figures are modeled and depend on grouping metadata, per-file arrival assumptions, cloud pricing, egress treatment and hardware assumptions. Non-GGUF formats are stored whole in the model. A public release of the QHub implementation was not verified."
+      }
+    }
+  ]
+}

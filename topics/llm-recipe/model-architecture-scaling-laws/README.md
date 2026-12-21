@@ -5,6 +5,22 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [TriAD: A Tri-Mode Autoregressive-Diffusion Language Model](<https://arxiv.org/abs/2612.29567>)
+
+TriAD adds switchable low-rank adapters to one frozen language model so it can generate token by token, generate blocks with diffusion, or draft blocks for the original model to verify. In the authors' batch-one Qwen3-8B tests on one H200, the draft-and-verify mode averaged a 5.47× decode-only speedup and matched the original model's greedy outputs under the reported settings.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-21T10:56:49.197+00:00 · **Novelty:** new · **Tags:** Diffusion Language Models, Low-Rank Adaptation, Speculative Decoding
+
+**Public availability:** 2026-12-21T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.CL/recent?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.29567>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.29567>)
+
+**Evidence:** research-paper; full-text. TriAD freezes Qwen3-8B and trains low-rank adapters plus separate normalization parameters. Its draft reads the verified autoregressive prefix cache, executes the last 16 of 36 layers and skips every other feed-forward sublayer. The untouched full-depth model verifies drafts. Standalone diffusion trains adapters in the other 20 layers and directly commits denoised tokens. In Tables 1–2, standalone diffusion averages 70.7 versus 73.5 for autoregression across eight quality tasks with thinking disabled, while verified greedy decoding matches the latter. On one H200 in BF16 at batch size one, mean decode-only speedup across seven tasks is 5.47× over greedy autoregression and 4.38× at temperature one, both above the matched DFlash runs at 4.75× and 3.77×. The shallow adapters have 289.7M trainable parameters and use 15.7B adaptation tokens. The v1 receipt is December 17 19:21:01 UTC, after the Thursday 14:00 Eastern deadline. Monday's original cs.CL NEW and RECENT listing and the arXiv schedule support inferred December 21 01:00 UTC availability. The earlier December 17 repository snapshot contains only a coming-soon README and project site without release artifacts. The earliest retained matching catalog retrieval completed December 21 at 10:56:49.197968 UTC.
+
+**Limitations:** Speed compares seven decode workloads on one GPU at batch size one. It excludes prefill, compilation, graph capture and warmup, and uses TriAD-specific kernels. Greedy output equivalence assumes matched verifier conditionals, tie-breaking and stopping. Standalone diffusion scores 79.3 versus 87.3 for the original model on IFEval. Some quality baselines come from another paper, and their training budgets differ. The linked project and repository were placeholders and the model collection returned 404, leaving release artifacts unavailable in checked sources.
+
 ## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
 
 ### [Muse Glimmer 1.5](<https://research.meta.ai/blog/muse-glimmer-1-5>)

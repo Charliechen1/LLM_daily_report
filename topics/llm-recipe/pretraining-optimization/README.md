@@ -5,6 +5,22 @@ Objectives, optimizers, learning rates, batch sizes and training stability.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [Accounting for Seed Noise in Language Model Pretraining: From Checkpoint Spread to Proxy Recipe Rankings](<https://arxiv.org/abs/2612.30317>)
+
+The author tests shortcuts for estimating seed variance when small pretraining runs are used to choose data mixtures. In DataDecide, a 150M-parameter proxy ordered 82.7% of recipe pairs the same way as the 1B target, yet the proxy's top recipe ranked 21st of 25 at the target scale.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-21T10:56:49.251+00:00 · **Novelty:** new · **Tags:** Pretraining, Seed Variance, Data Mixtures
+
+**Public availability:** 2026-12-21T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.LG/recent?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.30317>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.30317>)
+
+**Evidence:** research-paper; full-text. The study combines four public suites with 54 new runs on a 20M OLMo setup. It repeats each cell of a four-initialization by four-data-order grid three times, plus six additional bundled-seed runs. In the DataDecide accuracy readouts, final-checkpoint spread from one run underestimates across-seed spread by a median factor of 1.47. On Paloma log-perplexity, it overestimates by 1.1–7× across scale medians, and linear detrending does not fix magnitude calibration. At 150M, the three-seed proxy orders 82.7% of recipe pairs as the 1B target does, yet its top choice ranks 21st of 25 at the target with a 4.7 percentage-point loss. Recipe-specific testing with dependent-comparison correction certifies no pairwise winners through 60M in this benchmark, even as agreement rises. OSCAR repetition is a counterexample where local separability is high but 2.8B and 4.2B proxies agree with only 9 of 21 target pairs at 8.7B. The paper was received December 18 08:50:35 UTC. Monday's original cs.LG NEW and RECENT listing and the official schedule support inferred December 21 01:00 UTC availability. The first retained matching catalog retrieval ended December 21 at 10:56:49.251278 UTC.
+
+**Limitations:** Three-seed cells leave wide recipe-level variance estimates. The new crossed hardware-rerun design covers one 20M setting, and the 8.7B comparison has one target run per recipe. Training schedules and token repetition can themselves change scale transfer. The observed noise levels and ranking transitions apply to the reported setups. The underlying DataDecide results were reachable, while a separate accessible companion archive for the new analysis was not verified.
+
 ## [2026-12-11](../../../reports/2026/12/2026-12-11.md) — PARTIAL SEARCH
 
 ### [Language Denoising Objectives Extend the Value of Limited Data](<https://arxiv.org/abs/2612.16107>)

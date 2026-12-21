@@ -5,6 +5,54 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [Same Question, Different Fault: Testing Agent Failure Attribution on Matched Traces](<https://arxiv.org/abs/2612.30344>)
+
+This study tests whether a model can locate faults in two agent traces from the same task and actor sequence when the marked event differs. A separate classifier that sees one message at a time solves many of the same pairs, showing why paired scores alone provide limited evidence of reasoning across a trace.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-21T10:56:49.197+00:00 · **Novelty:** new · **Tags:** failure attribution, paired evaluation, agent traces
+
+**Public availability:** 2026-12-21T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.30344v1>) · [Code](<https://arxiv.org/src/2612.30344v1/anc>)
+
+**Evidence:** research-paper; full-text. From 469 Who&amp;When Pro traces the study forms 339 pairs and requires two correct fault locations per pair. Direct Gemma solves 192 pairs, Gemma with thinking enabled and a higher output cap solves 224, and a supervised single-message classifier solves 209. All four hosted settings fall within shuffled-hit reference ranges that preserve accuracy by framework and marked position.
+
+**Limitations:** Only 155 of 799 queries admit these matches, traces can recur across pairs, and the reference marks a planted event rather than natural responsibility. Matching holds actor order fixed while downstream content can differ. The thinking comparison changes the output cap too. The public supplement includes offline scoring code and saved decisions.
+
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [DeeperSWE: Same Repository, Deeper Tasks for Coding Agents](<https://arxiv.org/abs/2612.30583>)
+
+SWE-Carve uses passing patches and existing tests to identify and remove supporting code, creating a harder version of the same repository task. The paired design measures how five coding agents handle more reconstruction while keeping the original issue wording and sandbox setup.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-21T10:56:49.197+00:00 · **Novelty:** new · **Tags:** coding agents, paired benchmark, test-based grading
+
+**Public availability:** 2026-12-21T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.30583v1>)
+
+**Evidence:** research-paper; full-text. Across 64 original and expanded task pairs, the five models’ first-attempt pass rates drop 17.2 to 32.8 percentage points in the same scaffold and under matched container limits. The team audits failed assertions for requirements that remain inferable after code removal. On 363 held-out seeds with complete four-rollout evaluations, the authors report 108 original tasks and 218 pooled variants with mixed outcomes.
+
+**Limitations:** Test coverage limits which code can be removed. The authors exclude ungrounded assertions, and 1,268 of 1,278 identified false negatives in the main audit came from one parameterized Go test suite. Mixed outcomes are a training-signal proxy. The paper leaves downstream reinforcement-learning quality and artifact release to future work.
+
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [Consilient persona induction from observed behaviour for user simulation by language models](<https://arxiv.org/abs/2612.29581>)
+
+The authors prompt a language model to infer a small set of user preferences, requiring each claim to explain behavior across multiple choices before using it in a simulator. With the same history and a two-claim budget, the simulator predicted 78.78% of held-out synthetic review pairs versus 64.97% for the strongest baseline, showing how explicit evidence requirements can improve tests of persona induction.
+
+**Published:** 2026-12-17 · **First seen:** 2026-12-21T10:56:49.204+00:00 · **Novelty:** new · **Tags:** User Simulation, Persona Induction, Held-Out Evaluation
+
+**Public availability:** 2026-12-21T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://arxiv.org/list/cs.AI/recent?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.29581>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.29581>)
+
+**Evidence:** research-paper; full-text. The method requests short atomic claims supported by contrasts and allows fewer claims if evidence is weak. Table 1 compares matched induction histories and simulation settings over 768 held-out pairs from 48 synthetic CEBaB users. The strongest comparison uses GPG with the same two-claim budget. The 13.8 percentage-point difference has a paired pointwise bootstrap 95% interval of 9.24–18.75 points in Table S3. The v1 receipt is December 17 at 19:39:28 UTC after the Thursday deadline. Monday's native NEW and RECENT catalog plus the official schedule indicate December 21 at 01:00 UTC availability.
+
+**Limitations:** The largest controlled gain comes from constructed user histories. The authors' Guardian comparison covers 22 authors and 109 pairs, with a difference interval that includes zero. The theoretical error bound assumes stable identification, invariance and conditional independence. A public copy of the named companion code archive was unverified.
+
 ## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
 
 ### [Staying in the Loop: Measuring Human Oversight of Agent-Mediated AI Research](<https://openai.com/index/human-oversight-of-ai-research/>)

@@ -5,6 +5,22 @@ Capability evaluation, contamination, generalization, robustness, safety and mec
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [Evidence of distillation in AI models’ outputs](<https://epoch.ai/publications/evidence-of-distillation>)
+
+Epoch AI trained small analog models to score how predictable one language model’s output is from another’s and adjusted for each predictor’s general accuracy and each target’s text predictability. The released comparison covers 131 models across four task types and gives researchers a way to flag unusual output similarities. Resemblance alone cannot establish which data or models were used in training.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-21T10:59:16.030+00:00 · **Novelty:** newly-discovered · **Tags:** Model Similarity, Cross-Entropy, Training Provenance
+
+**Public availability:** 2026-12-18T18:42:55Z (dated primary source). [Timing source](<https://epoch.ai/publications/evidence-of-distillation>) · [Timing source](<https://epochai.substack.com/p/evidence-of-distillation-in-ai-models>) · [Timing source](<https://epochai.substack.com/feed>)
+
+[Blog](<https://epoch.ai/publications/evidence-of-distillation>) · [Project](<https://epoch.ai/data/model-similarity>)
+
+**Evidence:** technical-report; full-text. The authors sampled 70 common prompts across legal analysis, science, fiction and Python for models from 20 labs. They fit a shared four-layer transformer per task type and a rank-64 adapter per source model. For each prompt, they score off-diagonal predictor–target pairs and subtract fitted predictor and target effects from observed cross-entropy. In the public three-prose-task export, Claude Fable 5 has the lowest averaged standardized residual among eligible predecessors for both Kimi K3 and GLM-5.3 (−2.66 and −3.07, respectively). Eligibility requires an earlier release by at least 30 days. The publisher's newsletter metadata and RSS document availability of its linked date-only report by December 18 at 18:42:55 UTC, within the discovery lookback.
+
+**Limitations:** Shared training data, task prompts and reward preferences can also produce similar outputs. The shared base sees outputs from all models and the comparisons reuse the sampled prompts. The paired scores describe relative resemblance. They provide neither a causal attribution nor a statistical significance test. The public export and appendix differ in the number of models in combined panels. The reported comparison follows the downloadable three-prose-task panel and its eligibility mask. An earlier first-publication time and an end-to-end implementation were unverified.
+
 ## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
 
 ### [How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory](<https://arxiv.org/abs/2612.28608>)

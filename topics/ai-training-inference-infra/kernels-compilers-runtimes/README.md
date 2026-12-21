@@ -5,6 +5,22 @@ GPU kernels, operator fusion, compilation, execution graphs and hardware adaptat
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [Spec-MK: Fusing the Draft and Target Models of Speculative Decoding in One Persistent MegaKernel](<https://arxiv.org/abs/2612.30452>)
+
+Spec-MK runs draft and target verification work for the same request in one persistent GPU kernel by placing small pieces of drafting work into idle windows in the target schedule. On one B200 at batch size one, the authors report 1.24–1.33× the end-to-end speed of SGLang across five short-context workloads, with advance drafting useful only on the workload where its guesses often hit.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-21T02:57:10.783-08:00 · **Novelty:** new · **Tags:** Speculative Decoding, Persistent GPU Kernels, Critical-Path Scheduling
+
+**Public availability:** 2026-12-21T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.30452v1>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific text on pages 1–14 and inspected the architecture and ablation figures on pages 5, 13 and 14. The authors build on their earlier Ada-MK execution model. They queue a skippable fallback in advance, fit candidate draft work into measured GPU idle windows, and make the verification and fallback decision on-device. The host reads the verdict and launches each next speculative step. On a single B200 with BF16 greedy decoding, batch one, three draft tokens and the same one-layer EAGLE3 drafter, Qwen3-1.7B and its business-fine-tuned variant run 1.24–1.33× as fast as SGLang 0.5.20 and 1.32–1.55× as fast as vLLM 0.31.0 for prefill plus 64 generated tokens. Table 11 reports the business-case result as 1.27× versus SGLang, versus a same-build serial kernel at 1.02×. The optional candidate chain improved the high-hit business case by 1.06×, but enabling it achieved 0.95–0.98× the speed of disabling it on four lower-hit public cases.
+
+**Limitations:** One GPU, one small model architecture with two weight sets, short prompts and four interleaved timing rounds per comparison. The proprietary business data and a corresponding public Spec-MK implementation were not verified. Model transfers require remeasurement, and the greedy output regression check does not establish bitwise agreement. Results do not demonstrate speedup for larger batches, long contexts or other hardware.
+
 ## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
 
 ### [FlashProve: New features and improved efficiency for provable inference](<https://www.anthropic.com/research/provable-inference>)

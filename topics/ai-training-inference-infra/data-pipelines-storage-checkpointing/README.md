@@ -5,6 +5,22 @@ Data loading, storage throughput, distributed checkpoints, recovery and fault to
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [QHub: A Cost-Efficient Model Hub for Quantized Models](<https://arxiv.org/abs/2612.29813>)
+
+QHub stores a shared quantized model and keeps the original scales and rounding corrections needed to reconstruct each related GGUF file byte for byte. The authors reduced a 9.6 TB test corpus to 2.3 TB and measured about 10 Gbps median throughput for reconstructed downloads in a one-hour cloud replay.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-21T02:57:10.783-08:00 · **Novelty:** new · **Tags:** Model Distribution, Quantized Weight Storage, Byte-Exact Reconstruction
+
+**Public availability:** 2026-12-21T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.29813v1>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific text on pages 1–12, including measured end-to-end and trace-modeled results, and inspected original figures and tables on pages 8, 10 and 11. The system aligns chunks by weight index, stores original per-variant scales to avoid scale search, and keeps ranked corrections and exceptional codes to reproduce uploaded bytes. A storage-backed hot-variant cache and per-VM base-chunk cache bridge reconstruction and fast delivery. The 17-VM Google Cloud prototype replayed 10,812 requests across 80 groups from the most requested GGUF groups. Reconstructed downloads had 10.1 Gbps median and 9.8 Gbps p10 throughput under six-slice parallel streaming to a 10 GbE client. All 1,160 audited downloads matched their SHA-256 digests. In a separate modeled scenario using three months of Hub download counts and us-east1 list prices, monthly projected GGUF storage plus reconstruction cost was 63% lower. This models cross-precision weight variants, distinct from yesterday’s generic Xet container layer deduplication.
+
+**Limitations:** The live replay covers one hour and roughly 0.5% of GGUF traffic with a special parallel client. Standard single-connection clients use a lower single-slice rate. Hub-wide cost and carbon figures are modeled and depend on grouping metadata, per-file arrival assumptions, cloud pricing, egress treatment and hardware assumptions. Non-GGUF formats are stored whole in the model. A public release of the QHub implementation was not verified.
+
 ## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
 
 ### [PyTorch and vLLM partner with Hugging Face on Xet-optimized container images](<https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/>)

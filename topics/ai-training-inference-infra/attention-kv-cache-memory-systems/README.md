@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
+
+### [Reducing KV Cache Restoration Stalls in LLM Serving](<https://arxiv.org/abs/2612.29939>)
+
+Perry routes small inference inputs around the busy GPU copy engine and stages large key-value cache transfers before scattering pages to their final locations. On long-context requests using one or two H100s, the authors report 18–96% lower mean time to first token than their vLLM baseline across the tested request rates.
+
+**Published:** 2026-12-18 · **First seen:** 2026-12-21T02:57:10.783-08:00 · **Novelty:** new · **Tags:** KV Cache Restoration, PCIe Scheduling, Serving Latency
+
+**Public availability:** 2026-12-21T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.29939v1>)
+
+**Evidence:** research-paper; full-text. Read the full seven-page scientific text and inspected the original design, serving curves and ablations on pages 4 and 6. The design separates host-side copy submission, direct-memory-access queue blocking and contention on GPU compute units. It moves small metadata copies onto one GPU streaming multiprocessor and double-buffers larger DMA transfers, using one copy per block and a GPU-local scatter of individual layer pages. In vLLM on a 6,000-request LooGLE sample, with Qwen2.5-7B on one 80 GB PCIe H100 and Phi-3-14B on two H100s, reported mean first-token latency falls 18–96% versus vLLM and 15–95% versus Strata. The largest reductions occur near the comparator saturation regimes. For Qwen, restoration averages 52.9 GB/s versus a measured 55.4 GB/s PCIe ceiling, with 224 MB of staging buffers in the evaluated setting. This is separate from the previously covered Ascend Mooncake layer-read batching, which used a different transfer path. Friday v1 submission and Monday native reporting are distinguished.
+
+**Limitations:** One long-context dataset, two models and a PCIe H100 deployment. The zero-restore ideal is a constructed reference. Reported gains depend strongly on load, and Perry slightly increases GPU contention versus Strata at some low token counts. No corresponding full author implementation was verified beyond the paper’s kernel excerpts.
+
 ## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
 
 ### [vLLM-Ascend: Batched Mooncake Layer Reads and Earlier Cache Prefetch](<https://github.com/vllm-project/vllm-ascend/pull/27136>)
