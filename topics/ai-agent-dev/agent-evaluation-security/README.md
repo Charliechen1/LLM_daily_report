@@ -5,6 +5,36 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
+
+### [Counterfactual Ground Truth for Credit Assignment in Agent Trajectories](<https://arxiv.org/abs/2612.35807>)
+
+CreditBench estimates how each recorded agent step changes the same policy’s chance of success by replaying its prefix and sampling new continuations. It separates finding a decisive step from estimating a useful training signal, showing why a judge’s apparent ability to explain failures can overstate its credit-assignment quality.
+
+**Published:** 2026-12-21 · **First seen:** 2026-12-23T11:04:37.615+00:00 · **Novelty:** new · **Tags:** credit assignment, counterfactual replay, agent evaluation
+
+**Public availability:** 2026-12-23T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.35807v1>)
+
+**Evidence:** research-paper; full-text. The study labels 2,589 steps in 980 data-work trajectories, with 313 statistically decisive steps. Given the outcome, GPT-6 luna’s single-pass judge assigns the correct advantage sign on 77% of the 56% of decisive steps it credits confidently and locates the point of commitment in 39% of 193 eligible trajectories. Showing a false outcome reduces its covered-step sign accuracy to 25%. No single-trajectory judge explains much of the advantage magnitude.
+
+**Limitations:** Labels estimate effects under one OpenCode policy model on three binary-reward benchmarks. Sixteen continuations per cut resolve mainly large effects. Screening, incomplete replay prefixes and confidence-based selection limit the labelled population. Hindsight results are not online decision quality, and normal-approximation intervals are not exact causal certainty. The paper describes a toolkit and dataset release but provides no verified dedicated public artifact URL in the inspected sources.
+
+## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
+
+### [OSS Scanner: Early results and updates](<https://www.anthropic.com/research/oss-scanner-dec-2026>)
+
+Anthropic reports how its vulnerability-scanning agents propose fixes, have a second agent vet them and pass candidates to maintainers. The new deployment results track which patches maintainers accept and how often they need revision, offering evidence for evaluating an assisted repair workflow.
+
+**Published:** 2026-12-22 · **First seen:** 2026-12-23T11:06:56.695+00:00 · **Novelty:** newly-discovered · **Tags:** Defensive Coding Agents, Patch Evaluation, Maintainer Feedback
+
+[Blog](<https://www.anthropic.com/research/oss-scanner-dec-2026>) · [Project](<https://github.com/anthropics/oss-scanner>)
+
+**Evidence:** engineering-report; full-text. By December 15, maintainers had patched 21,337 of 85,077 reports. Among merged fixes, 17% used the proposed patch unchanged, 49% used a lightly modified version and 34% were substantially rewritten. External reviewers accepted 99 of 100 sampled high- or critical-severity reports under the stated disclosure criteria. This December 22 report adds measured outcomes to an October service. Its exact release hour is unverified, so discovery is labeled conservatively.
+
+**Limitations:** Projects opt in and difficult fixes may be overrepresented among maintainer-written patches. Severity reviewers could see model ratings. The sampled review cannot establish accuracy across all reports. Patch-outcome tracking uses models. The public repository contains enrollment configuration and helpers. The scanner implementation and full evaluation data were unverified.
+
 ## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
 
 ### [How AI is changing AI research](<https://www.anthropic.com/research/ai-changing-ai-research>)

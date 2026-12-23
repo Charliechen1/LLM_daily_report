@@ -5,6 +5,20 @@ Objectives, optimizers, learning rates, batch sizes and training stability.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
+
+### [GhostMatch: Validation-Free Online Batch Selection for LLM Training via Submodular Gradient Matching](<https://arxiv.org/abs/2612.35943>)
+
+GhostMatch selects a weighted subset of each training batch whose gradients represent the whole batch, using gradient similarities instead of a separate validation set. It supplies a principled selection objective and an alternative for settings without representative validation data, with measured quality trade-offs that depend on the task and training horizon.
+
+**Published:** 2026-12-21 · **First seen:** 2026-12-23T11:04:37.359+00:00 · **Novelty:** newly-discovered · **Tags:** Batch Selection, Gradient Matching, Finetuning
+
+[Paper](<https://arxiv.org/abs/2612.35943>) · [Code](<https://github.com/rvafaee/GhostMatch>)
+
+**Evidence:** research-paper; full-text. Read scientific main pages 1–9 and all algorithm, proof and experimental appendices on pages 12–23; directly viewed actual Table 1 and Figure 1 on pages 8–9. The method computes an exact LoRA-gradient Gram matrix, greedily selects representatives with a facility-location objective, assigns each candidate to its nearest representative, and weights selected losses by assignment counts. The experiments select four of eight candidates per update across four 1.1B–8B LoRA finetuning configurations. On Mistral-7B/TyDiQA, mean F1 is 0.609±0.026 versus 0.507 for full-batch training, 0.572 for the adapted OPUS baseline and 0.648 for GREATS; the last two use five held-out proxy examples while GhostMatch uses none. On Llama-3-8B/SamSum at 300 steps, it instead scores 0.090 ROUGE-1 versus full-batch 0.174; longer three-seed runs narrow or reverse these short-horizon gaps. The 1−1/e guarantee concerns facility-location value; smoothness, unbiased candidate gradients and SGD-style updates underlie the separate optimization bound. Native Wednesday cs.LG NEW original item 27 and the official announcement schedule distinguish the paper release from its December 21 22:21:29 UTC deposit. However, the initial author commit 10c12f6b174fa3af93a776afc36f9c34a52a34eb is already dated December 21 16:31:45 UTC and its immutable README contains the exact main table, protocol and method. Repository metadata gives creation at 16:27:26. These are substantive dated artifacts within 72 hours and before the main window; they do not independently prove the exact moment of historical public visibility. This is therefore conservatively a December 21 newly discovered study. The immutable selector/scorer and complete tree were statically inspected without execution. Earliest matching retained team discovery is the successful current CL RECENT completion at December 23 11:04:37.359584 UTC; all three roles checked their earlier late-Dec22 bodies without finding the exact ID.
+
+**Limitations:** Selecting half the candidates does not halve training cost. The measured mean steps are slower than full-batch training: 0.97 versus 0.64 seconds on TinyLlama and 1.37 versus 0.46 seconds on Llama-2, although faster than GREATS; the single-L40S scoring microbenchmark is a separate experiment. Validation-guided baselines often perform better, and OPUS is a finetuning adaptation with identity preconditioning rather than the full original pipeline. Main results use two seeds for Mistral/Llama-3 or two MMLU subjects times three seeds; horizon and learning rate affect rankings. The approximation guarantee is not a multiplicative gradient-error or generalization guarantee, and the SGD/PL theory does not establish AdamW convergence in these experiments. Exact pairwise geometry adds candidate-pool memory and computation. Code was inspected, not reproduced.
+
 ## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
 
 ### [Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures](<https://arxiv.org/abs/2612.34421>)

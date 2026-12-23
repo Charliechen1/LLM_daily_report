@@ -5,6 +5,22 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
+
+### [H-OPT: Drafting Beyond Verification for Expert Caching in MoE Inference](<https://arxiv.org/abs/2612.35846>)
+
+H-OPT drafts farther ahead than the tokens it verifies, using the extra continuation to forecast which offloaded mixture-of-experts weights should remain in GPU memory. A learned expert forecaster, finite-horizon eviction and budgeted prefetching reduce mean time per output token by 3.3–17.5% versus the fastest evaluated adapted baseline across the authors’ single-GPU tests.
+
+**Published:** 2026-12-21 · **First seen:** 2026-12-23T11:04:43.998+00:00 · **Novelty:** new · **Tags:** Expert Offloading, Speculative Decoding, Predictive Caching
+
+**Public availability:** 2026-12-23T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.35846v1>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific main body on pages 1–10 and all scientific Appendices A–B on pages 13–14; personally inspected source pages 5, 8, 9 and 13. H-OPT separates drafting depth from verification depth, defaulting to six drafts but verifying two. Additional drafts only extend learned expert-access predictions. Actual target routing remains authoritative for demand loads and expert execution. The cache pins current demands, evicts unforecast residents first, ranks secondary predictions separately, and uses predicted next-use order only for the high-confidence tier. Expired predictions fall back to LRU. Forecast-only drafting and prediction overlap target work; bounded prefetch allowance and overrun feedback limit copy-stream interference. In a vLLM v1 fork, BF16 Qwen3.5-35B-A3B and Gemma4-26B-A4B-it are evaluated on single A40 48GB and RTX4090 24GB GPUs over PCIe4.0x16, at batches 1/2/4. Expert-cache capacity is 30% on A40 and 15% on4090. All 12 combinations improve mean TPOT 3.3–17.5% versus the fastest adapted comparator. A fixed-verification control on A40 reduces TPOT 9.6–13.6% for Qwen when drafting grows from two to six; longer verification alone is not consistently beneficial. The evaluation uses 50 prompts excluded from previously collected forecaster data; forecasters are trained on about 8,500 model-specific request traces and separated by prompt. Comparators receive learned-predictor and transfer-controller improvements while retaining distinct eviction policies. The offline full-future OPT/Perfect H-OPT figures are oracle replay references, separate from online learned results. Monday deposit and Wednesday original cs.DC release are distinguished.
+
+**Limitations:** Small fixed workload of 50 held-out prompts from the same source datasets used for forecaster collection, two model architectures, batch sizes 1–4 and single-GPU expert-offloading hardware. Main A40 sweeps disable prefix caching, asynchronous scheduling and thinking mode, with a fixed4GiB KV cache. No broad online-arrival/tail-latency or end-task quality evaluation is reported. TTFT regresses 3.8% in one Qwen/A40 batch2 setting. Additional drafting consumes computation even when latency is hidden; at batch4 its ablation adds1.23ms before cache benefits. The logical forecast horizon approximates full draft acceptance and is not an exact future-access oracle. Learned routing recall on drafts is not final-output prediction accuracy. Adapted baselines use different forecast inputs and architectures, and the sequential cache ablation changes both global sharing and eviction, so it does not isolate eviction alone. Independent latency repetitions/confidence intervals are not specified in the inspected evaluation. No matching public author fork, model or complete implementation release was verified; no author code or experiment was executed.
+
 ## [2026-12-10](../../../reports/2026/12/2026-12-10.md) — PARTIAL SEARCH
 
 ### [BiTonic: Unlocking NVFP4 KV Cache for Long-Context LLM Decoding on FP8 Tensor Cores](<https://arxiv.org/abs/2612.13790>)

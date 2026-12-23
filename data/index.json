@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-23",
+      "path": "reports/2026/12/2026-12-23.md",
+      "source": "data/reports/2026/12/2026-12-23.json",
+      "search_status": "partial",
+      "entries": 8
+    },
+    {
       "date": "2026-12-22",
       "path": "reports/2026/12/2026-12-22.md",
       "source": "data/reports/2026/12/2026-12-22.json",
@@ -600,6 +607,302 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.36051",
+      "title": "End-to-End Scaling Ladders via Item-Response Scaling Laws",
+      "category": "1.2",
+      "tags": [
+        "Scaling Laws",
+        "Post-Training",
+        "Evaluation"
+      ],
+      "published_on": "2026-12-22",
+      "first_seen_at": "2026-12-23T11:04:37.615+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.36051",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.36051"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-23T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/abs/2612.36051",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study builds a common capability scale from individual evaluation outcomes so researchers can compare pretraining and post-training recipes across small model sizes.",
+        "In a 16-model scaling ladder, the resulting item-response fits predict held-out benchmark scores more accurately than the tested pretraining-loss links and quantify how reinforcement learning changes fitted compute requirements."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pages 1–12 and complete appendices A–E on pages 16–20; directly viewed actual Figure 4, Figure 5 and Table 4 on pages 8, 9 and 18. The authors pretrain and SFT sixteen GDP/attention hybrid models at five sizes from 470M to 8B and 40–640 pretraining tokens per parameter, then evaluate individual answers alongside seventeen public models. The main index uses fifteen benchmarks after auditing 813 of 13,036 items and excluding MMLU-Redux. Model-held-out item-response prediction has 2.7±0.5 accuracy-point MAE with ladder-only calibration and 3.9±0.5 with public models added, versus the best tested bits-per-byte links at 6.7±1.0 and 6.8±1.0; errors are clustered by held-out model. The RL ladder runs single GRPO experiments at five sizes and three rollout settings. An added nominal 1% compute yields a fitted SFT-equivalent capability multiplier of 1.84, with a 90% interval 1.51–2.25; the 8B checkpoint is validation-selected at 0.78% after later performance declined. Original Wednesday cs.LG NEW item 34, the v1 deposit Tuesday December 22 00:31:53 UTC and the checked Monday14:00–Tuesday14:00 Eastern announcement row support inferred Wednesday December 23 01:00 UTC paper availability. The deposit date is retained. Bounded exact-title search found the current study but no verified earlier complete release. Earliest successful matching team retrieval is the current LG NEW completion December 23 11:04:37.615668 UTC; checked earlier late-Dec22 team catalog bodies lack the exact ID.",
+        "limitations": "The fitted compute multiplier is a capability-equivalence estimate, not a measured wall-clock speedup or a universal RL efficiency law. RL compute accounting excludes generation spent on uninformative groups, and the 8B gains are smaller than extrapolated from smaller models. Each RL setting is a single run, with hyperparameters chosen using capability-based validation. Fits cover one model family and a 320-fold compute range on short tasks, with no long-horizon or agentic evaluation; the 470M token-slope outlier is excluded from some fits. Benchmark and item auditing use the same model panel, so the measured forecasting quality is conditional on that curated evaluation universe and fitting choices. No separate source-code, checkpoint or evaluation-data release for the ladder was verified from the paper links. The illustrative Qwen compute forecast is not independently validated or a broad model-quality claim."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-23",
+      "report_path": "reports/2026/12/2026-12-23.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.35943",
+      "title": "GhostMatch: Validation-Free Online Batch Selection for LLM Training via Submodular Gradient Matching",
+      "category": "1.3",
+      "tags": [
+        "Batch Selection",
+        "Gradient Matching",
+        "Finetuning"
+      ],
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T11:04:37.359+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.35943",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.35943",
+        "code": "https://github.com/rvafaee/GhostMatch"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "GhostMatch selects a weighted subset of each training batch whose gradients represent the whole batch, using gradient similarities instead of a separate validation set.",
+        "It supplies a principled selection objective and an alternative for settings without representative validation data, with measured quality trade-offs that depend on the task and training horizon."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pages 1–9 and all algorithm, proof and experimental appendices on pages 12–23; directly viewed actual Table 1 and Figure 1 on pages 8–9. The method computes an exact LoRA-gradient Gram matrix, greedily selects representatives with a facility-location objective, assigns each candidate to its nearest representative, and weights selected losses by assignment counts. The experiments select four of eight candidates per update across four 1.1B–8B LoRA finetuning configurations. On Mistral-7B/TyDiQA, mean F1 is 0.609±0.026 versus 0.507 for full-batch training, 0.572 for the adapted OPUS baseline and 0.648 for GREATS; the last two use five held-out proxy examples while GhostMatch uses none. On Llama-3-8B/SamSum at 300 steps, it instead scores 0.090 ROUGE-1 versus full-batch 0.174; longer three-seed runs narrow or reverse these short-horizon gaps. The 1−1/e guarantee concerns facility-location value; smoothness, unbiased candidate gradients and SGD-style updates underlie the separate optimization bound. Native Wednesday cs.LG NEW original item 27 and the official announcement schedule distinguish the paper release from its December 21 22:21:29 UTC deposit. However, the initial author commit 10c12f6b174fa3af93a776afc36f9c34a52a34eb is already dated December 21 16:31:45 UTC and its immutable README contains the exact main table, protocol and method. Repository metadata gives creation at 16:27:26. These are substantive dated artifacts within 72 hours and before the main window; they do not independently prove the exact moment of historical public visibility. This is therefore conservatively a December 21 newly discovered study. The immutable selector/scorer and complete tree were statically inspected without execution. Earliest matching retained team discovery is the successful current CL RECENT completion at December 23 11:04:37.359584 UTC; all three roles checked their earlier late-Dec22 bodies without finding the exact ID.",
+        "limitations": "Selecting half the candidates does not halve training cost. The measured mean steps are slower than full-batch training: 0.97 versus 0.64 seconds on TinyLlama and 1.37 versus 0.46 seconds on Llama-2, although faster than GREATS; the single-L40S scoring microbenchmark is a separate experiment. Validation-guided baselines often perform better, and OPUS is a finetuning adaptation with identity preconditioning rather than the full original pipeline. Main results use two seeds for Mistral/Llama-3 or two MMLU subjects times three seeds; horizon and learning rate affect rankings. The approximation guarantee is not a multiplicative gradient-error or generalization guarantee, and the SGD/PL theory does not establish AdamW convergence in these experiments. Exact pairwise geometry adds candidate-pool memory and computation. Code was inspected, not reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-23",
+      "report_path": "reports/2026/12/2026-12-23.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.37124",
+      "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+      "category": "2.4",
+      "tags": [
+        "agentic retrieval",
+        "query context",
+        "parameter sharing"
+      ],
+      "summary": [
+        "MAG uses different depths of one model for retrieval, candidate filtering and search planning while carrying established facts between searches.",
+        "On the tested multi-hop Wikipedia tasks, sharing parameters lowers peak memory from 20.9 to 13.7 GB at a 0.7-point recall cost."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.37124v1",
+        "code": "https://github.com/deeplethe/mag",
+        "project": "https://huggingface.co/DeepLethe/MAG-4B"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "On identical candidate sets from 1,320 later-hop development searches, a 12-layer reranker given the question and current query recalls 54.0% of uncited gold evidence versus 50.0% for 32 layers given the question alone. Masking the bridge entity lowers the 12-layer result to 43.5%. Separate task adapters improve test recall by 0.7 points but raise peak GPU memory from 13.7 to 20.9 GB. This is a delayed discovery of the comparative study already documented in the immutable December 21 repository README. The December 15 model card has weights and protocol but no result tables. The later December 22 manuscript submission and Wednesday announcement are retained as chronology, not a new checkpoint release.",
+        "limitations": "The pipeline is trained on English Wikipedia multi-hop tasks from one model family. Its 94.85% final evidence recall on MuSiQue is not answer accuracy. The main result averages two inference runs of one trained model. Dedicated BGE models give similar final recall and lower latency, while the frontier comparison uses published historical runs and different training exposure. Bridge-dependent effects weaken on comparison questions. Repository timestamps document reachable content without proving exact historical global visibility. Code and selected modules were inspected without execution or reproduction."
+      },
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T11:04:37.359+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.37124",
+      "novelty": "newly-discovered",
+      "report_kind": "daily",
+      "report_date": "2026-12-23",
+      "report_path": "reports/2026/12/2026-12-23.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.35807",
+      "title": "Counterfactual Ground Truth for Credit Assignment in Agent Trajectories",
+      "category": "2.8",
+      "tags": [
+        "credit assignment",
+        "counterfactual replay",
+        "agent evaluation"
+      ],
+      "summary": [
+        "CreditBench estimates how each recorded agent step changes the same policy’s chance of success by replaying its prefix and sampling new continuations.",
+        "It separates finding a decisive step from estimating a useful training signal, showing why a judge’s apparent ability to explain failures can overstate its credit-assignment quality."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.35807v1"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The study labels 2,589 steps in 980 data-work trajectories, with 313 statistically decisive steps. Given the outcome, GPT-6 luna’s single-pass judge assigns the correct advantage sign on 77% of the 56% of decisive steps it credits confidently and locates the point of commitment in 39% of 193 eligible trajectories. Showing a false outcome reduces its covered-step sign accuracy to 25%. No single-trajectory judge explains much of the advantage magnitude.",
+        "limitations": "Labels estimate effects under one OpenCode policy model on three binary-reward benchmarks. Sixteen continuations per cut resolve mainly large effects. Screening, incomplete replay prefixes and confidence-based selection limit the labelled population. Hindsight results are not online decision quality, and normal-approximation intervals are not exact causal certainty. The paper describes a toolkit and dataset release but provides no verified dedicated public artifact URL in the inspected sources."
+      },
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T11:04:37.615+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.35807",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-23T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-23",
+      "report_path": "reports/2026/12/2026-12-23.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "title": "OSS Scanner: Early results and updates",
+      "category": "2.8",
+      "tags": [
+        "Defensive Coding Agents",
+        "Patch Evaluation",
+        "Maintainer Feedback"
+      ],
+      "published_on": "2026-12-22",
+      "first_seen_at": "2026-12-23T11:06:56.695+00:00",
+      "canonical_url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "links": {
+        "blog": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+        "project": "https://github.com/anthropics/oss-scanner"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Anthropic reports how its vulnerability-scanning agents propose fixes, have a second agent vet them and pass candidates to maintainers.",
+        "The new deployment results track which patches maintainers accept and how often they need revision, offering evidence for evaluating an assisted repair workflow."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "By December 15, maintainers had patched 21,337 of 85,077 reports. Among merged fixes, 17% used the proposed patch unchanged, 49% used a lightly modified version and 34% were substantially rewritten. External reviewers accepted 99 of 100 sampled high- or critical-severity reports under the stated disclosure criteria. This December 22 report adds measured outcomes to an October service. Its exact release hour is unverified, so discovery is labeled conservatively.",
+        "limitations": "Projects opt in and difficult fixes may be overrepresented among maintainer-written patches. Severity reviewers could see model ratings. The sampled review cannot establish accuracy across all reports. Patch-outcome tracking uses models. The public repository contains enrollment configuration and helpers. The scanner implementation and full evaluation data were unverified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-23",
+      "report_path": "reports/2026/12/2026-12-23.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://openai.com/index/openai-safety-cases-update",
+      "title": "Internal Model 2 Reinforcement Learning Safety Case",
+      "category": "3.2",
+      "tags": [
+        "RL Training",
+        "Runtime Monitoring",
+        "Safety Cases"
+      ],
+      "published_on": "2026-12-22",
+      "first_seen_at": "2026-12-23T06:13:10.685+00:00",
+      "canonical_url": "https://openai.com/index/openai-safety-cases-update/",
+      "links": {
+        "blog": "https://openai.com/index/openai-safety-cases-update/",
+        "paper": "https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-22T12:00:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://openai.com/index/openai-safety-cases-update/",
+          "https://openai.com/news/rss.xml"
+        ]
+      },
+      "summary": [
+        "OpenAI releases a redacted reinforcement-learning safety case that connects data review, containment tests and monitoring to explicit conditions for continuing a training run.",
+        "Its workload-control design links inference jobs to approved cases and pauses sampling on monitoring failures, providing a concrete account of how training safeguards are enforced."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "The complete 11-page case specifies environment triage within 24 hours, recurring checkpoint tests and weekly updates. An unresolved highest-severity alert pauses sampling within 30 minutes unless an authorized reviewer permits continuation. The accompanying report documents 41 output pauses during September–November, with 33 attributed to control failures. The December 22 RSS timestamp dates this new disclosure. An earlier retained RSS observation from the preceding run establishes first discovery.",
+        "limitations": "Internal links, thresholds and quantitative evidence are heavily redacted. Pause tests do not establish containment against a compromised worker. Stopping sampling leaves already-running tools and network activity in progress. Monitor recall and evaluation transfer remain uncertain. The disclosure supports inspection of the process without establishing a causal safety improvement."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-23",
+      "report_path": "reports/2026/12/2026-12-23.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.36934",
+      "title": "Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes",
+      "category": "3.4",
+      "tags": [
+        "KV Cache Reload",
+        "NUMA Placement",
+        "PCIe Aggregation"
+      ],
+      "published_on": "2026-12-22",
+      "first_seen_at": "2026-12-23T11:04:43.998+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.36934",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.36934v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-23T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Sluice coordinates pinned host-memory placement with peer-GPU relay paths and prioritizes latency-critical key-value cache reloads over background offloads.",
+        "On its eight-B300 serving testbed, the authors report 4.3–4.4× faster median time to first token for requests that reload cached context than with direct transfers."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pages 1–12 and personally inspected source pages 5, 7, 10 and 11. The contribution co-designs NUMA placement with a known multipath relay: the KV management layer divides pinned layers between CPU sockets in proportion to available local paths, shares idle GPUs’ copy engines, copies into paged KV blocks and lets critical reloads precede offloads. A 25 ms total pause budget bounds offload delay. Main experiments use eight PCIe-attached B300 GPUs, two Intel Xeon 6776P sockets, four GPU paths per socket and all-to-all NVLink, with vLLM/LMCache and CUDA 13.0. A same-relay placement ablation reaches 428.0 GB/s with socket-local split placement versus 254.8 GB/s from one socket and 160.8 GB/s when every path crosses sockets; 428 is 97% of the measured eight-link ideal. Serving uses one Gemma-3-27B engine per GPU, FP8 weights and half-precision KV, LongMemEval-derived sessions with production-trace arrival times, 7,576 requests per 15-minute run, median input 53k and 50 generated tokens per request. Configurations replay matched seeded sequences, at least 30 runs per regime. With 27%, 52% and 82% of requests reloading, median TTFT of that subset is 107/121/152 ms, 4.3–4.4× faster than direct LMCache and 1.48–1.86× faster than the authors’ NUMA-oblivious multipath stand-in; p90 improvements over that stand-in are 1.58–1.99×. These are serving results, distinct from raw transfer bandwidth and separate model-loading experiments. Compared with prior Perry restoration work, this study isolates host-socket DRAM/placement and cross-engine direction arbitration on a different architecture. Tuesday deposit and Wednesday original native cs.DC announcement are distinguished.",
+        "limitations": "One dual-socket eight-B300 platform and mainly one dense model for the trace-driven serving evaluation; coherent CPU–GPU superchips have a different resource balance. Multipath is an author implementation standing in for TurboBus, not a reproduced upstream release. Benefits depend on idle peer links, placeable host buffers, long reused prefixes and transfer size; placement gains are negligible at 2 MiB or below. Decode output-token time increases 1.2–4.5% versus Direct, with 192 MiB staging buffers per GPU. The FIFO reload queue makes 0.8–2.6% of reloads finish later than their own-link reference. The pause-only arbitration ablation uses one medium-regime request sequence; its effect is not separated in every repeated serving run. The 6.2–6.7× model-loading result uses pinned in-memory weights in a PyTorch harness, excluding disk/network loading. No matching public author implementation was verified; no experiment was independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-23",
+      "report_path": "reports/2026/12/2026-12-23.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.35846",
+      "title": "H-OPT: Drafting Beyond Verification for Expert Caching in MoE Inference",
+      "category": "3.6",
+      "tags": [
+        "Expert Offloading",
+        "Speculative Decoding",
+        "Predictive Caching"
+      ],
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T11:04:43.998+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.35846",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.35846v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-23T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "H-OPT drafts farther ahead than the tokens it verifies, using the extra continuation to forecast which offloaded mixture-of-experts weights should remain in GPU memory.",
+        "A learned expert forecaster, finite-horizon eviction and budgeted prefetching reduce mean time per output token by 3.3–17.5% versus the fastest evaluated adapted baseline across the authors’ single-GPU tests."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main body on pages 1–10 and all scientific Appendices A–B on pages 13–14; personally inspected source pages 5, 8, 9 and 13. H-OPT separates drafting depth from verification depth, defaulting to six drafts but verifying two. Additional drafts only extend learned expert-access predictions. Actual target routing remains authoritative for demand loads and expert execution. The cache pins current demands, evicts unforecast residents first, ranks secondary predictions separately, and uses predicted next-use order only for the high-confidence tier. Expired predictions fall back to LRU. Forecast-only drafting and prediction overlap target work; bounded prefetch allowance and overrun feedback limit copy-stream interference. In a vLLM v1 fork, BF16 Qwen3.5-35B-A3B and Gemma4-26B-A4B-it are evaluated on single A40 48GB and RTX4090 24GB GPUs over PCIe4.0x16, at batches 1/2/4. Expert-cache capacity is 30% on A40 and 15% on4090. All 12 combinations improve mean TPOT 3.3–17.5% versus the fastest adapted comparator. A fixed-verification control on A40 reduces TPOT 9.6–13.6% for Qwen when drafting grows from two to six; longer verification alone is not consistently beneficial. The evaluation uses 50 prompts excluded from previously collected forecaster data; forecasters are trained on about 8,500 model-specific request traces and separated by prompt. Comparators receive learned-predictor and transfer-controller improvements while retaining distinct eviction policies. The offline full-future OPT/Perfect H-OPT figures are oracle replay references, separate from online learned results. Monday deposit and Wednesday original cs.DC release are distinguished.",
+        "limitations": "Small fixed workload of 50 held-out prompts from the same source datasets used for forecaster collection, two model architectures, batch sizes 1–4 and single-GPU expert-offloading hardware. Main A40 sweeps disable prefix caching, asynchronous scheduling and thinking mode, with a fixed4GiB KV cache. No broad online-arrival/tail-latency or end-task quality evaluation is reported. TTFT regresses 3.8% in one Qwen/A40 batch2 setting. Additional drafting consumes computation even when latency is hidden; at batch4 its ablation adds1.23ms before cache benefits. The logical forecast horizon approximates full draft acceptance and is not an exact future-access oracle. Learned routing recall on drafts is not final-output prediction accuracy. Adapted baselines use different forecast inputs and architectures, and the sequential cache ablation changes both global sharing and eviction, so it does not isolate eviction alone. Independent latency repetitions/confidence intervals are not specified in the inspected evaluation. No matching public author fork, model or complete implementation release was verified; no author code or experiment was executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-23",
+      "report_path": "reports/2026/12/2026-12-23.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.34421",
       "title": "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures",
@@ -22819,14 +23122,14 @@
       "group": "llm-recipe",
       "title": "Model Architecture & Scaling Laws",
       "path": "topics/llm-recipe/model-architecture-scaling-laws/README.md",
-      "count": 29
+      "count": 30
     },
     {
       "id": "1.3",
       "group": "llm-recipe",
       "title": "Pretraining & Optimization",
       "path": "topics/llm-recipe/pretraining-optimization/README.md",
-      "count": 26
+      "count": 27
     },
     {
       "id": "1.4",
@@ -22903,7 +23206,7 @@
       "group": "ai-agent-dev",
       "title": "Retrieval & Knowledge Integration",
       "path": "topics/ai-agent-dev/retrieval-knowledge-integration/README.md",
-      "count": 10
+      "count": 11
     },
     {
       "id": "2.5",
@@ -22931,7 +23234,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 73
+      "count": 75
     },
     {
       "id": "3.1",
@@ -22945,7 +23248,7 @@
       "group": "ai-training-inference-infra",
       "title": "RL & Rollout Infrastructure",
       "path": "topics/ai-training-inference-infra/rl-rollout-infrastructure/README.md",
-      "count": 18
+      "count": 19
     },
     {
       "id": "3.3",
@@ -22959,7 +23262,7 @@
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 37
+      "count": 38
     },
     {
       "id": "3.5",
@@ -22973,7 +23276,7 @@
       "group": "ai-training-inference-infra",
       "title": "Low-Precision & Efficient Execution",
       "path": "topics/ai-training-inference-infra/low-precision-efficient-execution/README.md",
-      "count": 15
+      "count": 16
     },
     {
       "id": "3.7",

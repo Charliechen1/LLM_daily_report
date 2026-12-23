@@ -5,6 +5,22 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
+
+### [End-to-End Scaling Ladders via Item-Response Scaling Laws](<https://arxiv.org/abs/2612.36051>)
+
+This study builds a common capability scale from individual evaluation outcomes so researchers can compare pretraining and post-training recipes across small model sizes. In a 16-model scaling ladder, the resulting item-response fits predict held-out benchmark scores more accurately than the tested pretraining-loss links and quantify how reinforcement learning changes fitted compute requirements.
+
+**Published:** 2026-12-22 · **First seen:** 2026-12-23T11:04:37.615+00:00 · **Novelty:** new · **Tags:** Scaling Laws, Post-Training, Evaluation
+
+**Public availability:** 2026-12-23T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.36051>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.36051>)
+
+**Evidence:** research-paper; full-text. Read scientific main pages 1–12 and complete appendices A–E on pages 16–20; directly viewed actual Figure 4, Figure 5 and Table 4 on pages 8, 9 and 18. The authors pretrain and SFT sixteen GDP/attention hybrid models at five sizes from 470M to 8B and 40–640 pretraining tokens per parameter, then evaluate individual answers alongside seventeen public models. The main index uses fifteen benchmarks after auditing 813 of 13,036 items and excluding MMLU-Redux. Model-held-out item-response prediction has 2.7±0.5 accuracy-point MAE with ladder-only calibration and 3.9±0.5 with public models added, versus the best tested bits-per-byte links at 6.7±1.0 and 6.8±1.0; errors are clustered by held-out model. The RL ladder runs single GRPO experiments at five sizes and three rollout settings. An added nominal 1% compute yields a fitted SFT-equivalent capability multiplier of 1.84, with a 90% interval 1.51–2.25; the 8B checkpoint is validation-selected at 0.78% after later performance declined. Original Wednesday cs.LG NEW item 34, the v1 deposit Tuesday December 22 00:31:53 UTC and the checked Monday14:00–Tuesday14:00 Eastern announcement row support inferred Wednesday December 23 01:00 UTC paper availability. The deposit date is retained. Bounded exact-title search found the current study but no verified earlier complete release. Earliest successful matching team retrieval is the current LG NEW completion December 23 11:04:37.615668 UTC; checked earlier late-Dec22 team catalog bodies lack the exact ID.
+
+**Limitations:** The fitted compute multiplier is a capability-equivalence estimate, not a measured wall-clock speedup or a universal RL efficiency law. RL compute accounting excludes generation spent on uninformative groups, and the 8B gains are smaller than extrapolated from smaller models. Each RL setting is a single run, with hyperparameters chosen using capability-based validation. Fits cover one model family and a 320-fold compute range on short tasks, with no long-horizon or agentic evaluation; the 470M token-slope outlier is excluded from some fits. Benchmark and item auditing use the same model panel, so the measured forecasting quality is conditional on that curated evaluation universe and fitting choices. No separate source-code, checkpoint or evaluation-data release for the ladder was verified from the paper links. The illustrative Qwen compute forecast is not independently validated or a broad model-quality claim.
+
 ## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
 
 ### [TriAD: A Tri-Mode Autoregressive-Diffusion Language Model](<https://arxiv.org/abs/2612.29567>)

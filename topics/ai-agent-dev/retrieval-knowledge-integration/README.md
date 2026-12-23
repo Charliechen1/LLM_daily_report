@@ -5,6 +5,20 @@ RAG, agentic search, query rewriting, knowledge bases and external grounding.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
+
+### [MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters](<https://arxiv.org/abs/2612.37124>)
+
+MAG uses different depths of one model for retrieval, candidate filtering and search planning while carrying established facts between searches. On the tested multi-hop Wikipedia tasks, sharing parameters lowers peak memory from 20.9 to 13.7 GB at a 0.7-point recall cost.
+
+**Published:** 2026-12-21 · **First seen:** 2026-12-23T11:04:37.359+00:00 · **Novelty:** newly-discovered · **Tags:** agentic retrieval, query context, parameter sharing
+
+[Paper](<https://arxiv.org/pdf/2612.37124v1>) · [Code](<https://github.com/deeplethe/mag>) · [Project](<https://huggingface.co/DeepLethe/MAG-4B>)
+
+**Evidence:** research-paper; full-text. On identical candidate sets from 1,320 later-hop development searches, a 12-layer reranker given the question and current query recalls 54.0% of uncited gold evidence versus 50.0% for 32 layers given the question alone. Masking the bridge entity lowers the 12-layer result to 43.5%. Separate task adapters improve test recall by 0.7 points but raise peak GPU memory from 13.7 to 20.9 GB. This is a delayed discovery of the comparative study already documented in the immutable December 21 repository README. The December 15 model card has weights and protocol but no result tables. The later December 22 manuscript submission and Wednesday announcement are retained as chronology, not a new checkpoint release.
+
+**Limitations:** The pipeline is trained on English Wikipedia multi-hop tasks from one model family. Its 94.85% final evidence recall on MuSiQue is not answer accuracy. The main result averages two inference runs of one trained model. Dedicated BGE models give similar final recall and lower latency, while the frontier comparison uses published historical runs and different training exposure. Bridge-dependent effects weaken on comparison questions. Repository timestamps document reachable content without proving exact historical global visibility. Code and selected modules were inspected without execution or reproduction.
+
 ## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
 
 ### [Toward Living Surveys: A Typed Relation Graph for Generating and Updating Literature Reviews](<https://arxiv.org/abs/2612.27329>)

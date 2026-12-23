@@ -5,6 +5,22 @@ Distributed rollouts, asynchronous RL, generation/training coordination and weig
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
+
+### [Internal Model 2 Reinforcement Learning Safety Case](<https://openai.com/index/openai-safety-cases-update/>)
+
+OpenAI releases a redacted reinforcement-learning safety case that connects data review, containment tests and monitoring to explicit conditions for continuing a training run. Its workload-control design links inference jobs to approved cases and pauses sampling on monitoring failures, providing a concrete account of how training safeguards are enforced.
+
+**Published:** 2026-12-22 · **First seen:** 2026-12-23T06:13:10.685+00:00 · **Novelty:** new · **Tags:** RL Training, Runtime Monitoring, Safety Cases
+
+**Public availability:** 2026-12-22T12:00:00Z (dated primary source). [Timing source](<https://openai.com/index/openai-safety-cases-update/>) · [Timing source](<https://openai.com/news/rss.xml>)
+
+[Blog](<https://openai.com/index/openai-safety-cases-update/>) · [Paper](<https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf>)
+
+**Evidence:** engineering-report; full-text. The complete 11-page case specifies environment triage within 24 hours, recurring checkpoint tests and weekly updates. An unresolved highest-severity alert pauses sampling within 30 minutes unless an authorized reviewer permits continuation. The accompanying report documents 41 output pauses during September–November, with 33 attributed to control failures. The December 22 RSS timestamp dates this new disclosure. An earlier retained RSS observation from the preceding run establishes first discovery.
+
+**Limitations:** Internal links, thresholds and quantitative evidence are heavily redacted. Pause tests do not establish containment against a compromised worker. Stopping sampling leaves already-running tools and network activity in progress. Monitor recall and evaluation transfer remain uncertain. The disclosure supports inspection of the process without establishing a causal safety improvement.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [IsoExec: Eliminating Training-Inference Mismatch in LLM Reinforcement Learning Systems](<https://arxiv.org/abs/2612.27534>)

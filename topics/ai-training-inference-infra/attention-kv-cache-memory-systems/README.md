@@ -5,6 +5,22 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
+
+### [Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes](<https://arxiv.org/abs/2612.36934>)
+
+Sluice coordinates pinned host-memory placement with peer-GPU relay paths and prioritizes latency-critical key-value cache reloads over background offloads. On its eight-B300 serving testbed, the authors report 4.3–4.4× faster median time to first token for requests that reload cached context than with direct transfers.
+
+**Published:** 2026-12-22 · **First seen:** 2026-12-23T11:04:43.998+00:00 · **Novelty:** new · **Tags:** KV Cache Reload, NUMA Placement, PCIe Aggregation
+
+**Public availability:** 2026-12-23T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.36934v1>)
+
+**Evidence:** research-paper; full-text. Read scientific main pages 1–12 and personally inspected source pages 5, 7, 10 and 11. The contribution co-designs NUMA placement with a known multipath relay: the KV management layer divides pinned layers between CPU sockets in proportion to available local paths, shares idle GPUs’ copy engines, copies into paged KV blocks and lets critical reloads precede offloads. A 25 ms total pause budget bounds offload delay. Main experiments use eight PCIe-attached B300 GPUs, two Intel Xeon 6776P sockets, four GPU paths per socket and all-to-all NVLink, with vLLM/LMCache and CUDA 13.0. A same-relay placement ablation reaches 428.0 GB/s with socket-local split placement versus 254.8 GB/s from one socket and 160.8 GB/s when every path crosses sockets; 428 is 97% of the measured eight-link ideal. Serving uses one Gemma-3-27B engine per GPU, FP8 weights and half-precision KV, LongMemEval-derived sessions with production-trace arrival times, 7,576 requests per 15-minute run, median input 53k and 50 generated tokens per request. Configurations replay matched seeded sequences, at least 30 runs per regime. With 27%, 52% and 82% of requests reloading, median TTFT of that subset is 107/121/152 ms, 4.3–4.4× faster than direct LMCache and 1.48–1.86× faster than the authors’ NUMA-oblivious multipath stand-in; p90 improvements over that stand-in are 1.58–1.99×. These are serving results, distinct from raw transfer bandwidth and separate model-loading experiments. Compared with prior Perry restoration work, this study isolates host-socket DRAM/placement and cross-engine direction arbitration on a different architecture. Tuesday deposit and Wednesday original native cs.DC announcement are distinguished.
+
+**Limitations:** One dual-socket eight-B300 platform and mainly one dense model for the trace-driven serving evaluation; coherent CPU–GPU superchips have a different resource balance. Multipath is an author implementation standing in for TurboBus, not a reproduced upstream release. Benefits depend on idle peer links, placeable host buffers, long reused prefixes and transfer size; placement gains are negligible at 2 MiB or below. Decode output-token time increases 1.2–4.5% versus Direct, with 192 MiB staging buffers per GPU. The FIFO reload queue makes 0.8–2.6% of reloads finish later than their own-link reference. The pause-only arbitration ablation uses one medium-regime request sequence; its effect is not separated in every repeated serving run. The 6.2–6.7× model-loading result uses pinned in-memory weights in a PyTorch harness, excluding disk/network loading. No matching public author implementation was verified; no experiment was independently reproduced.
+
 ## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
 
 ### [Reducing KV Cache Restoration Stalls in LLM Serving](<https://arxiv.org/abs/2612.29939>)
