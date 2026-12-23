@@ -5,6 +5,22 @@ GPU kernels, operator fusion, compilation, execution graphs and hardware adaptat
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
+
+### [Sandglass: One Narrow Waist, Many GPU Sharing Policies](<https://arxiv.org/abs/2612.31910>)
+
+Sandglass separates GPU-sharing policies from kernel execution through a resource window that specifies allocation limits, demand triggers and a target response time. Its cooperative runtime reclaims and restores compute resources without restarting compatible kernels, improving service-level attainment by 5.6–14.4 percentage points in the reported Qwen3-8B serving workloads.
+
+**Published:** 2026-12-19 · **First seen:** 2026-12-23T06:14:54.164+00:00 · **Novelty:** new · **Tags:** GPU Sharing, Cooperative Kernels, Runtime Policies
+
+**Public availability:** 2026-12-22T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.31910v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pages 1–12 and the conclusion on page 13; inspected actual source pages 4, 9, 11 and 12. A resource window separates free/pressed allocation bounds, a runtime trigger and a best-effort reaction target. Stream-ordered demand signaling, recoverable work tiles and device-controlled continuation launches let policies reuse one transport across compatible Triton, CUDA and CUTLASS kernels. Four representative allocation rules need 14–32 lines each, excluding host feedback loops. Main tests use four H100 NVL GPUs, CUDA 13, PyTorch 2.13 and Triton 3.7.1, with controlled B200 tests and a preliminary MI350X port. In SGLang Qwen3-8B, on mixed Azure, controlled-burst and Azure-holdout workloads, attainment is 84.2%, 92.5% and 59.5%, respectively, 5.6–14.4 percentage points above native PD-Multiplexing. The request objective combines input-length-dependent TTFT with a 50 ms p99 time-between-tokens target. Matched-policy microbenchmarks separately isolate enforcement: a pause policy reduces foreground p99 by 64% versus host gating at comparable background GEMM throughput. The 75% background-throughput result belongs to ResNet inference colocated with BGE embedding, rather than LLM throughput. Tuesday native cs.DC release and the official Monday-evening announcement schedule establish inferred availability at Dec22 01:00Z despite the Saturday deposit date.
+
+**Limitations:** Reaction bounds are best-effort: under a 50 µs target, observed violation rates reach 2.7% for GEMM/mixed workloads, and the runtime miss counter undercounts them. Closed kernels have launch-boundary control; automatic rewriting covers only 34–50% of GPU time in tested vLLM prefill/long-decode paths, while cooperative GEMMs extend tested SGLang prefill coverage to 86–93%. Idle transport overhead versus a dedicated gated kernel is 4–7%; fine-grained control and demand signaling add costs. The runtime does not manage HBM capacity or hardware fault isolation and cannot reserve SMs against non-cooperative kernels. AMD support lacks in-tile yielding and automatic rewriting. No corresponding public author repository or project release was verified; no experiment was reproduced.
+
 ## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
 
 ### [Spec-MK: Fusing the Draft and Target Models of Speculative Decoding in One Persistent MegaKernel](<https://arxiv.org/abs/2612.30452>)

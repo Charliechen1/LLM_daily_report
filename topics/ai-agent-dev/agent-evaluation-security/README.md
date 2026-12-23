@@ -5,6 +5,20 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
+
+### [How AI is changing AI research](<https://www.anthropic.com/research/ai-changing-ai-research>)
+
+Anthropic traces sampled internal work from initiation to adoption, distinguishing an agent’s initiative, remit, access, context, capability and release authority. Its October estimates put routine capability at 42% and release authority at 19% of AI R&amp;D workstreams, providing a framework for locating the human inputs that still shape agent autonomy.
+
+**Published:** 2026-12-21 · **First seen:** 2026-12-23T06:14:46.827+00:00 · **Novelty:** new · **Tags:** Workplace Agents, Human Oversight, Observational Measurement
+
+[Blog](<https://www.anthropic.com/research/ai-changing-ai-research>)
+
+**Evidence:** technical-report; full-text. Figure 8 and Appendices D–E use weekly samples of roughly 200 employees and up to five ended units per workstream. Having an ingredient requires no human supply in at least four units, with staff-time weighting. Remit reaches 96%. This new company-wide trace analysis extends earlier agent-team scaling experiments with separate measures of human involvement and adoption.
+
+**Limitations:** The expanded dataset’s model labels lack human calibration. Its 90% intervals cover sampling noise. Private conversations, unrecorded work and some restricted channels are absent. Changing visibility and work composition affect trends. Activity counts establish observational associations. No public raw work traces or implementation were linked.
+
 ## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
 
 ### [Same Question, Different Fault: Testing Agent Failure Attribution on Matched Traces](<https://arxiv.org/abs/2612.30344>)

@@ -5,6 +5,22 @@ Objectives, optimizers, learning rates, batch sizes and training stability.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
+
+### [Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures](<https://arxiv.org/abs/2612.34421>)
+
+Mix Merge averages selected checkpoints from late pretraining runs that start from the same model but use nearby data mixtures, turning alternative recipe trials into one stronger model. On a 124B mixture-of-experts model, it improves the reported 35-benchmark validation mean over single-run averaging under matched training-token budgets, with much smaller gains at 7.9B.
+
+**Published:** 2026-12-21 · **First seen:** 2026-12-23T06:12:42.530+00:00 · **Novelty:** new · **Tags:** Pretraining, Data Mixtures, Model Merging
+
+**Public availability:** 2026-12-22T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/recent?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.34421>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.34421>)
+
+**Evidence:** research-paper; full-text. Read scientific main pages 1–11 and all appendices A–F on pages 15–19; directly viewed actual Tables 2, 5 and 6 on source pages 6 and 16. Runs share an initial checkpoint, constant learning-rate schedule and optimizer, with three nearby mixtures: base, added thinking data and added agentic data. The selected 124B fixed-total 600B-token two-run merge scores 67.23 versus 66.62 for the best single-run merge; three complete 600B-token runs score 67.75. These are unweighted means of the same 35 validation benchmarks used for checkpoint and merge-size selection. The 7.9B best fixed-total gain is 0.11 points and best complete-run gain is 0.20. Native Tuesday December 22 cs.LG RECENT contains the original item 66 without a cross-list label. The v1 deposit is December 21 09:53:11 UTC; the official Friday-to-Monday 14:00 Eastern submission row announces Monday 20:00 Eastern, supporting inferred December 22 01:00 UTC availability. The original deposit date is retained. Earliest matching successful team retrieval is the pinned LG RECENT completion at December 23 06:12:42.530018 UTC.
+
+**Limitations:** Selection and reporting reuse the validation suite; no independent final test or repeated training-seed confidence interval establishes the small gains. The matched comparison matches final-stage tokens, while ranking and merge sweeps add evaluation work; complete-run results use three times the single-run tokens. Mixtures are closely related, shared-initialization runs on one model family, and some 7.9B configurations regress. The quadratic theory fixes the selected checkpoint indices and assumes symmetric local covariances, leaving data-dependent selection and full nonconvex training outside the result. A linked base-model card was checked, but no dedicated implementation of the new merging study is linked or verified.
+
 ## [2026-12-21](../../../reports/2026/12/2026-12-21.md) — PARTIAL SEARCH
 
 ### [Accounting for Seed Noise in Language Model Pretraining: From Checkpoint Spread to Proxy Recipe Rankings](<https://arxiv.org/abs/2612.30317>)

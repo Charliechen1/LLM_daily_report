@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
+
+### [RackRelay: Dynamic, High-Density Multi-LLM Serving on Rack-Scale GPUs](<https://arxiv.org/abs/2612.32713>)
+
+RackRelay keeps model-serving engines initialized and moves their execution state between warm instances while managing shared model weights across a rack’s memory tiers. This combines model swapping with concurrent serving, reaching 96.16% joint latency-objective attainment for 32 models on eight GPUs in a controlled rotating-demand workload, versus 87.77% for its Prism baseline.
+
+**Published:** 2026-12-20 · **First seen:** 2026-12-23T06:12:42.530+00:00 · **Novelty:** new · **Tags:** Multi-Model Serving, Engine Migration, Rack-Scale Memory
+
+**Public availability:** 2026-12-22T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.32713v1>)
+
+**Evidence:** research-paper; full-text. Read all scientific main pages 1–10 and Appendices A–B on pages 14–15; inspected actual source pages 8, 9, 10 and 15. The paper decouples immutable weight placements from engine leases across local/peer HBM, local/remote Grace LPDDR and NVMe. It freezes source engines at a step boundary, copies request state and KV to a compatible warm standby, then commits ownership once while relaying client connections. Busy engines can sleep with unfinished KV in LPDDR. The planner jointly chooses sleeps, wakes and migrations using a hardware-calibrated interference model, a 16-second horizon, bounded search and fairness guards. Hardware evaluation uses eight GPUs in two Grace-based rack trays with NVLink/NVLink-C2C, one GPU per engine without tensor parallelism or MPS; the exact accelerator SKU is deliberately anonymized. A catalog of 64 distinct BF16 checkpoints and identical open-loop Qwen/Chutes request streams are used across policies. The 32-model/eight-GPU rotating-demand experiment reports 96.16% joint attainment versus 87.77% for Prism at TTFT/TPOT scales 8/4 of isolated P95 references. Failed and unfinished requests stay in the denominator. Separate production replays report marginal TTFT and TPOT attainment, not that same joint result. Same-superchip 0.12–20.13 GB KV migrations commit in 7.5–68.2 ms. These are measured hardware results; the separately calibrated simulator has 5.6% mean absolute attainment error on 26 held-out runs. Sunday deposit and Tuesday original cs.DC release are distinguished; inferred availability is Dec22 01:00Z.
+
+**Limitations:** The exact GPU SKU is anonymized and evaluation uses only four or eight GPUs of a rack, not the entire 72-GPU configuration. Baselines are ports sharing the modified serving engines/memory stack, rather than unmodified upstream deployments. The high 96.16% result is a controlled rotating workload; at the highest tested hot-shift rate joint attainment falls to 54.16% versus 18.48% for Prism, and production TPOT attainment remains low on some traces. NVMe wake timings use a page-cached image and exclude cold storage reads. The planner uses heuristic pruning, calibrated models and bounded search, without a global optimality or hard-SLO guarantee. Independent repetitions or confidence intervals for end-to-end attainment are not specified in the inspected evaluation. No public author implementation or project release was verified; no experiment was reproduced.
+
 ## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
 
 ### [Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB](<https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb>)

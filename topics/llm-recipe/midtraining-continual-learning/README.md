@@ -5,6 +5,20 @@ Domain continued pretraining, context extension, continual learning and forgetti
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
+
+### [Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models](<https://arxiv.org/abs/2612.34081>)
+
+Catalyzed Finetuning briefly trains a copy of a post-trained model on general pretraining text, teaches that copy a new task, and transfers only the new-task weight update back to the original model. Across four small Qwen3 continual-learning settings, this improves the reported new-task versus retained-math frontier over direct finetuning, replay, KL regularization and grafting from the original base model.
+
+**Published:** 2026-12-21 · **First seen:** 2026-12-23T06:12:42.299+00:00 · **Novelty:** newly-discovered · **Tags:** Continual Learning, Finetuning, Model Merging
+
+[Paper](<https://arxiv.org/abs/2612.34081>) · [Code](<https://github.com/ChenWu98/catalyzed-finetuning>) · [Project](<https://ar-forum.github.io/catalyzed-finetuning-web/>)
+
+**Evidence:** research-paper; full-text. Read scientific main pages 1–11 and complete data/training/evaluation appendices A–C on pages 15–17; directly viewed actual Figures 3–5 on pages 6 and 8. A copy receives about 300M FineWeb-Edu or DCLM tokens, then task SFT; the final weights are original post-trained weights plus lambda times the task-end minus simulated-donor weights. The original weights are fixed during the two training stages. Experiments use Qwen3 1.7B/4B thinking models for proof generation, an animal-welfare preference, hard mathematics and science questions, retaining AIME 2025 as the old-task proxy. The authors report 1.4–3.8 times larger new-task gains than the strongest baseline at old-task retention, selected across learning-rate and merge-scale sweeps. Noise/unlearning, narrow-domain and sequential-finetuning controls help distinguish the preparatory-data effect from simply perturbing weights or keeping both updates. Native Tuesday LG RECENT original item 90 confirms the paper announcement; CL and AI listings are cross-lists. The v1 deposit is December 21 05:55 UTC. Crucially, the single initial repository commit is dated December 21 07:11:32 UTC and GitHub repository creation is 07:13:55, before the ordinary window but within 72 hours. Its immutable README, complete source tree, task-update implementation and 180-row four-task results file establish a substantive earlier dated artifact. Commit/creation timestamps do not independently prove the exact moment of historical public visibility. Therefore this is conservatively a December 21 newly discovered study, rather than a Tuesday method launch. Earliest matching retained retrieval is CL RECENT completed December 23 06:12:42.299189 UTC.
+
+**Limitations:** Retention is primarily 30 AIME 2025 problems rather than broad capability preservation. Frontiers pool tuned learning rates, merge scales and donor datasets, with additional 300M-token donor preparation and no compute-matched end-to-end advantage or repeated training-seed uncertainty established. Proof and preference outcomes use model graders; science references are model reviewed. The 1.4–3.8 figure describes relative gains above starting performance, not an accuracy multiplier. The implicit-task-prior explanation is supported by interventions but is not a demonstrated universal mechanism. Immutable models.py and train.py were read, not executed; code presence does not establish reproduction or complete correctness.
+
 ## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
 
 ### [Tucano Trem3ndous: Even Better Open Source LLMs for Portuguese](<https://huggingface.co/blog/Polygl0t/tucano3>)

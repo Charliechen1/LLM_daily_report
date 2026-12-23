@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-22",
+      "path": "reports/2026/12/2026-12-22.md",
+      "source": "data/reports/2026/12/2026-12-22.json",
+      "search_status": "partial",
+      "entries": 9
+    },
+    {
       "date": "2026-12-21",
       "path": "reports/2026/12/2026-12-21.md",
       "source": "data/reports/2026/12/2026-12-21.json",
@@ -593,6 +600,331 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.34421",
+      "title": "Mix Merge: Improving LLM Pre-Training by Merging Across Data Mixtures",
+      "category": "1.3",
+      "tags": [
+        "Pretraining",
+        "Data Mixtures",
+        "Model Merging"
+      ],
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T06:12:42.530+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.34421",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.34421"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-22T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/recent?show=2000",
+          "https://arxiv.org/abs/2612.34421",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Mix Merge averages selected checkpoints from late pretraining runs that start from the same model but use nearby data mixtures, turning alternative recipe trials into one stronger model.",
+        "On a 124B mixture-of-experts model, it improves the reported 35-benchmark validation mean over single-run averaging under matched training-token budgets, with much smaller gains at 7.9B."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pages 1–11 and all appendices A–F on pages 15–19; directly viewed actual Tables 2, 5 and 6 on source pages 6 and 16. Runs share an initial checkpoint, constant learning-rate schedule and optimizer, with three nearby mixtures: base, added thinking data and added agentic data. The selected 124B fixed-total 600B-token two-run merge scores 67.23 versus 66.62 for the best single-run merge; three complete 600B-token runs score 67.75. These are unweighted means of the same 35 validation benchmarks used for checkpoint and merge-size selection. The 7.9B best fixed-total gain is 0.11 points and best complete-run gain is 0.20. Native Tuesday December 22 cs.LG RECENT contains the original item 66 without a cross-list label. The v1 deposit is December 21 09:53:11 UTC; the official Friday-to-Monday 14:00 Eastern submission row announces Monday 20:00 Eastern, supporting inferred December 22 01:00 UTC availability. The original deposit date is retained. Earliest matching successful team retrieval is the pinned LG RECENT completion at December 23 06:12:42.530018 UTC.",
+        "limitations": "Selection and reporting reuse the validation suite; no independent final test or repeated training-seed confidence interval establishes the small gains. The matched comparison matches final-stage tokens, while ranking and merge sweeps add evaluation work; complete-run results use three times the single-run tokens. Mixtures are closely related, shared-initialization runs on one model family, and some 7.9B configurations regress. The quadratic theory fixes the selected checkpoint indices and assumes symmetric local covariances, leaving data-dependent selection and full nonconvex training outside the result. A linked base-model card was checked, but no dedicated implementation of the new merging study is linked or verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.34081",
+      "title": "Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models",
+      "category": "1.4",
+      "tags": [
+        "Continual Learning",
+        "Finetuning",
+        "Model Merging"
+      ],
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T06:12:42.299+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.34081",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.34081",
+        "code": "https://github.com/ChenWu98/catalyzed-finetuning",
+        "project": "https://ar-forum.github.io/catalyzed-finetuning-web/"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Catalyzed Finetuning briefly trains a copy of a post-trained model on general pretraining text, teaches that copy a new task, and transfers only the new-task weight update back to the original model.",
+        "Across four small Qwen3 continual-learning settings, this improves the reported new-task versus retained-math frontier over direct finetuning, replay, KL regularization and grafting from the original base model."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pages 1–11 and complete data/training/evaluation appendices A–C on pages 15–17; directly viewed actual Figures 3–5 on pages 6 and 8. A copy receives about 300M FineWeb-Edu or DCLM tokens, then task SFT; the final weights are original post-trained weights plus lambda times the task-end minus simulated-donor weights. The original weights are fixed during the two training stages. Experiments use Qwen3 1.7B/4B thinking models for proof generation, an animal-welfare preference, hard mathematics and science questions, retaining AIME 2025 as the old-task proxy. The authors report 1.4–3.8 times larger new-task gains than the strongest baseline at old-task retention, selected across learning-rate and merge-scale sweeps. Noise/unlearning, narrow-domain and sequential-finetuning controls help distinguish the preparatory-data effect from simply perturbing weights or keeping both updates. Native Tuesday LG RECENT original item 90 confirms the paper announcement; CL and AI listings are cross-lists. The v1 deposit is December 21 05:55 UTC. Crucially, the single initial repository commit is dated December 21 07:11:32 UTC and GitHub repository creation is 07:13:55, before the ordinary window but within 72 hours. Its immutable README, complete source tree, task-update implementation and 180-row four-task results file establish a substantive earlier dated artifact. Commit/creation timestamps do not independently prove the exact moment of historical public visibility. Therefore this is conservatively a December 21 newly discovered study, rather than a Tuesday method launch. Earliest matching retained retrieval is CL RECENT completed December 23 06:12:42.299189 UTC.",
+        "limitations": "Retention is primarily 30 AIME 2025 problems rather than broad capability preservation. Frontiers pool tuned learning rates, merge scales and donor datasets, with additional 300M-token donor preparation and no compute-matched end-to-end advantage or repeated training-seed uncertainty established. Proof and preference outcomes use model graders; science references are model reviewed. The 1.4–3.8 figure describes relative gains above starting performance, not an accuracy multiplier. The implicit-task-prior explanation is supported by interventions but is not a demonstrated universal mechanism. Immutable models.py and train.py were read, not executed; code presence does not establish reproduction or complete correctness."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://www.anthropic.com/research/aligning-claude",
+      "title": "Sharing our current approach to aligning Claude",
+      "category": "1.10",
+      "tags": [
+        "Alignment Training",
+        "Behavioral Evaluation",
+        "Reward Modeling"
+      ],
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T06:13:35.651+00:00",
+      "canonical_url": "https://www.anthropic.com/research/aligning-claude",
+      "links": {
+        "blog": "https://www.anthropic.com/research/aligning-claude",
+        "paper": "https://alignment.anthropic.com/training/interventions/",
+        "project": "https://alignment.anthropic.com/training/evaluations/"
+      },
+      "novelty": "new",
+      "summary": [
+        "Anthropic publishes a connected account of Claude alignment training, linking pretraining filters and supervised demonstrations to environment repair and behavioral rewards during reinforcement learning.",
+        "A companion evaluation report combines deployment replays, automated audits, fixed scenarios and held-out training tasks, explaining why better scores and fewer deployment flags still leave rare failures and evaluation overfitting unresolved."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the complete official release page and both full HTML technical reports, including training history, illustrative synthetic appendix examples, evaluation methods, biases, controls and conclusions. Both reports and their BibTeX records explicitly date the release December 21. The top release page has CMS creation December 21 16:23:10.435 UTC and modification 17:47:59.405; these are corroborating source dates, not exact historical visibility proofs, and its synthetic midnight publication field is not treated as a release hour. The new contribution is disclosure of the integrated current production pipeline and its evaluation framework, not invention of every component. The training report distinguishes capability-oriented Phase 1 from shorter behavior-oriented Phase 2, documents limited current benefit from constitution documents for targeted agentic behaviors, and reports removal of the global inoculation prompt after production tests found limited benefit. The evaluation report explains real-session replay construction, simulator/target capability controls, audit adaptation and fixed-scenario comparisons, and relates evaluation scores to deployment flags with explicitly correlational evidence. Earlier individual pretraining-misalignment work already covered in the registry is background, not a duplicate new result. The original release retrieval completed December 23 06:13:35.651646 UTC.",
+        "limitations": "The interventions page now includes an explicitly dated December 22 clarification about SFT filters accessing chain of thought, without a publication hour. That changed paragraph and its filter-history detail are excluded from pre-cutoff evidence; the later clarification is disclosed without an invented release time. This is a high-level disclosure, not an independently reproducible full training recipe or causal ablation of the complete stack. Shared model graders and monitors may miss correlated failures; evaluations inform training, some scenarios resemble training data, simulations can be detected, and deployment comparisons involve different tasks and a small set of models. Scores concern elicited scenarios and are not real-world incident rates or sufficient evidence that a model is aligned. No new code release or numerical production-safety guarantee is claimed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://deploymentsafety.openai.com/gpt-ada",
+      "title": "Addendum to GPT-6.3 Astra System Card: GPT-Ada",
+      "category": "1.10",
+      "tags": [
+        "Agent Persistence",
+        "Evaluation Awareness",
+        "System Cards"
+      ],
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T06:14:11.742+00:00",
+      "canonical_url": "https://deploymentsafety.openai.com/gpt-ada",
+      "links": {
+        "paper": "https://deploymentsafety.openai.com/gpt-ada"
+      },
+      "novelty": "new",
+      "summary": [
+        "OpenAI evaluates GPT-Ada’s agent behavior with separate tests for respecting stop conditions, pursuing permitted workarounds and reporting blocked work.",
+        "The system card places evaluation-awareness and oversight-gaming flags alongside failure rates, helping readers judge how much benchmark improvements say about deployment behavior."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Table 24 and Section 4.1 report 24.68% prohibited continuation versus GPT-6.3 Astra’s 29.28%, and 18.03% failure on permitted workarounds versus 23.67%. The blocked-work omission rate is 4.61% with the Codex developer prompt and 16.38% without it. Held-out deployment simulation reports 3.84% misbehavior and 33.55% evaluation-awareness flags. These model-specific results extend the archive’s GPT-6.3 coverage.",
+        "limitations": "Internal evaluations, prompting and monitor sensitivity limit generalization. Awareness and gaming flags have different denominators. Simulated deployment differs from production. Earlier-model comparators may use updated versions. No model weights or runnable release of these tests was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.32088",
+      "title": "Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents",
+      "category": "2.5",
+      "tags": [
+        "agent self-improvement",
+        "evaluation noise",
+        "evidence-gated memory"
+      ],
+      "summary": [
+        "Evidence-gated memory uses labelled execution traces to diagnose agent failures and checks a targeted code change twice before retaining it.",
+        "Experiments on two multimodal tool-use benchmarks show how repeated evaluation can screen out improvements that looked good on one lucky validation run."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.32088v1"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "With DeepSeek and ten validation evaluations per search, EGM reaches 76.9% test accuracy on 883 TIR-Bench questions and 49.2% on 1,080 MeasureBench questions, versus 71.1% and 40.8% for ADAS-MM. These are means over three searched agents. Of 34 candidate changes that passed once across twelve searches, seven fail the gate on the two-run mean. The single-evaluation ablation scores higher on validation but lower on test.",
+        "limitations": "The gate uses hand-set thresholds tuned on early TIR-Bench runs and requires correct validation labels. Ten evaluations do not match total token cost, and each selected agent is tested once. Repeating the same questions addresses run noise without eliminating validation-distribution bias or establishing that a proposed lesson is causally correct. No author-linked implementation was verified."
+      },
+      "published_on": "2026-12-19",
+      "first_seen_at": "2026-12-23T06:12:42.561+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.32088",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-22T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.34304",
+      "title": "O-Machine: Asynchronous Agent Harnesses for Persistent Intelligence",
+      "category": "2.7",
+      "tags": [
+        "concurrent agents",
+        "staged effects",
+        "semantic validation"
+      ],
+      "summary": [
+        "O-Machine lets a persistent agent run concurrent tasks over a shared history while staging effects that can still be revised.",
+        "It checks whether intervening work changes a task before committing it, reducing queueing and unnecessary retries in controlled tool-use experiments."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.34304v1",
+        "code": "https://github.com/EricSanchezok/o-machine"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "On 771 AppWorld tasks completed by all six strategies, median quick-query latency is 24.9 seconds versus 295.4 for queueing. Relative to buffered strict optimistic concurrency control, rebases fall from 1.42 to 0.14 per episode and session API cost from $0.184 to $0.117. A separate controlled multi-writer comparison passes 86 of 87 matched worlds. The Rust project and concurrency design predate this paper. Its new comparative study is in the original Tuesday arXiv batch and a December 22 repository preprint.",
+        "limitations": "Results trade task quality, latency and cost. Strict OCC has slightly higher AppWorld joint success, and queueing has higher Gaia2 joint success. Guarantees assume snapshot-valid reads, isolated staged writes, terminating attempts and fair scheduling. An exclusive lease makes released actions irrevocable, so a later cancellation cannot retract them. The 0.14% violation rate is simulated. In the multi-writer benchmark all writes are deferrable and tool calls run serially. The public implementation and selected modules were inspected, without reproducing the results."
+      },
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T06:12:42.561+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.34304",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-22T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "title": "How AI is changing AI research",
+      "category": "2.8",
+      "tags": [
+        "Workplace Agents",
+        "Human Oversight",
+        "Observational Measurement"
+      ],
+      "published_on": "2026-12-21",
+      "first_seen_at": "2026-12-23T06:14:46.827+00:00",
+      "canonical_url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "links": {
+        "blog": "https://www.anthropic.com/research/ai-changing-ai-research"
+      },
+      "novelty": "new",
+      "summary": [
+        "Anthropic traces sampled internal work from initiation to adoption, distinguishing an agent’s initiative, remit, access, context, capability and release authority.",
+        "Its October estimates put routine capability at 42% and release authority at 19% of AI R&D workstreams, providing a framework for locating the human inputs that still shape agent autonomy."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Figure 8 and Appendices D–E use weekly samples of roughly 200 employees and up to five ended units per workstream. Having an ingredient requires no human supply in at least four units, with staff-time weighting. Remit reaches 96%. This new company-wide trace analysis extends earlier agent-team scaling experiments with separate measures of human involvement and adoption.",
+        "limitations": "The expanded dataset’s model labels lack human calibration. Its 90% intervals cover sampling noise. Private conversations, unrecorded work and some restricted channels are absent. Changing visibility and work composition affect trends. Activity counts establish observational associations. No public raw work traces or implementation were linked."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.32713",
+      "title": "RackRelay: Dynamic, High-Density Multi-LLM Serving on Rack-Scale GPUs",
+      "category": "3.3",
+      "tags": [
+        "Multi-Model Serving",
+        "Engine Migration",
+        "Rack-Scale Memory"
+      ],
+      "published_on": "2026-12-20",
+      "first_seen_at": "2026-12-23T06:12:42.530+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.32713",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.32713v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-22T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "RackRelay keeps model-serving engines initialized and moves their execution state between warm instances while managing shared model weights across a rack’s memory tiers.",
+        "This combines model swapping with concurrent serving, reaching 96.16% joint latency-objective attainment for 32 models on eight GPUs in a controlled rotating-demand workload, versus 87.77% for its Prism baseline."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main pages 1–10 and Appendices A–B on pages 14–15; inspected actual source pages 8, 9, 10 and 15. The paper decouples immutable weight placements from engine leases across local/peer HBM, local/remote Grace LPDDR and NVMe. It freezes source engines at a step boundary, copies request state and KV to a compatible warm standby, then commits ownership once while relaying client connections. Busy engines can sleep with unfinished KV in LPDDR. The planner jointly chooses sleeps, wakes and migrations using a hardware-calibrated interference model, a 16-second horizon, bounded search and fairness guards. Hardware evaluation uses eight GPUs in two Grace-based rack trays with NVLink/NVLink-C2C, one GPU per engine without tensor parallelism or MPS; the exact accelerator SKU is deliberately anonymized. A catalog of 64 distinct BF16 checkpoints and identical open-loop Qwen/Chutes request streams are used across policies. The 32-model/eight-GPU rotating-demand experiment reports 96.16% joint attainment versus 87.77% for Prism at TTFT/TPOT scales 8/4 of isolated P95 references. Failed and unfinished requests stay in the denominator. Separate production replays report marginal TTFT and TPOT attainment, not that same joint result. Same-superchip 0.12–20.13 GB KV migrations commit in 7.5–68.2 ms. These are measured hardware results; the separately calibrated simulator has 5.6% mean absolute attainment error on 26 held-out runs. Sunday deposit and Tuesday original cs.DC release are distinguished; inferred availability is Dec22 01:00Z.",
+        "limitations": "The exact GPU SKU is anonymized and evaluation uses only four or eight GPUs of a rack, not the entire 72-GPU configuration. Baselines are ports sharing the modified serving engines/memory stack, rather than unmodified upstream deployments. The high 96.16% result is a controlled rotating workload; at the highest tested hot-shift rate joint attainment falls to 54.16% versus 18.48% for Prism, and production TPOT attainment remains low on some traces. NVMe wake timings use a page-cached image and exclude cold storage reads. The planner uses heuristic pruning, calibrated models and bounded search, without a global optimality or hard-SLO guarantee. Independent repetitions or confidence intervals for end-to-end attainment are not specified in the inspected evaluation. No public author implementation or project release was verified; no experiment was reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.31910",
+      "title": "Sandglass: One Narrow Waist, Many GPU Sharing Policies",
+      "category": "3.5",
+      "tags": [
+        "GPU Sharing",
+        "Cooperative Kernels",
+        "Runtime Policies"
+      ],
+      "published_on": "2026-12-19",
+      "first_seen_at": "2026-12-23T06:14:54.164+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.31910",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.31910v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-22T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Sandglass separates GPU-sharing policies from kernel execution through a resource window that specifies allocation limits, demand triggers and a target response time.",
+        "Its cooperative runtime reclaims and restores compute resources without restarting compatible kernels, improving service-level attainment by 5.6–14.4 percentage points in the reported Qwen3-8B serving workloads."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pages 1–12 and the conclusion on page 13; inspected actual source pages 4, 9, 11 and 12. A resource window separates free/pressed allocation bounds, a runtime trigger and a best-effort reaction target. Stream-ordered demand signaling, recoverable work tiles and device-controlled continuation launches let policies reuse one transport across compatible Triton, CUDA and CUTLASS kernels. Four representative allocation rules need 14–32 lines each, excluding host feedback loops. Main tests use four H100 NVL GPUs, CUDA 13, PyTorch 2.13 and Triton 3.7.1, with controlled B200 tests and a preliminary MI350X port. In SGLang Qwen3-8B, on mixed Azure, controlled-burst and Azure-holdout workloads, attainment is 84.2%, 92.5% and 59.5%, respectively, 5.6–14.4 percentage points above native PD-Multiplexing. The request objective combines input-length-dependent TTFT with a 50 ms p99 time-between-tokens target. Matched-policy microbenchmarks separately isolate enforcement: a pause policy reduces foreground p99 by 64% versus host gating at comparable background GEMM throughput. The 75% background-throughput result belongs to ResNet inference colocated with BGE embedding, rather than LLM throughput. Tuesday native cs.DC release and the official Monday-evening announcement schedule establish inferred availability at Dec22 01:00Z despite the Saturday deposit date.",
+        "limitations": "Reaction bounds are best-effort: under a 50 µs target, observed violation rates reach 2.7% for GEMM/mixed workloads, and the runtime miss counter undercounts them. Closed kernels have launch-boundary control; automatic rewriting covers only 34–50% of GPU time in tested vLLM prefill/long-decode paths, while cooperative GEMMs extend tested SGLang prefill coverage to 86–93%. Idle transport overhead versus a dedicated gated kernel is 4–7%; fine-grained control and demand signaling add costs. The runtime does not manage HBM capacity or hardware fault isolation and cannot reserve SMs against non-cooperative kernels. AMD support lacks in-tile yielding and automatic rewriting. No corresponding public author repository or project release was verified; no experiment was reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-22",
+      "report_path": "reports/2026/12/2026-12-22.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.29567",
       "title": "TriAD: A Tri-Mode Autoregressive-Diffusion Language Model",
@@ -22494,14 +22826,14 @@
       "group": "llm-recipe",
       "title": "Pretraining & Optimization",
       "path": "topics/llm-recipe/pretraining-optimization/README.md",
-      "count": 25
+      "count": 26
     },
     {
       "id": "1.4",
       "group": "llm-recipe",
       "title": "Mid-training & Continual Learning",
       "path": "topics/llm-recipe/midtraining-continual-learning/README.md",
-      "count": 10
+      "count": 11
     },
     {
       "id": "1.5",
@@ -22543,7 +22875,7 @@
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 25
+      "count": 27
     },
     {
       "id": "2.1",
@@ -22578,7 +22910,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Learning & Skill Acquisition",
       "path": "topics/ai-agent-dev/agent-learning-skill-acquisition/README.md",
-      "count": 28
+      "count": 29
     },
     {
       "id": "2.6",
@@ -22592,14 +22924,14 @@
       "group": "ai-agent-dev",
       "title": "Agent Harness & Reliability",
       "path": "topics/ai-agent-dev/agent-harness-reliability/README.md",
-      "count": 21
+      "count": 22
     },
     {
       "id": "2.8",
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 72
+      "count": 73
     },
     {
       "id": "3.1",
@@ -22620,7 +22952,7 @@
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 42
+      "count": 43
     },
     {
       "id": "3.4",
@@ -22634,7 +22966,7 @@
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 37
+      "count": 38
     },
     {
       "id": "3.6",

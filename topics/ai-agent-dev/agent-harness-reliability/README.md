@@ -5,6 +5,22 @@ Long-running execution, failure recovery, retries, persistence and human collabo
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
+
+### [O-Machine: Asynchronous Agent Harnesses for Persistent Intelligence](<https://arxiv.org/abs/2612.34304>)
+
+O-Machine lets a persistent agent run concurrent tasks over a shared history while staging effects that can still be revised. It checks whether intervening work changes a task before committing it, reducing queueing and unnecessary retries in controlled tool-use experiments.
+
+**Published:** 2026-12-21 · **First seen:** 2026-12-23T06:12:42.561+00:00 · **Novelty:** new · **Tags:** concurrent agents, staged effects, semantic validation
+
+**Public availability:** 2026-12-22T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.34304v1>) · [Code](<https://github.com/EricSanchezok/o-machine>)
+
+**Evidence:** research-paper; full-text. On 771 AppWorld tasks completed by all six strategies, median quick-query latency is 24.9 seconds versus 295.4 for queueing. Relative to buffered strict optimistic concurrency control, rebases fall from 1.42 to 0.14 per episode and session API cost from $0.184 to $0.117. A separate controlled multi-writer comparison passes 86 of 87 matched worlds. The Rust project and concurrency design predate this paper. Its new comparative study is in the original Tuesday arXiv batch and a December 22 repository preprint.
+
+**Limitations:** Results trade task quality, latency and cost. Strict OCC has slightly higher AppWorld joint success, and queueing has higher Gaia2 joint success. Guarantees assume snapshot-valid reads, isolated staged writes, terminating attempts and fair scheduling. An exclusive lease makes released actions irrevocable, so a later cancellation cannot retract them. The 0.14% violation rate is simulated. In the multi-writer benchmark all writes are deferrable and tool calls run serially. The public implementation and selected modules were inspected, without reproducing the results.
+
 ## [2026-12-19](../../../reports/2026/12/2026-12-19.md) — PARTIAL SEARCH
 
 ### [Model Specializer: An Agentic System to Democratize LLM Fine-Tuning](<https://arxiv.org/abs/2612.25603>)

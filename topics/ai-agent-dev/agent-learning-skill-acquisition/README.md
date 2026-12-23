@@ -5,6 +5,22 @@ Learning from trajectories/feedback, skill generation/reuse, experience and self
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
+
+### [Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents](<https://arxiv.org/abs/2612.32088>)
+
+Evidence-gated memory uses labelled execution traces to diagnose agent failures and checks a targeted code change twice before retaining it. Experiments on two multimodal tool-use benchmarks show how repeated evaluation can screen out improvements that looked good on one lucky validation run.
+
+**Published:** 2026-12-19 · **First seen:** 2026-12-23T06:12:42.561+00:00 · **Novelty:** new · **Tags:** agent self-improvement, evaluation noise, evidence-gated memory
+
+**Public availability:** 2026-12-22T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.32088v1>)
+
+**Evidence:** research-paper; full-text. With DeepSeek and ten validation evaluations per search, EGM reaches 76.9% test accuracy on 883 TIR-Bench questions and 49.2% on 1,080 MeasureBench questions, versus 71.1% and 40.8% for ADAS-MM. These are means over three searched agents. Of 34 candidate changes that passed once across twelve searches, seven fail the gate on the two-run mean. The single-evaluation ablation scores higher on validation but lower on test.
+
+**Limitations:** The gate uses hand-set thresholds tuned on early TIR-Bench runs and requires correct validation labels. Ten evaluations do not match total token cost, and each selected agent is tested once. Repeating the same questions addresses run noise without eliminating validation-distribution bias or establishing that a proposed lesson is causally correct. No author-linked implementation was verified.
+
 ## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
 
 ### [INTELLECT-4](<https://www.primeintellect.ai/blog/intellect-4>)
