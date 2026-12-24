@@ -5,6 +5,22 @@ Accelerators, interconnects, cluster scheduling, profiling, utilization, cost an
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
+
+### [Characterizing and Optimizing LLM Serving on Chiplet GPUs](<https://arxiv.org/abs/2612.39729>)
+
+This study traces language-model serving interference on MI300X chiplet GPUs to shared I/O paths and resource placement, then adapts cache transfers and queues to those boundaries. Its single-node tests show why communication overlap needs end-to-end validation: the combined design helps some workloads, while transfer changes alone can regress.
+
+**Published:** 2026-12-23 · **First seen:** 2026-12-24T11:03:53.042+00:00 · **Novelty:** new · **Tags:** Chiplet GPUs, Compute Communication Overlap, Prefill Decode Disaggregation
+
+**Public availability:** 2026-12-24T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://arxiv.org/list/cs.DC/recent?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.39729v1>)
+
+**Evidence:** research-paper; full-text. On one eight-MI300X node, Figure 12's Qwen3-30B sweep uses concurrency eight, 64 output tokens and three rounds. At 16K input tokens, input-plus-output throughput rises from 36.6k to 77.2k tokens/second versus stock prefill/decode disaggregation, or 2.11×. For the 235B/671B models, throughput stays within 1.1% of that baseline while p95 output-token time falls 27.1–54.2%.
+
+**Limitations:** One hardware architecture, one node and fixed-output workloads. Multi-node execution and overlapping MoE/tensor-parallel collectives remain untested. Push transfers alone can regress; even the combined Llama-70B setup trails colocated throughput by 14.7%. Three or five repetitions offer limited uncertainty evidence. No broad quality/reliability guarantee or author prototype release was verified.
+
 ## [2026-12-13](../../../reports/2026/12/2026-12-13.md) — PARTIAL SEARCH
 
 ### [Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs](<https://arxiv.org/abs/2612.16178>)

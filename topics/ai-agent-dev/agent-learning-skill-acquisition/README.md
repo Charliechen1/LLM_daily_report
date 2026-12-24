@@ -5,6 +5,22 @@ Learning from trajectories/feedback, skill generation/reuse, experience and self
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
+
+### [Skill Lock-In: Silent Retirement Failures in Self-Evolving LLM Skill Libraries](<https://arxiv.org/abs/2612.38463>)
+
+PAWL randomly withholds skills on routed tasks and uses confidence bounds to decide when to admit or retire reusable agent guidance. Its experiments show how sparse use, biased judges and interrupted evaluation can leave harmful advice in growing skill libraries.
+
+**Published:** 2026-12-23 · **First seen:** 2026-12-24T11:03:52.651+00:00 · **Novelty:** new · **Tags:** skill libraries, paired evaluation, sequential evidence
+
+**Public availability:** 2026-12-24T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.38463v1>)
+
+**Evidence:** research-paper; full-text. In matched MBPP+ cohorts where 45% of failing labels are flipped to pass, PAWL retires 16 of 18 planted harmful skills versus two for the success-count rule. In a separate expanded-probation experiment with 70% false-pass feedback, it admits 15 of 18 screened helpful coding skills and none of 18 screened harmful ones. These counts pool repeated designs across seeds. Tests distinguish measurement quality, admission thresholds and sustained routed exposure.
+
+**Limitations:** Confidence sequences cover a weighted judged-residual target. Interpreting them as true skill effects also needs reference-error control and suitable judge-channel assumptions, which live judges violate. Studies retain auxiliary executable feedback and use narrow screened harms. Increased exposure can retire skills whose harm remains unconfirmed, and held-out intervals do not establish a broad accuracy gain. No author implementation was verified.
+
 ## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
 
 ### [Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents](<https://arxiv.org/abs/2612.32088>)

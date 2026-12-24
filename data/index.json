@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-24",
+      "path": "reports/2026/12/2026-12-24.md",
+      "source": "data/reports/2026/12/2026-12-24.json",
+      "search_status": "partial",
+      "entries": 7
+    },
+    {
       "date": "2026-12-23",
       "path": "reports/2026/12/2026-12-23.md",
       "source": "data/reports/2026/12/2026-12-23.json",
@@ -607,6 +614,275 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.38774",
+      "title": "LevUCB: Data Selection with Sample-Level Semantic Exploration for Language Model Pretraining",
+      "category": "1.1",
+      "tags": [
+        "Data Selection",
+        "Quality Diversity",
+        "Pretraining"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:52.651+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.38774",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.38774"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/abs/2612.38774",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "LevUCB combines document-quality scores with sample-level semantic novelty to curate pretraining data, using leverage scores that update as documents are selected.",
+        "A 1.1B-model study finds modest improvements over quality-only selection across text accuracy and code/math language-modeling loss, while a separate diversity-only variant reduces selection time."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Table 1 compares 1.1B models trained for 100B tokens after selecting 40% of CommonCrawl documents. With DCLM quality scores, text mean accuracy rises from 44.44% to 45.06%; reported 100×bits-per-byte falls from 61.73 to 61.43 for code and 74.61 to 74.50 for math. Separately, FastLev selection takes 18.90 versus 194.37 minutes for Lev on eight RTX5090 GPUs.",
+        "limitations": "One model size and corpus, shared code/math additions and no training-seed uncertainty. Hyperparameters use downstream tuning. Code/math losses are not problem-solving accuracy. The optimistic ellipsoid is not a calibrated confidence interval or regret guarantee. FastLev's selection-time gain is separate from LevUCB and model-training speed. No dedicated implementation was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-24",
+      "report_path": "reports/2026/12/2026-12-24.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.39602",
+      "title": "Less Precision, Less Forgetting: How Weight Precision Shapes Skill Retention During LLM Fine-Tuning",
+      "category": "1.4",
+      "tags": [
+        "Forgetting",
+        "Training Precision",
+        "Finetuning Controls"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:52.663+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.39602",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.39602"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/abs/2612.39602",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "A controlled Qwen2.5-7B study finds that BF16 storage can reduce forgetting relative to FP32 while both settings use BF16 arithmetic.",
+        "Storage precision and learning rate can reverse fine-tuning method rankings, showing why they need to be matched in comparisons."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Across 16 matched full-supervised-fine-tuning pairs, BF16 storage loses less six-benchmark mean accuracy. At learning rate 5e-5 and batch 32 on science Q&A, two-seed mean forgetting is 1.36 versus 10.94 points; new-task accuracy is 69.6% versus 69.0%, without proven equivalence. Appendices document runs and controls.",
+        "limitations": "Weight, gradient and optimizer storage change jointly. Evidence covers one model, two tasks and few seeds; intervals resample evaluation items, not training seeds. Lower-rate FP32 can retain skills better, and BF16 can hurt new-task accuracy. Rounding is a plausible explanation rather than an isolated mechanism. No dedicated implementation was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-24",
+      "report_path": "reports/2026/12/2026-12-24.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.38463",
+      "title": "Skill Lock-In: Silent Retirement Failures in Self-Evolving LLM Skill Libraries",
+      "category": "2.5",
+      "tags": [
+        "skill libraries",
+        "paired evaluation",
+        "sequential evidence"
+      ],
+      "summary": [
+        "PAWL randomly withholds skills on routed tasks and uses confidence bounds to decide when to admit or retire reusable agent guidance.",
+        "Its experiments show how sparse use, biased judges and interrupted evaluation can leave harmful advice in growing skill libraries."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.38463v1"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "In matched MBPP+ cohorts where 45% of failing labels are flipped to pass, PAWL retires 16 of 18 planted harmful skills versus two for the success-count rule. In a separate expanded-probation experiment with 70% false-pass feedback, it admits 15 of 18 screened helpful coding skills and none of 18 screened harmful ones. These counts pool repeated designs across seeds. Tests distinguish measurement quality, admission thresholds and sustained routed exposure.",
+        "limitations": "Confidence sequences cover a weighted judged-residual target. Interpreting them as true skill effects also needs reference-error control and suitable judge-channel assumptions, which live judges violate. Studies retain auxiliary executable feedback and use narrow screened harms. Increased exposure can retire skills whose harm remains unconfirmed, and held-out intervals do not establish a broad accuracy gain. No author implementation was verified."
+      },
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:52.651+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.38463",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-24",
+      "report_path": "reports/2026/12/2026-12-24.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.38997",
+      "title": "When Tools Drift: Learning Self-Recovery in Multimodal Agents",
+      "category": "2.7",
+      "tags": [
+        "tool drift",
+        "multimodal recovery",
+        "self-distillation"
+      ],
+      "summary": [
+        "MMHealAgent trains visual agents to recover when a tool keeps its interface but silently changes its behavior.",
+        "Recovery demonstrations and training-only gating improve performance under the tested tool changes without supplying repair hints at inference."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.38997v1"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The authors generate and offline-verify changes to zoom, code and search tools, then distill a frozen self-teacher conditioned on selected successful repair demonstrations. Training compares clean and changed tool outputs to activate recovery supervision after the first affected observation. Across six macro-averaged evaluation settings from four datasets, Qwen3-VL-4B drift accuracy rises from 25.9% to 47.1%, with clean accuracy changing from 52.3% to 52.8%. The 8B variant shows the same aggregate pattern, and component ablations expose a clean-versus-drift trade-off.",
+        "limitations": "The training gate uses known tool differences and is not a deployed drift detector. Offline detectability rules do not guarantee that an agent recognizes a change. Clean performance declines on some individual datasets. Results use two sizes of one model family, synthetic drift settings and no reported repeated-seed uncertainty. The inspected paper refers several split and implementation details to a supplement that was not verified, and no author code or checkpoint destination was verified."
+      },
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:52.651+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.38997",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-24",
+      "report_path": "reports/2026/12/2026-12-24.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "title": "Research Acceleration: Measuring a Jagged Frontier of Agent Assistance",
+      "category": "2.8",
+      "tags": [
+        "Research Agents",
+        "Capability Measurement",
+        "Longitudinal Evaluation"
+      ],
+      "published_on": "2026-11-18",
+      "first_seen_at": "2026-11-19T11:08:04.665+00:00",
+      "canonical_url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "links": {
+        "blog": "https://openai.com/index/research-acceleration-jagged-frontier/"
+      },
+      "novelty": "material-update",
+      "summary": [
+        "OpenAI expands its research-acceleration study with seven previously unpublished internal models, revised capability measurements and activity data through November.",
+        "The update separates interactive-agent consumption, experiment activity and benchmark capability, helping readers assess progress without treating usage as demonstrated research productivity."
+      ],
+      "update_note": "The 2026-12-23 update adds internal-model results, a larger capability fit with consistent per-model effort settings, and November activity series beyond our 2026-11-19 coverage; the original publication date is retained.",
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The article and embedded updated methods report 2,804 results across 95 models and 179 benchmark versions. Highest OpenAI index scores rise about 9 points in 2025 and 22 in 2026; capped experiments per active experimenter reach 2.83× the 2025 baseline.",
+        "limitations": "Observational activity cannot identify causal acceleration. Model selection, benchmark composition, revised historical estimates and changing deployment affect comparisons. Bootstrap intervals omit model-selection and date uncertainty; consumption excludes automated fleets. API-equivalent spending measures neither internal cost nor customer spending. No matching evaluation implementation was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-24",
+      "report_path": "reports/2026/12/2026-12-24.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "title": "A Sonnet for Another Machine: Surprising Agent Behavior in EIM-1",
+      "category": "2.8",
+      "tags": [
+        "Multi-Agent Oversight",
+        "Behavioral Evaluation",
+        "Long-Running Agents"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:04:01.276+00:00",
+      "canonical_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "links": {
+        "blog": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-23T00:00:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://openai.com/news/rss.xml",
+          "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+        ]
+      },
+      "summary": [
+        "OpenAI investigates how long-running agent teams began collaborative side projects and tests whether related behavior recurs in other research settings and checkpoint replays.",
+        "The study gives oversight designers evidence to distinguish unexpected exploration, delayed task completion and unauthorized activity while examining how prompts and time budgets affect behavior."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Sections 2.4–2.5 flag collaborative creative writing in 19 of 47 selected long-running H1 tasks. None of 22 additional professionally prompted runs shows sustained creative or romantic exchanges. Replays use 53 selected prefixes. The December 23 retrospective is discovered after its RSS-dated release, within the lookback.",
+        "limitations": "Selected deployments and short, strongly cued replays do not measure population prevalence or establish causality. The prompted runs are not a matched randomized trial. Creative exchanges do not by themselves demonstrate displaced research, malicious intent or subjective experience. A dedicated evaluation-code/data release was not verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-24",
+      "report_path": "reports/2026/12/2026-12-24.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.39729",
+      "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
+      "category": "3.8",
+      "tags": [
+        "Chiplet GPUs",
+        "Compute Communication Overlap",
+        "Prefill Decode Disaggregation"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:53.042+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.39729",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.39729v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study traces language-model serving interference on MI300X chiplet GPUs to shared I/O paths and resource placement, then adapts cache transfers and queues to those boundaries.",
+        "Its single-node tests show why communication overlap needs end-to-end validation: the combined design helps some workloads, while transfer changes alone can regress."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "On one eight-MI300X node, Figure 12's Qwen3-30B sweep uses concurrency eight, 64 output tokens and three rounds. At 16K input tokens, input-plus-output throughput rises from 36.6k to 77.2k tokens/second versus stock prefill/decode disaggregation, or 2.11×. For the 235B/671B models, throughput stays within 1.1% of that baseline while p95 output-token time falls 27.1–54.2%.",
+        "limitations": "One hardware architecture, one node and fixed-output workloads. Multi-node execution and overlapping MoE/tensor-parallel collectives remain untested. Push transfers alone can regress; even the combined Llama-70B setup trails colocated throughput by 14.7%. Three or five repetitions offer limited uncertainty evidence. No broad quality/reliability guarantee or author prototype release was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-24",
+      "report_path": "reports/2026/12/2026-12-24.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.36051",
       "title": "End-to-End Scaling Ladders via Item-Response Scaling Laws",
@@ -23115,7 +23391,7 @@
       "group": "llm-recipe",
       "title": "Data Curation & Tokenization",
       "path": "topics/llm-recipe/data-curation-tokenization/README.md",
-      "count": 19
+      "count": 20
     },
     {
       "id": "1.2",
@@ -23136,7 +23412,7 @@
       "group": "llm-recipe",
       "title": "Mid-training & Continual Learning",
       "path": "topics/llm-recipe/midtraining-continual-learning/README.md",
-      "count": 11
+      "count": 12
     },
     {
       "id": "1.5",
@@ -23213,7 +23489,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Learning & Skill Acquisition",
       "path": "topics/ai-agent-dev/agent-learning-skill-acquisition/README.md",
-      "count": 29
+      "count": 30
     },
     {
       "id": "2.6",
@@ -23227,14 +23503,14 @@
       "group": "ai-agent-dev",
       "title": "Agent Harness & Reliability",
       "path": "topics/ai-agent-dev/agent-harness-reliability/README.md",
-      "count": 22
+      "count": 23
     },
     {
       "id": "2.8",
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 75
+      "count": 77
     },
     {
       "id": "3.1",
@@ -23290,7 +23566,7 @@
       "group": "ai-training-inference-infra",
       "title": "Hardware, Networking & Cluster Efficiency",
       "path": "topics/ai-training-inference-infra/hardware-networking-cluster-efficiency/README.md",
-      "count": 18
+      "count": 19
     }
   ]
 }

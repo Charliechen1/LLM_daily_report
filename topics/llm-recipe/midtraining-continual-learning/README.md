@@ -5,6 +5,22 @@ Domain continued pretraining, context extension, continual learning and forgetti
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
+
+### [Less Precision, Less Forgetting: How Weight Precision Shapes Skill Retention During LLM Fine-Tuning](<https://arxiv.org/abs/2612.39602>)
+
+A controlled Qwen2.5-7B study finds that BF16 storage can reduce forgetting relative to FP32 while both settings use BF16 arithmetic. Storage precision and learning rate can reverse fine-tuning method rankings, showing why they need to be matched in comparisons.
+
+**Published:** 2026-12-23 · **First seen:** 2026-12-24T11:03:52.663+00:00 · **Novelty:** new · **Tags:** Forgetting, Training Precision, Finetuning Controls
+
+**Public availability:** 2026-12-24T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.39602>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.39602>)
+
+**Evidence:** research-paper; full-text. Across 16 matched full-supervised-fine-tuning pairs, BF16 storage loses less six-benchmark mean accuracy. At learning rate 5e-5 and batch 32 on science Q&amp;A, two-seed mean forgetting is 1.36 versus 10.94 points; new-task accuracy is 69.6% versus 69.0%, without proven equivalence. Appendices document runs and controls.
+
+**Limitations:** Weight, gradient and optimizer storage change jointly. Evidence covers one model, two tasks and few seeds; intervals resample evaluation items, not training seeds. Lower-rate FP32 can retain skills better, and BF16 can hurt new-task accuracy. Rounding is a plausible explanation rather than an isolated mechanism. No dedicated implementation was verified.
+
 ## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
 
 ### [Catalyzed Finetuning: Simulating Pretrained Models Improves Continual Learning for Post-Trained Models](<https://arxiv.org/abs/2612.34081>)

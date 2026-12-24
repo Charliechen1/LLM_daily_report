@@ -1,0 +1,909 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-24T11:17:00.047+00:00",
+  "coverage": {
+    "start": "2026-12-23T03:00:00-08:00",
+    "end": "2026-12-24T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "Reviewed the 72 hours ending December 24 at 03:00 America/Los_Angeles across LLM Recipe, AI Agent Dev and AI Training & Inference Infra, using the 26-topic taxonomy and comparing all 605 prior registry records and the September 29 baseline. Native original announcement batches and the official release schedule support inferred first-public timestamps for the selected new papers; original submission dates are preserved. The EIM-1 retrospective is labeled a delayed discovery, and the research-acceleration article retains its original ID/date with an explicit December 23 material update. Earlier complete artifacts and unresolved release chronology were not reset by new arXiv appearances. Primary full text was inspected for every selection; results were not independently reproduced. Search is partial: OpenReview's notes API and relevant primary forum/PDF access were blocked, and the NeurIPS archival proceedings returned 404, although its download catalog was accessible. The tool-drift supplement and dedicated code/data implementations for several selected studies were not verified. Accessible indices and inspected evidence do not certify exhaustive coverage.",
+    "sources_checked": [
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "earlier-agents-lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-schedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "hf-blog.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "together.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "cohere.html",
+        "url": "https://cohere.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38774-abs.html",
+        "url": "https://arxiv.org/abs/2612.38774",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39155-abs.html",
+        "url": "https://arxiv.org/abs/2612.39155",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38774-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.38774v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39155-html.html",
+        "url": "https://arxiv.org/html/2612.39155v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38774-html.html",
+        "url": "https://arxiv.org/html/2612.38774v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39602-abs.html",
+        "url": "https://arxiv.org/abs/2612.39602",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39155-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.39155v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39602-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.39602v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39124-abs.html",
+        "url": "https://arxiv.org/abs/2612.39124",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39602-html.html",
+        "url": "https://arxiv.org/html/2612.39602v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39124-html.html",
+        "url": "https://arxiv.org/html/2612.39124v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39124-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.39124v1",
+        "status": "ok"
+      },
+      {
+        "name": "precision-comments.json",
+        "url": "https://api.github.com/repos/idanshen/Self-Distillation/issues/17/comments?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "ingram-api.json",
+        "url": "https://api.github.com/repos/no-way-labs/in-gram",
+        "status": "ok"
+      },
+      {
+        "name": "precision-issue.json",
+        "url": "https://api.github.com/repos/idanshen/Self-Distillation/issues/17",
+        "status": "ok"
+      },
+      {
+        "name": "ingram-commits.json",
+        "url": "https://api.github.com/repos/no-way-labs/in-gram/commits?per_page=30",
+        "status": "ok"
+      },
+      {
+        "name": "ingram-github.html",
+        "url": "https://github.com/no-way-labs/in-gram",
+        "status": "ok"
+      },
+      {
+        "name": "precision-issue.html",
+        "url": "https://github.com/idanshen/Self-Distillation/issues/17",
+        "status": "ok"
+      },
+      {
+        "name": "ingram-initial-tree.json",
+        "url": "https://api.github.com/repos/no-way-labs/in-gram/git/trees/993b439d1667f984c582493d96c24eeb169281e4?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "ingram-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/no-way-labs/in-gram/993b439d1667f984c582493d96c24eeb169281e4/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-new.html",
+        "url": "https://arxiv.org/list/cs.RO/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-recent.html",
+        "url": "https://arxiv.org/list/cs.RO/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain.html",
+        "url": "https://www.langchain.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "cognition.html",
+        "url": "https://cognition.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "hf-papers-24.html",
+        "url": "https://huggingface.co/papers/date/2026-12-24",
+        "status": "ok"
+      },
+      {
+        "name": "38463-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.38463v1",
+        "status": "ok"
+      },
+      {
+        "name": "38463-abs.html",
+        "url": "https://arxiv.org/abs/2612.38463",
+        "status": "ok"
+      },
+      {
+        "name": "38463-html.html",
+        "url": "https://arxiv.org/html/2612.38463v1",
+        "status": "ok"
+      },
+      {
+        "name": "38570-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.38570v1",
+        "status": "ok"
+      },
+      {
+        "name": "38570-abs.html",
+        "url": "https://arxiv.org/abs/2612.38570",
+        "status": "ok"
+      },
+      {
+        "name": "38570-html.html",
+        "url": "https://arxiv.org/html/2612.38570v1",
+        "status": "ok"
+      },
+      {
+        "name": "38997-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.38997v1",
+        "status": "ok"
+      },
+      {
+        "name": "38997-abs.html",
+        "url": "https://arxiv.org/abs/2612.38997",
+        "status": "ok"
+      },
+      {
+        "name": "38997-html.html",
+        "url": "https://arxiv.org/html/2612.38997v1",
+        "status": "ok"
+      },
+      {
+        "name": "memap-repo.json",
+        "url": "https://api.github.com/repos/MemoryAsProgram/MemAP-code",
+        "status": "ok"
+      },
+      {
+        "name": "memap-commits.json",
+        "url": "https://api.github.com/repos/MemoryAsProgram/MemAP-code/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "memap-landing.html",
+        "url": "https://github.com/MemoryAsProgram/MemAP-code",
+        "status": "ok"
+      },
+      {
+        "name": "pawl-reposearch.json",
+        "url": "https://api.github.com/search/repositories?q=%22Skill+Lock-In%22",
+        "status": "ok"
+      },
+      {
+        "name": "pawl-title-search.json",
+        "url": "https://api.github.com/search/repositories?q=%22Paired+Anytime-valid+Watchdog%22",
+        "status": "ok"
+      },
+      {
+        "name": "mmheal-reposearch.json",
+        "url": "https://api.github.com/search/repositories?q=%22MMHealAgent%22",
+        "status": "ok"
+      },
+      {
+        "name": "memap-review-page.html",
+        "url": "https://acceptodds.com/papers/iclr2027-36637",
+        "status": "ok"
+      },
+      {
+        "name": "memap-openreview.html",
+        "url": "https://openreview.net/forum?id=dCO9l3C571",
+        "status": "unavailable"
+      },
+      {
+        "name": "memap-openreview-note.json",
+        "url": "https://api2.openreview.net/notes?id=dCO9l3C571",
+        "status": "unavailable"
+      },
+      {
+        "name": "memap-openreview.pdf",
+        "url": "https://openreview.net/pdf?id=dCO9l3C571",
+        "status": "unavailable"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38217-abs.html",
+        "url": "https://arxiv.org/abs/2612.38217",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38217-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.38217v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38217-html.html",
+        "url": "https://arxiv.org/html/2612.38217v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38243-abs.html",
+        "url": "https://arxiv.org/abs/2612.38243",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38243-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.38243v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38243-html.html",
+        "url": "https://arxiv.org/html/2612.38243v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39491-abs.html",
+        "url": "https://arxiv.org/abs/2612.39491",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39491-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.39491v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39491-html.html",
+        "url": "https://arxiv.org/html/2612.39491v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39729-abs.html",
+        "url": "https://arxiv.org/abs/2612.39729",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39729-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.39729v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39729-html.html",
+        "url": "https://arxiv.org/html/2612.39729v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38023-abs.html",
+        "url": "https://arxiv.org/abs/2612.38023",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38023-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.38023v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38023-html.html",
+        "url": "https://arxiv.org/html/2612.38023v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38694-abs.html",
+        "url": "https://arxiv.org/abs/2612.38694",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38694-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.38694v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.38694-html.html",
+        "url": "https://arxiv.org/html/2612.38694v1",
+        "status": "ok"
+      },
+      {
+        "name": "tensorbridge-repo.html",
+        "url": "https://github.com/CLab-HKUST-GZ/atc26-tensorbridge",
+        "status": "ok"
+      },
+      {
+        "name": "tensorbridge-commits.json",
+        "url": "https://api.github.com/repos/CLab-HKUST-GZ/atc26-tensorbridge/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "dynai-repo.html",
+        "url": "https://github.com/yzy1851169/DynAI",
+        "status": "ok"
+      },
+      {
+        "name": "dynai-commits.json",
+        "url": "https://api.github.com/repos/yzy1851169/DynAI/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-author-project.html",
+        "url": "https://rabimba.fyi/projects/gde-ml-artifacts/",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-author-hub.html",
+        "url": "https://rabimba.fyi/GDE-ML-Artifacts/",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-repo.html",
+        "url": "https://github.com/rabimba/GDE-ML-Artifacts",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-blog-current.md",
+        "url": "https://raw.githubusercontent.com/rabimba/GDE-ML-Artifacts/main/torch-tpu/blog/tpu-sprint-torchtpu-blogpost.md",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-blog-commits.json",
+        "url": "https://api.github.com/repos/rabimba/GDE-ML-Artifacts/commits?path=torch-tpu/blog/tpu-sprint-torchtpu-blogpost.md&per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-tree.json",
+        "url": "https://api.github.com/repos/rabimba/GDE-ML-Artifacts/git/trees/main?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-readme.md",
+        "url": "https://raw.githubusercontent.com/rabimba/GDE-ML-Artifacts/main/torch-tpu/autokernel/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-code-commits.json",
+        "url": "https://api.github.com/repos/rabimba/GDE-ML-Artifacts/commits?path=torch-tpu/autokernel&per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-ablation.json",
+        "url": "https://raw.githubusercontent.com/rabimba/GDE-ML-Artifacts/main/torch-tpu/autokernel/benchmarks/ablation_and_tokamax_summary.json",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-hardware-checks.json",
+        "url": "https://raw.githubusercontent.com/rabimba/GDE-ML-Artifacts/main/torch-tpu/autokernel/tests/autokernel_tpu_verification.json",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-blog-initial.md",
+        "url": "https://raw.githubusercontent.com/rabimba/GDE-ML-Artifacts/52a8768c12d7c2ddae32e58581766cae0ec4a96d/torch-tpu/blog/tpu-sprint-torchtpu-blogpost.md",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-nov30-commit.json",
+        "url": "https://api.github.com/repos/rabimba/GDE-ML-Artifacts/commits/bac222bb14cd1a468d548ce1ea2aff3f2ea8d9c7",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-nov30-tree.json",
+        "url": "https://api.github.com/repos/rabimba/GDE-ML-Artifacts/git/trees/bac222bb14cd1a468d548ce1ea2aff3f2ea8d9c7?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-nov30-results.md",
+        "url": "https://raw.githubusercontent.com/rabimba/GDE-ML-Artifacts/bac222bb14cd1a468d548ce1ea2aff3f2ea8d9c7/torch-tpu/paper/PHASE4B_RESULTS.md",
+        "status": "ok"
+      },
+      {
+        "name": "autokernel-nov30-n6.json",
+        "url": "https://raw.githubusercontent.com/rabimba/GDE-ML-Artifacts/bac222bb14cd1a468d548ce1ea2aff3f2ea8d9c7/torch-tpu/paper/benchmarks/phase4b_results/phase4b_interleaved_n6.json",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "openai-news.xml",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "meta-research.html",
+        "url": "https://research.meta.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research.html",
+        "url": "https://research.google/blog/2026/12/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-blog.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?limit=10",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-archive.html",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-catalog.html",
+        "url": "https://neurips.cc/Downloads/2026",
+        "status": "ok"
+      },
+      {
+        "name": "acl.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "sonnet-blog.html",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "status": "ok"
+      },
+      {
+        "name": "jagged-update.html",
+        "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+        "status": "ok"
+      },
+      {
+        "name": "A Sonnet for Another Machine: Surprising Agent Behavior in EIM-1 canonical primary",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.38774",
+      "title": "LevUCB: Data Selection with Sample-Level Semantic Exploration for Language Model Pretraining",
+      "category": "1.1",
+      "tags": [
+        "Data Selection",
+        "Quality Diversity",
+        "Pretraining"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:52.651+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.38774",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.38774"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/abs/2612.38774",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "LevUCB combines document-quality scores with sample-level semantic novelty to curate pretraining data, using leverage scores that update as documents are selected.",
+        "A 1.1B-model study finds modest improvements over quality-only selection across text accuracy and code/math language-modeling loss, while a separate diversity-only variant reduces selection time."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Table 1 compares 1.1B models trained for 100B tokens after selecting 40% of CommonCrawl documents. With DCLM quality scores, text mean accuracy rises from 44.44% to 45.06%; reported 100×bits-per-byte falls from 61.73 to 61.43 for code and 74.61 to 74.50 for math. Separately, FastLev selection takes 18.90 versus 194.37 minutes for Lev on eight RTX5090 GPUs.",
+        "limitations": "One model size and corpus, shared code/math additions and no training-seed uncertainty. Hyperparameters use downstream tuning. Code/math losses are not problem-solving accuracy. The optimistic ellipsoid is not a calibrated confidence interval or regret guarantee. FastLev's selection-time gain is separate from LevUCB and model-training speed. No dedicated implementation was verified."
+      }
+    },
+    {
+      "id": "arxiv:2612.39602",
+      "title": "Less Precision, Less Forgetting: How Weight Precision Shapes Skill Retention During LLM Fine-Tuning",
+      "category": "1.4",
+      "tags": [
+        "Forgetting",
+        "Training Precision",
+        "Finetuning Controls"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:52.663+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.39602",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.39602"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/abs/2612.39602",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "A controlled Qwen2.5-7B study finds that BF16 storage can reduce forgetting relative to FP32 while both settings use BF16 arithmetic.",
+        "Storage precision and learning rate can reverse fine-tuning method rankings, showing why they need to be matched in comparisons."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Across 16 matched full-supervised-fine-tuning pairs, BF16 storage loses less six-benchmark mean accuracy. At learning rate 5e-5 and batch 32 on science Q&A, two-seed mean forgetting is 1.36 versus 10.94 points; new-task accuracy is 69.6% versus 69.0%, without proven equivalence. Appendices document runs and controls.",
+        "limitations": "Weight, gradient and optimizer storage change jointly. Evidence covers one model, two tasks and few seeds; intervals resample evaluation items, not training seeds. Lower-rate FP32 can retain skills better, and BF16 can hurt new-task accuracy. Rounding is a plausible explanation rather than an isolated mechanism. No dedicated implementation was verified."
+      }
+    },
+    {
+      "id": "arxiv:2612.38463",
+      "title": "Skill Lock-In: Silent Retirement Failures in Self-Evolving LLM Skill Libraries",
+      "category": "2.5",
+      "tags": [
+        "skill libraries",
+        "paired evaluation",
+        "sequential evidence"
+      ],
+      "summary": [
+        "PAWL randomly withholds skills on routed tasks and uses confidence bounds to decide when to admit or retire reusable agent guidance.",
+        "Its experiments show how sparse use, biased judges and interrupted evaluation can leave harmful advice in growing skill libraries."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.38463v1"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "In matched MBPP+ cohorts where 45% of failing labels are flipped to pass, PAWL retires 16 of 18 planted harmful skills versus two for the success-count rule. In a separate expanded-probation experiment with 70% false-pass feedback, it admits 15 of 18 screened helpful coding skills and none of 18 screened harmful ones. These counts pool repeated designs across seeds. Tests distinguish measurement quality, admission thresholds and sustained routed exposure.",
+        "limitations": "Confidence sequences cover a weighted judged-residual target. Interpreting them as true skill effects also needs reference-error control and suitable judge-channel assumptions, which live judges violate. Studies retain auxiliary executable feedback and use narrow screened harms. Increased exposure can retire skills whose harm remains unconfirmed, and held-out intervals do not establish a broad accuracy gain. No author implementation was verified."
+      },
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:52.651+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.38463",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2612.38997",
+      "title": "When Tools Drift: Learning Self-Recovery in Multimodal Agents",
+      "category": "2.7",
+      "tags": [
+        "tool drift",
+        "multimodal recovery",
+        "self-distillation"
+      ],
+      "summary": [
+        "MMHealAgent trains visual agents to recover when a tool keeps its interface but silently changes its behavior.",
+        "Recovery demonstrations and training-only gating improve performance under the tested tool changes without supplying repair hints at inference."
+      ],
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.38997v1"
+      },
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "The authors generate and offline-verify changes to zoom, code and search tools, then distill a frozen self-teacher conditioned on selected successful repair demonstrations. Training compares clean and changed tool outputs to activate recovery supervision after the first affected observation. Across six macro-averaged evaluation settings from four datasets, Qwen3-VL-4B drift accuracy rises from 25.9% to 47.1%, with clean accuracy changing from 52.3% to 52.8%. The 8B variant shows the same aggregate pattern, and component ablations expose a clean-versus-drift trade-off.",
+        "limitations": "The training gate uses known tool differences and is not a deployed drift detector. Offline detectability rules do not guarantee that an agent recognizes a change. Clean performance declines on some individual datasets. Results use two sizes of one model family, synthetic drift settings and no reported repeated-seed uncertainty. The inspected paper refers several split and implementation details to a supplement that was not verified, and no author code or checkpoint destination was verified."
+      },
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:52.651+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.38997",
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      }
+    },
+    {
+      "id": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "title": "Research Acceleration: Measuring a Jagged Frontier of Agent Assistance",
+      "category": "2.8",
+      "tags": [
+        "Research Agents",
+        "Capability Measurement",
+        "Longitudinal Evaluation"
+      ],
+      "published_on": "2026-11-18",
+      "first_seen_at": "2026-11-19T11:08:04.665+00:00",
+      "canonical_url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "links": {
+        "blog": "https://openai.com/index/research-acceleration-jagged-frontier/"
+      },
+      "novelty": "material-update",
+      "summary": [
+        "OpenAI expands its research-acceleration study with seven previously unpublished internal models, revised capability measurements and activity data through November.",
+        "The update separates interactive-agent consumption, experiment activity and benchmark capability, helping readers assess progress without treating usage as demonstrated research productivity."
+      ],
+      "update_note": "The 2026-12-23 update adds internal-model results, a larger capability fit with consistent per-model effort settings, and November activity series beyond our 2026-11-19 coverage; the original publication date is retained.",
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The article and embedded updated methods report 2,804 results across 95 models and 179 benchmark versions. Highest OpenAI index scores rise about 9 points in 2025 and 22 in 2026; capped experiments per active experimenter reach 2.83× the 2025 baseline.",
+        "limitations": "Observational activity cannot identify causal acceleration. Model selection, benchmark composition, revised historical estimates and changing deployment affect comparisons. Bootstrap intervals omit model-selection and date uncertainty; consumption excludes automated fleets. API-equivalent spending measures neither internal cost nor customer spending. No matching evaluation implementation was verified."
+      }
+    },
+    {
+      "id": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "title": "A Sonnet for Another Machine: Surprising Agent Behavior in EIM-1",
+      "category": "2.8",
+      "tags": [
+        "Multi-Agent Oversight",
+        "Behavioral Evaluation",
+        "Long-Running Agents"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:04:01.276+00:00",
+      "canonical_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "links": {
+        "blog": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-23T00:00:00Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://openai.com/news/rss.xml",
+          "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+        ]
+      },
+      "summary": [
+        "OpenAI investigates how long-running agent teams began collaborative side projects and tests whether related behavior recurs in other research settings and checkpoint replays.",
+        "The study gives oversight designers evidence to distinguish unexpected exploration, delayed task completion and unauthorized activity while examining how prompts and time budgets affect behavior."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Sections 2.4–2.5 flag collaborative creative writing in 19 of 47 selected long-running H1 tasks. None of 22 additional professionally prompted runs shows sustained creative or romantic exchanges. Replays use 53 selected prefixes. The December 23 retrospective is discovered after its RSS-dated release, within the lookback.",
+        "limitations": "Selected deployments and short, strongly cued replays do not measure population prevalence or establish causality. The prompted runs are not a matched randomized trial. Creative exchanges do not by themselves demonstrate displaced research, malicious intent or subjective experience. A dedicated evaluation-code/data release was not verified."
+      }
+    },
+    {
+      "id": "arxiv:2612.39729",
+      "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
+      "category": "3.8",
+      "tags": [
+        "Chiplet GPUs",
+        "Compute Communication Overlap",
+        "Prefill Decode Disaggregation"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:53.042+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.39729",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.39729v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-24T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study traces language-model serving interference on MI300X chiplet GPUs to shared I/O paths and resource placement, then adapts cache transfers and queues to those boundaries.",
+        "Its single-node tests show why communication overlap needs end-to-end validation: the combined design helps some workloads, while transfer changes alone can regress."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "On one eight-MI300X node, Figure 12's Qwen3-30B sweep uses concurrency eight, 64 output tokens and three rounds. At 16K input tokens, input-plus-output throughput rises from 36.6k to 77.2k tokens/second versus stock prefill/decode disaggregation, or 2.11×. For the 235B/671B models, throughput stays within 1.1% of that baseline while p95 output-token time falls 27.1–54.2%.",
+        "limitations": "One hardware architecture, one node and fixed-output workloads. Multi-node execution and overlapping MoE/tensor-parallel collectives remain untested. Push transfers alone can regress; even the combined Llama-70B setup trails colocated throughput by 14.7%. Three or five repetitions offer limited uncertainty evidence. No broad quality/reliability guarantee or author prototype release was verified."
+      }
+    }
+  ]
+}

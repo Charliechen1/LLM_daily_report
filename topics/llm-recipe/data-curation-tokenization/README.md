@@ -5,6 +5,22 @@ Data filtering, deduplication, mixtures, synthetic data, quality and tokenizers.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
+
+### [LevUCB: Data Selection with Sample-Level Semantic Exploration for Language Model Pretraining](<https://arxiv.org/abs/2612.38774>)
+
+LevUCB combines document-quality scores with sample-level semantic novelty to curate pretraining data, using leverage scores that update as documents are selected. A 1.1B-model study finds modest improvements over quality-only selection across text accuracy and code/math language-modeling loss, while a separate diversity-only variant reduces selection time.
+
+**Published:** 2026-12-23 · **First seen:** 2026-12-24T11:03:52.651+00:00 · **Novelty:** new · **Tags:** Data Selection, Quality Diversity, Pretraining
+
+**Public availability:** 2026-12-24T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.38774>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.38774>)
+
+**Evidence:** research-paper; full-text. Table 1 compares 1.1B models trained for 100B tokens after selecting 40% of CommonCrawl documents. With DCLM quality scores, text mean accuracy rises from 44.44% to 45.06%; reported 100×bits-per-byte falls from 61.73 to 61.43 for code and 74.61 to 74.50 for math. Separately, FastLev selection takes 18.90 versus 194.37 minutes for Lev on eight RTX5090 GPUs.
+
+**Limitations:** One model size and corpus, shared code/math additions and no training-seed uncertainty. Hyperparameters use downstream tuning. Code/math losses are not problem-solving accuracy. The optimistic ellipsoid is not a calibrated confidence interval or regret guarantee. FastLev's selection-time gain is separate from LevUCB and model-training speed. No dedicated implementation was verified.
+
 ## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
 
 ### [Implicit Neural Tokenizers](<https://arxiv.org/abs/2612.26601>)

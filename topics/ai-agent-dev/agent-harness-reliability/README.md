@@ -5,6 +5,22 @@ Long-running execution, failure recovery, retries, persistence and human collabo
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
+
+### [When Tools Drift: Learning Self-Recovery in Multimodal Agents](<https://arxiv.org/abs/2612.38997>)
+
+MMHealAgent trains visual agents to recover when a tool keeps its interface but silently changes its behavior. Recovery demonstrations and training-only gating improve performance under the tested tool changes without supplying repair hints at inference.
+
+**Published:** 2026-12-23 · **First seen:** 2026-12-24T11:03:52.651+00:00 · **Novelty:** new · **Tags:** tool drift, multimodal recovery, self-distillation
+
+**Public availability:** 2026-12-24T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.38997v1>)
+
+**Evidence:** research-paper; full-text. The authors generate and offline-verify changes to zoom, code and search tools, then distill a frozen self-teacher conditioned on selected successful repair demonstrations. Training compares clean and changed tool outputs to activate recovery supervision after the first affected observation. Across six macro-averaged evaluation settings from four datasets, Qwen3-VL-4B drift accuracy rises from 25.9% to 47.1%, with clean accuracy changing from 52.3% to 52.8%. The 8B variant shows the same aggregate pattern, and component ablations expose a clean-versus-drift trade-off.
+
+**Limitations:** The training gate uses known tool differences and is not a deployed drift detector. Offline detectability rules do not guarantee that an agent recognizes a change. Clean performance declines on some individual datasets. Results use two sizes of one model family, synthetic drift settings and no reported repeated-seed uncertainty. The inspected paper refers several split and implementation details to a supplement that was not verified, and no author code or checkpoint destination was verified.
+
 ## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
 
 ### [O-Machine: Asynchronous Agent Harnesses for Persistent Intelligence](<https://arxiv.org/abs/2612.34304>)

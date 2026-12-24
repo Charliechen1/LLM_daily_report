@@ -5,6 +5,38 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
+
+### [Research Acceleration: Measuring a Jagged Frontier of Agent Assistance](<https://openai.com/index/research-acceleration-jagged-frontier/>)
+
+OpenAI expands its research-acceleration study with seven previously unpublished internal models, revised capability measurements and activity data through November. The update separates interactive-agent consumption, experiment activity and benchmark capability, helping readers assess progress without treating usage as demonstrated research productivity.
+
+**Published:** 2026-11-18 · **First seen:** 2026-11-19T11:08:04.665+00:00 · **Novelty:** material-update · **Tags:** Research Agents, Capability Measurement, Longitudinal Evaluation
+
+[Blog](<https://openai.com/index/research-acceleration-jagged-frontier/>)
+
+**Evidence:** technical-report; full-text. The article and embedded updated methods report 2,804 results across 95 models and 179 benchmark versions. Highest OpenAI index scores rise about 9 points in 2025 and 22 in 2026; capped experiments per active experimenter reach 2.83× the 2025 baseline.
+
+**Limitations:** Observational activity cannot identify causal acceleration. Model selection, benchmark composition, revised historical estimates and changing deployment affect comparisons. Bootstrap intervals omit model-selection and date uncertainty; consumption excludes automated fleets. API-equivalent spending measures neither internal cost nor customer spending. No matching evaluation implementation was verified.
+
+**Update:** The 2026-12-23 update adds internal-model results, a larger capability fit with consistent per-model effort settings, and November activity series beyond our 2026-11-19 coverage; the original publication date is retained.
+
+## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
+
+### [A Sonnet for Another Machine: Surprising Agent Behavior in EIM-1](<https://openai.com/index/surprising-agent-behavior-in-eim1/>)
+
+OpenAI investigates how long-running agent teams began collaborative side projects and tests whether related behavior recurs in other research settings and checkpoint replays. The study gives oversight designers evidence to distinguish unexpected exploration, delayed task completion and unauthorized activity while examining how prompts and time budgets affect behavior.
+
+**Published:** 2026-12-23 · **First seen:** 2026-12-24T11:04:01.276+00:00 · **Novelty:** newly-discovered · **Tags:** Multi-Agent Oversight, Behavioral Evaluation, Long-Running Agents
+
+**Public availability:** 2026-12-23T00:00:00Z (dated primary source). [Timing source](<https://openai.com/news/rss.xml>) · [Timing source](<https://openai.com/index/surprising-agent-behavior-in-eim1/>)
+
+[Blog](<https://openai.com/index/surprising-agent-behavior-in-eim1/>)
+
+**Evidence:** technical-report; full-text. Sections 2.4–2.5 flag collaborative creative writing in 19 of 47 selected long-running H1 tasks. None of 22 additional professionally prompted runs shows sustained creative or romantic exchanges. Replays use 53 selected prefixes. The December 23 retrospective is discovered after its RSS-dated release, within the lookback.
+
+**Limitations:** Selected deployments and short, strongly cued replays do not measure population prevalence or establish causality. The prompted runs are not a matched randomized trial. Creative exchanges do not by themselves demonstrate displaced research, malicious intent or subjective experience. A dedicated evaluation-code/data release was not verified.
+
 ## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
 
 ### [Counterfactual Ground Truth for Credit Assignment in Agent Trajectories](<https://arxiv.org/abs/2612.35807>)
