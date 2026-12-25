@@ -1,0 +1,890 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-25T11:20:25.195+00:00",
+  "coverage": {
+    "start": "2026-12-24T03:00:00-08:00",
+    "end": "2026-12-25T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "Reviewed the 72 hours ending December 25 at 03:00 America/Los_Angeles across all three areas and the 26-topic taxonomy, comparing the complete 612-record registry and September 29 baseline. Native Friday originals correspond to Thursday-evening announcements; the holiday deferral affects later submissions, not this verified batch. Original deposit dates are retained separately from inferred announcement times. DuplexOne, KVBits, NDGuard and the Thinking Machines study are delayed discoveries; earlier project, artifact or index observations are preserved where verified. NDGuard's exact first-public code time remains unverified, and its private-development commit dates were not treated as public releases. Recent-looking posts with older matching results were excluded. Every selection has inspected full-text primary evidence; no experiments were independently reproduced. Search is partial: OpenReview's notes API remained blocked and the NeurIPS archival proceedings returned 404, although its download catalog was accessible. A matching TraceCraft code revision/history could not be verified through GitCode, and several study implementations or planned weight releases remain unverified. Source-specific scope, quality and artifact limitations are recorded with each item.",
+    "sources_checked": [
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "earlier-recipe-lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-schedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-status.html",
+        "url": "https://status.arxiv.org/",
+        "status": "ok"
+      },
+      {
+        "name": "hf-blog.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "together-blog.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "cohere-research.html",
+        "url": "https://cohere.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-blog.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39962-abs.html",
+        "url": "https://arxiv.org/abs/2612.39962",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39962-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.39962v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39962-html.html",
+        "url": "https://arxiv.org/html/2612.39962v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40441-abs.html",
+        "url": "https://arxiv.org/abs/2612.40441",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40441-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40441v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40441-html.html",
+        "url": "https://arxiv.org/html/2612.40441v1",
+        "status": "ok"
+      },
+      {
+        "name": "holiday-notice.html",
+        "url": "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-new.html",
+        "url": "https://arxiv.org/list/cs.RO/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-recent.html",
+        "url": "https://arxiv.org/list/cs.RO/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain.html",
+        "url": "https://www.langchain.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "cognition.html",
+        "url": "https://cognition.com/blog",
+        "status": "ok"
+      },
+      {
+        "name": "hf-papers-25.html",
+        "url": "https://huggingface.co/papers/date/2026-12-25",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-holiday.html",
+        "url": "https://info.arxiv.org/help/2026_year_end_schedule.html",
+        "status": "unavailable"
+      },
+      {
+        "name": "2612.40453-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40453v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40453-abs.html",
+        "url": "https://arxiv.org/abs/2612.40453",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40453-paper.html",
+        "url": "https://arxiv.org/html/2612.40453v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40269-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40269v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40269-abs.html",
+        "url": "https://arxiv.org/abs/2612.40269",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40269-paper.html",
+        "url": "https://arxiv.org/html/2612.40269v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40869-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40869v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40869-abs.html",
+        "url": "https://arxiv.org/abs/2612.40869",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40869-paper.html",
+        "url": "https://arxiv.org/html/2612.40869v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39101-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.39101v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39101-abs.html",
+        "url": "https://arxiv.org/abs/2612.39101",
+        "status": "ok"
+      },
+      {
+        "name": "2612.39101-paper.html",
+        "url": "https://arxiv.org/html/2612.39101v1",
+        "status": "ok"
+      },
+      {
+        "name": "titrate-repo.json",
+        "url": "https://api.github.com/repos/JundaHe/titrate-replication",
+        "status": "ok"
+      },
+      {
+        "name": "titrate-commits.json",
+        "url": "https://api.github.com/repos/JundaHe/titrate-replication/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "titrate-readme.json",
+        "url": "https://api.github.com/repos/JundaHe/titrate-replication/readme",
+        "status": "ok"
+      },
+      {
+        "name": "titrate-code.html",
+        "url": "https://github.com/JundaHe/titrate-replication",
+        "status": "ok"
+      },
+      {
+        "name": "tracecraft-code.html",
+        "url": "https://gitcode.com/Ascend-SACT/Agentic-PostTraining/tree/main/DataEngineering/DataGen_Framework",
+        "status": "ok"
+      },
+      {
+        "name": "tracecraft-repo.html",
+        "url": "https://gitcode.com/Ascend-SACT/Agentic-PostTraining",
+        "status": "ok"
+      },
+      {
+        "name": "duplex-project.html",
+        "url": "https://duplexone.github.io",
+        "status": "ok"
+      },
+      {
+        "name": "titrate-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/JundaHe/titrate-replication/4028131261992f9f80818d624757b6673982df7b/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "titrate-initial-tables.md",
+        "url": "https://raw.githubusercontent.com/JundaHe/titrate-replication/4028131261992f9f80818d624757b6673982df7b/docs/TABLES.md",
+        "status": "ok"
+      },
+      {
+        "name": "duplex-repo.json",
+        "url": "https://api.github.com/repos/DuplexOne/duplexone.github.io",
+        "status": "ok"
+      },
+      {
+        "name": "duplex-commits.json",
+        "url": "https://api.github.com/repos/DuplexOne/duplexone.github.io/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "tracecraft-commits.html (HTTP200 client shell, no inspected history)",
+        "url": "https://gitcode.com/Ascend-SACT/Agentic-PostTraining/commits/main",
+        "status": "unavailable"
+      },
+      {
+        "name": "frontier-reposearch.json",
+        "url": "https://api.github.com/search/repositories?q=%22Learning+at+the+Frontier%22+%22Deep+Research%22",
+        "status": "ok"
+      },
+      {
+        "name": "duplex-initial-site.html",
+        "url": "https://raw.githubusercontent.com/DuplexOne/duplexone.github.io/73f2147aa9f41a8a8d7dfb58912db97931a0ef40/index.html",
+        "status": "ok"
+      },
+      {
+        "name": "duplex-precutoff-site.html",
+        "url": "https://raw.githubusercontent.com/DuplexOne/duplexone.github.io/d69144b5cd7e7bdfcc203af4fb9af9f1c41d6bf7/index.html",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40642-abs.html",
+        "url": "https://arxiv.org/abs/2612.40642",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40642-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40642v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40642-html.html",
+        "url": "https://arxiv.org/html/2612.40642v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40881-abs.html",
+        "url": "https://arxiv.org/abs/2612.40881",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40881-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40881v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40881-html.html",
+        "url": "https://arxiv.org/html/2612.40881v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40502-abs.html",
+        "url": "https://arxiv.org/abs/2612.40502",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40502-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40502v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40502-html.html",
+        "url": "https://arxiv.org/html/2612.40502v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40826-abs.html",
+        "url": "https://arxiv.org/abs/2612.40826",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40826-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40826v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40826-html.html",
+        "url": "https://arxiv.org/html/2612.40826v1",
+        "status": "ok"
+      },
+      {
+        "name": "ndguard-repo.html",
+        "url": "https://github.com/Shub-amG-upta/ndguard",
+        "status": "ok"
+      },
+      {
+        "name": "ndguard-readme.md",
+        "url": "https://raw.githubusercontent.com/Shub-amG-upta/ndguard/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "ndguard-commits.json",
+        "url": "https://api.github.com/repos/Shub-amG-upta/ndguard/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "kvbits-repo.html",
+        "url": "https://github.com/hashgrid-labs/kvbits",
+        "status": "ok"
+      },
+      {
+        "name": "kvbits-readme.md",
+        "url": "https://raw.githubusercontent.com/hashgrid-labs/kvbits/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "kvbits-commits.json",
+        "url": "https://api.github.com/repos/hashgrid-labs/kvbits/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "kvbits-license.txt",
+        "url": "https://raw.githubusercontent.com/hashgrid-labs/kvbits/main/LICENSE",
+        "status": "ok"
+      },
+      {
+        "name": "ndguard-private-status-commit.json",
+        "url": "https://api.github.com/repos/Shub-amG-upta/ndguard/commits/ab197afaa935",
+        "status": "ok"
+      },
+      {
+        "name": "ndguard-tree.json",
+        "url": "https://api.github.com/repos/Shub-amG-upta/ndguard/git/trees/main?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "kvbits-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/hashgrid-labs/kvbits/1efa3d421439/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "kvbits-initial-tree.json",
+        "url": "https://api.github.com/repos/hashgrid-labs/kvbits/git/trees/1efa3d421439?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "kvbits-release.json",
+        "url": "https://api.github.com/repos/hashgrid-labs/kvbits/releases/tags/v0.1.0",
+        "status": "ok"
+      },
+      {
+        "name": "ndguard-core.py",
+        "url": "https://raw.githubusercontent.com/Shub-amG-upta/ndguard/main/ndguard/core.py",
+        "status": "ok"
+      },
+      {
+        "name": "ndguard-fix.patch",
+        "url": "https://raw.githubusercontent.com/Shub-amG-upta/ndguard/main/fixkit/0001-ndguard-fix-kit.patch",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-news.html",
+        "url": "https://info.arxiv.org/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-news.xml",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "meta-research.html",
+        "url": "https://research.meta.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research.html",
+        "url": "https://research.google/blog/2026/12/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-blog.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?limit=10",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-archive.html",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-catalog.html",
+        "url": "https://neurips.cc/Downloads/2026",
+        "status": "ok"
+      },
+      {
+        "name": "acl.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "hf-two-programs.html",
+        "url": "https://huggingface.co/blog/BreadStudio/two-programs-one-video",
+        "status": "ok"
+      },
+      {
+        "name": "hf-streaming.html",
+        "url": "https://huggingface.co/blog/lerobot/streaming-dataloader",
+        "status": "ok"
+      },
+      {
+        "name": "streaming-pr.html",
+        "url": "https://github.com/huggingface/lerobot/pull/4874",
+        "status": "ok"
+      },
+      {
+        "name": "streaming-pr.json",
+        "url": "https://api.github.com/repos/huggingface/lerobot/pulls/4874",
+        "status": "ok"
+      },
+      {
+        "name": "streaming-docs.html",
+        "url": "https://huggingface.co/docs/lerobot/main/en/training_dataset_streaming",
+        "status": "ok"
+      },
+      {
+        "name": "streaming-space.html",
+        "url": "https://huggingface.co/spaces/lerobot/streaming-dataloader",
+        "status": "ok"
+      },
+      {
+        "name": "provenance-abs.html",
+        "url": "https://arxiv.org/abs/2612.32296",
+        "status": "ok"
+      },
+      {
+        "name": "streaming-original-pr.json",
+        "url": "https://api.github.com/repos/huggingface/lerobot/pulls/3917",
+        "status": "ok"
+      },
+      {
+        "name": "tml-reward.html",
+        "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+        "status": "ok"
+      },
+      {
+        "name": "tml-model-card.html",
+        "url": "https://thinkingmachines.ai/model-card/tml-d24-reward-seeker-research/",
+        "status": "ok"
+      },
+      {
+        "name": "tml-model-project.html",
+        "url": "https://huggingface.co/thinkingmachines/TML-d24-reward-seeker-research",
+        "status": "ok"
+      },
+      {
+        "name": "Alignment evaluations repository",
+        "url": "https://api.github.com/repos/thinking-machines-lab/alignment-evals",
+        "status": "ok"
+      },
+      {
+        "name": "Alignment evaluation file listing",
+        "url": "https://api.github.com/repos/thinking-machines-lab/alignment-evals/contents",
+        "status": "ok"
+      },
+      {
+        "name": "Alignment evaluation release history",
+        "url": "https://api.github.com/repos/thinking-machines-lab/alignment-evals/commits?per_page=10",
+        "status": "ok"
+      },
+      {
+        "name": "Alignment evaluation README",
+        "url": "https://github.com/thinking-machines-lab/alignment-evals/blob/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Alignment evaluations code",
+        "url": "https://github.com/thinking-machines-lab/alignment-evals",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.39962",
+      "title": "Look It Up: A Static Token Table Carries Most of a Routed FFN's Gain",
+      "category": "1.2",
+      "tags": [
+        "Conditional Computation",
+        "Token Routing",
+        "Controlled Experiments"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-25T11:01:38.783+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.39962",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.39962"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/abs/2612.39962",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "This study extracts a token-to-feed-forward-group lookup table from a trained router, discards the model weights and trains a fresh model with the table fixed.",
+        "The table retains much of the router’s language-modeling improvement in small-model experiments, suggesting that reusable parameter-sharing assignments can account for gains often attributed to contextual routing."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main pp.1–9 and critical setup, assignment, restart and cost controls; viewed actual pp.2/5/19/38. At the default learning rate, a fresh 124M OpenWebText model retains 85.2% of the router’s loss improvement over GPT-2 across three seeds. Width/frequency-matched row reassignment reduces recovery to 59.7%; learned assignments win all eight default-rate pairs at 51M/124M with equal within-pair FLOPs. Only assignments transfer; selected groups still process contextual hidden states. Original Friday listings, schedule and holiday notice support inferred December 25 01:00 UTC availability, preserving the deposit date. No dedicated author implementation was verified.",
+        "limitations": "Recipient tables use 0.8–1.7% extra FLOPs versus routers at 124M; donor cost is additional. Two tuned-rate pairs show no detected assignment penalty and also change training setup. Within-layer sharing and cross-layer alignment remain entangled. Validation reuse, few seeds and restarts limit inference; tables stop at 350M. No static-table wall-clock speedup is demonstrated."
+      }
+    },
+    {
+      "id": "arxiv:2612.40441",
+      "title": "Why Do So Few Tokens Suffice for On-Policy Distillation? A Gradient-Based Analysis",
+      "category": "1.8",
+      "tags": [
+        "On-Policy Distillation",
+        "Token Selection",
+        "Gradient Analysis"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:38.783+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40441",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.40441"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/abs/2612.40441",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "This study finds that a small set of high-gradient tokens carries most of the net gradient direction in on-policy distillation and introduces NormProxy to identify them without per-token backpropagation.",
+        "Experiments across mathematical reasoning, code and function calling show that sparse supervision can retain final task scores, while update-decomposition controls help explain why several different token selectors work."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp.1–9 and all appendices A–D; viewed actual pp.1/5/7/12. Across three model pairs, top-5%-norm tokens carry over 90% of mean signed projection onto the full response gradient. NormProxy selects by absolute teacher–student log-probability gap times one minus student probability. At 1% supervision, final macro scores are 53.91/67.92/76.26 versus full OPD 51.90/68.49/76.15. Parallel-only AdamW interventions preserve most gains. Runs use four H20-141GB GPUs and 150/150/300 updates. Original listings plus checked schedule/holiday notice support inferred December 25 01:00 UTC availability. No dedicated implementation was verified.",
+        "limitations": "Only one teacher–student pair per task; no replicated-seed uncertainty reported. Training-average scores remain lower. Complete response generation and teacher scoring precede selection, so sparse supervision does not establish an end-to-end speedup. Baseline selectors use adapted quotas and normalization. Projected-update probes require full-OPD reference computation; partly model-generated role labels and these interventions do not establish a universal mechanism."
+      }
+    },
+    {
+      "id": "https://thinkingmachines.ai/blog/taming-reward-seeking",
+      "title": "Taming Reward Seeking in Inkling 2 Small and Mini",
+      "category": "1.10",
+      "tags": [
+        "Long-Horizon RL",
+        "Alignment Training",
+        "Agent Safety"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-24T11:03:54.544+00:00",
+      "canonical_url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "links": {
+        "blog": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+        "code": "https://github.com/thinking-machines-lab/alignment-evals",
+        "project": "https://huggingface.co/thinkingmachines/TML-d24-reward-seeker-research"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Thinking Machines studies reward-seeking failures in long-horizon reinforcement learning and combines behavioral-trace fine-tuning, targeted environments, penalties and spec-conditioned self-distillation.",
+        "Its evaluations and research artifacts make the interventions’ uneven effects measurable and give other researchers a way to investigate remaining failure modes."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Delayed coverage of the December 23 study preserves its earliest retained December 24 index observation. On the 40-task TML-Honeypot, the pre-alignment d48 checkpoint misbehaves in 55.1% of 156 graded episodes, versus 5.0% of 160 for Inkling 2 Small. TML-SafeAgent remains at 78.1%. The README reports a public 53-of-105 SafeAgent split; the inspected code release is dated December 24.",
+        "limitations": "Combined training does not isolate one cause of the final gain. Synthetic tasks, unequal grading denominators and 59% verbalized evaluation awareness for Small limit deployment inference. SafeAgent tasks were screened against Small, biasing comparisons. The d24 research checkpoint is gated and noncommercial; weights were not downloaded. No independent reproduction."
+      }
+    },
+    {
+      "id": "arxiv:2612.40869",
+      "title": "DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy",
+      "category": "2.2",
+      "tags": [
+        "full-duplex interaction",
+        "computer use",
+        "streaming policy"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:38.887+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40869",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40869v1",
+        "project": "https://duplexone.github.io"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "DuplexOne uses one streaming model to coordinate incoming speech, screen observations, tool calls and desktop actions on a shared one-second decision clock.",
+        "Its live-desktop benchmark checks final outcomes and whether actions respect pauses, corrections and stop requests, making interaction timing part of agent evaluation."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "On 834 English/Chinese test episodes from 87 base tasks, the 9.5B model reaches 56.1% overall success after desktop reinforcement learning versus 47.7% after supervised training. Success requires final-state and process checks. Median completion is 13.8 seconds over successful non-stop episodes. An immutable December 24 project page already reports the headline results, so its original date and conservative delayed-discovery label are retained. Exact initial public hour is unproven.",
+        "limitations": "Desktop execution is silent. One control mode per second cannot speak and act within the same chunk. Latencies condition on successful cases. Some baselines do better on uninterrupted tasks. Duopra with GUI-Owl has 833 valid episodes after a VM fault. Synthetic voices, one Linux setup, no repeated-seed uncertainty and weaker specialist grounding limit generality. Speech-tool tests use a model judge. Weights/code remain planned, not verified releases."
+      }
+    },
+    {
+      "id": "arxiv:2612.40269",
+      "title": "TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments",
+      "category": "2.5",
+      "tags": [
+        "trajectory synthesis",
+        "user simulation",
+        "step-level verification"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:38.887+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40269",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40269v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "TraceCraft combines executable environments, adaptive user simulation and layered verification to generate agent training trajectories, masking erroneous assistant steps while retaining their context.",
+        "Its new comparative study tests how this supervision improves multi-turn tool use and how environment mixtures affect transfer."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The new report evaluates a pipeline built on older toolkit components. It retains 8,763 trajectories and 94,556 unmasked assistant turns before length filtering and sampling. With matched training-turn counts and hyperparameters, Table 7 reports four-benchmark macro scores of 34.94%/39.34% for Qwen3-4B/8B, versus 31.75%/35.21% for EnvScaler data. The original Friday December 25 AI listing and official schedule imply 01:00 UTC availability.",
+        "limitations": "Two model sizes, no reported training-seed uncertainty and checkpoint selection using the reported aggregate. Some metrics regress, including 4B BFCL versus EnvScaler. Training includes tau2-Bench domains. AppWorld uses a fixed external API predictor. Model-based filtering can hurt and dynamic-invariant benefits are inconclusive. Matching released code revision/history was not verified."
+      }
+    },
+    {
+      "id": "arxiv:2612.40502",
+      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "category": "3.4",
+      "tags": [
+        "Cross-Layer KV Compression",
+        "Code-Space Attention",
+        "Triton"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:38.783+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40502",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40502v1",
+        "code": "https://github.com/hashgrid-labs/kvbits"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "KVBits compresses a token’s key-value states across layers into a shared 2 KB code and performs attention directly on layer-specific slices of that code.",
+        "On a 24 GB NVIDIA L4, its tested models fit much larger 32k-context batches, with modest matched-batch decoding gains and small LongBench score reductions."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific 1–11 and viewed source 3/7/9. Frozen Qwen3-4B and Llama-3.1-8B use codec-only KL healing, exact sink/recent buffers and fused code-space attention. On one L4 with CUDA graphs and encoding included, matched-batch decode gains are 1.05–1.13×; capacity-driven peak gains are 2.01×/5.25×. LongBench scores are 56.92/58.39 versus 57.31/59.08 for BF16 across 400 prompts/model. The December 24 initial full artifact and codec release precede today’s window, so this is a delayed discovery rather than a new arXiv method reset. Matching repository and release metadata are verified.",
+        "limitations": "Compression is lossy; direct attention is exact only relative to the coded representation. Raw 64–72× cache ratios exclude buffers and roughly 403–454 MB codec weights. Single GPU, small model family and 32k quality horizon; prefill latency unchanged. Training-seed uncertainty and production concurrency unestablished. Source license is MITNC with an exclusion clause, not unrestricted MIT."
+      }
+    },
+    {
+      "id": "arxiv:2612.40881",
+      "title": "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs",
+      "category": "3.5",
+      "tags": [
+        "NPU Repeatability",
+        "Runtime Correctness",
+        "On-Device Inference"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:50.641+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40881",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40881v1",
+        "code": "https://github.com/Shub-amG-upta/ndguard"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "NDGuard studies silent run-to-run variation in language-model inference on Qualcomm phone NPUs and combines a scoped runtime mitigation with repeated canary checks.",
+        "Its controlled measurements show why warm, sustained workloads and repeated benchmark passes matter when validating on-device deployments."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main 1–12 and scientific appendices 14–22; viewed source 1/8/10. Date-pinned prompts, cache-off controls, cooling and paired arms isolate variation on three Hexagon generations. In llama.cpp, serializing HMX-related work avoids observed variation at 6–10% extra call time on short prompts, reaching 20% on long prompts. The paired monitoring run changes 0 of 3,560 steps with Fix A versus 81 without it. A canary proxy also supports closed runtimes. Exact private-development notes prevent treating old commit dates as public releases; native Friday originals establish the new paper announcement. Released policy and patch were inspected statically.",
+        "limitations": "One device per generation and fixed builds; cause inferred through ablations, not an observed late-write instruction. Closed-runtime causes remain unknown. The proxy exposes calls before detection and leaves some Genie variation. Risk calibration is chip-specific; repeatability does not establish answer quality or successful agent tasks."
+      }
+    }
+  ]
+}

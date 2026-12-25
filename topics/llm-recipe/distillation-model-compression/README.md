@@ -5,6 +5,22 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
+
+### [Why Do So Few Tokens Suffice for On-Policy Distillation? A Gradient-Based Analysis](<https://arxiv.org/abs/2612.40441>)
+
+This study finds that a small set of high-gradient tokens carries most of the net gradient direction in on-policy distillation and introduces NormProxy to identify them without per-token backpropagation. Experiments across mathematical reasoning, code and function calling show that sparse supervision can retain final task scores, while update-decomposition controls help explain why several different token selectors work.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:38.783+00:00 · **Novelty:** new · **Tags:** On-Policy Distillation, Token Selection, Gradient Analysis
+
+**Public availability:** 2026-12-25T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.40441>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/abs/2612.40441>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp.1–9 and all appendices A–D; viewed actual pp.1/5/7/12. Across three model pairs, top-5%-norm tokens carry over 90% of mean signed projection onto the full response gradient. NormProxy selects by absolute teacher–student log-probability gap times one minus student probability. At 1% supervision, final macro scores are 53.91/67.92/76.26 versus full OPD 51.90/68.49/76.15. Parallel-only AdamW interventions preserve most gains. Runs use four H20-141GB GPUs and 150/150/300 updates. Original listings plus checked schedule/holiday notice support inferred December 25 01:00 UTC availability. No dedicated implementation was verified.
+
+**Limitations:** Only one teacher–student pair per task; no replicated-seed uncertainty reported. Training-average scores remain lower. Complete response generation and teacher scoring precede selection, so sparse supervision does not establish an end-to-end speedup. Baseline selectors use adapted quotas and normalization. Projected-update probes require full-OPD reference computation; partly model-generated role labels and these interventions do not establish a universal mechanism.
+
 ## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
 
 ### [SkipStop: Self-Distilling Whether and How Long to Think without a Verifier](<https://arxiv.org/abs/2612.25461>)

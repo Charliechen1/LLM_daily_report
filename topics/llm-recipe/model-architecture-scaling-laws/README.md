@@ -5,6 +5,22 @@ Transformers, MoE, SSM/hybrid architectures and model/data/compute allocation.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
+
+### [Look It Up: A Static Token Table Carries Most of a Routed FFN's Gain](<https://arxiv.org/abs/2612.39962>)
+
+This study extracts a token-to-feed-forward-group lookup table from a trained router, discards the model weights and trains a fresh model with the table fixed. The table retains much of the router’s language-modeling improvement in small-model experiments, suggesting that reusable parameter-sharing assignments can account for gains often attributed to contextual routing.
+
+**Published:** 2026-12-23 · **First seen:** 2026-12-25T11:01:38.783+00:00 · **Novelty:** new · **Tags:** Conditional Computation, Token Routing, Controlled Experiments
+
+**Public availability:** 2026-12-25T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.39962>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/abs/2612.39962>)
+
+**Evidence:** research-paper; full-text. Read main pp.1–9 and critical setup, assignment, restart and cost controls; viewed actual pp.2/5/19/38. At the default learning rate, a fresh 124M OpenWebText model retains 85.2% of the router’s loss improvement over GPT-2 across three seeds. Width/frequency-matched row reassignment reduces recovery to 59.7%; learned assignments win all eight default-rate pairs at 51M/124M with equal within-pair FLOPs. Only assignments transfer; selected groups still process contextual hidden states. Original Friday listings, schedule and holiday notice support inferred December 25 01:00 UTC availability, preserving the deposit date. No dedicated author implementation was verified.
+
+**Limitations:** Recipient tables use 0.8–1.7% extra FLOPs versus routers at 124M; donor cost is additional. Two tuned-rate pairs show no detected assignment penalty and also change training setup. Within-layer sharing and cross-layer alignment remain entangled. Validation reuse, few seeds and restarts limit inference; tables stop at 350M. No static-table wall-clock speedup is demonstrated.
+
 ## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
 
 ### [End-to-End Scaling Ladders via Item-Response Scaling Laws](<https://arxiv.org/abs/2612.36051>)

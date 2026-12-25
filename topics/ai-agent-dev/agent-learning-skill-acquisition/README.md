@@ -5,6 +5,22 @@ Learning from trajectories/feedback, skill generation/reuse, experience and self
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
+
+### [TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments](<https://arxiv.org/abs/2612.40269>)
+
+TraceCraft combines executable environments, adaptive user simulation and layered verification to generate agent training trajectories, masking erroneous assistant steps while retaining their context. Its new comparative study tests how this supervision improves multi-turn tool use and how environment mixtures affect transfer.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:38.887+00:00 · **Novelty:** new · **Tags:** trajectory synthesis, user simulation, step-level verification
+
+**Public availability:** 2026-12-25T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.40269v1>)
+
+**Evidence:** technical-report; full-text. The new report evaluates a pipeline built on older toolkit components. It retains 8,763 trajectories and 94,556 unmasked assistant turns before length filtering and sampling. With matched training-turn counts and hyperparameters, Table 7 reports four-benchmark macro scores of 34.94%/39.34% for Qwen3-4B/8B, versus 31.75%/35.21% for EnvScaler data. The original Friday December 25 AI listing and official schedule imply 01:00 UTC availability.
+
+**Limitations:** Two model sizes, no reported training-seed uncertainty and checkpoint selection using the reported aggregate. Some metrics regress, including 4B BFCL versus EnvScaler. Training includes tau2-Bench domains. AppWorld uses a fixed external API predictor. Model-based filtering can hurt and dynamic-invariant benefits are inconclusive. Matching released code revision/history was not verified.
+
 ## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
 
 ### [Skill Lock-In: Silent Retirement Failures in Self-Evolving LLM Skill Libraries](<https://arxiv.org/abs/2612.38463>)

@@ -5,6 +5,20 @@ Tool selection/calling, APIs, code execution, browser/computer use and protocols
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
+
+### [DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy](<https://arxiv.org/abs/2612.40869>)
+
+DuplexOne uses one streaming model to coordinate incoming speech, screen observations, tool calls and desktop actions on a shared one-second decision clock. Its live-desktop benchmark checks final outcomes and whether actions respect pauses, corrections and stop requests, making interaction timing part of agent evaluation.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:38.887+00:00 · **Novelty:** newly-discovered · **Tags:** full-duplex interaction, computer use, streaming policy
+
+[Paper](<https://arxiv.org/pdf/2612.40869v1>) · [Project](<https://duplexone.github.io>)
+
+**Evidence:** technical-report; full-text. On 834 English/Chinese test episodes from 87 base tasks, the 9.5B model reaches 56.1% overall success after desktop reinforcement learning versus 47.7% after supervised training. Success requires final-state and process checks. Median completion is 13.8 seconds over successful non-stop episodes. An immutable December 24 project page already reports the headline results, so its original date and conservative delayed-discovery label are retained. Exact initial public hour is unproven.
+
+**Limitations:** Desktop execution is silent. One control mode per second cannot speak and act within the same chunk. Latencies condition on successful cases. Some baselines do better on uninterrupted tasks. Duopra with GUI-Owl has 833 valid episodes after a VM fault. Synthetic voices, one Linux setup, no repeated-seed uncertainty and weaker specialist grounding limit generality. Speech-tool tests use a model judge. Weights/code remain planned, not verified releases.
+
 ## [2026-12-17](../../../reports/2026/12/2026-12-17.md) — PARTIAL SEARCH
 
 ### [Gemini Live Duplex 1](<https://deepmind.google/models/model-cards/gemini-live-duplex-1/>)

@@ -5,6 +5,20 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
+
+### [The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache](<https://arxiv.org/abs/2612.40502>)
+
+KVBits compresses a token’s key-value states across layers into a shared 2 KB code and performs attention directly on layer-specific slices of that code. On a 24 GB NVIDIA L4, its tested models fit much larger 32k-context batches, with modest matched-batch decoding gains and small LongBench score reductions.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:38.783+00:00 · **Novelty:** newly-discovered · **Tags:** Cross-Layer KV Compression, Code-Space Attention, Triton
+
+[Paper](<https://arxiv.org/pdf/2612.40502v1>) · [Code](<https://github.com/hashgrid-labs/kvbits>)
+
+**Evidence:** research-paper; full-text. Read scientific 1–11 and viewed source 3/7/9. Frozen Qwen3-4B and Llama-3.1-8B use codec-only KL healing, exact sink/recent buffers and fused code-space attention. On one L4 with CUDA graphs and encoding included, matched-batch decode gains are 1.05–1.13×; capacity-driven peak gains are 2.01×/5.25×. LongBench scores are 56.92/58.39 versus 57.31/59.08 for BF16 across 400 prompts/model. The December 24 initial full artifact and codec release precede today’s window, so this is a delayed discovery rather than a new arXiv method reset. Matching repository and release metadata are verified.
+
+**Limitations:** Compression is lossy; direct attention is exact only relative to the coded representation. Raw 64–72× cache ratios exclude buffers and roughly 403–454 MB codec weights. Single GPU, small model family and 32k quality horizon; prefill latency unchanged. Training-seed uncertainty and production concurrency unestablished. Source license is MITNC with an exclusion clause, not unrestricted MIT.
+
 ## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
 
 ### [Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes](<https://arxiv.org/abs/2612.36934>)

@@ -5,6 +5,20 @@ GPU kernels, operator fusion, compilation, execution graphs and hardware adaptat
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
+
+### [NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs](<https://arxiv.org/abs/2612.40881>)
+
+NDGuard studies silent run-to-run variation in language-model inference on Qualcomm phone NPUs and combines a scoped runtime mitigation with repeated canary checks. Its controlled measurements show why warm, sustained workloads and repeated benchmark passes matter when validating on-device deployments.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:50.641+00:00 · **Novelty:** newly-discovered · **Tags:** NPU Repeatability, Runtime Correctness, On-Device Inference
+
+[Paper](<https://arxiv.org/pdf/2612.40881v1>) · [Code](<https://github.com/Shub-amG-upta/ndguard>)
+
+**Evidence:** research-paper; full-text. Read main 1–12 and scientific appendices 14–22; viewed source 1/8/10. Date-pinned prompts, cache-off controls, cooling and paired arms isolate variation on three Hexagon generations. In llama.cpp, serializing HMX-related work avoids observed variation at 6–10% extra call time on short prompts, reaching 20% on long prompts. The paired monitoring run changes 0 of 3,560 steps with Fix A versus 81 without it. A canary proxy also supports closed runtimes. Exact private-development notes prevent treating old commit dates as public releases; native Friday originals establish the new paper announcement. Released policy and patch were inspected statically.
+
+**Limitations:** One device per generation and fixed builds; cause inferred through ablations, not an observed late-write instruction. Closed-runtime causes remain unknown. The proxy exposes calls before detection and leaves some Genie variation. Risk calibration is chip-specific; repeatability does not establish answer quality or successful agent tasks.
+
 ## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
 
 ### [Sandglass: One Narrow Waist, Many GPU Sharing Policies](<https://arxiv.org/abs/2612.31910>)
