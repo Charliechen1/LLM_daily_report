@@ -5,6 +5,34 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-26](../../../reports/2026/12/2026-12-26.md) — PARTIAL SEARCH
+
+### [RIVUS: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed](<https://arxiv.org/abs/2612.40458>)
+
+Rivus serves cached prefixes from remote CPU memory using source-side gathering, layer-wise GPU streaming and compute-aware network scheduling. Its four-node H200 experiments improve throughput and time to first token on cache-heavy workloads, while short prefills and larger-cluster hotspots limit the benefit.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:38.783+00:00 · **Novelty:** newly-discovered · **Tags:** Remote KV Cache, RDMA Streaming, Prefill-Decode Disaggregation
+
+[Paper](<https://arxiv.org/pdf/2612.40458v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pages 1–13 and viewed source 5/9/11. CPU gather rings, RDMA completion signaling, bounded GPU rings and global prefix pinning coordinate transfers. Four nodes each have eight H200 GPUs and eight 400 Gb/s NICs. On GLM-5.3 Agent traffic, throughput is 1.46× Mooncake at matched average TTFT around 1–1.2 seconds; cached input tokens count toward throughput. Tuned baselines and a separate matched-router control are reported. Native Friday announcement and the earlier Dec25 discovery are retained; no matching author code release was verified.
+
+**Limitations:** Prepopulated steady-state caches and selected traces; primary router policies differ. Short 128–256-token extends incur 40.5–52.2% prefill overhead. Scaling to 64 nodes is simulation, with residual oversubscription after replication. Scheduling relies on predicted compute windows; CPU work and staging memory cost resources. Repeated-run uncertainty is unclear.
+
+## [2026-12-26](../../../reports/2026/12/2026-12-26.md) — PARTIAL SEARCH
+
+### [Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference](<https://arxiv.org/abs/2612.40067>)
+
+PSA predicts next-layer key importance early enough to prefetch selected CPU-resident key-value states while the preceding layer computes. On one H100, Gemma 4 31B reaches higher decoding throughput at 32K context, although the capacity-driven gain and individual task losses require separate accounting.
+
+**Published:** 2026-12-23 · **First seen:** 2026-12-25T11:01:38.783+00:00 · **Novelty:** newly-discovered · **Tags:** Predictive Sparse Attention, KV Offloading, Long-Context Inference
+
+[Paper](<https://arxiv.org/pdf/2612.40067v1>)
+
+**Evidence:** research-paper; full-text. Read main 1–9 and all scientific appendices 11–12; viewed source 4/8/12. Small predictors propose candidates before queries arrive, followed by query-based refinement where key/value layout permits. Table 6 reports 376 tokens/s with CPU cache at batch 16 versus dense GPU cache’s 235 at batch 9; matched GPU-cache batch 9 yields 267. Prefill is excluded, with three timing repetitions. Table 7 reports HELMET 75.2 versus dense 76.4 and RULER 87.2 versus 87.7. Benchmarks and timings use deployable carryover ranking. Original Dec23 date and Dec25 discovery are preserved; no author code release was verified.
+
+**Limitations:** Approximate selection can miss useful keys. In-context learning drops 3.1 percentage points and the hardest distractor task drops 8. Some loss analyses use oracle carryover ranking. Throughput/tasks cover Gemma 4 only; context-dependent budgets and all-layer traffic differ from the nominal gated-layer percentage. Production TTFT and training-seed uncertainty are unestablished.
+
 ## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
 
 ### [The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache](<https://arxiv.org/abs/2612.40502>)

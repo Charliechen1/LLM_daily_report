@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-26",
+      "path": "reports/2026/12/2026-12-26.md",
+      "source": "data/reports/2026/12/2026-12-26.json",
+      "search_status": "partial",
+      "entries": 5
+    },
+    {
       "date": "2026-12-25",
       "path": "reports/2026/12/2026-12-25.md",
       "source": "data/reports/2026/12/2026-12-25.json",
@@ -621,6 +628,189 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.40728",
+      "title": "Group Advantage-Invariance Policy Optimization",
+      "category": "1.6",
+      "tags": [
+        "Mixed Rewards",
+        "Verifier Priority",
+        "Policy Optimization"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:38.783+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40728",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.40728"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/abs/2612.40728",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "GAIPO combines verifier and preference rewards while preventing the preference signal from reversing a rollout’s verifier-derived advantage sign.",
+        "Two-model instruction-following experiments show a configurable accuracy–preference tradeoff, with stronger verifier performance than equal-priority fusion in the reported GLM setting."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all 9 pages; viewed actual Tables 1–2 and Figure 4 pp. 6–7. On GLM-4.5-Air, min-max GAIPO-Add reports 87.47 five-task accuracy versus 78.90 for verifier-only GRPO and 65.08 for equal-priority fusion; GPT-4.1-judged win rates against Gemini-2.5-Pro are 34.0%, 9.2%, 50.0% respectively over 250 prompts. Methods use their selected checkpoints. Qwen3-32B also tests reward/filter variants. Original Friday 25 listings and official timing sources support inferred December 25 01:00 UTC availability, retaining Dec 24 submission; early 2026 experiment completion is not a public-release date. No public author code was linked or verified.",
+        "limitations": "Proprietary training prompts and reward model; training-seed replication, uncertainty intervals and hardware are not reported. Checkpoint selection and reward/filter changes limit causal attribution. Qwen GAIPO accuracy 92.14 trails verifier-only 93.05 while lowering judged losses. Sign preservation concerns per-rollout surrogate contributions, not the aggregate parameter update or a correctness guarantee; the soft bounded extension lacks the promised broader empirical study."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-26",
+      "report_path": "reports/2026/12/2026-12-26.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.40955",
+      "title": "CREMA: Stable RL in LLMs without importance ratios or router replay",
+      "category": "1.7",
+      "tags": [
+        "Off-Policy RL",
+        "Score Centering",
+        "Training Stability"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:38.783+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40955",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.40955"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/abs/2612.40955",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "CREMA combines score centering with a local KL penalty to a separate moving-average reference, allowing training on stale model responses without importance ratios or router replay.",
+        "Its fixed-reference analysis and controlled puzzle experiments clarify why both ingredients matter, while leaving broader asynchronous convergence and training-scale generalization open."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all 12 pages, including main pp. 1–7 and Apps A–D pp. 10–12; viewed actual Table 1/Figure 1 pp. 5–6. In one Mistral 5 Nano training run per configuration on six Reasoning Gym families, 200-step CREMA reaches 93.2±0.7% held-out Pass@1 versus 47.1±1.6% for CISPO with router replay and 63.5±1.6% for centering alone. Errors are one SE over 768 prompts, not training seeds. Original Friday 25 listings and the official schedule/holiday notice support inferred December 25 01:00 UTC availability; this is delayed coverage retaining the Dec 24 deposit. No dedicated author implementation link was verified.",
+        "limitations": "One backbone, learning rate, staleness 8 and narrow puzzle mix; CISPO has no KL penalty in this comparison. Top-32 centering and inclusive group means differ from the ideal analysis. The fixed-generator/reference full-support result does not guarantee convergence across moving anchors or refreshes. No wall-clock or broad task advantage is established."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-26",
+      "report_path": "reports/2026/12/2026-12-26.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.40487",
+      "title": "Same Trace, Opposite Outcomes: Auditing Successful Agent Trajectories with Counterfactual Tools",
+      "category": "2.8",
+      "tags": [
+        "counterfactual auditing",
+        "trajectory quality",
+        "agent evaluation"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:38.887+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40487",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40487v1"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Same Trace audits successful agent demonstrations by changing an unqueried tool response while preserving every recorded return, then checking whether the original answer becomes wrong.",
+        "This identifies a missing query that data curators can review before reusing an apparently successful stopping decision."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "A delayed discovery from the original Friday December 25 AI batch, whose official schedule implies 01:00 UTC availability. In 24 synthetic tool worlds, adapting Qwen3.5-9B raises correct first submissions from 2 to 15. An offline search finds witnesses for six of those 15 successes, including two beyond the four identical-trace paired failures. All nine pages and three original source figures/tables were checked.",
+        "limitations": "One adapter, one rollout per policy/world and one generator. The 60 tested edits relax some generator constraints, and a negative search is not exhaustive. The audit requires executable tools and a recomputable answer. It does not establish an optimal stopping policy or retraining gains. No public implementation was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-26",
+      "report_path": "reports/2026/12/2026-12-26.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.40458",
+      "title": "RIVUS: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed",
+      "category": "3.4",
+      "tags": [
+        "Remote KV Cache",
+        "RDMA Streaming",
+        "Prefill-Decode Disaggregation"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:38.783+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40458",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40458v1"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Rivus serves cached prefixes from remote CPU memory using source-side gathering, layer-wise GPU streaming and compute-aware network scheduling.",
+        "Its four-node H200 experiments improve throughput and time to first token on cache-heavy workloads, while short prefills and larger-cluster hotspots limit the benefit."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pages 1–13 and viewed source 5/9/11. CPU gather rings, RDMA completion signaling, bounded GPU rings and global prefix pinning coordinate transfers. Four nodes each have eight H200 GPUs and eight 400 Gb/s NICs. On GLM-5.3 Agent traffic, throughput is 1.46× Mooncake at matched average TTFT around 1–1.2 seconds; cached input tokens count toward throughput. Tuned baselines and a separate matched-router control are reported. Native Friday announcement and the earlier Dec25 discovery are retained; no matching author code release was verified.",
+        "limitations": "Prepopulated steady-state caches and selected traces; primary router policies differ. Short 128–256-token extends incur 40.5–52.2% prefill overhead. Scaling to 64 nodes is simulation, with residual oversubscription after replication. Scheduling relies on predicted compute windows; CPU work and staging memory cost resources. Repeated-run uncertainty is unclear."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-26",
+      "report_path": "reports/2026/12/2026-12-26.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.40067",
+      "title": "Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference",
+      "category": "3.4",
+      "tags": [
+        "Predictive Sparse Attention",
+        "KV Offloading",
+        "Long-Context Inference"
+      ],
+      "published_on": "2026-12-23",
+      "first_seen_at": "2026-12-25T11:01:38.783+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40067",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40067v1"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "PSA predicts next-layer key importance early enough to prefetch selected CPU-resident key-value states while the preceding layer computes.",
+        "On one H100, Gemma 4 31B reaches higher decoding throughput at 32K context, although the capacity-driven gain and individual task losses require separate accounting."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main 1–9 and all scientific appendices 11–12; viewed source 4/8/12. Small predictors propose candidates before queries arrive, followed by query-based refinement where key/value layout permits. Table 6 reports 376 tokens/s with CPU cache at batch 16 versus dense GPU cache’s 235 at batch 9; matched GPU-cache batch 9 yields 267. Prefill is excluded, with three timing repetitions. Table 7 reports HELMET 75.2 versus dense 76.4 and RULER 87.2 versus 87.7. Benchmarks and timings use deployable carryover ranking. Original Dec23 date and Dec25 discovery are preserved; no author code release was verified.",
+        "limitations": "Approximate selection can miss useful keys. In-context learning drops 3.1 percentage points and the hardest distractor task drops 8. Some loss analyses use oracle carryover ranking. Throughput/tasks cover Gemma 4 only; context-dependent budgets and all-layer traffic differ from the nominal gated-layer percentage. Production TTFT and training-seed uncertainty are unestablished."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-26",
+      "report_path": "reports/2026/12/2026-12-26.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.39962",
       "title": "Look It Up: A Static Token Table Carries Most of a Routed FFN's Gain",
@@ -23683,14 +23873,14 @@
       "group": "llm-recipe",
       "title": "Preference Alignment & Reward Modeling",
       "path": "topics/llm-recipe/preference-alignment-reward-modeling/README.md",
-      "count": 4
+      "count": 5
     },
     {
       "id": "1.7",
       "group": "llm-recipe",
       "title": "Reinforcement Learning & Reasoning",
       "path": "topics/llm-recipe/reinforcement-learning-reasoning/README.md",
-      "count": 28
+      "count": 29
     },
     {
       "id": "1.8",
@@ -23767,7 +23957,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 77
+      "count": 78
     },
     {
       "id": "3.1",
@@ -23795,7 +23985,7 @@
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 39
+      "count": 41
     },
     {
       "id": "3.5",

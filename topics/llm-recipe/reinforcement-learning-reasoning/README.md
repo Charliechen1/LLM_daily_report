@@ -5,6 +5,22 @@ RLHF, RLVR, policy optimization, reasoning training, tool use and multi-turn age
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-26](../../../reports/2026/12/2026-12-26.md) — PARTIAL SEARCH
+
+### [CREMA: Stable RL in LLMs without importance ratios or router replay](<https://arxiv.org/abs/2612.40955>)
+
+CREMA combines score centering with a local KL penalty to a separate moving-average reference, allowing training on stale model responses without importance ratios or router replay. Its fixed-reference analysis and controlled puzzle experiments clarify why both ingredients matter, while leaving broader asynchronous convergence and training-scale generalization open.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:38.783+00:00 · **Novelty:** newly-discovered · **Tags:** Off-Policy RL, Score Centering, Training Stability
+
+**Public availability:** 2026-12-25T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.40955>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/abs/2612.40955>)
+
+**Evidence:** research-paper; full-text. Read all 12 pages, including main pp. 1–7 and Apps A–D pp. 10–12; viewed actual Table 1/Figure 1 pp. 5–6. In one Mistral 5 Nano training run per configuration on six Reasoning Gym families, 200-step CREMA reaches 93.2±0.7% held-out Pass@1 versus 47.1±1.6% for CISPO with router replay and 63.5±1.6% for centering alone. Errors are one SE over 768 prompts, not training seeds. Original Friday 25 listings and the official schedule/holiday notice support inferred December 25 01:00 UTC availability; this is delayed coverage retaining the Dec 24 deposit. No dedicated author implementation link was verified.
+
+**Limitations:** One backbone, learning rate, staleness 8 and narrow puzzle mix; CISPO has no KL penalty in this comparison. Top-32 centering and inclusive group means differ from the ideal analysis. The fixed-generator/reference full-support result does not guarantee convergence across moving anchors or refreshes. No wall-clock or broad task advantage is established.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [Count the constraints, not the tests: verifier diversity in reinforcement learning from execution feedback](<https://arxiv.org/abs/2612.29096>)

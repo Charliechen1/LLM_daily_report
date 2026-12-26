@@ -5,6 +5,22 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-26](../../../reports/2026/12/2026-12-26.md) — PARTIAL SEARCH
+
+### [Same Trace, Opposite Outcomes: Auditing Successful Agent Trajectories with Counterfactual Tools](<https://arxiv.org/abs/2612.40487>)
+
+Same Trace audits successful agent demonstrations by changing an unqueried tool response while preserving every recorded return, then checking whether the original answer becomes wrong. This identifies a missing query that data curators can review before reusing an apparently successful stopping decision.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:38.887+00:00 · **Novelty:** newly-discovered · **Tags:** counterfactual auditing, trajectory quality, agent evaluation
+
+**Public availability:** 2026-12-25T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.40487v1>)
+
+**Evidence:** research-paper; full-text. A delayed discovery from the original Friday December 25 AI batch, whose official schedule implies 01:00 UTC availability. In 24 synthetic tool worlds, adapting Qwen3.5-9B raises correct first submissions from 2 to 15. An offline search finds witnesses for six of those 15 successes, including two beyond the four identical-trace paired failures. All nine pages and three original source figures/tables were checked.
+
+**Limitations:** One adapter, one rollout per policy/world and one generator. The 60 tested edits relax some generator constraints, and a negative search is not exhaustive. The audit requires executable tools and a recomputable answer. It does not establish an optimal stopping policy or retraining gains. No public implementation was verified.
+
 ## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
 
 ### [Research Acceleration: Measuring a Jagged Frontier of Agent Assistance](<https://openai.com/index/research-acceleration-jagged-frontier/>)

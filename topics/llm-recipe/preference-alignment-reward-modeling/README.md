@@ -5,6 +5,22 @@ Preference datasets, DPO-like methods, reward models and process supervision.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-26](../../../reports/2026/12/2026-12-26.md) — PARTIAL SEARCH
+
+### [Group Advantage-Invariance Policy Optimization](<https://arxiv.org/abs/2612.40728>)
+
+GAIPO combines verifier and preference rewards while preventing the preference signal from reversing a rollout’s verifier-derived advantage sign. Two-model instruction-following experiments show a configurable accuracy–preference tradeoff, with stronger verifier performance than equal-priority fusion in the reported GLM setting.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:38.783+00:00 · **Novelty:** newly-discovered · **Tags:** Mixed Rewards, Verifier Priority, Policy Optimization
+
+**Public availability:** 2026-12-25T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.40728>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/abs/2612.40728>)
+
+**Evidence:** research-paper; full-text. Read all 9 pages; viewed actual Tables 1–2 and Figure 4 pp. 6–7. On GLM-4.5-Air, min-max GAIPO-Add reports 87.47 five-task accuracy versus 78.90 for verifier-only GRPO and 65.08 for equal-priority fusion; GPT-4.1-judged win rates against Gemini-2.5-Pro are 34.0%, 9.2%, 50.0% respectively over 250 prompts. Methods use their selected checkpoints. Qwen3-32B also tests reward/filter variants. Original Friday 25 listings and official timing sources support inferred December 25 01:00 UTC availability, retaining Dec 24 submission; early 2026 experiment completion is not a public-release date. No public author code was linked or verified.
+
+**Limitations:** Proprietary training prompts and reward model; training-seed replication, uncertainty intervals and hardware are not reported. Checkpoint selection and reward/filter changes limit causal attribution. Qwen GAIPO accuracy 92.14 trails verifier-only 93.05 while lowering judged losses. Sign preservation concerns per-rollout surrogate contributions, not the aggregate parameter update or a correctness guarantee; the soft bounded extension lacks the promised broader empirical study.
+
 ## [2026-11-20](../../../reports/2026/11/2026-11-20.md) — PARTIAL SEARCH
 
 ### [Blind Spots Travel, Knowledge Stays Home: What RL Inherits from an LLM Judge](<https://arxiv.org/abs/2611.25191>)
