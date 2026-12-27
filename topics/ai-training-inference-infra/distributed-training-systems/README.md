@@ -5,6 +5,22 @@ Data/tensor/pipeline/expert/context parallelism, sharding and communication over
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-27](../../../reports/2026/12/2026-12-27.md) — PARTIAL SEARCH
+
+### [PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training](<https://arxiv.org/abs/2612.40826>)
+
+PanPipe partitions long training sequences using separate forward, backward and pipeline-stage costs instead of balancing each chunk’s total work. Its new comparative paper evaluates an earlier public solver across dense, sparse and hybrid-attention model variants, showing long-context gains and short-context regressions.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:50.669+00:00 · **Novelty:** newly-discovered · **Tags:** Sequence Pipeline Parallelism, Long-Context Training, Cost-Aware Partitioning
+
+**Public availability:** 2026-12-25T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/pdf/2612.40826v1>) · [Code](<https://github.com/baidu-baige/LoongForge>)
+
+**Evidence:** research-paper; full-text. Read main 1–15 and all scientific Apps 19–28; viewed source 9/12/20. The newly announced paper compares 45 configurations of constructed 16-layer 3B/15B/30B models on 8–32 A800 80GB GPUs. Table 1 reports up to 1.45× throughput versus Megatron and 18 extra memory-feasible configurations; matched-chunk-count uniform controls show up to 1.30× gains, across all 24 runnable 256K–1M settings. The solver artifact dates to December 21; its immutable static-only README lacks this measured comparison. Selection covers the Friday 25 comparative study, retaining December 24 deposit and December 25 discovery, not a fresh solver release.
+
+**Limitations:** Scaled architecture variants, BF16 and full recomputation; no full frontier-model, convergence or repeated-run uncertainty claim. At 64K, throughput trails uniform by 3.9–10.9% in six of nine cases; nonuniform chunks can use more memory. Solver guarantees concern a calibrated cost model with negligible inter-stage communication. Public solver availability does not establish full benchmark reproducibility.
+
 ## [2026-12-09](../../../reports/2026/12/2026-12-09.md) — PARTIAL SEARCH
 
 ### [FacetMoE: Rethinking MoE Training for Fine-Grained Experts](<https://arxiv.org/abs/2612.12992>)

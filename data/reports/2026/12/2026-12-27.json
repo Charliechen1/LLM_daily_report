@@ -1,0 +1,1009 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-27",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-27T11:17:06.523+00:00",
+  "coverage": {
+    "start": "2026-12-26T03:00:00-08:00",
+    "end": "2026-12-27T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "Reviewed the 72 hours ending December 27 at 03:00 America/Los_Angeles across all three areas and the 26-topic taxonomy, comparing the complete 624-record registry and September 29 baseline. Fresh native arXiv catalogs still show Friday December 25 originals; unchanged weekend refetches do not reset publication. All four selections are delayed discoveries, retaining original deposits/artifact dates and the earliest timestamped matching observations. The Japanese releases add checkpoints and evaluations to earlier methods; PanPipe adds a measured comparative study of an earlier solver. Exact historical repository-visibility hours are not inferred from commit times. Older matching quantitative packages and unresolved release conflicts were excluded; no Agent Dev item was added to fill a category. Every selection has inspected full-text primary evidence, with no independent experiment reproduction. Search is partial: both OpenReview notes API hosts returned 403 and the NeurIPS archival proceedings returned 404, although their homepage/download catalog were reachable. DeepRSI v1.1 was reviewed but its December 24 release could not be placed inside the exact lookback boundary using a verified primary hour; inaccessible author posts left that timing unresolved. Author implementation and reproducibility limits are recorded per item.",
+    "sources_checked": [
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "earliest-audit retainedDec25response",
+        "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "earliest-rsi retainedDec25response",
+        "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "officialschedule.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "status.html",
+        "url": "https://status.arxiv.org/",
+        "status": "ok"
+      },
+      {
+        "name": "hf-blog.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "tml-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "together-blog.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel-blog.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "cohere-research.html",
+        "url": "https://cohere.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "eleuther-blog.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40446-abs.html",
+        "url": "https://arxiv.org/abs/2612.40446",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40446-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40446v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40446-html.html",
+        "url": "https://arxiv.org/html/2612.40446v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40958-abs.html",
+        "url": "https://arxiv.org/abs/2612.40958",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40958-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40958v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40958-html.html",
+        "url": "https://arxiv.org/html/2612.40958v1",
+        "status": "ok"
+      },
+      {
+        "name": "holiday-notice.html",
+        "url": "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246",
+        "status": "ok"
+      },
+      {
+        "name": "libra-github.html",
+        "url": "https://github.com/Camellia86/Libra",
+        "status": "ok"
+      },
+      {
+        "name": "libra-repo.json",
+        "url": "https://api.github.com/repos/Camellia86/Libra",
+        "status": "ok"
+      },
+      {
+        "name": "libra-commits.json",
+        "url": "https://api.github.com/repos/Camellia86/Libra/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "libra-readme.md",
+        "url": "https://raw.githubusercontent.com/Camellia86/Libra/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "jp-announcement.html",
+        "url": "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
+        "status": "ok"
+      },
+      {
+        "name": "jp-technical-blog.html",
+        "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+        "status": "ok"
+      },
+      {
+        "name": "jp-card.html",
+        "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+        "status": "ok"
+      },
+      {
+        "name": "jp-metadata.json",
+        "url": "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking",
+        "status": "ok"
+      },
+      {
+        "name": "jp-commits.json",
+        "url": "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "jp-readme.md",
+        "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "libra-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/Camellia86/Libra/222517bccb84f1a893cb50fae605d46a666a9cea/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "libra-initial-tree.json",
+        "url": "https://api.github.com/repos/Camellia86/Libra/git/trees/222517bccb84f1a893cb50fae605d46a666a9cea?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "jp-initial-readme.md",
+        "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking/raw/85469e585fc2ed84885a7253a2298c6fe2f0eb77/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "jp-initial-tree.json",
+        "url": "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking/tree/85469e585fc2ed84885a7253a2298c6fe2f0eb77?recursive=true",
+        "status": "ok"
+      },
+      {
+        "name": "jp-cookbook.html",
+        "url": "https://github.com/llm-jp/llm-jp-4-cookbook",
+        "status": "ok"
+      },
+      {
+        "name": "jp-sft.json",
+        "url": "https://huggingface.co/api/datasets/llm-jp/llm-jp-4.2-thinking-sft-data",
+        "status": "ok"
+      },
+      {
+        "name": "jp-dpo.json",
+        "url": "https://huggingface.co/api/datasets/llm-jp/llm-jp-4.2-8b-thinking-dpo-data",
+        "status": "ok"
+      },
+      {
+        "name": "jp-rl.json",
+        "url": "https://huggingface.co/api/datasets/llm-jp/llm-jp-4.2-8b-thinking-rl-data",
+        "status": "ok"
+      },
+      {
+        "name": "jp-pipeline.png",
+        "url": "https://llmc.nii.ac.jp/wp-content/uploads/2026/12/image-5c0f805a-1024x377.png",
+        "status": "ok"
+      },
+      {
+        "name": "jp-benchmark.png",
+        "url": "https://cdn-uploads.huggingface.co/production/uploads/645882f7dc18eb1a9b5dc4b1/8iryK_nysTvvrlRkw1Z3M.png",
+        "status": "ok"
+      },
+      {
+        "name": "jp-sft-page.html",
+        "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.2-thinking-sft-data",
+        "status": "ok"
+      },
+      {
+        "name": "jp-dpo-page.html",
+        "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.2-8b-thinking-dpo-data",
+        "status": "ok"
+      },
+      {
+        "name": "jp-rl-page.html",
+        "url": "https://huggingface.co/datasets/llm-jp/llm-jp-4.2-8b-thinking-rl-data",
+        "status": "ok"
+      },
+      {
+        "name": "coles-github.html",
+        "url": "https://github.com/Mi-Peng/llm_cl",
+        "status": "ok"
+      },
+      {
+        "name": "coles-repo.json",
+        "url": "https://api.github.com/repos/Mi-Peng/llm_cl",
+        "status": "ok"
+      },
+      {
+        "name": "coles-commits.json",
+        "url": "https://api.github.com/repos/Mi-Peng/llm_cl/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "coles-readme.md",
+        "url": "https://raw.githubusercontent.com/Mi-Peng/llm_cl/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "coles-dataset.html",
+        "url": "https://huggingface.co/datasets/hfpengmi0041/CoLES",
+        "status": "ok"
+      },
+      {
+        "name": "coles-dataset.json",
+        "url": "https://huggingface.co/api/datasets/hfpengmi0041/CoLES",
+        "status": "ok"
+      },
+      {
+        "name": "coles-dataset-commits.json",
+        "url": "https://huggingface.co/api/datasets/hfpengmi0041/CoLES/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "coles-dataset-readme.md",
+        "url": "https://huggingface.co/datasets/hfpengmi0041/CoLES/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "coles-earlier-readme.md",
+        "url": "https://raw.githubusercontent.com/Mi-Peng/llm_cl/fcb62254b0b23cb308d243175cae50494208829c/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "coles-earlier-tree.json",
+        "url": "https://api.github.com/repos/Mi-Peng/llm_cl/git/trees/fcb62254b0b23cb308d243175cae50494208829c?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "coles-earlier-lora-plot.py.txt",
+        "url": "https://raw.githubusercontent.com/Mi-Peng/llm_cl/fcb62254b0b23cb308d243175cae50494208829c/src/llm_cl/workstation/plot/plot_lora_tradeoff_plane.py",
+        "status": "ok"
+      },
+      {
+        "name": "coles-earlier-methods-plot.py.txt",
+        "url": "https://raw.githubusercontent.com/Mi-Peng/llm_cl/fcb62254b0b23cb308d243175cae50494208829c/src/llm_cl/workstation/plot/plot_llama3b_cl_methods_heatmaps.py",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-new.html",
+        "url": "https://arxiv.org/list/cs.RO/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-recent.html",
+        "url": "https://arxiv.org/list/cs.RO/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "hf-papers.html",
+        "url": "https://huggingface.co/papers/date/2026-12-27",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41276-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.41276v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41276-abs.html",
+        "url": "https://arxiv.org/abs/2612.41276",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41276-source.html",
+        "url": "https://arxiv.org/html/2612.41276v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41406-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.41406v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41406-abs.html",
+        "url": "https://arxiv.org/abs/2612.41406",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41406-source.html",
+        "url": "https://arxiv.org/html/2612.41406v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41368-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.41368v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41368-abs.html",
+        "url": "https://arxiv.org/abs/2612.41368",
+        "status": "ok"
+      },
+      {
+        "name": "2612.41368-source.html",
+        "url": "https://arxiv.org/html/2612.41368v1",
+        "status": "ok"
+      },
+      {
+        "name": "memory-repo.json",
+        "url": "https://api.github.com/repos/PhiniteLab/codex-issue-memory",
+        "status": "ok"
+      },
+      {
+        "name": "memory-history.json",
+        "url": "https://api.github.com/repos/PhiniteLab/codex-issue-memory/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "memory-readme.json",
+        "url": "https://api.github.com/repos/PhiniteLab/codex-issue-memory/readme",
+        "status": "ok"
+      },
+      {
+        "name": "memory-immutable-readme.md",
+        "url": "https://raw.githubusercontent.com/PhiniteLab/codex-issue-memory/0fad8207072d86a0610bb128c86eb0486da0044d/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "memory-immutable-tree.json",
+        "url": "https://api.github.com/repos/PhiniteLab/codex-issue-memory/git/trees/0fad8207072d86a0610bb128c86eb0486da0044d?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "nii-live.html",
+        "url": "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+        "status": "ok"
+      },
+      {
+        "name": "tango-abs.html",
+        "url": "https://arxiv.org/abs/2612.40543",
+        "status": "ok"
+      },
+      {
+        "name": "audit-reposearch.json",
+        "url": "https://api.github.com/search/repositories?q=%22Audit+Starvation%22&per_page=10",
+        "status": "ok"
+      },
+      {
+        "name": "rsi-reposearch.json",
+        "url": "https://api.github.com/search/repositories?q=%22RSI-Galaxy%22&per_page=10",
+        "status": "ok"
+      },
+      {
+        "name": "audit-info.json",
+        "url": "https://api.github.com/repos/autonomy-oversight/robust-audit-allocation",
+        "status": "ok"
+      },
+      {
+        "name": "audit-history.json",
+        "url": "https://api.github.com/repos/autonomy-oversight/robust-audit-allocation/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "audit-readme.json",
+        "url": "https://api.github.com/repos/autonomy-oversight/robust-audit-allocation/readme",
+        "status": "ok"
+      },
+      {
+        "name": "rsi-project-info.json",
+        "url": "https://api.github.com/repos/RSI-Galaxy/RSI-Galaxy.github.io",
+        "status": "ok"
+      },
+      {
+        "name": "rsi-project-history.json",
+        "url": "https://api.github.com/repos/RSI-Galaxy/RSI-Galaxy.github.io/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "rsi-project-readme.json",
+        "url": "https://api.github.com/repos/RSI-Galaxy/RSI-Galaxy.github.io/readme",
+        "status": "unavailable"
+      },
+      {
+        "name": "rsi-project.html",
+        "url": "https://rsi-galaxy.github.io/",
+        "status": "ok"
+      },
+      {
+        "name": "audit-earliest-readme.md",
+        "url": "https://raw.githubusercontent.com/autonomy-oversight/robust-audit-allocation/e20be6276afbceabed9e06cdd7f934985b12603a/README.md",
+        "status": "unavailable"
+      },
+      {
+        "name": "audit-latest-readme.md",
+        "url": "https://raw.githubusercontent.com/autonomy-oversight/robust-audit-allocation/75496bbbfa5fc383d3ef11905fbe2f9f6e8533f1/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "rsi-initial-index.html",
+        "url": "https://raw.githubusercontent.com/RSI-Galaxy/RSI-Galaxy.github.io/4968b146289640f6f3fb8192317ea6e1120a774a/index.html",
+        "status": "ok"
+      },
+      {
+        "name": "audit-final-tree.json",
+        "url": "https://api.github.com/repos/autonomy-oversight/robust-audit-allocation/git/trees/75496bbbfa5fc383d3ef11905fbe2f9f6e8533f1?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "nii-live-project.html",
+        "url": "https://llm-jp.github.io/llm-jp-live-v1/",
+        "status": "ok"
+      },
+      {
+        "name": "nii-live-model.json",
+        "url": "https://huggingface.co/api/models/llm-jp/llm-jp-live-v1",
+        "status": "ok"
+      },
+      {
+        "name": "nii-live-card.md",
+        "url": "https://huggingface.co/llm-jp/llm-jp-live-v1/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "nii-live-history.json",
+        "url": "https://huggingface.co/api/models/llm-jp/llm-jp-live-v1/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "audit-code-map.md",
+        "url": "https://raw.githubusercontent.com/autonomy-oversight/robust-audit-allocation/75496bbbfa5fc383d3ef11905fbe2f9f6e8533f1/CODE_MAP.md",
+        "status": "ok"
+      },
+      {
+        "name": "audit-earlier-wp2-report.txt",
+        "url": "https://raw.githubusercontent.com/autonomy-oversight/robust-audit-allocation/75496bbbfa5fc383d3ef11905fbe2f9f6e8533f1/results/tmlr/wp2/wp2_report.txt",
+        "status": "ok"
+      },
+      {
+        "name": "nii-model-landing.html",
+        "url": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+        "status": "ok"
+      },
+      {
+        "name": "nii-code-landing.html",
+        "url": "https://github.com/llm-jp/llm-jp-live-v1",
+        "status": "ok"
+      },
+      {
+        "name": "nii-code-info.json",
+        "url": "https://api.github.com/repos/llm-jp/llm-jp-live-v1",
+        "status": "ok"
+      },
+      {
+        "name": "nii-code-history.json",
+        "url": "https://api.github.com/repos/llm-jp/llm-jp-live-v1/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "nii-initial-card.md",
+        "url": "https://huggingface.co/llm-jp/llm-jp-live-v1/raw/a9393a759700855e1a044b8b006873adfcfdc029/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "nii-initial-config.json",
+        "url": "https://huggingface.co/llm-jp/llm-jp-live-v1/raw/a9393a759700855e1a044b8b006873adfcfdc029/config.json",
+        "status": "ok"
+      },
+      {
+        "name": "nii-code-readme.md",
+        "url": "https://raw.githubusercontent.com/llm-jp/llm-jp-live-v1/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "nii-code-evaluation.md",
+        "url": "https://raw.githubusercontent.com/llm-jp/llm-jp-live-v1/main/EVALUATION.md",
+        "status": "ok"
+      },
+      {
+        "name": "nii-immutable-readme.md",
+        "url": "https://raw.githubusercontent.com/llm-jp/llm-jp-live-v1/7b20c69805e755bdb8e833b9edeb177d976cdb4f/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "nii-immutable-evaluation.md",
+        "url": "https://raw.githubusercontent.com/llm-jp/llm-jp-live-v1/7b20c69805e755bdb8e833b9edeb177d976cdb4f/EVALUATION.md",
+        "status": "ok"
+      },
+      {
+        "name": "nii-immutable-tree.json",
+        "url": "https://api.github.com/repos/llm-jp/llm-jp-live-v1/git/trees/7b20c69805e755bdb8e833b9edeb177d976cdb4f?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "nii-source-figure1.png",
+        "url": "https://llm-jp.github.io/llm-jp-live-v1/assets/figures/arena-preference.png",
+        "status": "ok"
+      },
+      {
+        "name": "nii-source-figure2.png",
+        "url": "https://llm-jp.github.io/llm-jp-live-v1/assets/figures/arena-scores.png",
+        "status": "ok"
+      },
+      {
+        "name": "nii-source-figure3.png",
+        "url": "https://llm-jp.github.io/llm-jp-live-v1/assets/figures/japanese-benchmarks.png",
+        "status": "ok"
+      },
+      {
+        "name": "nii-hub.py",
+        "url": "https://raw.githubusercontent.com/llm-jp/llm-jp-live-v1/7b20c69805e755bdb8e833b9edeb177d976cdb4f/llmjp_live/hub.py",
+        "status": "ok"
+      },
+      {
+        "name": "nii-session.py",
+        "url": "https://raw.githubusercontent.com/llm-jp/llm-jp-live-v1/7b20c69805e755bdb8e833b9edeb177d976cdb4f/llmjp_live/session.py",
+        "status": "ok"
+      },
+      {
+        "name": "nii-initial-model-tree.json",
+        "url": "https://huggingface.co/api/models/llm-jp/llm-jp-live-v1/revision/a9393a759700855e1a044b8b006873adfcfdc029",
+        "status": "ok"
+      },
+      {
+        "name": "Retained earliest Dec25 dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "Retained earliest Dec25 ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-canonical-index.html",
+        "url": "https://blog.vllm.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40642-abs.html",
+        "url": "https://arxiv.org/abs/2612.40642",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40642-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40642v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40642-html.html",
+        "url": "https://arxiv.org/html/2612.40642v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40826-abs.html",
+        "url": "https://arxiv.org/abs/2612.40826",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40826-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.40826v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.40826-html.html",
+        "url": "https://arxiv.org/html/2612.40826v1",
+        "status": "ok"
+      },
+      {
+        "name": "torchspec-blog.html",
+        "url": "https://pytorch.org/blog/torchspec-speculative-decoding-training-at-scale/",
+        "status": "ok"
+      },
+      {
+        "name": "torchspec-repo.html",
+        "url": "https://github.com/lightseekorg/TorchSpec",
+        "status": "ok"
+      },
+      {
+        "name": "loongforge-repo.html",
+        "url": "https://github.com/baidu-baige/LoongForge",
+        "status": "ok"
+      },
+      {
+        "name": "loongforge-current-readme.md",
+        "url": "https://raw.githubusercontent.com/baidu-baige/LoongForge/master/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "loongforge-solver-release-readme.md",
+        "url": "https://raw.githubusercontent.com/baidu-baige/LoongForge/d7e10a708f571c6ff5e209d466fdbd27ed9478d5/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "loongforge-solver-release-tree.json",
+        "url": "https://api.github.com/repos/baidu-baige/LoongForge/git/trees/d7e10a708f571c6ff5e209d466fdbd27ed9478d5?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "etorch-repo-search.json",
+        "url": "https://api.github.com/search/repositories?q=eTorch-QNN&per_page=10",
+        "status": "ok"
+      },
+      {
+        "name": "panpipe-solver-release-readme.md",
+        "url": "https://raw.githubusercontent.com/baidu-baige/LoongForge/d7e10a708f571c6ff5e209d466fdbd27ed9478d5/tools/panpipe_boundary_solver/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "panpipe-release-commit.json",
+        "url": "https://api.github.com/repos/baidu-baige/LoongForge/commits/d7e10a708f571c6ff5e209d466fdbd27ed9478d5",
+        "status": "ok"
+      },
+      {
+        "name": "executorch-qualcomm-backend.html",
+        "url": "https://docs.pytorch.org/executorch/stable/backends-qualcomm.html",
+        "status": "ok"
+      },
+      {
+        "name": "incremental-kernel-builds.html",
+        "url": "https://huggingface.co/blog/kernels-community/incremental-kernel-builds-dynamic-derivations",
+        "status": "ok"
+      },
+      {
+        "name": "openai-news.xml",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "meta-research.html",
+        "url": "https://research.meta.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "google-research.html",
+        "url": "https://research.google/blog/2026/12/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-blog.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-api.json",
+        "url": "https://api2.openreview.net/notes?limit=20",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-api1.json",
+        "url": "https://api.openreview.net/notes?limit=20",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-home.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-archive.html",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-catalog.html",
+        "url": "https://neurips.cc/Downloads/2026",
+        "status": "ok"
+      },
+      {
+        "name": "acl.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "deeprsi-article.html",
+        "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+        "status": "ok"
+      },
+      {
+        "name": "deeprsi-evaluation.html",
+        "url": "https://artificialanalysis.ai/evaluations/deeprsi",
+        "status": "ok"
+      },
+      {
+        "name": "deeprsi-methodology.html",
+        "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking#deeprsi",
+        "status": "ok"
+      },
+      {
+        "name": "hillclimb-blog.html",
+        "url": "https://www.deeprsi.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "deeprsi-author-post.html (HTTP200 shell; intended post unavailable)",
+        "url": "https://x.com/ArtificialAnlys/status/2136162065693966674",
+        "status": "unavailable"
+      },
+      {
+        "name": "deeprsi-author-post-data.json",
+        "url": "https://cdn.syndication.twimg.com/tweet-result?id=2136162065693966674&lang=en",
+        "status": "unavailable"
+      },
+      {
+        "name": "Stirrup harness repository landing page",
+        "url": "https://github.com/ArtificialAnalysis/Stirrup",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+      "title": "LLM-jp-Live-v1: Japanese Full-duplex Spoken Dialogue Model",
+      "category": "1.5",
+      "tags": [
+        "speech adaptation",
+        "full-duplex interaction",
+        "Japanese"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-27T11:06:57.514+00:00",
+      "canonical_url": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+      "links": {
+        "blog": "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+        "code": "https://github.com/llm-jp/llm-jp-live-v1",
+        "project": "https://llm-jp.github.io/llm-jp-live-v1/"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "LLM-jp-Live-v1 releases a Japanese full-duplex voice checkpoint that listens and generates text and speech in 80-millisecond frames using a frozen 8B language backbone with trained speech modules and adapters.",
+        "Its updated checkpoint, open inference implementation and re-evaluation make conversational timing and interruption handling inspectable."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "This delayed discovery is a new checkpoint and re-evaluation of a November method. The initial complete card, configuration and model-file listing are dated December 24 at 19:04 UTC. In 32 blinded pairwise votes against Haru 4B, authors report 19 wins, 9 losses and 4 ties, giving 68% among decided votes. Full release documentation, immutable snapshots and three actual source figures were checked.",
+        "limitations": "Japanese prototype with about 30 votes per matchup. The 39% win rate against Haru 122B is not statistically significant, and voice quality scores are lower. Knowledge tests grade internally emitted text and prevent speaking during questions. Some timing recordings also enter speech-synthesizer adaptation. Frame cadence is not end-to-end latency. No code was executed or results independently reproduced."
+      }
+    },
+    {
+      "id": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "title": "LLM-jp-4.2-8B Thinking",
+      "category": "1.7",
+      "tags": [
+        "Post-Training",
+        "Multi-Teacher Distillation",
+        "Japanese Models"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-27T11:04:57.088+00:00",
+      "canonical_url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "links": {
+        "blog": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+        "code": "https://github.com/llm-jp/llm-jp-4-cookbook",
+        "project": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "NII’s LLM-jp-4.2-8B Thinking reuses its predecessor’s pretrained base, expands supervised and preference data, and combines separately trained reinforcement-learning specialists through model merging and multi-teacher on-policy distillation.",
+        "Released weights, training-data subsets and usage code make the Japanese–English post-training recipe inspectable, with reported gains strongest in reasoning and agent benchmarks under the authors’ evaluation settings."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the complete official December 25 technical blog, current and immutable initial model cards, and actual pipeline/benchmark figures. The same pretrained base as LLM-jp-4.1 is followed by SFT/DPO, math/code/software-repair RL specialists, task-arithmetic merging and a fresh DPO-initialized multi-teacher student. The authors’ five-category composite rises from 55.45 to 67.14; agent evaluations average four inference seeds. Model, cookbook and permitted SFT/DPO/RL dataset links resolve successfully. The earliest dated complete model artifact is December 24 13:46 UTC, with official announcement on 25; delayed coverage retains 24. Exact historical public-visibility hour is not established.",
+        "limitations": "Multiple pipeline/data changes and model-specific decoding confound component attribution; the composite is not a single accuracy metric. SWE checkpoints were selected using SWE-bench results, and terminal-transfer gains were not clear. Four agent inference seeds are not training replication. Some training data are withheld, the draft model reuses 4.1 weights, and no production-reliability or universal benchmark-lead claim is supported."
+      }
+    },
+    {
+      "id": "arxiv:2612.40826",
+      "title": "PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training",
+      "category": "3.1",
+      "tags": [
+        "Sequence Pipeline Parallelism",
+        "Long-Context Training",
+        "Cost-Aware Partitioning"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:50.669+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40826",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40826v1",
+        "code": "https://github.com/baidu-baige/LoongForge"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "PanPipe partitions long training sequences using separate forward, backward and pipeline-stage costs instead of balancing each chunk’s total work.",
+        "Its new comparative paper evaluates an earlier public solver across dense, sparse and hybrid-attention model variants, showing long-context gains and short-context regressions."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main 1–15 and all scientific Apps 19–28; viewed source 9/12/20. The newly announced paper compares 45 configurations of constructed 16-layer 3B/15B/30B models on 8–32 A800 80GB GPUs. Table 1 reports up to 1.45× throughput versus Megatron and 18 extra memory-feasible configurations; matched-chunk-count uniform controls show up to 1.30× gains, across all 24 runnable 256K–1M settings. The solver artifact dates to December 21; its immutable static-only README lacks this measured comparison. Selection covers the Friday 25 comparative study, retaining December 24 deposit and December 25 discovery, not a fresh solver release.",
+        "limitations": "Scaled architecture variants, BF16 and full recomputation; no full frontier-model, convergence or repeated-run uncertainty claim. At 64K, throughput trails uniform by 3.9–10.9% in six of nine cases; nonuniform chunks can use more memory. Solver guarantees concern a calibrated cost model with negligible inter-stage communication. Public solver availability does not establish full benchmark reproducibility."
+      }
+    },
+    {
+      "id": "arxiv:2612.40642",
+      "title": "eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs",
+      "category": "3.6",
+      "tags": [
+        "Qualcomm NPU",
+        "Low-Bit Kernels",
+        "Static Graph Execution"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:50.641+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40642",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40642v1"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "eTorch-QNN combines compressed-weight kernels with static attention-graph rewrites to deploy external quantized language models on Qualcomm NPUs.",
+        "Repeated automotive-platform tests show faster decoding than Genie, while retaining explicit model-layout constraints and a first-token latency tradeoff."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pages 1–13; viewed source 9/11/12. On SA8797, Qwen3-1.7B W4A16/KV8 uses a 240-token prompt and 128–2048 outputs, with 3 warmups and 20 measured runs/configuration. Four shared-weight graph capacities reduce unused attention work. Single-process decoding reaches 51.83–55.32 tokens/s; four-process aggregate 186.47–197.88, respectively 7.7–11.0% and 21.5–24.2% above native-KV Genie. A 100-request multimodal test reports FP8 decoding +6.7% versus QNN FP16. Friday 25 originals establish the paper announcement; December 24 deposit and December 25 first observation are retained.",
+        "limitations": "Genie retains prefill/TTFT advantages; native-KV Genie uses AR32 versus eTorch AR1. One platform, two Qwen models and constrained weight/alignment/GQA layouts. Kernel and graph changes are combined; W4 task quality and uncertainty intervals are unreported. The paper calls the framework open, but no matching author implementation was verified."
+      }
+    }
+  ]
+}

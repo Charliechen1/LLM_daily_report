@@ -5,6 +5,20 @@ RLHF, RLVR, policy optimization, reasoning training, tool use and multi-turn age
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-27](../../../reports/2026/12/2026-12-27.md) — PARTIAL SEARCH
+
+### [LLM-jp-4.2-8B Thinking](<https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking>)
+
+NII’s LLM-jp-4.2-8B Thinking reuses its predecessor’s pretrained base, expands supervised and preference data, and combines separately trained reinforcement-learning specialists through model merging and multi-teacher on-policy distillation. Released weights, training-data subsets and usage code make the Japanese–English post-training recipe inspectable, with reported gains strongest in reasoning and agent benchmarks under the authors’ evaluation settings.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-27T11:04:57.088+00:00 · **Novelty:** newly-discovered · **Tags:** Post-Training, Multi-Teacher Distillation, Japanese Models
+
+[Blog](<https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/>) · [Code](<https://github.com/llm-jp/llm-jp-4-cookbook>) · [Project](<https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking>)
+
+**Evidence:** technical-report; full-text. Read the complete official December 25 technical blog, current and immutable initial model cards, and actual pipeline/benchmark figures. The same pretrained base as LLM-jp-4.1 is followed by SFT/DPO, math/code/software-repair RL specialists, task-arithmetic merging and a fresh DPO-initialized multi-teacher student. The authors’ five-category composite rises from 55.45 to 67.14; agent evaluations average four inference seeds. Model, cookbook and permitted SFT/DPO/RL dataset links resolve successfully. The earliest dated complete model artifact is December 24 13:46 UTC, with official announcement on 25; delayed coverage retains 24. Exact historical public-visibility hour is not established.
+
+**Limitations:** Multiple pipeline/data changes and model-specific decoding confound component attribution; the composite is not a single accuracy metric. SWE checkpoints were selected using SWE-bench results, and terminal-transfer gains were not clear. Four agent inference seeds are not training replication. Some training data are withheld, the draft model reuses 4.1 weights, and no production-reliability or universal benchmark-lead claim is supported.
+
 ## [2026-12-26](../../../reports/2026/12/2026-12-26.md) — PARTIAL SEARCH
 
 ### [CREMA: Stable RL in LLMs without importance ratios or router replay](<https://arxiv.org/abs/2612.40955>)

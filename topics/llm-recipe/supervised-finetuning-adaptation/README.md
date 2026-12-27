@@ -5,6 +5,20 @@ Instruction tuning, SFT data and mixtures, LoRA and parameter-efficient adaptati
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-27](../../../reports/2026/12/2026-12-27.md) — PARTIAL SEARCH
+
+### [LLM-jp-Live-v1: Japanese Full-duplex Spoken Dialogue Model](<https://huggingface.co/llm-jp/llm-jp-live-v1>)
+
+LLM-jp-Live-v1 releases a Japanese full-duplex voice checkpoint that listens and generates text and speech in 80-millisecond frames using a frozen 8B language backbone with trained speech modules and adapters. Its updated checkpoint, open inference implementation and re-evaluation make conversational timing and interruption handling inspectable.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-27T11:06:57.514+00:00 · **Novelty:** newly-discovered · **Tags:** speech adaptation, full-duplex interaction, Japanese
+
+[Blog](<https://www.nii.ac.jp/news/release/2026/1225-2.html>) · [Code](<https://github.com/llm-jp/llm-jp-live-v1>) · [Project](<https://llm-jp.github.io/llm-jp-live-v1/>)
+
+**Evidence:** engineering-report; full-text. This delayed discovery is a new checkpoint and re-evaluation of a November method. The initial complete card, configuration and model-file listing are dated December 24 at 19:04 UTC. In 32 blinded pairwise votes against Haru 4B, authors report 19 wins, 9 losses and 4 ties, giving 68% among decided votes. Full release documentation, immutable snapshots and three actual source figures were checked.
+
+**Limitations:** Japanese prototype with about 30 votes per matchup. The 39% win rate against Haru 122B is not statistically significant, and voice quality scores are lower. Knowledge tests grade internally emitted text and prevent speaking during questions. Some timing recordings also enter speech-synthesizer adaptation. Frame cadence is not end-to-end latency. No code was executed or results independently reproduced.
+
 ## [2026-12-20](../../../reports/2026/12/2026-12-20.md) — PARTIAL SEARCH
 
 ### [Can Qwen4 read DeepSeek's n-gram table? A tokeniser bridge, and the two controls that change the conclusion](<https://huggingface.co/blog/Vardaan97/qwen4-reads-deepseek-engram>)

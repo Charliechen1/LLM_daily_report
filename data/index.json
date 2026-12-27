@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-27",
+      "path": "reports/2026/12/2026-12-27.md",
+      "source": "data/reports/2026/12/2026-12-27.json",
+      "search_status": "partial",
+      "entries": 4
+    },
+    {
       "date": "2026-12-26",
       "path": "reports/2026/12/2026-12-26.md",
       "source": "data/reports/2026/12/2026-12-26.json",
@@ -628,6 +635,153 @@
     }
   ],
   "entries": [
+    {
+      "id": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+      "title": "LLM-jp-Live-v1: Japanese Full-duplex Spoken Dialogue Model",
+      "category": "1.5",
+      "tags": [
+        "speech adaptation",
+        "full-duplex interaction",
+        "Japanese"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-27T11:06:57.514+00:00",
+      "canonical_url": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+      "links": {
+        "blog": "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+        "code": "https://github.com/llm-jp/llm-jp-live-v1",
+        "project": "https://llm-jp.github.io/llm-jp-live-v1/"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "LLM-jp-Live-v1 releases a Japanese full-duplex voice checkpoint that listens and generates text and speech in 80-millisecond frames using a frozen 8B language backbone with trained speech modules and adapters.",
+        "Its updated checkpoint, open inference implementation and re-evaluation make conversational timing and interruption handling inspectable."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "This delayed discovery is a new checkpoint and re-evaluation of a November method. The initial complete card, configuration and model-file listing are dated December 24 at 19:04 UTC. In 32 blinded pairwise votes against Haru 4B, authors report 19 wins, 9 losses and 4 ties, giving 68% among decided votes. Full release documentation, immutable snapshots and three actual source figures were checked.",
+        "limitations": "Japanese prototype with about 30 votes per matchup. The 39% win rate against Haru 122B is not statistically significant, and voice quality scores are lower. Knowledge tests grade internally emitted text and prevent speaking during questions. Some timing recordings also enter speech-synthesizer adaptation. Frame cadence is not end-to-end latency. No code was executed or results independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-27",
+      "report_path": "reports/2026/12/2026-12-27.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "title": "LLM-jp-4.2-8B Thinking",
+      "category": "1.7",
+      "tags": [
+        "Post-Training",
+        "Multi-Teacher Distillation",
+        "Japanese Models"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-27T11:04:57.088+00:00",
+      "canonical_url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "links": {
+        "blog": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+        "code": "https://github.com/llm-jp/llm-jp-4-cookbook",
+        "project": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "NII’s LLM-jp-4.2-8B Thinking reuses its predecessor’s pretrained base, expands supervised and preference data, and combines separately trained reinforcement-learning specialists through model merging and multi-teacher on-policy distillation.",
+        "Released weights, training-data subsets and usage code make the Japanese–English post-training recipe inspectable, with reported gains strongest in reasoning and agent benchmarks under the authors’ evaluation settings."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "Read the complete official December 25 technical blog, current and immutable initial model cards, and actual pipeline/benchmark figures. The same pretrained base as LLM-jp-4.1 is followed by SFT/DPO, math/code/software-repair RL specialists, task-arithmetic merging and a fresh DPO-initialized multi-teacher student. The authors’ five-category composite rises from 55.45 to 67.14; agent evaluations average four inference seeds. Model, cookbook and permitted SFT/DPO/RL dataset links resolve successfully. The earliest dated complete model artifact is December 24 13:46 UTC, with official announcement on 25; delayed coverage retains 24. Exact historical public-visibility hour is not established.",
+        "limitations": "Multiple pipeline/data changes and model-specific decoding confound component attribution; the composite is not a single accuracy metric. SWE checkpoints were selected using SWE-bench results, and terminal-transfer gains were not clear. Four agent inference seeds are not training replication. Some training data are withheld, the draft model reuses 4.1 weights, and no production-reliability or universal benchmark-lead claim is supported."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-27",
+      "report_path": "reports/2026/12/2026-12-27.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.40826",
+      "title": "PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training",
+      "category": "3.1",
+      "tags": [
+        "Sequence Pipeline Parallelism",
+        "Long-Context Training",
+        "Cost-Aware Partitioning"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:50.669+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40826",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40826v1",
+        "code": "https://github.com/baidu-baige/LoongForge"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "PanPipe partitions long training sequences using separate forward, backward and pipeline-stage costs instead of balancing each chunk’s total work.",
+        "Its new comparative paper evaluates an earlier public solver across dense, sparse and hybrid-attention model variants, showing long-context gains and short-context regressions."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main 1–15 and all scientific Apps 19–28; viewed source 9/12/20. The newly announced paper compares 45 configurations of constructed 16-layer 3B/15B/30B models on 8–32 A800 80GB GPUs. Table 1 reports up to 1.45× throughput versus Megatron and 18 extra memory-feasible configurations; matched-chunk-count uniform controls show up to 1.30× gains, across all 24 runnable 256K–1M settings. The solver artifact dates to December 21; its immutable static-only README lacks this measured comparison. Selection covers the Friday 25 comparative study, retaining December 24 deposit and December 25 discovery, not a fresh solver release.",
+        "limitations": "Scaled architecture variants, BF16 and full recomputation; no full frontier-model, convergence or repeated-run uncertainty claim. At 64K, throughput trails uniform by 3.9–10.9% in six of nine cases; nonuniform chunks can use more memory. Solver guarantees concern a calibrated cost model with negligible inter-stage communication. Public solver availability does not establish full benchmark reproducibility."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-27",
+      "report_path": "reports/2026/12/2026-12-27.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.40642",
+      "title": "eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs",
+      "category": "3.6",
+      "tags": [
+        "Qualcomm NPU",
+        "Low-Bit Kernels",
+        "Static Graph Execution"
+      ],
+      "published_on": "2026-12-24",
+      "first_seen_at": "2026-12-25T11:01:50.641+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.40642",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.40642v1"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-25T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "eTorch-QNN combines compressed-weight kernels with static attention-graph rewrites to deploy external quantized language models on Qualcomm NPUs.",
+        "Repeated automotive-platform tests show faster decoding than Genie, while retaining explicit model-layout constraints and a first-token latency tradeoff."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pages 1–13; viewed source 9/11/12. On SA8797, Qwen3-1.7B W4A16/KV8 uses a 240-token prompt and 128–2048 outputs, with 3 warmups and 20 measured runs/configuration. Four shared-weight graph capacities reduce unused attention work. Single-process decoding reaches 51.83–55.32 tokens/s; four-process aggregate 186.47–197.88, respectively 7.7–11.0% and 21.5–24.2% above native-KV Genie. A 100-request multimodal test reports FP8 decoding +6.7% versus QNN FP16. Friday 25 originals establish the paper announcement; December 24 deposit and December 25 first observation are retained.",
+        "limitations": "Genie retains prefill/TTFT advantages; native-KV Genie uses AR32 versus eTorch AR1. One platform, two Qwen models and constrained weight/alignment/GQA layouts. Kernel and graph changes are combined; W4 task quality and uncertainty intervals are unreported. The paper calls the framework open, but no matching author implementation was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-27",
+      "report_path": "reports/2026/12/2026-12-27.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.40728",
       "title": "Group Advantage-Invariance Policy Optimization",
@@ -23866,7 +24020,7 @@
       "group": "llm-recipe",
       "title": "Supervised Fine-tuning & Adaptation",
       "path": "topics/llm-recipe/supervised-finetuning-adaptation/README.md",
-      "count": 8
+      "count": 9
     },
     {
       "id": "1.6",
@@ -23880,7 +24034,7 @@
       "group": "llm-recipe",
       "title": "Reinforcement Learning & Reasoning",
       "path": "topics/llm-recipe/reinforcement-learning-reasoning/README.md",
-      "count": 29
+      "count": 30
     },
     {
       "id": "1.8",
@@ -23964,7 +24118,7 @@
       "group": "ai-training-inference-infra",
       "title": "Distributed Training Systems",
       "path": "topics/ai-training-inference-infra/distributed-training-systems/README.md",
-      "count": 19
+      "count": 20
     },
     {
       "id": "3.2",
@@ -23999,7 +24153,7 @@
       "group": "ai-training-inference-infra",
       "title": "Low-Precision & Efficient Execution",
       "path": "topics/ai-training-inference-infra/low-precision-efficient-execution/README.md",
-      "count": 16
+      "count": 17
     },
     {
       "id": "3.7",

@@ -5,6 +5,22 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-27](../../../reports/2026/12/2026-12-27.md) — PARTIAL SEARCH
+
+### [eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs](<https://arxiv.org/abs/2612.40642>)
+
+eTorch-QNN combines compressed-weight kernels with static attention-graph rewrites to deploy external quantized language models on Qualcomm NPUs. Repeated automotive-platform tests show faster decoding than Genie, while retaining explicit model-layout constraints and a first-token latency tradeoff.
+
+**Published:** 2026-12-24 · **First seen:** 2026-12-25T11:01:50.641+00:00 · **Novelty:** newly-discovered · **Tags:** Qualcomm NPU, Low-Bit Kernels, Static Graph Execution
+
+**Public availability:** 2026-12-25T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AR/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/pdf/2612.40642v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pages 1–13; viewed source 9/11/12. On SA8797, Qwen3-1.7B W4A16/KV8 uses a 240-token prompt and 128–2048 outputs, with 3 warmups and 20 measured runs/configuration. Four shared-weight graph capacities reduce unused attention work. Single-process decoding reaches 51.83–55.32 tokens/s; four-process aggregate 186.47–197.88, respectively 7.7–11.0% and 21.5–24.2% above native-KV Genie. A 100-request multimodal test reports FP8 decoding +6.7% versus QNN FP16. Friday 25 originals establish the paper announcement; December 24 deposit and December 25 first observation are retained.
+
+**Limitations:** Genie retains prefill/TTFT advantages; native-KV Genie uses AR32 versus eTorch AR1. One platform, two Qwen models and constrained weight/alignment/GQA layouts. Kernel and graph changes are combined; W4 task quality and uncertainty intervals are unreported. The paper calls the framework open, but no matching author implementation was verified.
+
 ## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
 
 ### [H-OPT: Drafting Beyond Verification for Expert Caching in MoE Inference](<https://arxiv.org/abs/2612.35846>)
