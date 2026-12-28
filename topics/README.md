@@ -14,7 +14,7 @@
 - [1.7 Reinforcement Learning &amp; Reasoning](llm-recipe/reinforcement-learning-reasoning/README.md) — 30 item(s)
 - [1.8 Distillation &amp; Model Compression](llm-recipe/distillation-model-compression/README.md) — 36 item(s)
 - [1.9 Test-Time Scaling &amp; Inference Algorithms](llm-recipe/test-time-scaling-inference-algorithms/README.md) — 6 item(s)
-- [1.10 Model Evaluation, Safety &amp; Interpretability](llm-recipe/model-evaluation-safety-interpretability/README.md) — 28 item(s)
+- [1.10 Model Evaluation, Safety &amp; Interpretability](llm-recipe/model-evaluation-safety-interpretability/README.md) — 29 item(s)
 
 ## AI Agent Dev
 
@@ -36,4 +36,4 @@
 - [3.5 Kernels, Compilers &amp; Runtimes](ai-training-inference-infra/kernels-compilers-runtimes/README.md) — 39 item(s)
 - [3.6 Low-Precision &amp; Efficient Execution](ai-training-inference-infra/low-precision-efficient-execution/README.md) — 17 item(s)
 - [3.7 Data Pipelines, Storage &amp; Checkpointing](ai-training-inference-infra/data-pipelines-storage-checkpointing/README.md) — 12 item(s)
-- [3.8 Hardware, Networking &amp; Cluster Efficiency](ai-training-inference-infra/hardware-networking-cluster-efficiency/README.md) — 19 item(s)
+- [3.8 Hardware, Networking &amp; Cluster Efficiency](ai-training-inference-infra/hardware-networking-cluster-efficiency/README.md) — 20 item(s)

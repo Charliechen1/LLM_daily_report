@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-28T11:18:37.601+00:00",
+  "coverage": {
+    "start": "2026-12-27T03:00:00-08:00",
+    "end": "2026-12-28T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "All 26 subdomains across the three research areas were searched and compared against the 35-entry baseline and complete 628-entry registry. Selected two original, dated disclosures: the December 27 Int-BitGPT study/package (experiments from August-September, explainer December 28) and a delayed-discovery December 26 DGX Spark recipe comparison. The 72-hour discovery window is December 25 11:00UTC through December 28 11:00UTC. Fresh native arXiv catalogs remain the Friday December 25 batch, outside this window; the official holiday notice places the next announcement at December 29 01:00UTC, after the cutoff. HF promotion dates were not treated as publication dates. Ling-3.3-flash was deferred because primary evidence did not establish first-public visibility inside the window. OpenReview notes APIs return HTTP 403 despite a working homepage. The official NeurIPS proceedings root/downloads load, but the root lists through 2025 and the 2026 archive path returns HTTP 404. Cryptanalysis-related sources were outside the reviewed scope. This partial search does not establish that no other research appeared; no author experiments or code were executed.",
+    "sources_checked": [
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cl-recent.html",
+        "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "availability.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: status.html",
+        "url": "https://status.arxiv.org/",
+        "status": "ok"
+      },
+      {
+        "name": "hf-index.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tm-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: together-blog.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel-blog.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: cohere-research.html",
+        "url": "https://cohere.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: eleuther-blog.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: holiday-notice.html",
+        "url": "https://blog.arxiv.org/2026/12/15/arxiv-announcement-schedule-for-the-2026-holiday-season/",
+        "status": "unavailable"
+      },
+      {
+        "name": "Recipe: ling-launch.html",
+        "url": "https://developer.ant-ling.com/en/blogs/ling-3.3-flash",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: ling-card.html",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: ling-model.json",
+        "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: ling-commits.json",
+        "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: ling-readme.md",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: ling-config.json",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/main/config.json",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-blog.html",
+        "url": "https://huggingface.co/blog/nmicic/a-tiny-transformer-passed-240-tests-and-got-123-55",
+        "status": "ok"
+      },
+      {
+        "name": "holiday-notice.html",
+        "url": "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: ling-initial-readme.md",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/037cf3efb220eee7b91369802473d9aff8ed2cf3/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: ling-before-window-readme.md",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/a6c1d89d2256190f5aa83d24e8890d3b008d94a2/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: ling-initial-tree.json",
+        "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash/tree/037cf3efb220eee7b91369802473d9aff8ed2cf3?recursive=false",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-repo.json",
+        "url": "https://api.github.com/repos/nmicic/int-bitgpt",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-commits.json",
+        "url": "https://api.github.com/repos/nmicic/int-bitgpt/commits?per_page=20",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-readme.md",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-history.md",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/48cb846a23b91b4046cc48a305dcbf24fbb17c19/HISTORY.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-provenance.md",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/48cb846a23b91b4046cc48a305dcbf24fbb17c19/PROVENANCE.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-certificate.md",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/48cb846a23b91b4046cc48a305dcbf24fbb17c19/docs/CERTIFICATE.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-mutations.md",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/48cb846a23b91b4046cc48a305dcbf24fbb17c19/experiments/mutations/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-transformations.md",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/48cb846a23b91b4046cc48a305dcbf24fbb17c19/experiments/transformations/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-zenodo.json",
+        "url": "https://zenodo.org/api/records/25692137",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-parent-readme.md",
+        "url": "https://raw.githubusercontent.com/nmicic/int-llm/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-initial-tree.json",
+        "url": "https://api.github.com/repos/nmicic/int-bitgpt/git/trees/48cb846a23b91b4046cc48a305dcbf24fbb17c19?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-github.html",
+        "url": "https://github.com/nmicic/int-bitgpt",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-zenodo.html",
+        "url": "https://zenodo.org/records/25692137",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-readout.csv",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/48cb846a23b91b4046cc48a305dcbf24fbb17c19/experiments/mutations/results/readout.csv",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-verifier.c.txt",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/48cb846a23b91b4046cc48a305dcbf24fbb17c19/src/bitgpt_verify.c",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tiny-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/nmicic/int-bitgpt/48cb846a23b91b4046cc48a305dcbf24fbb17c19/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-new.html",
+        "url": "https://arxiv.org/list/cs.RO/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-recent.html",
+        "url": "https://arxiv.org/list/cs.RO/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "hf-dec28.html",
+        "url": "https://huggingface.co/papers/date/2026-12-28",
+        "status": "ok"
+      },
+      {
+        "name": "agensh-readme.json",
+        "url": "https://api.github.com/repos/microsoft/Agensh/readme",
+        "status": "ok"
+      },
+      {
+        "name": "agensh-readme-history.json",
+        "url": "https://api.github.com/repos/microsoft/Agensh/commits?path=README.md&per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "agensh-landing.html",
+        "url": "https://github.com/microsoft/Agensh",
+        "status": "ok"
+      },
+      {
+        "name": "dsh-release.json",
+        "url": "https://api.github.com/repos/deepseek-ai/deepseek-harness/releases/tags/dsh-v0.4.0-rc.1",
+        "status": "ok"
+      },
+      {
+        "name": "agensh-immutable-readme.md",
+        "url": "https://raw.githubusercontent.com/microsoft/Agensh/b1b4a11e67d5dae759240b56c2babbbbf1344f73/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-index.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-index.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-canonical-index.html",
+        "url": "https://blog.vllm.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "nemotron-data.html",
+        "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+        "status": "ok"
+      },
+      {
+        "name": "lerobot-language.html",
+        "url": "https://huggingface.co/blog/lerobot/language-conditioned-policies",
+        "status": "ok"
+      },
+      {
+        "name": "urtq-topic.json",
+        "url": "https://forums.developer.nvidia.com/t/393637.json",
+        "status": "ok"
+      },
+      {
+        "name": "glimmer-engines-topic.json",
+        "url": "https://forums.developer.nvidia.com/t/393738.json",
+        "status": "ok"
+      },
+      {
+        "name": "urtq-topic.html",
+        "url": "https://forums.developer.nvidia.com/t/merry-christmas-return-of-prismaquant-and-introduction-of-urtq1/393637",
+        "status": "ok"
+      },
+      {
+        "name": "glimmer-engines-topic.html",
+        "url": "https://forums.developer.nvidia.com/t/extensive-testing-of-four-engines-for-glimmer-1-5-on-a-single-dgx-spark-system-with-512k-context-size/393738",
+        "status": "ok"
+      },
+      {
+        "name": "pqx-plugin.html",
+        "url": "https://github.com/RobTand/vllm-pqx",
+        "status": "ok"
+      },
+      {
+        "name": "pqx-kernels.html",
+        "url": "https://github.com/RobTand/pqx-ext",
+        "status": "ok"
+      },
+      {
+        "name": "pqx-plugin-readme.json",
+        "url": "https://api.github.com/repos/RobTand/vllm-pqx/readme",
+        "status": "ok"
+      },
+      {
+        "name": "pqx-kernels-readme.json",
+        "url": "https://api.github.com/repos/RobTand/pqx-ext/readme",
+        "status": "ok"
+      },
+      {
+        "name": "pqx-plugin-commits.json",
+        "url": "https://api.github.com/repos/RobTand/vllm-pqx/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "pqx-kernels-commits.json",
+        "url": "https://api.github.com/repos/RobTand/pqx-ext/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-urtq-card.md",
+        "url": "https://huggingface.co/rdtand/Qwen4-35B-A3B-PrismaQuant-URTQ/resolve/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "glimmer-urtq-card.md",
+        "url": "https://huggingface.co/rdtand/Muse-Glimmer-1.5-30B-PrismaQuant-URTQ/resolve/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "qwen4-urtq-commits.json",
+        "url": "https://huggingface.co/api/models/rdtand/Qwen4-35B-A3B-PrismaQuant-URTQ/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "glimmer-urtq-commits.json",
+        "url": "https://huggingface.co/api/models/rdtand/Muse-Glimmer-1.5-30B-PrismaQuant-URTQ/commits/main",
+        "status": "ok"
+      },
+      {
+        "name": "cl.html",
+        "url": "https://arxiv.org/list/cs.CL/recent",
+        "status": "ok"
+      },
+      {
+        "name": "openreview.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-notes.json",
+        "url": "https://api2.openreview.net/notes?limit=5",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-v1-notes.json",
+        "url": "https://api.openreview.net/notes?limit=5",
+        "status": "unavailable"
+      },
+      {
+        "name": "acl.html",
+        "url": "https://aclanthology.org/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-archive.html",
+        "url": "https://papers.nips.cc/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-downloads.html",
+        "url": "https://neurips.cc/Downloads",
+        "status": "ok"
+      },
+      {
+        "name": "hf-dec25.html",
+        "url": "https://huggingface.co/papers/date/2026-12-25",
+        "status": "ok"
+      },
+      {
+        "name": "ai2-blog.html",
+        "url": "https://allenai.org/blog",
+        "status": "ok"
+      },
+      {
+        "name": "openai-research.html",
+        "url": "https://openai.com/research/",
+        "status": "ok"
+      },
+      {
+        "name": "openai-news.xml",
+        "url": "https://openai.com/news/rss.xml",
+        "status": "ok"
+      },
+      {
+        "name": "google-research.html",
+        "url": "https://research.google/blog/2026/12/",
+        "status": "ok"
+      },
+      {
+        "name": "deepmind-blog.html",
+        "url": "https://deepmind.google/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "meta-research.html",
+        "url": "https://research.meta.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-canonical.html",
+        "url": "https://proceedings.neurips.cc/",
+        "status": "ok"
+      },
+      {
+        "name": "neurips-2026.html",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "https://github.com/nmicic/int-bitgpt",
+      "title": "A tiny transformer passed 240 tests and got 123 + 55 wrong",
+      "category": "1.10",
+      "tags": [
+        "model-verification",
+        "evaluation",
+        "ternary-transformers",
+        "integer-arithmetic"
+      ],
+      "published_on": "2026-12-27",
+      "first_seen_at": "2026-12-28T11:08:25.180+00:00",
+      "canonical_url": "https://huggingface.co/blog/nmicic/a-tiny-transformer-passed-240-tests-and-got-123-55",
+      "links": {
+        "blog": "https://huggingface.co/blog/nmicic/a-tiny-transformer-passed-240-tests-and-got-123-55",
+        "code": "https://github.com/nmicic/int-bitgpt",
+        "project": "https://zenodo.org/records/25692137"
+      },
+      "summary": [
+        "Int-BitGPT releases a small ternary transformer and a local-window verifier, using exhaustive next-bit checks plus induction to assess arithmetic correctness under specified integer and feedback semantics.",
+        "Its weight-edit study shows how a 240-case test battery can miss failures, providing a controlled way to distinguish correct answers from identical output scores and to audit finite testing."
+      ],
+      "evidence": {
+        "type": "technical-report",
+        "access": "full-text",
+        "rationale": "The public v0.1.0 archive is dated 2026-12-27 and the explainer 2026-12-28; the underlying experiments ran in August and September. On one 39,584-parameter GELU checkpoint, 4,096 subsets of 12 selected output-weight edits yielded 2,886 verifier failures; the 240-case battery missed 167, including 17 of the 18 failures involving four edits. A bound of 16 recent tokens plus the operation token and 121,508 enumerated rows support the stated induction argument. The full article, immutable protocols, recorded data and verifier source were inspected; arithmetic aggregation of the stored table agrees, without executing the model or project code.",
+        "limitations": "This is a deliberately constructed arithmetic domain and selected edit population, not a general LLM result. Repeated verifier rows are not random-input error probabilities. The argument depends on locality, correct prior feedback and specified integer semantics; the calculator supports 1-64 bits. There is no external proof-assistant validation, training replication or universal hardware guarantee. Training/export code is absent; finite FPGA tests have separate scope."
+      },
+      "novelty": "new"
+    },
+    {
+      "id": "https://forums.developer.nvidia.com/t/extensive-testing-of-four-engines-for-glimmer-1-5-on-a-single-dgx-spark-system-with-512k-context-size/393738",
+      "title": "Extensive testing of four engines for Glimmer 1.5 on a single DGX Spark system with 512K context size",
+      "category": "3.8",
+      "tags": [
+        "DGX Spark",
+        "Serving Recipe Comparison",
+        "Long-Context Benchmarking"
+      ],
+      "published_on": "2026-12-26",
+      "first_seen_at": "2026-12-28T11:07:00.660+00:00",
+      "canonical_url": "https://forums.developer.nvidia.com/t/extensive-testing-of-four-engines-for-glimmer-1-5-on-a-single-dgx-spark-system-with-512k-context-size/393738",
+      "links": {
+        "blog": "https://forums.developer.nvidia.com/t/extensive-testing-of-four-engines-for-glimmer-1-5-on-a-single-dgx-spark-system-with-512k-context-size/393738"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-26T14:33:31.263Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://forums.developer.nvidia.com/t/393738.json",
+          "https://forums.developer.nvidia.com/t/extensive-testing-of-four-engines-for-glimmer-1-5-on-a-single-dgx-spark-system-with-512k-context-size/393738"
+        ]
+      },
+      "summary": [
+        "A community-authored report compares four complete Glimmer 1.5 serving recipes on one DGX Spark using cold-prompt sweeps and concurrent long-context requests.",
+        "Its measurements help builders evaluate context length and concurrency while accounting for checkpoint, cache and speculative-drafting choices."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Read the full initial post and all ten original HTML tables. One GB10 with 121.63 GiB unified memory runs nine cold-context targets from 4K to 512K, twice each with means and min-max ranges, an output cap of 128 tokens and explicit streamed timing definitions. At 512K, reported mean TTFT is 243.73 s for diffbot versus 332.17 s for TensorFold; eight-request batch wall time is 2038.5 s versus 2704.4 s. At 4K, TensorFold decoding leads 179.2 versus 138.1 tokens/s. The dated December 26 post is a new recipe comparison, not a new release of its underlying engines.",
+        "limitations": "Builds, weights, KV precision, drafters and memory caps all vary; no isolated engine/precision advantage is established. One board; clocks, thermals, power and statistical confidence intervals unreported. Maximum tested prompt is 524310 tokens, not 1M; eight completed requests do not establish simultaneous KV residency. TEB denominators differ, with no quality-equivalence claim. No external raw/harness artifact links verified or experiments reproduced."
+      }
+    }
+  ]
+}

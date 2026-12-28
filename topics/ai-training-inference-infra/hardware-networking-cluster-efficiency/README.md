@@ -5,6 +5,22 @@ Accelerators, interconnects, cluster scheduling, profiling, utilization, cost an
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-28](../../../reports/2026/12/2026-12-28.md) — PARTIAL SEARCH
+
+### [Extensive testing of four engines for Glimmer 1.5 on a single DGX Spark system with 512K context size](<https://forums.developer.nvidia.com/t/extensive-testing-of-four-engines-for-glimmer-1-5-on-a-single-dgx-spark-system-with-512k-context-size/393738>)
+
+A community-authored report compares four complete Glimmer 1.5 serving recipes on one DGX Spark using cold-prompt sweeps and concurrent long-context requests. Its measurements help builders evaluate context length and concurrency while accounting for checkpoint, cache and speculative-drafting choices.
+
+**Published:** 2026-12-26 · **First seen:** 2026-12-28T11:07:00.660+00:00 · **Novelty:** newly-discovered · **Tags:** DGX Spark, Serving Recipe Comparison, Long-Context Benchmarking
+
+**Public availability:** 2026-12-26T14:33:31.263Z (dated primary source). [Timing source](<https://forums.developer.nvidia.com/t/393738.json>) · [Timing source](<https://forums.developer.nvidia.com/t/extensive-testing-of-four-engines-for-glimmer-1-5-on-a-single-dgx-spark-system-with-512k-context-size/393738>)
+
+[Blog](<https://forums.developer.nvidia.com/t/extensive-testing-of-four-engines-for-glimmer-1-5-on-a-single-dgx-spark-system-with-512k-context-size/393738>)
+
+**Evidence:** engineering-report; full-text. Read the full initial post and all ten original HTML tables. One GB10 with 121.63 GiB unified memory runs nine cold-context targets from 4K to 512K, twice each with means and min-max ranges, an output cap of 128 tokens and explicit streamed timing definitions. At 512K, reported mean TTFT is 243.73 s for diffbot versus 332.17 s for TensorFold; eight-request batch wall time is 2038.5 s versus 2704.4 s. At 4K, TensorFold decoding leads 179.2 versus 138.1 tokens/s. The dated December 26 post is a new recipe comparison, not a new release of its underlying engines.
+
+**Limitations:** Builds, weights, KV precision, drafters and memory caps all vary; no isolated engine/precision advantage is established. One board; clocks, thermals, power and statistical confidence intervals unreported. Maximum tested prompt is 524310 tokens, not 1M; eight completed requests do not establish simultaneous KV residency. TEB denominators differ, with no quality-equivalence claim. No external raw/harness artifact links verified or experiments reproduced.
+
 ## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
 
 ### [Characterizing and Optimizing LLM Serving on Chiplet GPUs](<https://arxiv.org/abs/2612.39729>)

@@ -5,6 +5,20 @@ Capability evaluation, contamination, generalization, robustness, safety and mec
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-28](../../../reports/2026/12/2026-12-28.md) — PARTIAL SEARCH
+
+### [A tiny transformer passed 240 tests and got 123 + 55 wrong](<https://huggingface.co/blog/nmicic/a-tiny-transformer-passed-240-tests-and-got-123-55>)
+
+Int-BitGPT releases a small ternary transformer and a local-window verifier, using exhaustive next-bit checks plus induction to assess arithmetic correctness under specified integer and feedback semantics. Its weight-edit study shows how a 240-case test battery can miss failures, providing a controlled way to distinguish correct answers from identical output scores and to audit finite testing.
+
+**Published:** 2026-12-27 · **First seen:** 2026-12-28T11:08:25.180+00:00 · **Novelty:** new · **Tags:** model-verification, evaluation, ternary-transformers, integer-arithmetic
+
+[Blog](<https://huggingface.co/blog/nmicic/a-tiny-transformer-passed-240-tests-and-got-123-55>) · [Code](<https://github.com/nmicic/int-bitgpt>) · [Project](<https://zenodo.org/records/25692137>)
+
+**Evidence:** technical-report; full-text. The public v0.1.0 archive is dated 2026-12-27 and the explainer 2026-12-28; the underlying experiments ran in August and September. On one 39,584-parameter GELU checkpoint, 4,096 subsets of 12 selected output-weight edits yielded 2,886 verifier failures; the 240-case battery missed 167, including 17 of the 18 failures involving four edits. A bound of 16 recent tokens plus the operation token and 121,508 enumerated rows support the stated induction argument. The full article, immutable protocols, recorded data and verifier source were inspected; arithmetic aggregation of the stored table agrees, without executing the model or project code.
+
+**Limitations:** This is a deliberately constructed arithmetic domain and selected edit population, not a general LLM result. Repeated verifier rows are not random-input error probabilities. The argument depends on locality, correct prior feedback and specified integer semantics; the calculator supports 1-64 bits. There is no external proof-assistant validation, training replication or universal hardware guarantee. Training/export code is absent; finite FPGA tests have separate scope.
+
 ## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
 
 ### [Taming Reward Seeking in Inkling 2 Small and Mini](<https://thinkingmachines.ai/blog/taming-reward-seeking/>)
