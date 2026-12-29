@@ -5,6 +5,22 @@ Context organization/compression, working memory, long-term memory and state.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
+
+### [Don't Summarize, Tether: Breaking Epistemic Decoupling in Long-Horizon Search Agents](<https://arxiv.org/abs/2612.44278>)
+
+TETHER preserves versioned source-span handles outside an agent’s active context and clears candidate-specific judgments when its search hypothesis changes. This lets a search agent reread evicted evidence while keeping unresolved verification work tied to its sources, offering a concrete design for evidence-preserving memory.
+
+**Published:** 2026-12-28 · **First seen:** 2026-12-29T11:03:28.579+00:00 · **Novelty:** new · **Tags:** source anchoring, search memory, candidate state
+
+**Public availability:** 2026-12-29T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/pdf/2612.44278v1>)
+
+**Evidence:** research-paper; full-text. Scientific main pages 1–8 and appendices 11–18, including actual method/results pages 5, 7 and 8, were reviewed. Across three static-corpus benchmarks and two backbones, authors report higher answer and document-grounding scores than seven adapted baselines under a 300-request ceiling and 16,384-token output cap. Table 2 gives DeepSeek-V4.1-Flash BrowseComp-Plus accuracy of 84.54% versus Search-o1’s 51.55%, and MuSiQue support F1 of 68.71% versus ReAct’s 48.36%. Original Tuesday announcement timing is inferred from native listings and the official holiday schedule.
+
+**Limitations:** Single-agent English, static-corpus evaluation. Cohort sizes, semantic-evaluator identity, sampling/seeds and concrete entry-window budgets are not specified. No author implementation is linked. Span/version checks establish source integrity, not semantic entailment or corpus truth. Document recall counts acquired workspace documents, not verified citations. Baselines are shared-backend adaptations; request limits do not establish equal total tokens, latency or cost. Results were not independently reproduced.
+
 ## [2026-12-18](../../../reports/2026/12/2026-12-18.md) — PARTIAL SEARCH
 
 ### [Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents](<https://arxiv.org/abs/2612.28038>)

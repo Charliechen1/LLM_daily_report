@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
+
+### [Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving](<https://arxiv.org/abs/2612.41918>)
+
+MemStretch coordinates readiness-aware admission, late predictive allocation and multi-rail KV transfer to reclaim decode memory during prefill-to-decode handoff. Its design lets more requests generate tokens concurrently by reducing head blocking and time spent holding cache blocks before decoding starts.
+
+**Published:** 2026-12-25 · **First seen:** 2026-12-29T11:06:08.241+00:00 · **Novelty:** new · **Tags:** KV Memory, Prefill-Decode Disaggregation, Scheduling
+
+**Public availability:** 2026-12-29T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/pdf/2612.41918v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pp 1-12 and viewed Figures 7-12. On eight-H20 servers, four MoE models and two agentic traces, the same-vLLM/NIXL comparison reports 29.2% higher mean request throughput and 30.8% lower mean TTFT than vLLM-Push. Equal-workload average wasted KV share falls 13.4%→4.1%, a 69% relative reduction. Ablations isolate the admission, allocation and transfer contributions. Retain the December 25 deposit; the original Tuesday 29 batch and holiday schedule imply December 29 01:00Z arXiv availability.
+
+**Limitations:** Median TPOT rises 5.5% on average (56.5→59.7 ms), and one long-request bucket is 1% slower than the faster baseline. Traces are uniformly length-scaled where capacity requires; deployment layouts vary by model. Prediction and NVLink/RDMA assumptions constrain applicability. Repeated-run confidence intervals and broad output-quality results are unreported. No author implementation release or reproduction verified.
+
 ## [2026-12-22](../../../reports/2026/12/2026-12-22.md) — PARTIAL SEARCH
 
 ### [RackRelay: Dynamic, High-Density Multi-LLM Serving on Rack-Scale GPUs](<https://arxiv.org/abs/2612.32713>)

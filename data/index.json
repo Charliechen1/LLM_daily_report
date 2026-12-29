@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-29",
+      "path": "reports/2026/12/2026-12-29.md",
+      "source": "data/reports/2026/12/2026-12-29.json",
+      "search_status": "partial",
+      "entries": 7
+    },
+    {
       "date": "2026-12-28",
       "path": "reports/2026/12/2026-12-28.md",
       "source": "data/reports/2026/12/2026-12-28.json",
@@ -642,6 +649,279 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.44503",
+      "title": "A Few Advantage Signs Can Make or Break On-Policy Distillation",
+      "category": "1.8",
+      "tags": [
+        "On-policy Distillation",
+        "Advantage Signs",
+        "Controlled Ablations"
+      ],
+      "published_on": "2026-12-28",
+      "first_seen_at": "2026-12-29T11:03:28.443+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.44503",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.44503",
+        "code": "https://github.com/NJUNLP/Signs",
+        "project": "https://njunlp.github.io/Signs/"
+      },
+      "novelty": "new",
+      "summary": [
+        "Controlled sign swaps show that a small subset of token-level advantage disagreements can explain why a stronger teacher produces a worse student in reverse-KL on-policy distillation.",
+        "Masking mismatched signs at high-magnitude positions can recover learning, with an early student RL checkpoint providing a useful but additional reference."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete scientific main and appendices and viewed actual sign-replacement, masking, protocol and seed-control tables. In the 1.5B math probe, critical sign replacement recovers 89.5% of the teacher gap. A stricter within-critical, polarity-count-matched control gives 50.84 ± 0.76% MacroAvg@16 for masking disagreements versus 40.67 ± 0.32% for random masking (three training seeds, SD). Project and code returned HTTP 200; immutable initial probe/configuration files were inspected statically. The substantive initial repository snapshot is dated December 28; the Tuesday listing is not claimed as first method release, and Git timestamps are not exact public-visibility proof.",
+        "limitations": "Most other main runs use one training seed; models are at most 14B and tasks verifiable. Avg@16 is mean accuracy, not pass@16. Masking requires a useful reference; early RL adds cost, and locating disagreements without it remains difficult. Known and potential train-test overlaps narrow the masked-OPD versus continued-RL gap. Neither universal teacher ranking nor guaranteed training improvement is established."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-29",
+      "report_path": "reports/2026/12/2026-12-29.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.41726",
+      "title": "U-Loop: Rethinking Recurrent Computation in Looped Transformers",
+      "category": "1.9",
+      "tags": [
+        "Looped Transformers",
+        "Inference Algorithms",
+        "Recurrent Scheduling"
+      ],
+      "published_on": "2026-12-25",
+      "first_seen_at": "2026-12-29T11:03:28.491+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.41726",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.41726"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-29T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/abs/2612.41726",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "U-Loop varies the layer span used by each recurrent pass in a frozen Transformer, anchors re-entry to the initial-pass state and chooses a schedule offline using teacher trajectories.",
+        "It offers a measured tradeoff between recurrent quality and cost, with higher benchmark point estimates but no resolved aggregate accuracy gain over the frozen backbones."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main and appendices; viewed actual mechanism, Tables 1/10/14/26-28. On four 0.6-4B backbones and nine benchmarks, all four simultaneous 95% confidence intervals versus frozen inference include zero. On the 28-layer models, selected recurrence uses 33 total layer calls versus 36 for uniform repetition; the reduction is 37.5% of additional calls, not total compute. The dated Tuesday 29 cs.LG original listing and official schedule support inferred 01:00 UTC arXiv availability, retaining the December 25 deposit. No author implementation link was verified.",
+        "limitations": "Total measured compute remains 4.46-21.14% above frozen inference. Headline 44-58% TPOT reductions change batch size at a throughput target; same-batch long decoding saves about 8% on 28-layer models and essentially nothing on 4B. Evaluation is small-model, task-dependent and lacks decoding-seed replication; offline teacher/search costs are additional."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-29",
+      "report_path": "reports/2026/12/2026-12-29.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.42706",
+      "title": "Checkpoint Jitter in LLM Fine-Tuning: Measurement, Mechanisms, and Reliable Evaluation",
+      "category": "1.10",
+      "tags": [
+        "Checkpoint Evaluation",
+        "Fine-tuning",
+        "State-space Filtering"
+      ],
+      "published_on": "2026-12-26",
+      "first_seen_at": "2026-12-29T11:03:28.443+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.42706",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.42706"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-29T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://arxiv.org/abs/2612.42706",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study measures short-lived item-level checkpoint fluctuations during fine-tuning and introduces SSF, a filter that separates persistent learning from transient jitter when estimating current pass rates.",
+        "Its controlled evaluation shows why repeated checkpoints and explicit jitter modeling can improve item-level estimates, while the margin over a strong statistical history model is small."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main and critical protocol, comparator, budget, uncertainty and fork-control appendices; viewed actual Tables 1/5/13/18. In 26 main MetaMathQA SFT runs on three 1-1.5B model families, SSF with 4 samples per scored cell matches a plain estimate using 3.86 times as many after a shared 64-sample start; counting that start reduces the factor to 2.10. Its paired factor over GLMM-AR1 is 1.018 [1.012, 1.024], with 95% item-bootstrap intervals. Original Tuesday 29 cs.LG listing supports inferred 01:00 UTC announcement, preserving the December 26 deposit. Code is promised, not verified released.",
+        "limitations": "The main runs share three backbones and five data orders on 900 math items; primary intervals condition on runs and subsample draws. Jitter depends on learning rate and checkpoint spacing, and correlated dense checkpoints violate the default independence model. GLMM-AR1 wins code SFT. SSF refits history and adds CPU cost; the sample-equivalent factor is not an end-to-end speedup or training-accuracy gain."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-29",
+      "report_path": "reports/2026/12/2026-12-29.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.44278",
+      "title": "Don't Summarize, Tether: Breaking Epistemic Decoupling in Long-Horizon Search Agents",
+      "category": "2.3",
+      "tags": [
+        "source anchoring",
+        "search memory",
+        "candidate state"
+      ],
+      "published_on": "2026-12-28",
+      "first_seen_at": "2026-12-29T11:03:28.579+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.44278",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.44278v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-29T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "TETHER preserves versioned source-span handles outside an agent’s active context and clears candidate-specific judgments when its search hypothesis changes.",
+        "This lets a search agent reread evicted evidence while keeping unresolved verification work tied to its sources, offering a concrete design for evidence-preserving memory."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Scientific main pages 1–8 and appendices 11–18, including actual method/results pages 5, 7 and 8, were reviewed. Across three static-corpus benchmarks and two backbones, authors report higher answer and document-grounding scores than seven adapted baselines under a 300-request ceiling and 16,384-token output cap. Table 2 gives DeepSeek-V4.1-Flash BrowseComp-Plus accuracy of 84.54% versus Search-o1’s 51.55%, and MuSiQue support F1 of 68.71% versus ReAct’s 48.36%. Original Tuesday announcement timing is inferred from native listings and the official holiday schedule.",
+        "limitations": "Single-agent English, static-corpus evaluation. Cohort sizes, semantic-evaluator identity, sampling/seeds and concrete entry-window budgets are not specified. No author implementation is linked. Span/version checks establish source integrity, not semantic entailment or corpus truth. Document recall counts acquired workspace documents, not verified citations. Baselines are shared-backend adaptations; request limits do not establish equal total tokens, latency or cost. Results were not independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-29",
+      "report_path": "reports/2026/12/2026-12-29.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.44469",
+      "title": "Obscura: Reshaping MoE Computation with Hidden Communication",
+      "category": "3.1",
+      "tags": [
+        "Expert Parallelism",
+        "Communication Overlap",
+        "Load Balancing"
+      ],
+      "published_on": "2026-12-28",
+      "first_seen_at": "2026-12-29T11:06:08.241+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.44469",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.44469v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-29T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "Obscura uses measured communication slack to budget cross-server expert replication and rebalance mixture-of-experts computation.",
+        "The runtime coordinates replica transfer with token traffic so spare communication capacity can shorten the compute tail left by server-local balancing."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main pp 1-12 and Apps A-D on pp 12-14; viewed Figures 10-17 and Table I. On 64 H20 GPUs, production routing shapes with synthetic resident weights yield up to 19.6% higher Gate-to-Combine algorithm bandwidth and 13.2% lower complete-prefill TTFT than MoonEP. A separate 32-H20 Qwen3-30B-A3B training test reduces complete optimizer-step time 12.48→11.73 s. The December 28 deposit is retained; native Tuesday 29 originals plus official schedule imply December 29 01:00Z arXiv availability.",
+        "limitations": "Prefill TTFT excludes service queueing, and synthetic weights do not establish model quality. Training averages only two measured updates. Gains shrink at low token counts; simulation excludes control-plane overhead and nearly converges with MoonEP at EP256. Predicted budgets are not hard timing guarantees. No Obscura author-code release or independent reproduction verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-29",
+      "report_path": "reports/2026/12/2026-12-29.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.41918",
+      "title": "Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving",
+      "category": "3.3",
+      "tags": [
+        "KV Memory",
+        "Prefill-Decode Disaggregation",
+        "Scheduling"
+      ],
+      "published_on": "2026-12-25",
+      "first_seen_at": "2026-12-29T11:06:08.241+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.41918",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.41918v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-29T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "MemStretch coordinates readiness-aware admission, late predictive allocation and multi-rail KV transfer to reclaim decode memory during prefill-to-decode handoff.",
+        "Its design lets more requests generate tokens concurrently by reducing head blocking and time spent holding cache blocks before decoding starts."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp 1-12 and viewed Figures 7-12. On eight-H20 servers, four MoE models and two agentic traces, the same-vLLM/NIXL comparison reports 29.2% higher mean request throughput and 30.8% lower mean TTFT than vLLM-Push. Equal-workload average wasted KV share falls 13.4%→4.1%, a 69% relative reduction. Ablations isolate the admission, allocation and transfer contributions. Retain the December 25 deposit; the original Tuesday 29 batch and holiday schedule imply December 29 01:00Z arXiv availability.",
+        "limitations": "Median TPOT rises 5.5% on average (56.5→59.7 ms), and one long-request bucket is 1% slower than the faster baseline. Traces are uniformly length-scaled where capacity requires; deployment layouts vary by model. Prediction and NVLink/RDMA assumptions constrain applicability. Repeated-run confidence intervals and broad output-quality results are unreported. No author implementation release or reproduction verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-29",
+      "report_path": "reports/2026/12/2026-12-29.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.41668",
+      "title": "Batch-Invariant LLM Serving by Fixing the Reduction Order in GPU Kernels",
+      "category": "3.5",
+      "tags": [
+        "Deterministic Inference",
+        "GPU Kernels",
+        "Train-Rollout Consistency"
+      ],
+      "published_on": "2026-12-25",
+      "first_seen_at": "2026-12-29T11:03:28.491+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.41668",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.41668v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-29T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "summary": [
+        "Goyo fixes the numerical reduction order of matrix multiplication, attention and collective communication while retaining workload-adaptive GPU execution.",
+        "This makes serving outputs reproducible across batch sizes and positions within a fixed deployment, with much smaller performance losses than the tested deterministic baselines."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp 1-12 and viewed Figures 9/11/12. Goyo emulates small-batch split reductions instead of fixing one execution configuration, extending beyond previously covered Detent. On H200 Qwen3 dense/MoE models in BF16/FP8 at TP4, it retains 94-100% of stock vLLM prefill throughput and 89-98% decode throughput while producing identical sequences in the tested batteries. Original December 25 deposit is retained; the Tuesday 29 original batch and holiday-adjusted official schedule imply December 29 01:00Z arXiv availability.",
+        "limitations": "Fixed hardware, precision, TP/EP layout and expert placement; cross-configuration invariance is future work. Serving uses one 90-second replay per rate. The 100-step RL comparison has one run per arm, BF16 parameters/backward and disabled sequence parallelism; its quality result is not a general guarantee. Offline profiling and extra buffering are required. No author implementation release or reproduction verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-29",
+      "report_path": "reports/2026/12/2026-12-29.md",
+      "search_status": "partial"
+    },
     {
       "id": "https://github.com/nmicic/int-bitgpt",
       "title": "A tiny transformer passed 240 tests and got 123 + 55 wrong",
@@ -24121,21 +24401,21 @@
       "group": "llm-recipe",
       "title": "Distillation & Model Compression",
       "path": "topics/llm-recipe/distillation-model-compression/README.md",
-      "count": 36
+      "count": 37
     },
     {
       "id": "1.9",
       "group": "llm-recipe",
       "title": "Test-Time Scaling & Inference Algorithms",
       "path": "topics/llm-recipe/test-time-scaling-inference-algorithms/README.md",
-      "count": 6
+      "count": 7
     },
     {
       "id": "1.10",
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 29
+      "count": 30
     },
     {
       "id": "2.1",
@@ -24156,7 +24436,7 @@
       "group": "ai-agent-dev",
       "title": "Context Engineering & Memory",
       "path": "topics/ai-agent-dev/context-engineering-memory/README.md",
-      "count": 30
+      "count": 31
     },
     {
       "id": "2.4",
@@ -24198,7 +24478,7 @@
       "group": "ai-training-inference-infra",
       "title": "Distributed Training Systems",
       "path": "topics/ai-training-inference-infra/distributed-training-systems/README.md",
-      "count": 20
+      "count": 21
     },
     {
       "id": "3.2",
@@ -24212,7 +24492,7 @@
       "group": "ai-training-inference-infra",
       "title": "Inference Engines & Serving",
       "path": "topics/ai-training-inference-infra/inference-engines-serving/README.md",
-      "count": 43
+      "count": 44
     },
     {
       "id": "3.4",
@@ -24226,7 +24506,7 @@
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 39
+      "count": 40
     },
     {
       "id": "3.6",

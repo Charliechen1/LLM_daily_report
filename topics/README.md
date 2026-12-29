@@ -12,15 +12,15 @@
 - [1.5 Supervised Fine-tuning &amp; Adaptation](llm-recipe/supervised-finetuning-adaptation/README.md) — 9 item(s)
 - [1.6 Preference Alignment &amp; Reward Modeling](llm-recipe/preference-alignment-reward-modeling/README.md) — 5 item(s)
 - [1.7 Reinforcement Learning &amp; Reasoning](llm-recipe/reinforcement-learning-reasoning/README.md) — 30 item(s)
-- [1.8 Distillation &amp; Model Compression](llm-recipe/distillation-model-compression/README.md) — 36 item(s)
-- [1.9 Test-Time Scaling &amp; Inference Algorithms](llm-recipe/test-time-scaling-inference-algorithms/README.md) — 6 item(s)
-- [1.10 Model Evaluation, Safety &amp; Interpretability](llm-recipe/model-evaluation-safety-interpretability/README.md) — 29 item(s)
+- [1.8 Distillation &amp; Model Compression](llm-recipe/distillation-model-compression/README.md) — 37 item(s)
+- [1.9 Test-Time Scaling &amp; Inference Algorithms](llm-recipe/test-time-scaling-inference-algorithms/README.md) — 7 item(s)
+- [1.10 Model Evaluation, Safety &amp; Interpretability](llm-recipe/model-evaluation-safety-interpretability/README.md) — 30 item(s)
 
 ## AI Agent Dev
 
 - [2.1 Agent Architecture &amp; Planning](ai-agent-dev/agent-architecture-planning/README.md) — 9 item(s)
 - [2.2 Tool Use &amp; Environment Interaction](ai-agent-dev/tool-use-environment-interaction/README.md) — 17 item(s)
-- [2.3 Context Engineering &amp; Memory](ai-agent-dev/context-engineering-memory/README.md) — 30 item(s)
+- [2.3 Context Engineering &amp; Memory](ai-agent-dev/context-engineering-memory/README.md) — 31 item(s)
 - [2.4 Retrieval &amp; Knowledge Integration](ai-agent-dev/retrieval-knowledge-integration/README.md) — 11 item(s)
 - [2.5 Agent Learning &amp; Skill Acquisition](ai-agent-dev/agent-learning-skill-acquisition/README.md) — 31 item(s)
 - [2.6 Multi-Agent Collaboration](ai-agent-dev/multi-agent-collaboration/README.md) — 15 item(s)
@@ -29,11 +29,11 @@
 
 ## AI Training &amp; Inference Infra
 
-- [3.1 Distributed Training Systems](ai-training-inference-infra/distributed-training-systems/README.md) — 20 item(s)
+- [3.1 Distributed Training Systems](ai-training-inference-infra/distributed-training-systems/README.md) — 21 item(s)
 - [3.2 RL &amp; Rollout Infrastructure](ai-training-inference-infra/rl-rollout-infrastructure/README.md) — 19 item(s)
-- [3.3 Inference Engines &amp; Serving](ai-training-inference-infra/inference-engines-serving/README.md) — 43 item(s)
+- [3.3 Inference Engines &amp; Serving](ai-training-inference-infra/inference-engines-serving/README.md) — 44 item(s)
 - [3.4 Attention, KV Cache &amp; Memory Systems](ai-training-inference-infra/attention-kv-cache-memory-systems/README.md) — 41 item(s)
-- [3.5 Kernels, Compilers &amp; Runtimes](ai-training-inference-infra/kernels-compilers-runtimes/README.md) — 39 item(s)
+- [3.5 Kernels, Compilers &amp; Runtimes](ai-training-inference-infra/kernels-compilers-runtimes/README.md) — 40 item(s)
 - [3.6 Low-Precision &amp; Efficient Execution](ai-training-inference-infra/low-precision-efficient-execution/README.md) — 17 item(s)
 - [3.7 Data Pipelines, Storage &amp; Checkpointing](ai-training-inference-infra/data-pipelines-storage-checkpointing/README.md) — 12 item(s)
 - [3.8 Hardware, Networking &amp; Cluster Efficiency](ai-training-inference-infra/hardware-networking-cluster-efficiency/README.md) — 20 item(s)

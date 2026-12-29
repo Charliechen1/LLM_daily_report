@@ -5,6 +5,22 @@ Data/tensor/pipeline/expert/context parallelism, sharding and communication over
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
+
+### [Obscura: Reshaping MoE Computation with Hidden Communication](<https://arxiv.org/abs/2612.44469>)
+
+Obscura uses measured communication slack to budget cross-server expert replication and rebalance mixture-of-experts computation. The runtime coordinates replica transfer with token traffic so spare communication capacity can shorten the compute tail left by server-local balancing.
+
+**Published:** 2026-12-28 · **First seen:** 2026-12-29T11:06:08.241+00:00 · **Novelty:** new · **Tags:** Expert Parallelism, Communication Overlap, Load Balancing
+
+**Public availability:** 2026-12-29T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/pdf/2612.44469v1>)
+
+**Evidence:** research-paper; full-text. Read main pp 1-12 and Apps A-D on pp 12-14; viewed Figures 10-17 and Table I. On 64 H20 GPUs, production routing shapes with synthetic resident weights yield up to 19.6% higher Gate-to-Combine algorithm bandwidth and 13.2% lower complete-prefill TTFT than MoonEP. A separate 32-H20 Qwen3-30B-A3B training test reduces complete optimizer-step time 12.48→11.73 s. The December 28 deposit is retained; native Tuesday 29 originals plus official schedule imply December 29 01:00Z arXiv availability.
+
+**Limitations:** Prefill TTFT excludes service queueing, and synthetic weights do not establish model quality. Training averages only two measured updates. Gains shrink at low token counts; simulation excludes control-plane overhead and nearly converges with MoonEP at EP256. Predicted budgets are not hard timing guarantees. No Obscura author-code release or independent reproduction verified.
+
 ## [2026-12-27](../../../reports/2026/12/2026-12-27.md) — PARTIAL SEARCH
 
 ### [PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training](<https://arxiv.org/abs/2612.40826>)

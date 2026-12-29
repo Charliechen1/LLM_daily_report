@@ -5,6 +5,22 @@ Inference-time search, verification, reranking and adaptive reasoning budgets.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
+
+### [U-Loop: Rethinking Recurrent Computation in Looped Transformers](<https://arxiv.org/abs/2612.41726>)
+
+U-Loop varies the layer span used by each recurrent pass in a frozen Transformer, anchors re-entry to the initial-pass state and chooses a schedule offline using teacher trajectories. It offers a measured tradeoff between recurrent quality and cost, with higher benchmark point estimates but no resolved aggregate accuracy gain over the frozen backbones.
+
+**Published:** 2026-12-25 · **First seen:** 2026-12-29T11:03:28.491+00:00 · **Novelty:** new · **Tags:** Looped Transformers, Inference Algorithms, Recurrent Scheduling
+
+**Public availability:** 2026-12-29T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.41726>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.41726>)
+
+**Evidence:** research-paper; full-text. Read all scientific main and appendices; viewed actual mechanism, Tables 1/10/14/26-28. On four 0.6-4B backbones and nine benchmarks, all four simultaneous 95% confidence intervals versus frozen inference include zero. On the 28-layer models, selected recurrence uses 33 total layer calls versus 36 for uniform repetition; the reduction is 37.5% of additional calls, not total compute. The dated Tuesday 29 cs.LG original listing and official schedule support inferred 01:00 UTC arXiv availability, retaining the December 25 deposit. No author implementation link was verified.
+
+**Limitations:** Total measured compute remains 4.46-21.14% above frozen inference. Headline 44-58% TPOT reductions change batch size at a throughput target; same-batch long decoding saves about 8% on 28-layer models and essentially nothing on 4B. Evaluation is small-model, task-dependent and lacks decoding-seed replication; offline teacher/search costs are additional.
+
 ## [2026-11-26](../../../reports/2026/11/2026-11-26.md) — PARTIAL SEARCH
 
 ### [Looped Models are Fast Multi-Token Predictors](<https://arxiv.org/abs/2611.33896>)

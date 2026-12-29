@@ -5,6 +5,22 @@ GPU kernels, operator fusion, compilation, execution graphs and hardware adaptat
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
+
+### [Batch-Invariant LLM Serving by Fixing the Reduction Order in GPU Kernels](<https://arxiv.org/abs/2612.41668>)
+
+Goyo fixes the numerical reduction order of matrix multiplication, attention and collective communication while retaining workload-adaptive GPU execution. This makes serving outputs reproducible across batch sizes and positions within a fixed deployment, with much smaller performance losses than the tested deterministic baselines.
+
+**Published:** 2026-12-25 · **First seen:** 2026-12-29T11:03:28.491+00:00 · **Novelty:** new · **Tags:** Deterministic Inference, GPU Kernels, Train-Rollout Consistency
+
+**Public availability:** 2026-12-29T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/pdf/2612.41668v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pp 1-12 and viewed Figures 9/11/12. Goyo emulates small-batch split reductions instead of fixing one execution configuration, extending beyond previously covered Detent. On H200 Qwen3 dense/MoE models in BF16/FP8 at TP4, it retains 94-100% of stock vLLM prefill throughput and 89-98% decode throughput while producing identical sequences in the tested batteries. Original December 25 deposit is retained; the Tuesday 29 original batch and holiday-adjusted official schedule imply December 29 01:00Z arXiv availability.
+
+**Limitations:** Fixed hardware, precision, TP/EP layout and expert placement; cross-configuration invariance is future work. Serving uses one 90-second replay per rate. The 100-step RL comparison has one run per arm, BF16 parameters/backward and disabled sequence parallelism; its quality result is not a general guarantee. Offline profiling and extra buffering are required. No author implementation release or reproduction verified.
+
 ## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
 
 ### [NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs](<https://arxiv.org/abs/2612.40881>)

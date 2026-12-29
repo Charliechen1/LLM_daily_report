@@ -5,6 +5,22 @@ Capability evaluation, contamination, generalization, robustness, safety and mec
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
+
+### [Checkpoint Jitter in LLM Fine-Tuning: Measurement, Mechanisms, and Reliable Evaluation](<https://arxiv.org/abs/2612.42706>)
+
+This study measures short-lived item-level checkpoint fluctuations during fine-tuning and introduces SSF, a filter that separates persistent learning from transient jitter when estimating current pass rates. Its controlled evaluation shows why repeated checkpoints and explicit jitter modeling can improve item-level estimates, while the margin over a strong statistical history model is small.
+
+**Published:** 2026-12-26 · **First seen:** 2026-12-29T11:03:28.443+00:00 · **Novelty:** new · **Tags:** Checkpoint Evaluation, Fine-tuning, State-space Filtering
+
+**Public availability:** 2026-12-29T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.42706>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.42706>)
+
+**Evidence:** research-paper; full-text. Read main and critical protocol, comparator, budget, uncertainty and fork-control appendices; viewed actual Tables 1/5/13/18. In 26 main MetaMathQA SFT runs on three 1-1.5B model families, SSF with 4 samples per scored cell matches a plain estimate using 3.86 times as many after a shared 64-sample start; counting that start reduces the factor to 2.10. Its paired factor over GLMM-AR1 is 1.018 \[1.012, 1.024\], with 95% item-bootstrap intervals. Original Tuesday 29 cs.LG listing supports inferred 01:00 UTC announcement, preserving the December 26 deposit. Code is promised, not verified released.
+
+**Limitations:** The main runs share three backbones and five data orders on 900 math items; primary intervals condition on runs and subsample draws. Jitter depends on learning rate and checkpoint spacing, and correlated dense checkpoints violate the default independence model. GLMM-AR1 wins code SFT. SSF refits history and adds CPU cost; the sample-equivalent factor is not an end-to-end speedup or training-accuracy gain.
+
 ## [2026-12-28](../../../reports/2026/12/2026-12-28.md) — PARTIAL SEARCH
 
 ### [A tiny transformer passed 240 tests and got 123 + 55 wrong](<https://huggingface.co/blog/nmicic/a-tiny-transformer-passed-240-tests-and-got-123-55>)

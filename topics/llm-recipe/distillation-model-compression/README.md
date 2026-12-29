@@ -5,6 +5,20 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
+
+### [A Few Advantage Signs Can Make or Break On-Policy Distillation](<https://arxiv.org/abs/2612.44503>)
+
+Controlled sign swaps show that a small subset of token-level advantage disagreements can explain why a stronger teacher produces a worse student in reverse-KL on-policy distillation. Masking mismatched signs at high-magnitude positions can recover learning, with an early student RL checkpoint providing a useful but additional reference.
+
+**Published:** 2026-12-28 · **First seen:** 2026-12-29T11:03:28.443+00:00 · **Novelty:** new · **Tags:** On-policy Distillation, Advantage Signs, Controlled Ablations
+
+[Paper](<https://arxiv.org/abs/2612.44503>) · [Code](<https://github.com/NJUNLP/Signs>) · [Project](<https://njunlp.github.io/Signs/>)
+
+**Evidence:** research-paper; full-text. Read the complete scientific main and appendices and viewed actual sign-replacement, masking, protocol and seed-control tables. In the 1.5B math probe, critical sign replacement recovers 89.5% of the teacher gap. A stricter within-critical, polarity-count-matched control gives 50.84 ± 0.76% MacroAvg@16 for masking disagreements versus 40.67 ± 0.32% for random masking (three training seeds, SD). Project and code returned HTTP 200; immutable initial probe/configuration files were inspected statically. The substantive initial repository snapshot is dated December 28; the Tuesday listing is not claimed as first method release, and Git timestamps are not exact public-visibility proof.
+
+**Limitations:** Most other main runs use one training seed; models are at most 14B and tasks verifiable. Avg@16 is mean accuracy, not pass@16. Masking requires a useful reference; early RL adds cost, and locating disagreements without it remains difficult. Known and potential train-test overlaps narrow the masked-OPD versus continued-RL gap. Neither universal teacher ranking nor guaranteed training improvement is established.
+
 ## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
 
 ### [Why Do So Few Tokens Suffice for On-Policy Distillation? A Gradient-Based Analysis](<https://arxiv.org/abs/2612.40441>)
