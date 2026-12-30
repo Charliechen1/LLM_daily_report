@@ -5,6 +5,22 @@ Request scheduling, continuous batching, prefill/decode disaggregation and elast
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
+
+### [Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving](<https://arxiv.org/abs/2612.46239>)
+
+Cast chooses which agents share serving replicas by modeling how prefix retention, missed-prefill work and expert overlap affect their shared execution cost. Its runtime refreshes placement as demand changes and preserves reusable KV, reducing latency in controlled multi-agent trace replays.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-30T11:02:16.798+00:00 · **Novelty:** new · **Tags:** Agent Serving, Prefix Cache, Placement
+
+**Public availability:** 2026-12-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.46239v1>)
+
+**Evidence:** research-paper; full-text. Read main pp 1–10 and all scientific Appendices A–G pp 15–26; viewed pp 8/19/21. Qwen3-30B-A3B replay on four RTX A6000 GPUs (two EP2 replicas) reduces mean call latency 11–44% versus the reimplemented Agentix baseline; four RTX PRO 6000 replicas give 1–23% reductions. The candidate-ranking model couples prefix lifetime with prefill interference and expert reads; independent profiling traces and ten-placement validation support its ranking. Component controls show larger contributions from prefix retention and reduced interference than expert overlap. Original December 29 deposit retained; native original batch and schedule imply December 30 01:00Z posting.
+
+**Limitations:** Replay fixes model responses/tool durations and does not establish live task quality or success. Agentix is reimplemented, and KVFlow’s overlapped prefetch is disabled because of reported memory errors. Gains shrink near saturation; the eight-rank AppWorld mean call latency rises from 15.3 to 15.5 s. Mean-rate models, fixed expert profiles and framework release signals limit portability. Search costs up to 6.6 s offline; no independent-repeat confidence intervals or author code release verified.
+
 ## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
 
 ### [Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving](<https://arxiv.org/abs/2612.41918>)

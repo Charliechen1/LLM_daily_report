@@ -5,6 +5,22 @@ RAG, agentic search, query rewriting, knowledge bases and external grounding.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
+
+### [After the Lookup: Temporal Query Rebasing for Long-Horizon Memory](<https://arxiv.org/abs/2612.45998>)
+
+Temporal Query Rebasing rewrites a historical question to account for temporal operations that the memory system has already completed. Once the requested state is recovered, this lets the answering model focus on the remaining information request while preserving unresolved validity conditions.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-30T11:01:50.592+00:00 · **Novelty:** new · **Tags:** Temporal retrieval, Query rewriting, Agent memory
+
+**Public availability:** 2026-12-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.45998v1>)
+
+**Evidence:** research-paper; full-text. Read all scientific main and appendices in the 16-page source and actual Algorithm 1, Tables 1–3 and Appendix C. On 602 Git Commits History questions, changing only the question with identical code excerpts raises Qwen3-4B exact match from 62.29% to 74.92%. Session-paired controls separate retrieval from answer rewriting. No author implementation link was verified. Original Wednesday cs.CL listings and the official schedule support inferred 01:00 UTC availability, retaining the December 29 submission.
+
+**Limitations:** Source-specific patterns assume recoverable ordered histories; evaluation focuses on complete lookups. The 8,726-question full-system score includes 4,863 deterministic answers, and broad baseline scores are imported with different backbones. Development inspected examples/results. Greedy H200 runs are not multi-seed replications; ValidMem uses a replaced three-judge panel. No general semantic-rewrite guarantee or reproduction.
+
 ## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
 
 ### [MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters](<https://arxiv.org/abs/2612.37124>)

@@ -5,6 +5,22 @@ Long-running execution, failure recovery, retries, persistence and human collabo
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
+
+### [Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls](<https://arxiv.org/abs/2612.46686>)
+
+HarnessCheck tests whether coding-agent harnesses preserve started calls and distinguish observed failure from unknown outcomes after interruption. Its controlled study shows how evidence-aware recovery messages and call-retention fixes can reduce repeated side effects while exposing the need for queryable remote status.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-30T11:02:58.978+00:00 · **Novelty:** new · **Tags:** Recovery semantics, Interrupted tools, Evidence fidelity
+
+**Public availability:** 2026-12-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.SE/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.46686v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pages 1–19 and actual Tables 3, 8 and 9. Fifteen harnesses (16 pinned versions) departed from the reporting contract in 144/226 scored positions. Across 21 controlled conditions, five harnesses and five primary model families, combined recovery fixes and messages reduced repeats from 203/315 to 11/314. The replication package is promised, not verified available. Original Wednesday cs.SE listings and the official schedule support inferred 01:00 UTC availability, retaining the December 29 submission.
+
+**Limitations:** Staged sample, Linux containers and simulated services; November versions and December 7 retests are not a census of current builds. Combined fixes, exclusions and model–harness confounding limit attribution. Wording alone left 21/29 repeats in an in-flight remote arm without status access. No general exactly-once guarantee or independent reproduction.
+
 ## [2026-12-24](../../../reports/2026/12/2026-12-24.md) — PARTIAL SEARCH
 
 ### [When Tools Drift: Learning Self-Recovery in Multimodal Agents](<https://arxiv.org/abs/2612.38997>)

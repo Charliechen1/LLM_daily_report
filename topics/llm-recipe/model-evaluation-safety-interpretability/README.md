@@ -5,6 +5,22 @@ Capability evaluation, contamination, generalization, robustness, safety and mec
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
+
+### [What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites](<https://arxiv.org/abs/2612.45730>)
+
+Contextual information gain separates held-out surprisal into a reference-averaged token expectation and the gain supplied by context. A study of 790 public checkpoints finds that incomplete reference vocabulary can create apparent drift, while better-covered references show most later loss improvement tracking contextual gain.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-30T11:01:50.592+00:00 · **Novelty:** new · **Tags:** Training Dynamics, Evaluation Methodology, Scaling Laws
+
+**Public availability:** 2026-12-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.45730>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.45730>)
+
+**Evidence:** research-paper; full-text. Read the full scientific main text and all Appendices A-L; directly viewed Tables 1/3/10 and Figure 1. The fp32 study covers seven families, 14M-12B parameters and 206 fixed English texts. With an 800-document reference, the unconditional term’s slope is under 3% of the loss slope in 13 of 15 runs; nested 12/50/200/800-document controls expose vocabulary-coverage bias. Three documented constant-rate/data windows still improve at 37-173 times the D/(20N) budget. The Wednesday original listing dates the new study, while the December 29 deposit and the older evaluated models remain explicit.
+
+**Limitations:** This is observational measurement, without controlled retraining or a compute-optimal allocation claim. Learning-rate, data-mixture and repetition differences remain confounds; neighboring checkpoint comparisons overlap, and BLOOM has sparse interpolated grids. Reference mismatch and two unexplained 70M exceptions limit generalization. Code, probes and per-checkpoint results are promised rather than currently linked.
+
 ## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
 
 ### [Checkpoint Jitter in LLM Fine-Tuning: Measurement, Mechanisms, and Reliable Evaluation](<https://arxiv.org/abs/2612.42706>)

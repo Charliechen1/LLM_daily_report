@@ -5,6 +5,22 @@ Objectives, optimizers, learning rates, batch sizes and training stability.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
+
+### [Re-injecting the Normalized Token Embedding Stabilizes Transformer Training at High Learning Rates](<https://arxiv.org/abs/2612.45945>)
+
+X0R gives each Transformer block a norm-matched view of the original token embedding while leaving the residual-stream update unchanged. In GPT-2-style FineWeb-Edu runs, it widens the usable learning-rate range, with the largest loss gains in narrow models and mixed results at fixed default settings.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-30T11:01:50.592+00:00 · **Novelty:** new · **Tags:** Training Stability, Residual Streams, Learning Rates
+
+**Public availability:** 2026-12-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://arxiv.org/abs/2612.45945>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.45945>)
+
+**Evidence:** research-paper; full-text. Read all six pages and directly viewed the mechanism and Tables I-IV. Against ResFormer at each method’s best tested learning rate, validation loss falls by 0.157 nats at 102M and 0.290 at 177M; the 355M and 657M gains are only 0.002 and 0.008 nats. FineWeb-Edu runs use AdamW, equal training tokens, context 1024 and two RTX PRO 6000 GPUs. The original Wednesday cs.CL listing and official schedule support inferred 01:00 UTC availability; the December 29 submission date is retained.
+
+**Limitations:** At the preselected default rate, 355M worsens by 0.008 nats; most larger settings have only one or two seeds. Throughput overhead is 1-5%, models are at most 758M with 3.8B tokens, and no QK-normalization or z-loss comparison is provided. The x0-lambda control differs from the original implementations. Code, logs and preregistration materials are promised, without a verified release link.
+
 ## [2026-12-23](../../../reports/2026/12/2026-12-23.md) — PARTIAL SEARCH
 
 ### [GhostMatch: Validation-Free Online Batch Selection for LLM Training via Submodular Gradient Matching](<https://arxiv.org/abs/2612.35943>)

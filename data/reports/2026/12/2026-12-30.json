@@ -1,0 +1,869 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "timezone": "America/Los_Angeles",
+  "generated_at": "2026-12-30T11:22:15.316+00:00",
+  "coverage": {
+    "start": "2026-12-29T03:00:00-08:00",
+    "end": "2026-12-30T03:00:00-08:00"
+  },
+  "search": {
+    "status": "partial",
+    "notes": "All 26 subdomains were screened against the 35-entry landscape, complete 637-entry registry and 91 prior daily reports. Eight contributions were selected after full primary scientific review, with each study’s actual reading scope, controls and limitations retained. The total discovery window is December 27 11:00 UTC through December 30 11:00 UTC. Native Wednesday December 30 originals and the official availability schedule support separately labeled arXiv posting inferences; original deposit dates remain unchanged. Moodist is a new comparative study of an older public library, not a new software release. Toner was excluded because the current technical blog is byte-identical to a November 12 artifact. RelShield was deferred because earlier substantive study visibility through OpenReview remains unresolved. Both OpenReview notes APIs return HTTP 403 and the NeurIPS 2026 archive returns HTTP 404, while their roots load. The Atlassian service portal is not used as timing proof. Other engineering leads received bounded triage rather than a complete audit, with scopes recorded privately. Minor replacements, promotion dates and old artifacts were not treated as new contributions. This partial search is not an exhaustive coverage claim; no author model, training or benchmark code was executed.",
+    "sources_checked": [
+      {
+        "name": "cl-new.html",
+        "url": "https://arxiv.org/list/cs.CL/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "Team Recipe earlier matching CL RECENT",
+        "url": "https://arxiv.org/list/cs.CL/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "cs.LG-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-availability.html",
+        "url": "https://info.arxiv.org/help/availability.html",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: status.html",
+        "url": "https://status.arxiv.org/",
+        "status": "ok"
+      },
+      {
+        "name": "hf-index.html",
+        "url": "https://huggingface.co/blog",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: tm-blog.html",
+        "url": "https://thinkingmachines.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: together-blog.html",
+        "url": "https://www.together.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "snorkel-blog.html",
+        "url": "https://snorkel.ai/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: cohere-research.html",
+        "url": "https://cohere.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: eleuther-blog.html",
+        "url": "https://blog.eleuther.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.45945-abs.html",
+        "url": "https://arxiv.org/abs/2612.45945",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.45945-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.45945v1",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.45945-html.html",
+        "url": "https://arxiv.org/html/2612.45945v1",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.47176-abs.html",
+        "url": "https://arxiv.org/abs/2612.47176",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.47176-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.47176v1",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.47176-html.html",
+        "url": "https://arxiv.org/html/2612.47176v1",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.45730-abs.html",
+        "url": "https://arxiv.org/abs/2612.45730",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.45730-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.45730v1",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: 2612.45730-html.html",
+        "url": "https://arxiv.org/html/2612.45730v1",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: toner-github.html",
+        "url": "https://github.com/mohamad-amin/Toner",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: toner-blog.html",
+        "url": "https://mohamad-amin.github.io/blog/toner/",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: toner-api.json",
+        "url": "https://api.github.com/repos/mohamad-amin/Toner",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: toner-commits.json",
+        "url": "https://api.github.com/repos/mohamad-amin/Toner/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: toner-readme.txt",
+        "url": "https://raw.githubusercontent.com/mohamad-amin/Toner/main/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: toner-initial-readme.txt",
+        "url": "https://raw.githubusercontent.com/mohamad-amin/Toner/dab7f3777c75e740536df822f50ffa1d929a340c/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: toner-site-history.json",
+        "url": "https://api.github.com/repos/mohamad-amin/mohamad-amin.github.io/commits?path=blog/toner/index.html&per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "Recipe: toner-nov12-blog.html",
+        "url": "https://raw.githubusercontent.com/mohamad-amin/mohamad-amin.github.io/453badd98fe389f009884063ca88378db15bf582/blog/toner/index.html",
+        "status": "ok"
+      },
+      {
+        "name": "ai-new.html",
+        "url": "https://arxiv.org/list/cs.AI/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ai-recent.html",
+        "url": "https://arxiv.org/list/cs.AI/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-new.html",
+        "url": "https://arxiv.org/list/cs.SE/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "se-recent.html",
+        "url": "https://arxiv.org/list/cs.SE/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-new.html",
+        "url": "https://arxiv.org/list/cs.MA/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ma-recent.html",
+        "url": "https://arxiv.org/list/cs.MA/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-new.html",
+        "url": "https://arxiv.org/list/cs.HC/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "hc-recent.html",
+        "url": "https://arxiv.org/list/cs.HC/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-new.html",
+        "url": "https://arxiv.org/list/cs.RO/new?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ro-recent.html",
+        "url": "https://arxiv.org/list/cs.RO/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "arxiv-holiday.html",
+        "url": "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-research.html",
+        "url": "https://www.anthropic.com/research",
+        "status": "ok"
+      },
+      {
+        "name": "anthropic-engineering.html",
+        "url": "https://www.anthropic.com/engineering",
+        "status": "ok"
+      },
+      {
+        "name": "langchain-blog.html",
+        "url": "https://blog.langchain.com/",
+        "status": "ok"
+      },
+      {
+        "name": "cognition-blog.html",
+        "url": "https://cognition.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "hf-papers.html",
+        "url": "https://huggingface.co/papers/date/2026-12-30",
+        "status": "ok"
+      },
+      {
+        "name": "2612.46686-abs.html",
+        "url": "https://arxiv.org/abs/2612.46686",
+        "status": "ok"
+      },
+      {
+        "name": "2612.46686-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.46686v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.46686-paper.html",
+        "url": "https://arxiv.org/html/2612.46686v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45692-abs.html",
+        "url": "https://arxiv.org/abs/2612.45692",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45692-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.45692v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45692-paper.html",
+        "url": "https://arxiv.org/html/2612.45692v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45998-abs.html",
+        "url": "https://arxiv.org/abs/2612.45998",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45998-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.45998v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45998-paper.html",
+        "url": "https://arxiv.org/html/2612.45998v1",
+        "status": "ok"
+      },
+      {
+        "name": "minicpm-duplex-blog.html",
+        "url": "https://blog.vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+        "status": "ok"
+      },
+      {
+        "name": "harnesscheck-zenodo.json",
+        "url": "https://zenodo.org/api/records/24165778",
+        "status": "ok"
+      },
+      {
+        "name": "relshield-project.html",
+        "url": "https://github.com/alejandro-mercado/relshield-codebase",
+        "status": "ok"
+      },
+      {
+        "name": "relshield-repo.json",
+        "url": "https://api.github.com/repos/alejandro-mercado/relshield-codebase",
+        "status": "ok"
+      },
+      {
+        "name": "relshield-commits.json",
+        "url": "https://api.github.com/repos/alejandro-mercado/relshield-codebase/commits?per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "relshield-readme.json",
+        "url": "https://api.github.com/repos/alejandro-mercado/relshield-codebase/readme",
+        "status": "ok"
+      },
+      {
+        "name": "RelShield forum content (HTTP200 challenge page)",
+        "url": "https://openreview.net/forum?id=gJGOnXZUG0",
+        "status": "unavailable"
+      },
+      {
+        "name": "relshield-openreview-note.json",
+        "url": "https://api2.openreview.net/notes?id=gJGOnXZUG0",
+        "status": "unavailable"
+      },
+      {
+        "name": "dc-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dc-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-new.html",
+        "url": "https://arxiv.org/list/cs.AR/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "ar-recent.html",
+        "url": "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-new.html",
+        "url": "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "lg-recent.html",
+        "url": "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-new.html",
+        "url": "https://arxiv.org/list/cs.PF/new?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "pf-recent.html",
+        "url": "https://arxiv.org/list/cs.PF/recent?skip=0&show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-index.html",
+        "url": "https://vllm.ai/blog",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-blog.html",
+        "url": "https://pytorch.org/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "nvidia-blog.html",
+        "url": "https://developer.nvidia.com/blog/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-index.html",
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "ok"
+      },
+      {
+        "name": "sglang-index.html",
+        "url": "https://www.sglang.io/blog",
+        "status": "ok"
+      },
+      {
+        "name": "flashinfer-index.html",
+        "url": "https://flashinfer.ai/releases/",
+        "status": "ok"
+      },
+      {
+        "name": "trt-index.html",
+        "url": "https://nvidia.github.io/TensorRT-LLM/",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-blog.html",
+        "url": "https://blog.vllm.ai/",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45583-abs.html",
+        "url": "https://arxiv.org/abs/2612.45583",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45583-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.45583v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45583-paper.html",
+        "url": "https://arxiv.org/html/2612.45583v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45769-abs.html",
+        "url": "https://arxiv.org/abs/2612.45769",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45769-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.45769v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45769-paper.html",
+        "url": "https://arxiv.org/html/2612.45769v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.46239-abs.html",
+        "url": "https://arxiv.org/abs/2612.46239",
+        "status": "ok"
+      },
+      {
+        "name": "2612.46239-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.46239v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.46239-paper.html",
+        "url": "https://arxiv.org/html/2612.46239v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45686-abs.html",
+        "url": "https://arxiv.org/abs/2612.45686",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45686-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.45686v1",
+        "status": "ok"
+      },
+      {
+        "name": "2612.45686-paper.html",
+        "url": "https://arxiv.org/html/2612.45686v1",
+        "status": "ok"
+      },
+      {
+        "name": "moodist-project.html",
+        "url": "https://github.com/facebookresearch/moodist",
+        "status": "ok"
+      },
+      {
+        "name": "moodist-repo.json",
+        "url": "https://api.github.com/repos/facebookresearch/moodist",
+        "status": "ok"
+      },
+      {
+        "name": "moodist-readme.json",
+        "url": "https://api.github.com/repos/facebookresearch/moodist/readme",
+        "status": "ok"
+      },
+      {
+        "name": "moodist-readme-history.json",
+        "url": "https://api.github.com/repos/facebookresearch/moodist/commits?path=README.md&per_page=100",
+        "status": "ok"
+      },
+      {
+        "name": "moodist-releases.json",
+        "url": "https://api.github.com/repos/facebookresearch/moodist/releases?per_page=20",
+        "status": "ok"
+      },
+      {
+        "name": "moodist-tree.json",
+        "url": "https://api.github.com/repos/facebookresearch/moodist/git/trees/main?recursive=1",
+        "status": "ok"
+      },
+      {
+        "name": "moodist-initial-readme.md",
+        "url": "https://raw.githubusercontent.com/facebookresearch/moodist/63e95b5031ea6fd29c8dc95be531d5b63f691f77/README.md",
+        "status": "ok"
+      },
+      {
+        "name": "moodist-compile-doc.md",
+        "url": "https://raw.githubusercontent.com/facebookresearch/moodist/8200ddbb0783a15d07b3049860080cfaa08447f4/docs/api/compile_op.md",
+        "status": "ok"
+      },
+      {
+        "name": "cache-baseline-fix.html",
+        "url": "https://github.com/vllm-project/flash-attention/pull/176",
+        "status": "ok"
+      },
+      {
+        "name": "pytorch-atomic.html",
+        "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+        "status": "ok"
+      },
+      {
+        "name": "amd-jax-aiter.html",
+        "url": "https://rocm.blogs.amd.com/software-tools-optimization/jax-aiter-mxfp4-moe-deepseek-v3/README.html",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-omni-tpu.html",
+        "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+        "status": "ok"
+      },
+      {
+        "name": "csDC-recent.html",
+        "url": "https://arxiv.org/list/cs.DC/recent",
+        "status": "ok"
+      },
+      {
+        "name": "csDC-new.html",
+        "url": "https://arxiv.org/list/cs.DC/new",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-home.html",
+        "url": "https://openreview.net/",
+        "status": "ok"
+      },
+      {
+        "name": "openreview-v1.json",
+        "url": "https://api.openreview.net/notes?limit=1",
+        "status": "unavailable"
+      },
+      {
+        "name": "openreview-v2.json",
+        "url": "https://api2.openreview.net/notes?limit=1",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-2026.html",
+        "url": "https://papers.nips.cc/paper_files/paper/2026",
+        "status": "unavailable"
+      },
+      {
+        "name": "neurips-root.html",
+        "url": "https://papers.nips.cc/",
+        "status": "ok"
+      },
+      {
+        "name": "dstream-abs.html",
+        "url": "https://arxiv.org/abs/2612.46599",
+        "status": "ok"
+      },
+      {
+        "name": "dstream-paper.html",
+        "url": "https://arxiv.org/html/2612.46599v1",
+        "status": "ok"
+      },
+      {
+        "name": "dstream-paper.pdf",
+        "url": "https://arxiv.org/pdf/2612.46599v1",
+        "status": "ok"
+      },
+      {
+        "name": "vllm-tpu.html",
+        "url": "https://blog.vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+        "status": "ok"
+      },
+      {
+        "name": "csDC-recent-all.html",
+        "url": "https://arxiv.org/list/cs.DC/recent?show=2000",
+        "status": "ok"
+      },
+      {
+        "name": "dstream-repository-search.json",
+        "url": "https://api.github.com/search/repositories?q=DStream+speculative+decoding",
+        "status": "ok"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "arxiv:2612.45945",
+      "title": "Re-injecting the Normalized Token Embedding Stabilizes Transformer Training at High Learning Rates",
+      "category": "1.3",
+      "tags": [
+        "Training Stability",
+        "Residual Streams",
+        "Learning Rates"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-30T11:01:50.592+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.45945",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.45945"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/abs/2612.45945",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "X0R gives each Transformer block a norm-matched view of the original token embedding while leaving the residual-stream update unchanged.",
+        "In GPT-2-style FineWeb-Edu runs, it widens the usable learning-rate range, with the largest loss gains in narrow models and mixed results at fixed default settings."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all six pages and directly viewed the mechanism and Tables I-IV. Against ResFormer at each method’s best tested learning rate, validation loss falls by 0.157 nats at 102M and 0.290 at 177M; the 355M and 657M gains are only 0.002 and 0.008 nats. FineWeb-Edu runs use AdamW, equal training tokens, context 1024 and two RTX PRO 6000 GPUs. The original Wednesday cs.CL listing and official schedule support inferred 01:00 UTC availability; the December 29 submission date is retained.",
+        "limitations": "At the preselected default rate, 355M worsens by 0.008 nats; most larger settings have only one or two seeds. Throughput overhead is 1-5%, models are at most 758M with 3.8B tokens, and no QK-normalization or z-loss comparison is provided. The x0-lambda control differs from the original implementations. Code, logs and preregistration materials are promised, without a verified release link."
+      }
+    },
+    {
+      "id": "arxiv:2612.45730",
+      "title": "What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites",
+      "category": "1.10",
+      "tags": [
+        "Training Dynamics",
+        "Evaluation Methodology",
+        "Scaling Laws"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-30T11:01:50.592+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.45730",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.45730"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://arxiv.org/abs/2612.45730",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Contextual information gain separates held-out surprisal into a reference-averaged token expectation and the gain supplied by context.",
+        "A study of 790 public checkpoints finds that incomplete reference vocabulary can create apparent drift, while better-covered references show most later loss improvement tracking contextual gain."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the full scientific main text and all Appendices A-L; directly viewed Tables 1/3/10 and Figure 1. The fp32 study covers seven families, 14M-12B parameters and 206 fixed English texts. With an 800-document reference, the unconditional term’s slope is under 3% of the loss slope in 13 of 15 runs; nested 12/50/200/800-document controls expose vocabulary-coverage bias. Three documented constant-rate/data windows still improve at 37-173 times the D/(20N) budget. The Wednesday original listing dates the new study, while the December 29 deposit and the older evaluated models remain explicit.",
+        "limitations": "This is observational measurement, without controlled retraining or a compute-optimal allocation claim. Learning-rate, data-mixture and repetition differences remain confounds; neighboring checkpoint comparisons overlap, and BLOOM has sparse interpolated grids. Reference mismatch and two unexplained 70M exceptions limit generalization. Code, probes and per-checkpoint results are promised rather than currently linked."
+      }
+    },
+    {
+      "id": "arxiv:2612.45998",
+      "title": "After the Lookup: Temporal Query Rebasing for Long-Horizon Memory",
+      "category": "2.4",
+      "tags": [
+        "Temporal retrieval",
+        "Query rewriting",
+        "Agent memory"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-30T11:01:50.592+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.45998",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.45998v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Temporal Query Rebasing rewrites a historical question to account for temporal operations that the memory system has already completed.",
+        "Once the requested state is recovered, this lets the answering model focus on the remaining information request while preserving unresolved validity conditions."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read all scientific main and appendices in the 16-page source and actual Algorithm 1, Tables 1–3 and Appendix C. On 602 Git Commits History questions, changing only the question with identical code excerpts raises Qwen3-4B exact match from 62.29% to 74.92%. Session-paired controls separate retrieval from answer rewriting. No author implementation link was verified. Original Wednesday cs.CL listings and the official schedule support inferred 01:00 UTC availability, retaining the December 29 submission.",
+        "limitations": "Source-specific patterns assume recoverable ordered histories; evaluation focuses on complete lookups. The 8,726-question full-system score includes 4,863 deterministic answers, and broad baseline scores are imported with different backbones. Development inspected examples/results. Greedy H200 runs are not multi-seed replications; ValidMem uses a replaced three-judge panel. No general semantic-rewrite guarantee or reproduction."
+      }
+    },
+    {
+      "id": "arxiv:2612.46686",
+      "title": "Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls",
+      "category": "2.7",
+      "tags": [
+        "Recovery semantics",
+        "Interrupted tools",
+        "Evidence fidelity"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-30T11:02:58.978+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.46686",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.46686v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.SE/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "HarnessCheck tests whether coding-agent harnesses preserve started calls and distinguish observed failure from unknown outcomes after interruption.",
+        "Its controlled study shows how evidence-aware recovery messages and call-retention fixes can reduce repeated side effects while exposing the need for queryable remote status."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pages 1–19 and actual Tables 3, 8 and 9. Fifteen harnesses (16 pinned versions) departed from the reporting contract in 144/226 scored positions. Across 21 controlled conditions, five harnesses and five primary model families, combined recovery fixes and messages reduced repeats from 203/315 to 11/314. The replication package is promised, not verified available. Original Wednesday cs.SE listings and the official schedule support inferred 01:00 UTC availability, retaining the December 29 submission.",
+        "limitations": "Staged sample, Linux containers and simulated services; November versions and December 7 retests are not a census of current builds. Combined fixes, exclusions and model–harness confounding limit attribution. Wording alone left 21/29 repeats in an in-flight remote arm without status access. No general exactly-once guarantee or independent reproduction."
+      }
+    },
+    {
+      "id": "arxiv:2612.45769",
+      "title": "Moodist: GPU Collectives as CPU-Driven Compiled Plans",
+      "category": "3.1",
+      "tags": [
+        "GPU Collectives",
+        "RDMA",
+        "Tensor Resharding"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-30T11:01:50.592+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.45769",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.45769v1",
+        "code": "https://github.com/facebookresearch/moodist"
+      },
+      "novelty": "new",
+      "summary": [
+        "Moodist’s new comparative study evaluates CPU-orchestrated, zero-copy communication plans that move tensor regions directly between GPU buffers.",
+        "The results separate collective and model-resharding gains from smaller training-step improvements, helping assess when communication planning benefits a training deployment."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp 1–13 and Appendix A pp 19–20; viewed Tables 1–7. This is a newly disclosed GB300 evaluation of an older open library, not a new library release: pinned initial June 2025 README and November 2026 compile_op docs predate the window. Across four 32–256 GPU configurations, BF16 collectives report 1.44–1.98× geometric-mean speedups over NCCL 2.30.7’s fastest tested buffer mode. A 671B-shaped transfer takes 496 ms versus DTensor’s 16,080 ms and chunk-matched send/recv’s 1,160 ms; its one-time compilation takes 74.2 s. December 29 deposit and Wednesday original announcement retained; earlier publication of this complete measured study was not established.",
+        "limitations": "NCCL retains flight recording adding about 15 µs per call; Moodist has no equivalent recorder. Warm-up/compilation is excluded, and zero-copy requires Moodist-managed buffers. FSDP step gains are only 1.01–1.08×; some large collectives regress. CUDA graph capture is unsupported; NCCL gains about 10% from graphs in the cited TorchTitan configuration. Medians over iterations are not independent deployment repeats. Historical commit dates do not prove exact public visibility, and first-global study visibility remains unresolved."
+      }
+    },
+    {
+      "id": "arxiv:2612.46239",
+      "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+      "category": "3.3",
+      "tags": [
+        "Agent Serving",
+        "Prefix Cache",
+        "Placement"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-30T11:02:16.798+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.46239",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.46239v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "Cast chooses which agents share serving replicas by modeling how prefix retention, missed-prefill work and expert overlap affect their shared execution cost.",
+        "Its runtime refreshes placement as demand changes and preserves reusable KV, reducing latency in controlled multi-agent trace replays."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main pp 1–10 and all scientific Appendices A–G pp 15–26; viewed pp 8/19/21. Qwen3-30B-A3B replay on four RTX A6000 GPUs (two EP2 replicas) reduces mean call latency 11–44% versus the reimplemented Agentix baseline; four RTX PRO 6000 replicas give 1–23% reductions. The candidate-ranking model couples prefix lifetime with prefill interference and expert reads; independent profiling traces and ten-placement validation support its ranking. Component controls show larger contributions from prefix retention and reduced interference than expert overlap. Original December 29 deposit retained; native original batch and schedule imply December 30 01:00Z posting.",
+        "limitations": "Replay fixes model responses/tool durations and does not establish live task quality or success. Agentix is reimplemented, and KVFlow’s overlapped prefetch is disabled because of reported memory errors. Gains shrink near saturation; the eight-rank AppWorld mean call latency rises from 15.3 to 15.5 s. Mean-rate models, fixed expert profiles and framework release signals limit portability. Search costs up to 6.6 s offline; no independent-repeat confidence intervals or author code release verified."
+      }
+    },
+    {
+      "id": "arxiv:2612.46599",
+      "title": "DStream: Parallel Speculative Decoding with Streaming Target Features",
+      "category": "3.6",
+      "tags": [
+        "speculative-decoding",
+        "parallel-drafting",
+        "latency"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-30T11:01:50.592+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.46599",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.46599"
+      },
+      "public_availability": {
+        "at": "2026-12-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "DStream overlaps parallel draft generation and refinement with target verification by consuming hidden states as progressively deeper layers finish.",
+        "It prepares likely next-block continuations early and revises them during the same verification pass, extending accepted prefixes while reducing drafting time on the critical path.",
+        "The reported single-sequence gains use separate H20 GPUs for the target and drafter; a missed branch still requires a fresh fallback draft."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1-9; reference-only pp 9-12 were inspected without tracing every citation. Viewed actual Figure 2, Table 1 and Figure 7/Tables 3-4 on pp 4/7/9. Streaming intermediate and deeper target features support a shared two-pass drafter and early boundary-anchor rescoring. BF16 single-sequence Qwen3-4B/8B tests span seven math, code and dialogue benchmarks at T=0 and T=1. At matched block size 32, acceptance length and speed exceed DFlash in all 28 settings; Qwen3-8B greedy arithmetic-mean speedup over autoregressive decoding is 5.56x versus 4.60x, and sampling is 4.14x versus 3.51x. The December 29 deposit is retained; Wednesday December 30 originals plus the official Tuesday 20:00 ET schedule imply arXiv availability December 30 01:00Z, explicitly inferred.",
+        "limitations": "The target and drafter use separate H20 GPUs; single-sequence latency factors do not establish equal-device cost, energy efficiency or batched-serving throughput. Baseline placement and draft-training/model implementation details are incomplete; no repeated-run confidence intervals, broad quality study or matching released implementation were verified. Rescoring selects branches only, while verification retains the original proposal probabilities; no independent numerical or sampling reproduction was performed. More branches can hurt: one AIME25/Qwen3-8B ablation has 71.08% overrun frequency but 0.30 ms mean overrun with three branches; five raise hit rate yet slow decoding. Highest or tied speed in 25 of 28 settings is scoped to the tested baselines."
+      },
+      "novelty": "new"
+    },
+    {
+      "id": "arxiv:2612.45583",
+      "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+      "category": "3.6",
+      "tags": [
+        "KV Quantization",
+        "Self-Speculative Decoding",
+        "Long-Context Serving"
+      ],
+      "published_on": "2026-12-28",
+      "first_seen_at": "2026-12-30T11:01:50.592+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.45583",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.45583v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-30T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "CacheSplice shares a GPU-resident low-bit KV cache between drafting and verification, fetching selected residual bits from host memory to refine important context entries.",
+        "Its packed attention kernels and adaptive configuration increase long-context decoding capacity, while benchmark checks expose the accuracy and workload boundaries of approximate verification."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp 1–11 and viewed pp 5/10/11. On A100 40 GB, Llama-3.1-8B at 32K/64K/128K admits 18/11/5 requests versus vLLM’s 4/2/1 under the same memory limit, giving 2.5×/3.2×/3.3× peak decoding throughput. Table 3 reports 2.9 GiB GPU plus 6.0 GiB host KV versus 16.0 GiB GPU for one 128K request. Two dense models remain within 1.0 point of BF16 on tested RULER lengths and within 0.1 on mean LongBench. Original December 28 deposit is retained; Wednesday original announcements and the official schedule imply December 30 01:00Z arXiv posting.",
+        "limitations": "Peak gains mainly come from larger fitting batches; prefill is excluded. Vanilla speculation is faster for small 32K batches, and the MoE case is 1.2× slower than vLLM for one 32K request. The error bound is first-order under zero-mean, uncorrelated-error assumptions; mixed-precision verification does not guarantee BF16-identical outputs. Greedy decoding, three models, no reported independent-run uncertainty. Baseline FlashAttention fix verified; author implementation release not established."
+      }
+    }
+  ]
+}

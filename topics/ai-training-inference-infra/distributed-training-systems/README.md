@@ -5,6 +5,20 @@ Data/tensor/pipeline/expert/context parallelism, sharding and communication over
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
+
+### [Moodist: GPU Collectives as CPU-Driven Compiled Plans](<https://arxiv.org/abs/2612.45769>)
+
+Moodist’s new comparative study evaluates CPU-orchestrated, zero-copy communication plans that move tensor regions directly between GPU buffers. The results separate collective and model-resharding gains from smaller training-step improvements, helping assess when communication planning benefits a training deployment.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-30T11:01:50.592+00:00 · **Novelty:** new · **Tags:** GPU Collectives, RDMA, Tensor Resharding
+
+[Paper](<https://arxiv.org/pdf/2612.45769v1>) · [Code](<https://github.com/facebookresearch/moodist>)
+
+**Evidence:** research-paper; full-text. Read scientific pp 1–13 and Appendix A pp 19–20; viewed Tables 1–7. This is a newly disclosed GB300 evaluation of an older open library, not a new library release: pinned initial June 2025 README and November 2026 compile\_op docs predate the window. Across four 32–256 GPU configurations, BF16 collectives report 1.44–1.98× geometric-mean speedups over NCCL 2.30.7’s fastest tested buffer mode. A 671B-shaped transfer takes 496 ms versus DTensor’s 16,080 ms and chunk-matched send/recv’s 1,160 ms; its one-time compilation takes 74.2 s. December 29 deposit and Wednesday original announcement retained; earlier publication of this complete measured study was not established.
+
+**Limitations:** NCCL retains flight recording adding about 15 µs per call; Moodist has no equivalent recorder. Warm-up/compilation is excluded, and zero-copy requires Moodist-managed buffers. FSDP step gains are only 1.01–1.08×; some large collectives regress. CUDA graph capture is unsupported; NCCL gains about 10% from graphs in the cited TorchTitan configuration. Medians over iterations are not independent deployment repeats. Historical commit dates do not prove exact public visibility, and first-global study visibility remains unresolved.
+
 ## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
 
 ### [Obscura: Reshaping MoE Computation with Hidden Communication](<https://arxiv.org/abs/2612.44469>)

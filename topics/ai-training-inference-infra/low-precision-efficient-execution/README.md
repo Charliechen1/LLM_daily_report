@@ -5,6 +5,38 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
+
+### [DStream: Parallel Speculative Decoding with Streaming Target Features](<https://arxiv.org/abs/2612.46599>)
+
+DStream overlaps parallel draft generation and refinement with target verification by consuming hidden states as progressively deeper layers finish. It prepares likely next-block continuations early and revises them during the same verification pass, extending accepted prefixes while reducing drafting time on the critical path. The reported single-sequence gains use separate H20 GPUs for the target and drafter; a missed branch still requires a fresh fallback draft.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-30T11:01:50.592+00:00 · **Novelty:** new · **Tags:** speculative-decoding, parallel-drafting, latency
+
+**Public availability:** 2026-12-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.46599>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1-9; reference-only pp 9-12 were inspected without tracing every citation. Viewed actual Figure 2, Table 1 and Figure 7/Tables 3-4 on pp 4/7/9. Streaming intermediate and deeper target features support a shared two-pass drafter and early boundary-anchor rescoring. BF16 single-sequence Qwen3-4B/8B tests span seven math, code and dialogue benchmarks at T=0 and T=1. At matched block size 32, acceptance length and speed exceed DFlash in all 28 settings; Qwen3-8B greedy arithmetic-mean speedup over autoregressive decoding is 5.56x versus 4.60x, and sampling is 4.14x versus 3.51x. The December 29 deposit is retained; Wednesday December 30 originals plus the official Tuesday 20:00 ET schedule imply arXiv availability December 30 01:00Z, explicitly inferred.
+
+**Limitations:** The target and drafter use separate H20 GPUs; single-sequence latency factors do not establish equal-device cost, energy efficiency or batched-serving throughput. Baseline placement and draft-training/model implementation details are incomplete; no repeated-run confidence intervals, broad quality study or matching released implementation were verified. Rescoring selects branches only, while verification retains the original proposal probabilities; no independent numerical or sampling reproduction was performed. More branches can hurt: one AIME25/Qwen3-8B ablation has 71.08% overrun frequency but 0.30 ms mean overrun with three branches; five raise hit rate yet slow decoding. Highest or tied speed in 25 of 28 settings is scoped to the tested baselines.
+
+## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
+
+### [CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference](<https://arxiv.org/abs/2612.45583>)
+
+CacheSplice shares a GPU-resident low-bit KV cache between drafting and verification, fetching selected residual bits from host memory to refine important context entries. Its packed attention kernels and adaptive configuration increase long-context decoding capacity, while benchmark checks expose the accuracy and workload boundaries of approximate verification.
+
+**Published:** 2026-12-28 · **First seen:** 2026-12-30T11:01:50.592+00:00 · **Novelty:** new · **Tags:** KV Quantization, Self-Speculative Decoding, Long-Context Serving
+
+**Public availability:** 2026-12-30T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.45583v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pp 1–11 and viewed pp 5/10/11. On A100 40 GB, Llama-3.1-8B at 32K/64K/128K admits 18/11/5 requests versus vLLM’s 4/2/1 under the same memory limit, giving 2.5×/3.2×/3.3× peak decoding throughput. Table 3 reports 2.9 GiB GPU plus 6.0 GiB host KV versus 16.0 GiB GPU for one 128K request. Two dense models remain within 1.0 point of BF16 on tested RULER lengths and within 0.1 on mean LongBench. Original December 28 deposit is retained; Wednesday original announcements and the official schedule imply December 30 01:00Z arXiv posting.
+
+**Limitations:** Peak gains mainly come from larger fitting batches; prefill is excluded. Vanilla speculation is faster for small 32K batches, and the MoE case is 1.2× slower than vLLM for one 32K request. The error bound is first-order under zero-mean, uncorrelated-error assumptions; mixed-precision verification does not guarantee BF16-identical outputs. Greedy decoding, three models, no reported independent-run uncertainty. Baseline FlashAttention fix verified; author implementation release not established.
+
 ## [2026-12-27](../../../reports/2026/12/2026-12-27.md) — PARTIAL SEARCH
 
 ### [eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs](<https://arxiv.org/abs/2612.40642>)
