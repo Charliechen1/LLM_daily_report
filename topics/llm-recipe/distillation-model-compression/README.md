@@ -5,6 +5,22 @@ Knowledge/reasoning distillation, pruning, quantization algorithms and model mer
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [SM-OPD: Style-Matched On-Policy Distillation by Steering the Teacher](<https://arxiv.org/abs/2612.47903>)
+
+SM-OPD estimates a teacher activation direction from content-matched rewrites and uses it to score student rollouts in the student’s writing style. Matched Qwen math experiments improve distillation while preserving more of the student’s wording, suggesting a practical way to reduce stylistic interference in teacher feedback.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-31T11:03:21.508+00:00 · **Novelty:** new · **Tags:** On-Policy Distillation, Activation Steering, Teacher Compatibility
+
+**Public availability:** 2026-12-31T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.47903>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–9 and every Appendix A–M pp 12–26; directly viewed Figure 1 and Tables 1/14/15/19. Relative to identical Cal-OPD runs, teacher steering raises six-benchmark avg@16 means by 2.69 and 3.38 percentage points across three training seeds, with paired seed-and-problem bootstrap intervals \[1.40,4.05\] and \[1.76,5.04\]. Norm-matched random, whole-trace, masking and prompt controls support the matched-direction design. Original Thursday cs.LG listings and the official schedule imply December 31 01:00Z arXiv availability, explicitly inferred while retaining the December 29 deposit.
+
+**Limitations:** Evidence centers on Qwen math and hand-written pair-specific rewrite rules. Several reproduced baselines score 3–12 points below their published results; comparisons establish the steering effect within this recipe. At the main 20,480-token budget the 4B student remains 2.04 points below its initial mean. Representation assumptions are not derived, and the ideal content-preservation assumption fails on the base-model pair. Direction construction adds rollouts and teacher passes; second-pair wall time rises from 10.73 to 12.53 hours. No implementation release or independent reproduction was verified.
+
 ## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
 
 ### [A Few Advantage Signs Can Make or Break On-Policy Distillation](<https://arxiv.org/abs/2612.44503>)

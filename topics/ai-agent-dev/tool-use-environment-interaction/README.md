@@ -5,6 +5,20 @@ Tool selection/calling, APIs, code execution, browser/computer use and protocols
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [SQLAct: SQL as the Action Space for Web Agents](<https://arxiv.org/abs/2612.47759>)
+
+SQLAct represents a website as virtual tables and lets an agent act through SQL, while an engine translates queries and updates into the site's requests. Reusing a generated table specification and database optimizations shortens web workflows and improves success on two controlled web benchmarks.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-31T11:03:31.929+00:00 · **Novelty:** newly-discovered · **Tags:** Declarative actions, Web agents, Query optimization
+
+[Paper](<https://arxiv.org/pdf/2612.47759v1>) · [Code](<https://github.com/Liu-rj/SQLAct>)
+
+**Evidence:** research-paper; full-text. Read scientific pp 1–12 and viewed Figure 7, Figure 9 and Tables 3–4. On the same corrected 812 WebArena tasks, Sol SQLAct scores 87.4% at 20.6 s versus 83.1% at 33.8 s for Codex supplied the same site knowledge as functions; WebChoreArena scores are 88.3% versus 86.1%. Engine controls separate query optimization from the approximately 14-point success gain of the corrective agent loop. This is delayed discovery: a public December 29 branch event and pinned implementation README already expose the substantive system and results; the paper was deposited December 30. Exact first content visibility within December 29 is unresolved.
+
+**Limitations:** Six self-hosted sites, 99/812 and 42/532 task/check corrections, no reported repeated-run uncertainty. Offline table building takes about four hours per site and is excluded; costs assume cached prompt prefixes and latency excludes sign-in/reset/grading. Twenty synthetic builder tasks exactly or nearly match benchmark wording. Correct reads depend on complete bindings and conservative site filters; write receipts do not establish transaction atomicity. No independent reproduction.
+
 ## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
 
 ### [DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy](<https://arxiv.org/abs/2612.40869>)

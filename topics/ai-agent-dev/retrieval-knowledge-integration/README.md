@@ -5,6 +5,20 @@ RAG, agentic search, query rewriting, knowledge bases and external grounding.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [Reason2Vec: Dense Retrievers Can Teach Themselves with LLM Reasoning](<https://arxiv.org/abs/2612.47471>)
+
+Reason2Vec trains a dense retriever’s single query vector to match rankings produced by the same encoder reading LLM-written reasoning token by token. This moves a useful reasoning signal into training, enabling retrieval from the original query without a separate reasoning-generation call. Its released 4B model improves ranking on the tested benchmarks, while a separate deep-research adaptation does not improve final answers over AgentIR.
+
+**Published:** 2026-12-29 · **First seen:** 2026-12-31T11:03:21.468+00:00 · **Novelty:** newly-discovered · **Tags:** Dense Retrieval, Self-Distillation, Privileged Information
+
+[Paper](<https://arxiv.org/abs/2612.47471>) · [Code](<https://github.com/DataScienceUIBK/Reason2Vec>) · [Project](<https://huggingface.co/DataScience-UIBK/Reason2Vec-4B>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–9 and appendices pp 12–19; inspected reference pages 9–12 without tracing each citation. Viewed actual Figure 2, Tables 1–2, Tables 9–10 and Tables 15–16 on pp 4/6/13/18. The shared, detached token-level teacher combines late-interaction reasoning scores with current student scores; graded positives, added data and a frozen 8B teacher also contribute. A matched final query-teacher replacement lowers BRIGHT nDCG@10 from 44.47 to 43.37; the released full recipe reaches 44.5 versus 38.3 for the strongest reported single-pass comparator. One epoch takes 4 h 41 min on 8 H100 GPUs, excluding supporting model/data preparation. Code, model card, weights listing and training-data metadata were verified; implementation was read statically, not executed. Delayed discovery: the complete study and artifacts were already public on December 29, within the 72-hour lookback. A public PushEvent pins the current README head to December 29; the earlier immutable README differs only in two navigation links. Preserve the December 29 paper deposit; the later arXiv announcement is not claimed as first global availability.
+
+**Limitations:** Headline BRIGHT results use pre-November label revision 3066d29, with substantial published-baseline and training-corpus overlap caveats; revised labels yield 44.72 according to the authors’ repository. BRIGHT has no development split, cumulative ablations combine multiple changes, and the final query-teacher control retains an 8B teacher trained with privileged reasoning. Reported per-query significance is uncorrected for multiple comparisons and does not quantify full retraining variability. Agent instructions were tuned on 240 BRIGHT questions; main agent headlines include all questions, while held-out comparisons are separately reported. The pooled-teacher deep-research adaptation is a distinct model: two-run BrowseComp-Plus mean accuracy is 79.10% versus AgentIR’s 79.34%, with no clear final-answer improvement. Medical-only results are below the 8B comparator; the agent loop adds substantial latency. No independent reproduction was performed.
+
 ## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
 
 ### [After the Lookup: Temporal Query Rebasing for Long-Horizon Memory](<https://arxiv.org/abs/2612.45998>)

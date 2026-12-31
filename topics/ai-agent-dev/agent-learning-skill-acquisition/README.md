@@ -5,6 +5,20 @@ Learning from trajectories/feedback, skill generation/reuse, experience and self
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses](<https://arxiv.org/abs/2612.48915>)
+
+EviMap's new study evaluates an evidence memory that compares repeated task outcomes before crediting a harness edit with a fix. Separating overall gains from confirmed fixes helps prevent random successes from misdirecting later optimization, with measured benefits concentrated on two document-question-answering benchmarks.
+
+**Published:** 2026-12-30 · **First seen:** 2026-12-31T11:03:21.468+00:00 · **Novelty:** new · **Tags:** Harness optimization, Evidence memory, Run variance
+
+[Paper](<https://arxiv.org/pdf/2612.48915v1>) · [Code](<https://github.com/EviMap/EviMap>) · [Project](<https://huggingface.co/datasets/YanZhanPKU/EviMap-Harnesses>)
+
+**Evidence:** research-paper; full-text. Read main pp 1–11 and scientific Appendices A–F pp 14–23; viewed Figures 2/6 and Tables 1/4/8. Three searches per method with a fixed Qwen3.8-27B executor give 64.8% OfficeQA and 41.7% BrowseComp-Plus accuracy, 6.3 and 8.6 points above the adapted Meta-Harness baseline. Holding evaluation rules fixed, the map plus proposal guidance raises OfficeQA from 62.6% to 64.8%. Retesting 63 apparent fixes exposes stochastic parent successes. The library and evolved harnesses existed publicly December 14; this December 30 paper adds the comparative study, independent retests and conditional analysis, while a December 30 public code push adds three comparison arms. It is not a new library release.
+
+**Limitations:** Only three searches, one executor and adapted baselines; settings were fixed after OfficeQA experiments. Map and guidance effects are coupled. On AppWorld Normal, EviMap falls to 93.9% versus 96.2% without search. Pooling ancestor histories can underestimate the current parent; the bias result assumes one fixed screening round, complete outcomes and a fresh rerun. Accepting an edit does not prove each credited causal fix. Earlier comparative content outside inspected artifacts remains unresolved; no independent reproduction.
+
 ## [2026-12-25](../../../reports/2026/12/2026-12-25.md) — PARTIAL SEARCH
 
 ### [TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments](<https://arxiv.org/abs/2612.40269>)

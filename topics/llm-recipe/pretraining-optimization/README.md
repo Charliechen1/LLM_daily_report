@@ -5,6 +5,22 @@ Objectives, optimizers, learning rates, batch sizes and training stability.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing](<https://arxiv.org/abs/2612.49105>)
+
+This study proves that the Switch loss for top-1 routing can favor assigning tokens to roughly half the experts while placing soft probability on unused experts. Released-checkpoint measurements and controlled language-model training show why actual dispatch loads must be checked alongside the auxiliary loss.
+
+**Published:** 2026-12-30 · **First seen:** 2026-12-31T11:03:21.508+00:00 · **Novelty:** new · **Tags:** Mixture of Experts, Load Balancing, Optimization Geometry
+
+**Public availability:** 2026-12-31T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/abs/2612.49105>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–10 and all Appendices A–I pp 14–24; directly viewed Figure 1 and Tables 1/8. The sharp top-1 infimum is N/floor((N+1)^2/4) for N≥3 under unrestricted routers, with a separate finite-batch treatment. Selected held-out C4 layers exhibit losses below one, and three paired 150M-model training seeds on 16.8M tokens reproduce below-one losses with unused experts. The original Thursday cs.LG batch plus the official Wednesday 20:00 Eastern schedule supports inferred December 31 01:00Z arXiv availability, retaining the December 30 deposit.
+
+**Limitations:** The theorem characterizes what the scalar permits, not which optimum task-driven training will reach. In the controlled coefficient sweep, stronger regularization actually improves hard-load balance; a lower loss does not imply worse balance either. Public layers were selected on preliminary data, and zero dispatch concerns the evaluated tokens. Top-k and bias-assisted routing differ from the exact top-1 theorem. Lean verification is author-reported; the promised code/proof repository returns 404, and no proof build or experiment was reproduced.
+
 ## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
 
 ### [Re-injecting the Normalized Token Embedding Stabilizes Transformer Training at High Learning Rates](<https://arxiv.org/abs/2612.45945>)

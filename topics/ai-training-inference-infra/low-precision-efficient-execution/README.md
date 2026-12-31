@@ -5,6 +5,22 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [WaveFit: Wave-Aware Split Selection for INT4 KV-Cache Decode Attention](<https://arxiv.org/abs/2612.48034>)
+
+WaveFit assigns attention splits by each sequence’s length and models the cost of additional GPU execution waves, using smaller thread blocks to expose more parallelism. Its Hopper implementation speeds up INT4 KV-cache decoding for long, mixed-length batches, with smaller gains against tuned baselines.
+
+**Published:** 2026-12-30 · **First seen:** 2026-12-31T11:03:21.508+00:00 · **Novelty:** new · **Tags:** INT4 KV Cache, Decode Attention, GPU Scheduling
+
+**Public availability:** 2026-12-31T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.LG/new?skip=0&show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.48034v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pp 1–8 and inspected original pp 3/6/8. A calibrated execution-and-reduction model selects proportional splits across wave budgets, while smaller blocks double FP16 wave capacity on H200. Across 94 trace-derived mixed-length batches, median kernel speedup is 2.87× over default FOSCAR and 1.61× over its fastest measured split assignment; 58 additional validation batches preserve the ordering. In vLLM 0.28 with CUDA graphs, Qwen2.5-7B-Instruct-1M and Llama-3.1-8B-Instruct deliver 1.65–1.85× decoding throughput at an 80 GiB KV budget, including host split selection and KV writes. Original December 30 submission is retained; Thursday original LG listing plus the official schedule imply December 31 01:00Z posting.
+
+**Limitations:** One H200, head dimension 128 and six calibrated grouped-query-attention configurations; the kernel requires Hopper and portability may require recalibration. Throughput is decode-only with no online arrival/SLO study; chunked prefill and prefix caching are disabled. The authors integrate FOSCAR themselves and check its attention latency; tuning materially narrows the headline gain. A kernel-variant validation regresses on 30/236 batches, worst 47%, against its safer FP16 variant. Llama MATH-500 drops 2.53 points with a 95% interval of −6.07 to +0.93. Effective bandwidth counts logical KV bytes once, not all physical traffic. No author implementation release or independent reproduction verified.
+
 ## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
 
 ### [DStream: Parallel Speculative Decoding with Streaming Target Features](<https://arxiv.org/abs/2612.46599>)

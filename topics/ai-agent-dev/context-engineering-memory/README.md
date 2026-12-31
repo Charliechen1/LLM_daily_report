@@ -5,6 +5,22 @@ Context organization/compression, working memory, long-term memory and state.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory](<https://arxiv.org/abs/2612.47959>)
+
+SparseMem uses learned sparse representations to search conversational history and build links between related or neighboring turns without language-model extraction calls. Following those links and arranging retrieved evidence improves recall at matched retrieval depths, with answer gains depending on the reader's context budget and layout.
+
+**Published:** 2026-12-30 · **First seen:** 2026-12-31T11:03:21.468+00:00 · **Novelty:** new · **Tags:** Conversational memory, Sparse retrieval, Evidence organization
+
+**Public availability:** 2026-12-31T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.47959v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pp 1–11 and viewed Figure 1 and Tables III–VII/X. At 30 retrieved turns, LoCoMo recall is 0.944 versus HippoRAG 0.869 and BEAM 100K is 0.638 versus 0.579. Same-encoder ablations support a structural retrieval contribution; LoCoMo answer score falls from 0.784 to 0.762 when only context organization is removed. The 150–3,600× construction claim compares a single-GPU full pipeline with modeled serial LLM-call time. Code is promised after acceptance, without a verified public release link. Original December 30 deposit retained; native Thursday original listing plus official schedule imply December 31 01:00Z arXiv availability, explicitly inferred.
+
+**Limitations:** One reader answer and judgment per question, layouts and budgets tuned on LoCoMo/BEAM 100K, and different baseline reader budgets confound broad answer comparisons. BEAM supplies only user turns to this reader, losing assistant-only evidence. Retrieval ablations do not significantly improve BEAM 100K answers; LongMemEval answer differences are not significant. At 10M tokens recall@30 is only 0.200. Timing uses an API fit rather than matched local deployments; no independent reproduction.
+
 ## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
 
 ### [Don't Summarize, Tether: Breaking Epistemic Decoupling in Long-Horizon Search Agents](<https://arxiv.org/abs/2612.44278>)

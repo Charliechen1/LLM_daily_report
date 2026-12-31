@@ -5,6 +5,22 @@ GPU kernels, operator fusion, compilation, execution graphs and hardware adaptat
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [Faster Muse Spark Open decoding on AMD MI350X with TLX kernels](<https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/>)
+
+Meta and AMD evaluate TLX kernels that fuse decoder stages and communication while distributing each expert’s work across eight MI350X GPUs. The new end-to-end Muse Spark Open study reports faster decoding and paired quality checks over an older implementation, at a substantial weight-memory and KV-capacity cost.
+
+**Published:** 2026-12-30 · **First seen:** 2026-12-31T11:03:29.924+00:00 · **Novelty:** new · **Tags:** AMD MI350X, Kernel Fusion, MoE Serving
+
+**Public availability:** 2026-12-30T17:00:07Z (dated primary source). [Timing source](<https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/>)
+
+[Blog](<https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/>) · [Code](<https://github.com/zztbit/sglang/tree/muse-fbtriton-tlx>)
+
+**Evidence:** engineering-report; full-text. Read the complete engineering body, Tables 1–3 and reproduction appendix; inspected original Figures 1/3/4/6. For Muse Spark Open’s MXFP4 checkpoint on eight MI350X GPUs, matched SGLang 1.0.0 recipe flags and roughly 8K-input/1K-output requests, Table 1 reports TPOT 9.34→3.59 ms at batch 1 and 25.38→20.47 ms at 64. Tensor-parallel expert work, FP8 attention, fused boundaries and a one-launch decoder layer contribute; five paired benchmark intervals include zero. Publisher metadata establishes December 30 17:00:07Z. This is a new complete performance/quality study of older code: December 7/9 PR \#5665 reports synthetic layers and explicitly leaves real-checkpoint/end-to-end tests pending; pinned December 4/10 run-kit READMEs describe mechanisms/commands without matching study tables.
+
+**Limitations:** The integration raises load-time weights from 87.4 to 186.5 GB per GPU and shrinks the KV pool from 19.2M to 3.1M tokens, limiting inference beyond the tested context/concurrency. One model and eight-GPU AMD configuration; custom SGLang integration and bundled TLX compiler, with slower plugin builds noted. Quality intervals containing zero do not prove equivalence, and changed FP32 summation can alter long outputs. Table 1/prose/reproduction kit say three runs, while Figure 1’s footer says six; the record uses Table 1’s protocol and retains this inconsistency. Older code dates do not establish exact public visibility of every result; no earlier complete matched study was established. No independent reproduction.
+
 ## [2026-12-29](../../../reports/2026/12/2026-12-29.md) — PARTIAL SEARCH
 
 ### [Batch-Invariant LLM Serving by Fixing the Reduction Order in GPU Kernels](<https://arxiv.org/abs/2612.41668>)

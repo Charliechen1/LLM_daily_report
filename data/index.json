@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2026-12-31",
+      "path": "reports/2026/12/2026-12-31.md",
+      "source": "data/reports/2026/12/2026-12-31.json",
+      "search_status": "partial",
+      "entries": 9
+    },
+    {
       "date": "2026-12-30",
       "path": "reports/2026/12/2026-12-30.md",
       "source": "data/reports/2026/12/2026-12-30.json",
@@ -656,6 +663,332 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.49105",
+      "title": "When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing",
+      "category": "1.3",
+      "tags": [
+        "Mixture of Experts",
+        "Load Balancing",
+        "Optimization Geometry"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2026-12-31T11:03:21.508+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.49105",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.49105"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-31T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "This study proves that the Switch loss for top-1 routing can favor assigning tokens to roughly half the experts while placing soft probability on unused experts.",
+        "Released-checkpoint measurements and controlled language-model training show why actual dispatch loads must be checked alongside the auxiliary loss."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–10 and all Appendices A–I pp 14–24; directly viewed Figure 1 and Tables 1/8. The sharp top-1 infimum is N/floor((N+1)^2/4) for N≥3 under unrestricted routers, with a separate finite-batch treatment. Selected held-out C4 layers exhibit losses below one, and three paired 150M-model training seeds on 16.8M tokens reproduce below-one losses with unused experts. The original Thursday cs.LG batch plus the official Wednesday 20:00 Eastern schedule supports inferred December 31 01:00Z arXiv availability, retaining the December 30 deposit.",
+        "limitations": "The theorem characterizes what the scalar permits, not which optimum task-driven training will reach. In the controlled coefficient sweep, stronger regularization actually improves hard-load balance; a lower loss does not imply worse balance either. Public layers were selected on preliminary data, and zero dispatch concerns the evaluated tokens. Top-k and bias-assisted routing differ from the exact top-1 theorem. Lean verification is author-reported; the promised code/proof repository returns 404, and no proof build or experiment was reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.47903",
+      "title": "SM-OPD: Style-Matched On-Policy Distillation by Steering the Teacher",
+      "category": "1.8",
+      "tags": [
+        "On-Policy Distillation",
+        "Activation Steering",
+        "Teacher Compatibility"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-31T11:03:21.508+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.47903",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.47903"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-31T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "SM-OPD estimates a teacher activation direction from content-matched rewrites and uses it to score student rollouts in the student’s writing style.",
+        "Matched Qwen math experiments improve distillation while preserving more of the student’s wording, suggesting a practical way to reduce stylistic interference in teacher feedback."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–9 and every Appendix A–M pp 12–26; directly viewed Figure 1 and Tables 1/14/15/19. Relative to identical Cal-OPD runs, teacher steering raises six-benchmark avg@16 means by 2.69 and 3.38 percentage points across three training seeds, with paired seed-and-problem bootstrap intervals [1.40,4.05] and [1.76,5.04]. Norm-matched random, whole-trace, masking and prompt controls support the matched-direction design. Original Thursday cs.LG listings and the official schedule imply December 31 01:00Z arXiv availability, explicitly inferred while retaining the December 29 deposit.",
+        "limitations": "Evidence centers on Qwen math and hand-written pair-specific rewrite rules. Several reproduced baselines score 3–12 points below their published results; comparisons establish the steering effect within this recipe. At the main 20,480-token budget the 4B student remains 2.04 points below its initial mean. Representation assumptions are not derived, and the ideal content-preservation assumption fails on the base-model pair. Direction construction adds rollouts and teacher passes; second-pair wall time rises from 10.73 to 12.53 hours. No implementation release or independent reproduction was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.47759",
+      "title": "SQLAct: SQL as the Action Space for Web Agents",
+      "category": "2.2",
+      "tags": [
+        "Declarative actions",
+        "Web agents",
+        "Query optimization"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-31T11:03:31.929+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.47759",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.47759v1",
+        "code": "https://github.com/Liu-rj/SQLAct"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "SQLAct represents a website as virtual tables and lets an agent act through SQL, while an engine translates queries and updates into the site's requests.",
+        "Reusing a generated table specification and database optimizations shortens web workflows and improves success on two controlled web benchmarks."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp 1–12 and viewed Figure 7, Figure 9 and Tables 3–4. On the same corrected 812 WebArena tasks, Sol SQLAct scores 87.4% at 20.6 s versus 83.1% at 33.8 s for Codex supplied the same site knowledge as functions; WebChoreArena scores are 88.3% versus 86.1%. Engine controls separate query optimization from the approximately 14-point success gain of the corrective agent loop. This is delayed discovery: a public December 29 branch event and pinned implementation README already expose the substantive system and results; the paper was deposited December 30. Exact first content visibility within December 29 is unresolved.",
+        "limitations": "Six self-hosted sites, 99/812 and 42/532 task/check corrections, no reported repeated-run uncertainty. Offline table building takes about four hours per site and is excluded; costs assume cached prompt prefixes and latency excludes sign-in/reset/grading. Twenty synthetic builder tasks exactly or nearly match benchmark wording. Correct reads depend on complete bindings and conservative site filters; write receipts do not establish transaction atomicity. No independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.47959",
+      "title": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
+      "category": "2.3",
+      "tags": [
+        "Conversational memory",
+        "Sparse retrieval",
+        "Evidence organization"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2026-12-31T11:03:21.468+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.47959",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.47959v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-31T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "SparseMem uses learned sparse representations to search conversational history and build links between related or neighboring turns without language-model extraction calls.",
+        "Following those links and arranging retrieved evidence improves recall at matched retrieval depths, with answer gains depending on the reader's context budget and layout."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp 1–11 and viewed Figure 1 and Tables III–VII/X. At 30 retrieved turns, LoCoMo recall is 0.944 versus HippoRAG 0.869 and BEAM 100K is 0.638 versus 0.579. Same-encoder ablations support a structural retrieval contribution; LoCoMo answer score falls from 0.784 to 0.762 when only context organization is removed. The 150–3,600× construction claim compares a single-GPU full pipeline with modeled serial LLM-call time. Code is promised after acceptance, without a verified public release link. Original December 30 deposit retained; native Thursday original listing plus official schedule imply December 31 01:00Z arXiv availability, explicitly inferred.",
+        "limitations": "One reader answer and judgment per question, layouts and budgets tuned on LoCoMo/BEAM 100K, and different baseline reader budgets confound broad answer comparisons. BEAM supplies only user turns to this reader, losing assistant-only evidence. Retrieval ablations do not significantly improve BEAM 100K answers; LongMemEval answer differences are not significant. At 10M tokens recall@30 is only 0.200. Timing uses an API fit rather than matched local deployments; no independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.47471",
+      "title": "Reason2Vec: Dense Retrievers Can Teach Themselves with LLM Reasoning",
+      "category": "2.4",
+      "tags": [
+        "Dense Retrieval",
+        "Self-Distillation",
+        "Privileged Information"
+      ],
+      "published_on": "2026-12-29",
+      "first_seen_at": "2026-12-31T11:03:21.468+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.47471",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.47471",
+        "code": "https://github.com/DataScienceUIBK/Reason2Vec",
+        "project": "https://huggingface.co/DataScience-UIBK/Reason2Vec-4B"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Reason2Vec trains a dense retriever’s single query vector to match rankings produced by the same encoder reading LLM-written reasoning token by token.",
+        "This moves a useful reasoning signal into training, enabling retrieval from the original query without a separate reasoning-generation call.",
+        "Its released 4B model improves ranking on the tested benchmarks, while a separate deep-research adaptation does not improve final answers over AgentIR."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–9 and appendices pp 12–19; inspected reference pages 9–12 without tracing each citation. Viewed actual Figure 2, Tables 1–2, Tables 9–10 and Tables 15–16 on pp 4/6/13/18. The shared, detached token-level teacher combines late-interaction reasoning scores with current student scores; graded positives, added data and a frozen 8B teacher also contribute. A matched final query-teacher replacement lowers BRIGHT nDCG@10 from 44.47 to 43.37; the released full recipe reaches 44.5 versus 38.3 for the strongest reported single-pass comparator. One epoch takes 4 h 41 min on 8 H100 GPUs, excluding supporting model/data preparation. Code, model card, weights listing and training-data metadata were verified; implementation was read statically, not executed. Delayed discovery: the complete study and artifacts were already public on December 29, within the 72-hour lookback. A public PushEvent pins the current README head to December 29; the earlier immutable README differs only in two navigation links. Preserve the December 29 paper deposit; the later arXiv announcement is not claimed as first global availability.",
+        "limitations": "Headline BRIGHT results use pre-November label revision 3066d29, with substantial published-baseline and training-corpus overlap caveats; revised labels yield 44.72 according to the authors’ repository. BRIGHT has no development split, cumulative ablations combine multiple changes, and the final query-teacher control retains an 8B teacher trained with privileged reasoning. Reported per-query significance is uncorrected for multiple comparisons and does not quantify full retraining variability. Agent instructions were tuned on 240 BRIGHT questions; main agent headlines include all questions, while held-out comparisons are separately reported. The pooled-teacher deep-research adaptation is a distinct model: two-run BrowseComp-Plus mean accuracy is 79.10% versus AgentIR’s 79.34%, with no clear final-answer improvement. Medical-only results are below the 8B comparator; the agent loop adds substantial latency. No independent reproduction was performed."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.48915",
+      "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+      "category": "2.5",
+      "tags": [
+        "Harness optimization",
+        "Evidence memory",
+        "Run variance"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2026-12-31T11:03:21.468+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.48915",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.48915v1",
+        "code": "https://github.com/EviMap/EviMap",
+        "project": "https://huggingface.co/datasets/YanZhanPKU/EviMap-Harnesses"
+      },
+      "novelty": "new",
+      "summary": [
+        "EviMap's new study evaluates an evidence memory that compares repeated task outcomes before crediting a harness edit with a fix.",
+        "Separating overall gains from confirmed fixes helps prevent random successes from misdirecting later optimization, with measured benefits concentrated on two document-question-answering benchmarks."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main pp 1–11 and scientific Appendices A–F pp 14–23; viewed Figures 2/6 and Tables 1/4/8. Three searches per method with a fixed Qwen3.8-27B executor give 64.8% OfficeQA and 41.7% BrowseComp-Plus accuracy, 6.3 and 8.6 points above the adapted Meta-Harness baseline. Holding evaluation rules fixed, the map plus proposal guidance raises OfficeQA from 62.6% to 64.8%. Retesting 63 apparent fixes exposes stochastic parent successes. The library and evolved harnesses existed publicly December 14; this December 30 paper adds the comparative study, independent retests and conditional analysis, while a December 30 public code push adds three comparison arms. It is not a new library release.",
+        "limitations": "Only three searches, one executor and adapted baselines; settings were fixed after OfficeQA experiments. Map and guidance effects are coupled. On AppWorld Normal, EviMap falls to 93.9% versus 96.2% without search. Pooling ancestor histories can underestimate the current parent; the bias result assumes one fixed screening round, complete outcomes and a fresh rerun. Accepting an edit does not prove each credited causal fix. Earlier comparative content outside inspected artifacts remains unresolved; no independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.48839",
+      "title": "InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains",
+      "category": "3.4",
+      "tags": [
+        "Reproducible Inference",
+        "KV Compression",
+        "Speculative Decoding"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2026-12-31T11:03:21.508+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.48839",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.48839v1",
+        "project": "https://yhcsk.github.io/InvariKV/"
+      },
+      "novelty": "new",
+      "summary": [
+        "InvariKV makes a quantized, evicting KV cache depend only on committed token positions, allowing speculation and request preemption to preserve outputs at a fixed engine configuration.",
+        "This lets long reasoning workloads trade cache memory for throughput while keeping runs reproducible, with exactness defined relative to the compressed-cache model."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main pp 1–13 and all scientific Appendices A–L pp 17–24; viewed original pp 4/8/9/17/24. Five rules combine commit-only votes, position-anchored state transitions, boundary-truncated verification, fixed numerics and keyed randomness. All 4,747 reported comparisons, including 3,550 evicting chains, preserve outputs across tested schedules at a fixed slot count. One A100-PCIe-40GB and four logical CPU cores give 1.08–1.32× end-to-end throughput versus fastest tested vLLM 0.32.0 on selected long-chain sets at matched peak memory; seed-averaged accuracy differs by −0.7 to +1.1 points across four settings. The dated project repository and immutable initial page predate the arXiv deposit within December 30; exact first global visibility is not established, so no later arXiv timestamp is substituted.",
+        "limitations": "Exactness is to the lossy compressed-cache model, at a fixed slot count and kernel configuration, not to BF16 outputs or arbitrary hardware. The proof also assumes per-position kernels ignore slot, step offset and neighbors; that assumption is empirically checked rather than derived from the rules. Cross-GPU comparisons use A100 instances; other GPU architectures, tensor parallelism, models above 14B and a full RL run are not evaluated. Short chains and low loads favor vLLM; at 2.90 requests/min, p90 first-token delay is 474 s versus 86 s. Small math sets cannot exclude several-point losses on long-chain subsets, and generated lengths differ across engines. No author implementation release or independent reproduction verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels",
+      "title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+      "category": "3.5",
+      "tags": [
+        "AMD MI350X",
+        "Kernel Fusion",
+        "MoE Serving"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2026-12-31T11:03:29.924+00:00",
+      "canonical_url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+      "links": {
+        "blog": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+        "code": "https://github.com/zztbit/sglang/tree/muse-fbtriton-tlx"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-30T17:00:07Z",
+        "basis": "dated-source",
+        "sources": [
+          "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/"
+        ]
+      },
+      "summary": [
+        "Meta and AMD evaluate TLX kernels that fuse decoder stages and communication while distributing each expert’s work across eight MI350X GPUs.",
+        "The new end-to-end Muse Spark Open study reports faster decoding and paired quality checks over an older implementation, at a substantial weight-memory and KV-capacity cost."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Read the complete engineering body, Tables 1–3 and reproduction appendix; inspected original Figures 1/3/4/6. For Muse Spark Open’s MXFP4 checkpoint on eight MI350X GPUs, matched SGLang 1.0.0 recipe flags and roughly 8K-input/1K-output requests, Table 1 reports TPOT 9.34→3.59 ms at batch 1 and 25.38→20.47 ms at 64. Tensor-parallel expert work, FP8 attention, fused boundaries and a one-launch decoder layer contribute; five paired benchmark intervals include zero. Publisher metadata establishes December 30 17:00:07Z. This is a new complete performance/quality study of older code: December 7/9 PR #5665 reports synthetic layers and explicitly leaves real-checkpoint/end-to-end tests pending; pinned December 4/10 run-kit READMEs describe mechanisms/commands without matching study tables.",
+        "limitations": "The integration raises load-time weights from 87.4 to 186.5 GB per GPU and shrinks the KV pool from 19.2M to 3.1M tokens, limiting inference beyond the tested context/concurrency. One model and eight-GPU AMD configuration; custom SGLang integration and bundled TLX compiler, with slower plugin builds noted. Quality intervals containing zero do not prove equivalence, and changed FP32 summation can alter long outputs. Table 1/prose/reproduction kit say three runs, while Figure 1’s footer says six; the record uses Table 1’s protocol and retains this inconsistency. Older code dates do not establish exact public visibility of every result; no earlier complete matched study was established. No independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.48034",
+      "title": "WaveFit: Wave-Aware Split Selection for INT4 KV-Cache Decode Attention",
+      "category": "3.6",
+      "tags": [
+        "INT4 KV Cache",
+        "Decode Attention",
+        "GPU Scheduling"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2026-12-31T11:03:21.508+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.48034",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.48034v1"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2026-12-31T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.LG/new?skip=0&show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "WaveFit assigns attention splits by each sequence’s length and models the cost of additional GPU execution waves, using smaller thread blocks to expose more parallelism.",
+        "Its Hopper implementation speeds up INT4 KV-cache decoding for long, mixed-length batches, with smaller gains against tuned baselines."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp 1–8 and inspected original pp 3/6/8. A calibrated execution-and-reduction model selects proportional splits across wave budgets, while smaller blocks double FP16 wave capacity on H200. Across 94 trace-derived mixed-length batches, median kernel speedup is 2.87× over default FOSCAR and 1.61× over its fastest measured split assignment; 58 additional validation batches preserve the ordering. In vLLM 0.28 with CUDA graphs, Qwen2.5-7B-Instruct-1M and Llama-3.1-8B-Instruct deliver 1.65–1.85× decoding throughput at an 80 GiB KV budget, including host split selection and KV writes. Original December 30 submission is retained; Thursday original LG listing plus the official schedule imply December 31 01:00Z posting.",
+        "limitations": "One H200, head dimension 128 and six calibrated grouped-query-attention configurations; the kernel requires Hopper and portability may require recalibration. Throughput is decode-only with no online arrival/SLO study; chunked prefill and prefix caching are disabled. The authors integrate FOSCAR themselves and check its attention latency; tuning materially narrows the headline gain. A kernel-variant validation regresses on 30/236 batches, worst 47%, against its safer FP16 variant. Llama MATH-500 drops 2.53 points with a 95% interval of −6.07 to +0.93. Effective bandwidth counts logical KV bytes once, not all physical traffic. No author implementation release or independent reproduction verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2026-12-31",
+      "report_path": "reports/2026/12/2026-12-31.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.45945",
       "title": "Re-injecting the Normalized Token Embedding Stabilizes Transformer Training at High Learning Rates",
@@ -24681,7 +25014,7 @@
       "group": "llm-recipe",
       "title": "Pretraining & Optimization",
       "path": "topics/llm-recipe/pretraining-optimization/README.md",
-      "count": 28
+      "count": 29
     },
     {
       "id": "1.4",
@@ -24716,7 +25049,7 @@
       "group": "llm-recipe",
       "title": "Distillation & Model Compression",
       "path": "topics/llm-recipe/distillation-model-compression/README.md",
-      "count": 37
+      "count": 38
     },
     {
       "id": "1.9",
@@ -24744,28 +25077,28 @@
       "group": "ai-agent-dev",
       "title": "Tool Use & Environment Interaction",
       "path": "topics/ai-agent-dev/tool-use-environment-interaction/README.md",
-      "count": 17
+      "count": 18
     },
     {
       "id": "2.3",
       "group": "ai-agent-dev",
       "title": "Context Engineering & Memory",
       "path": "topics/ai-agent-dev/context-engineering-memory/README.md",
-      "count": 31
+      "count": 32
     },
     {
       "id": "2.4",
       "group": "ai-agent-dev",
       "title": "Retrieval & Knowledge Integration",
       "path": "topics/ai-agent-dev/retrieval-knowledge-integration/README.md",
-      "count": 12
+      "count": 13
     },
     {
       "id": "2.5",
       "group": "ai-agent-dev",
       "title": "Agent Learning & Skill Acquisition",
       "path": "topics/ai-agent-dev/agent-learning-skill-acquisition/README.md",
-      "count": 31
+      "count": 32
     },
     {
       "id": "2.6",
@@ -24814,21 +25147,21 @@
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 41
+      "count": 42
     },
     {
       "id": "3.5",
       "group": "ai-training-inference-infra",
       "title": "Kernels, Compilers & Runtimes",
       "path": "topics/ai-training-inference-infra/kernels-compilers-runtimes/README.md",
-      "count": 40
+      "count": 41
     },
     {
       "id": "3.6",
       "group": "ai-training-inference-infra",
       "title": "Low-Precision & Efficient Execution",
       "path": "topics/ai-training-inference-infra/low-precision-efficient-execution/README.md",
-      "count": 19
+      "count": 20
     },
     {
       "id": "3.7",

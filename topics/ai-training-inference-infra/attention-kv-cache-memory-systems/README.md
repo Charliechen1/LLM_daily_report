@@ -5,6 +5,20 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
+
+### [InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains](<https://arxiv.org/abs/2612.48839>)
+
+InvariKV makes a quantized, evicting KV cache depend only on committed token positions, allowing speculation and request preemption to preserve outputs at a fixed engine configuration. This lets long reasoning workloads trade cache memory for throughput while keeping runs reproducible, with exactness defined relative to the compressed-cache model.
+
+**Published:** 2026-12-30 · **First seen:** 2026-12-31T11:03:21.508+00:00 · **Novelty:** new · **Tags:** Reproducible Inference, KV Compression, Speculative Decoding
+
+[Paper](<https://arxiv.org/pdf/2612.48839v1>) · [Project](<https://yhcsk.github.io/InvariKV/>)
+
+**Evidence:** research-paper; full-text. Read main pp 1–13 and all scientific Appendices A–L pp 17–24; viewed original pp 4/8/9/17/24. Five rules combine commit-only votes, position-anchored state transitions, boundary-truncated verification, fixed numerics and keyed randomness. All 4,747 reported comparisons, including 3,550 evicting chains, preserve outputs across tested schedules at a fixed slot count. One A100-PCIe-40GB and four logical CPU cores give 1.08–1.32× end-to-end throughput versus fastest tested vLLM 0.32.0 on selected long-chain sets at matched peak memory; seed-averaged accuracy differs by −0.7 to +1.1 points across four settings. The dated project repository and immutable initial page predate the arXiv deposit within December 30; exact first global visibility is not established, so no later arXiv timestamp is substituted.
+
+**Limitations:** Exactness is to the lossy compressed-cache model, at a fixed slot count and kernel configuration, not to BF16 outputs or arbitrary hardware. The proof also assumes per-position kernels ignore slot, step offset and neighbors; that assumption is empirically checked rather than derived from the rules. Cross-GPU comparisons use A100 instances; other GPU architectures, tensor parallelism, models above 14B and a full RL run are not evaluated. Short chains and low loads favor vLLM; at 2.90 requests/min, p90 first-token delay is 474 s versus 86 s. Small math sets cannot exclude several-point losses on long-chain subsets, and generated lengths differ across engines. No author implementation release or independent reproduction verified.
+
 ## [2026-12-26](../../../reports/2026/12/2026-12-26.md) — PARTIAL SEARCH
 
 ### [RIVUS: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed](<https://arxiv.org/abs/2612.40458>)
