@@ -5,6 +5,22 @@ RLHF, RLVR, policy optimization, reasoning training, tool use and multi-turn age
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [What Expert Tasks Teach Inkling: Reinforcement Learning for Professional Work](<https://arxiv.org/abs/2612.49801>)
+
+Surge post-trains four Inkling 2 Small specialists on 3,874 expert-written workplace tasks, combining plain and importance-weighted rubric rewards. In the Dayjob evaluation harness, the authors report higher pass rates in healthcare, finance, law and tax, with analyses suggesting that trained models more often turn discovered issues into the final decision.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:08.146+00:00 · **Novelty:** new · **Tags:** Expert Rubrics, Professional Work, Reinforcement Learning
+
+**Public availability:** 2027-01-01T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/group/1/create/1>)
+
+[Paper](<https://arxiv.org/abs/2612.49801>) · [Code](<https://github.com/surge-ai/dayjob>)
+
+**Evidence:** research-paper; full-text. Read scientific pp 1–10 and references pp 10–11, including reward formula, run selection, 301-task evaluation, false-statement check and selected-task analyses; viewed actual Table 3 on p 6. Four LoRA specialists use 432–1,410 tasks each, mostly CISPO with group-relative advantages; tax/accounting later changes harness limits, batch size and loss. Evaluation uses five attempts per task and a different harness, time limit and criterion judge from training. Pass means at least 95% of rubric criteria and, in law, surviving the false-statement audit. Healthcare pass rate rises 10.1→37.2% (+27.1 points, task-bootstrap interval \[16.6,38.0\]); finance rises 14.0→24.8%, law 2.0→11.0%, tax 1.2→6.4%. The linked Dayjob repository and README verify the evaluation harness only. This is the new measured four-specialist training study; inspected older Dayjob introductions and the separate agent-as-researcher experiment do not contain these results. Dated Friday January 1 original listings plus the official Thursday 20:00 Eastern schedule imply January 1 01:00Z arXiv availability; this is inferred, and original deposit dates are retained. The holiday notice defers submissions accepted at or after December 31 14:00 Eastern, rather than cancelling the preceding Thursday evening batch.
+
+**Limitations:** Surge authors both training tasks and the benchmark, and checks for task/file overlap do not establish independent distributional generalization. The four reported models come from ten of 22 runs; task bootstraps do not measure variation across independent training seeds. Accounting’s +2.4-point pass interval touches zero, and all-criteria accounting pass rate stays 0.8%. Trained agents use many more tool calls, so the result does not isolate better judgments at matched inference compute. The issue-to-action case analysis selects newly solved tasks and uses model labels; it does not causally identify which reward component helped. Passes and LLM-judged documents do not establish professional deployment reliability. No specialist weights or training-data/code release was verified, and no independent reproduction was performed.
+
 ## [2026-12-27](../../../reports/2026/12/2026-12-27.md) — PARTIAL SEARCH
 
 ### [LLM-jp-4.2-8B Thinking](<https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking>)

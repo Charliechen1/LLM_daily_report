@@ -5,6 +5,22 @@ Context organization/compression, working memory, long-term memory and state.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access](<https://arxiv.org/abs/2612.51072>)
+
+RED separates memory access into initial retrieval, clue-driven expansion, and selection of the evidence delivered to a reader. Holding candidate pools fixed exposes where a memory pipeline loses support and enables useful cross-system combinations, with gains concentrated on multi-hop questions and dependent on the reader.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:08.169+00:00 · **Novelty:** new · **Tags:** Modular memory, Evidence completeness, Controlled ablations
+
+**Public availability:** 2027-01-01T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/pdf/2612.51072v1>)
+
+**Evidence:** research-paper; full-text. Read main pp 1–9 and all scientific Appendices A–D pp 11–29; viewed original expanded LoCoMo Tables 21–22 on p 21. The 469-question study fixes upstream pools for controls, and a separate 997-question LoCoMo evaluation freezes thresholds fitted on FactConsolidation plus LongMemEval-S. At matched candidate counts, clue-conditioned expansion completes 398/469 pools versus 383/469 for deeper dense retrieval. With the same DeepSeek backbone and five-record cap, joint selection completes 346/469 deliveries versus 314/469 for isolated scoring. On expanded LoCoMo, RED-Compose with Gemini selection and the Sol reader scores 76.9% versus SimpleMem 73.4% (paired p=0.0038), at $5.90 versus $13.40 reported reader-plus-access API cost across 997 queries. Source completeness is checked separately from final QA. No own implementation link is released; the paper promises code/scripts/question IDs after acceptance. Original December 31 deposit retained; Friday AI originals plus official schedule/New Year notice imply January 1 01:00Z public posting, explicitly inferred.
+
+**Limitations:** Three text-memory benchmarks; FC and LongMemEval-S guide design, and the expanded LoCoMo set includes the original 197 questions. Annotated source coverage is only a proxy for sufficiency; 17.5% of incomplete native deliveries still produce correct Terra answers. Hosted decision models drive the strongest results; the local Kev-4B lags on FC multi-hop and parallel selectors retain redundant paraphrases. API cost excludes local compute and latency comparisons are not hardware matched. The 88.8% decomposition is descriptive variance across 18 aggregate cells with no residual degrees of freedom, not a population independence test. Expanded overall Terra gains over SimpleMem are not significant (p=0.196), and multi-hop Compose-versus-Direct tests are also not uniformly significant. No rerun uncertainty or independent reproduction; own code/data release remains pending.
+
 ## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
 
 ### [SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory](<https://arxiv.org/abs/2612.47959>)

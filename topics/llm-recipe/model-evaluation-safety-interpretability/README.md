@@ -5,6 +5,36 @@ Capability evaluation, contamination, generalization, robustness, safety and mec
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models](<https://arxiv.org/abs/2612.49352>)
+
+Matched prompt experiments separate reinforcement-learning gains on Qwen math models into baseline prompt damage, improvement under a shared plain prompt and the trained model’s remaining prompt effect. The study shows how repairing a harmful chat template can inflate measured gains, giving researchers a concrete control for reasoning-training evaluations.
+
+**Published:** 2026-12-30 · **First seen:** 2027-01-01T11:06:08.146+00:00 · **Novelty:** new · **Tags:** RLVR Evaluation, Prompt Templates, Matched Controls
+
+**Public availability:** 2027-01-01T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/group/1/create/1>)
+
+[Paper](<https://arxiv.org/abs/2612.49352>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–8 and every Appendix A–L pp 9–23, including exact prompts, stopping controls, complete accounting and failed pre-registered predictions; viewed Figure 3 and Table 14 on pp 3/18. Six Qwen base models lose 11–26 MATH-500 points under the temperature-1 training-like protocol. Matched Qwen3-1.7B LoRA GRPO runs differ only in prompt and show larger early entropy declines under chat, while both plain and chat-trained models retain positive shared-plain gains. In the authors’ own standardized Oat-Zero-1.5B evaluation, 38.75 points equals 26.75 baseline prompt penalty plus 11.95 shared-plain gain plus 0.05 residual. Added end-of-turn stopping and a 3,072-token cap do not remove that accounting result. Dated Friday January 1 original listings plus the official Thursday 20:00 Eastern schedule imply January 1 01:00Z arXiv availability; this is inferred, and original deposit dates are retained. The holiday notice defers submissions accepted at or after December 31 14:00 Eastern, rather than cancelling the preceding Thursday evening batch.
+
+**Limitations:** The prompt penalty is an accounting term, not a causal fraction of all RL gains, and the standardized gains are the study’s re-evaluations rather than quotations of the original papers. Only two of four pre-registered public checkpoints pass the half-gain rule, both Oat-Zero; a later SimpleRL case uses an inferred prompt. Training is Qwen-only, mostly one or two seeds, and confidence intervals omit training-seed variation. MATH-500 may be contaminated; penalties nearly vanish with few-shot prompts or near-floor AIME scores. Study-team raters, imperfect entropy flags and missing position-matched controls limit the mechanism evidence. Code and pre-registration artifacts are promised rather than released at a verified link; no reproduction was performed.
+
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [PrecisionProbe: Detecting Silent Substitution in Open-Weight LLM APIs](<https://arxiv.org/abs/2612.48428>)
+
+PrecisionProbe constructs text prompts that expose next-token differences between a trusted language model and a suspected lower-precision substitute, then filters and calibrates them against legitimate serving variants. This offers a small-query audit for undisclosed model changes: the authors report perfect matched INT8 detection with 30 one-token queries across four models, while broader substitutions and deployment conditions remain harder.
+
+**Published:** 2026-12-30 · **First seen:** 2027-01-01T11:06:38.122+00:00 · **Novelty:** newly-discovered · **Tags:** Model Auditing, Quantization, Serving Variation
+
+[Paper](<https://arxiv.org/abs/2612.48428>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–8 and implementation, calibration, transfer and cost appendices pp 11–17; references pp 9–10 were inspected without tracing every citation. Viewed actual Figure 2 and Tables 1–3 on pp 4–6 and exact-session derivation on p 13. Candidate-sensitive continuation search, four-configuration stability filtering and leave-one-configuration-out calibration retain 77–90 probes per model; session probabilities are computed exactly under sampling without replacement, not measured as thousands of independent production sessions. At 30 queries the matched bnb-INT8 setting yields 100% detection, unseen INT8 schemes 88–100%, and the maximum false rejection probability among 21 unseen full-precision configurations per model is 0.027%. Delayed discovery: original December 30 deposit and Thursday December 31 primary listing are retained within the 72-hour lookback; this is not presented as a new January 1 release. The full source and primary listing were retrieved; no author-linked code/project artifact was verified.
+
+**Limitations:** The auditor needs trusted weights, local candidate substitutes, deterministic raw-text greedy decoding and an enrolled family of approved serving configurations. Nominal 5% calibration is a target, not a distribution-free guarantee for arbitrary new stacks; actual API templates, stochastic decoding or adaptive routing can invalidate the tested setting. INT8-only probes detect some FP8 variants at only 54–55%; light pruning and early LoRA edits mostly escape detection. Probe pools are small and offline construction/calibration costs are separate from the 30-query online budget. Baselines use different decision rules and budgets; the work does not prove exact implementation identity or provide independent production-API validation. No independent reproduction was performed.
+
 ## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
 
 ### [What Does a Training Token Buy? Contextual Information Gain Beyond Perplexity Across Open Model Suites](<https://arxiv.org/abs/2612.45730>)

@@ -5,6 +5,20 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [Procedo: Learning Process References from Passing Runs to Evaluate Computer-Use Agents](<https://arxiv.org/abs/2612.50281>)
+
+Procedo learns a reference state machine and shared milestones from passing computer-use traces, then measures economy, route conformance, and failure progress separately. Its new evaluation distinguishes runs that share the same pass/fail score, with route deviations serving as inspection cues whose meaning still requires human review.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:08.169+00:00 · **Novelty:** newly-discovered · **Tags:** Process evaluation, Learned milestones, Route conformance
+
+[Paper](<https://arxiv.org/pdf/2612.50281v1>) · [Code](<https://github.com/reSHARMA/Procedo>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–11 and Appendices A–F pp 14–27; viewed original Tables 1–2 p 7. On 219 OSWorld-Verified tasks at 50 steps, removing each agent’s own screenshots/edges before scoring retains route-conformance differences (DTW means 0.136–0.280) after controlling trace length. On the common 187-trace 15-step holdout set, outcome agreement is 73.8%, equal to the reference-screenshot baseline; the higher F1 margin has an interval including zero. An equal-length human study finds no preference for lower DTW, supporting its use as a deviation cue rather than a quality oracle. The library, teaser and README were already public by December 31 09:04/09:07Z PushEvents pinned to old SHAs, before the main window but within 72 hours; the root commit is December 31, whereas December 28 PublicEvent only establishes repository visibility. The new paper adds 219-task comparisons, leave-one-agent-out controls and human checks absent those READMEs. Conservatively labeled delayed discovery; no later arXiv timestamp is substituted for the earlier substantive artifact. Exact first global visibility is unresolved.
+
+**Limitations:** Single environment and budgets 15/50; admission requires three agreeing passers, biasing toward tractable tasks. Only 70/219 strict references retain intermediate milestones, and nine 50-step references collapse to a single visual state. Screenshots miss nonvisual success conditions. Economy mostly tracks trace length; DTW also penalizes valid shortcuts and cosmetic changes. The equivalence judge agrees with two authors on 67–69% of balanced sampled pairs. Leave-one-agent-out scoring retains full-data merge decisions, consensus and admission; full reference construction is not independent of the evaluated agent. Human studies have two annotators each; downstream training applications are proposals only. Public API code was inspected statically, not executed, and builds from all accepted consensus traces rather than reproducing the paper’s held-out construction automatically. No independent reproduction.
+
 ## [2026-12-26](../../../reports/2026/12/2026-12-26.md) — PARTIAL SEARCH
 
 ### [Same Trace, Opposite Outcomes: Auditing Successful Agent Trajectories with Counterfactual Tools](<https://arxiv.org/abs/2612.40487>)

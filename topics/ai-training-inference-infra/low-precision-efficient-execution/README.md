@@ -5,6 +5,20 @@ FP8/FP4/INT execution, quantized kernels, sparse compute and speculative decodin
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving](<https://arxiv.org/abs/2612.50965>)
+
+Tangra compresses the activations exchanged by attention and expert GPU pools in both directions, using a shared rotated representation that lets precision change between serving steps. Its controller learns which precision pair is fastest for each step size under an offline calibrated perplexity budget, offering a way to reduce communication when transfers dominate.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:08.169+00:00 · **Novelty:** newly-discovered · **Tags:** Attention-FFN Disaggregation, Activation Compression, Adaptive Precision
+
+[Paper](<https://arxiv.org/pdf/2612.50965v1>) · [Code](<https://github.com/CASL-UMD-CS/tangra>) · [Project](<https://jumeike.github.io/tangra/>)
+
+**Evidence:** research-paper; full-text. Read scientific pp. 1–14 and Appendices A–D on pp. 19–24; inspected original pp. 9, 11 and 22 and the immutable early project speedup chart. Riptide combines independent forward/return precision, a residual-add/RMSNorm-fused codec and one set of rotation-folded weights. Controlled vLLM 0.26.0 comparisons span A6000, A100 and H100 over RoCE or HDR 200 InfiniBand; fixed 6/6-bit transfers give 2.17× median per-token speedup for Mixtral at 2,048 ShareGPT users on eight H100s. On one slowed Azure length trace with ShareGPT text, the adaptive controller is within 4% of fixed 6-bit latency at 7.8× lower calibrated perplexity cost. Conservative delayed discovery: a project revision dated December 31 03:08Z contains the mechanisms and a speedup chart before the arXiv deposit, but its exact public-visibility time was not independently verified. Repository creation and the original December 31 paper deposit are within the 72-hour window; the paper date is retained and no precise global-first timestamp is asserted.
+
+**Limitations:** All transport comparisons disable GPUDirect RDMA, use the same NCCL point-to-point transport, and disable prefix caching; benefits on a faster direct-transfer path are not established. The controller constrains an offline perplexity proxy averaged equally per step, not generated-answer accuracy or token-weighted loss; calibration uses 96 short texts per dataset, and end-to-end accuracy is tested only at fixed precision. Qwen3.6-35B loses 2.4–2.7 GSM8K points at 8/8 bits against all three BF16 runs. Short runs can remain in exploration: at 64-user Mixtral, controller speedup is 1.16–1.17× versus 1.46–1.65× for fixed compressed modes. Trace arrival intervals are stretched and prompt text substituted. Results are author-reported; no implementation or experiments were independently reproduced.
+
 ## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
 
 ### [WaveFit: Wave-Aware Split Selection for INT4 KV-Cache Decode Attention](<https://arxiv.org/abs/2612.48034>)

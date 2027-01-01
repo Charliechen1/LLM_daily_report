@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2027-01-01",
+      "path": "reports/2027/01/2027-01-01.md",
+      "source": "data/reports/2027/01/2027-01-01.json",
+      "search_status": "partial",
+      "entries": 9
+    },
+    {
       "date": "2026-12-31",
       "path": "reports/2026/12/2026-12-31.md",
       "source": "data/reports/2026/12/2026-12-31.json",
@@ -663,6 +670,336 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.49813",
+      "title": "Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation",
+      "category": "1.5",
+      "tags": [
+        "Closed-Form Adaptation",
+        "Self-Distillation",
+        "Speculative Decoding"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:08.146+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.49813",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.49813"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2027-01-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/group/1/create/1"
+        ]
+      },
+      "summary": [
+        "Tikhonov adapters fit low-rank residual branches to hidden-state differences between two forward passes of the same frozen model, using sequential ridge-regression solves instead of backpropagation.",
+        "The shared solver supports passage internalization and speculative drafting with lower measured adaptation cost in the authors’ tests, while leaving extra question and answer generation outside those timings."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–9 and Appendices A–D pp 11–23, including conditional error-transfer bounds, solver details and evaluation prompts; viewed actual Tables 1–5 on pp 6–7. Streaming second moments use O(d²) memory independent of token count, and upstream adapters stay active when the next layer is fit. On Qwen3-1.7B CoQA, author judge score is 0.321 versus 0.291 for Temp-LoRA, with peak memory 4.02 versus 5.67 GB; full-context score is 0.685. The rank-64 speculative drafter fits on 16 conversations and improves Qwen3-4B throughput from 26.26 to 30.02 tokens/s on 30 SpecBench writing prompts on one A800. The generality is the shared residual solver, rather than a claim of uniformly best generation quality. Dated Friday January 1 original listings plus the official Thursday 20:00 Eastern schedule imply January 1 01:00Z arXiv availability; this is inferred, and original deposit dates are retained. The holiday notice defers submissions accepted at or after December 31 14:00 Eastern, rather than cancelling the preceding Thursday evening batch.",
+        "limitations": "Teacher and student must share the same frozen representation space, and teacher mistakes constrain fidelity. Data generation is omitted from solve times, so one-off context use may cost more end to end. Context scores remain far below full-context reading; Temp-LoRA wins Qwen DROP with 42.6% of the passage retained. Gemma DROP MMLU uses unequal 100-versus-25-question probes, and retained general ability can decline. The theoretical final-error benefit requires transfer assumptions and does not follow from local regression improvement alone. Speculative tests cover 30 writing prompts; the EAGLE-3 comparator is trained from scratch on the same tiny corpus, not its normal full-data recipe. Text and Table 8 disagree on the Qwen speculative ridge coefficient. No author implementation release or independent reproduction was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.49801",
+      "title": "What Expert Tasks Teach Inkling: Reinforcement Learning for Professional Work",
+      "category": "1.7",
+      "tags": [
+        "Expert Rubrics",
+        "Professional Work",
+        "Reinforcement Learning"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:08.146+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.49801",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.49801",
+        "code": "https://github.com/surge-ai/dayjob"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2027-01-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/group/1/create/1"
+        ]
+      },
+      "summary": [
+        "Surge post-trains four Inkling 2 Small specialists on 3,874 expert-written workplace tasks, combining plain and importance-weighted rubric rewards.",
+        "In the Dayjob evaluation harness, the authors report higher pass rates in healthcare, finance, law and tax, with analyses suggesting that trained models more often turn discovered issues into the final decision."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp 1–10 and references pp 10–11, including reward formula, run selection, 301-task evaluation, false-statement check and selected-task analyses; viewed actual Table 3 on p 6. Four LoRA specialists use 432–1,410 tasks each, mostly CISPO with group-relative advantages; tax/accounting later changes harness limits, batch size and loss. Evaluation uses five attempts per task and a different harness, time limit and criterion judge from training. Pass means at least 95% of rubric criteria and, in law, surviving the false-statement audit. Healthcare pass rate rises 10.1→37.2% (+27.1 points, task-bootstrap interval [16.6,38.0]); finance rises 14.0→24.8%, law 2.0→11.0%, tax 1.2→6.4%. The linked Dayjob repository and README verify the evaluation harness only. This is the new measured four-specialist training study; inspected older Dayjob introductions and the separate agent-as-researcher experiment do not contain these results. Dated Friday January 1 original listings plus the official Thursday 20:00 Eastern schedule imply January 1 01:00Z arXiv availability; this is inferred, and original deposit dates are retained. The holiday notice defers submissions accepted at or after December 31 14:00 Eastern, rather than cancelling the preceding Thursday evening batch.",
+        "limitations": "Surge authors both training tasks and the benchmark, and checks for task/file overlap do not establish independent distributional generalization. The four reported models come from ten of 22 runs; task bootstraps do not measure variation across independent training seeds. Accounting’s +2.4-point pass interval touches zero, and all-criteria accounting pass rate stays 0.8%. Trained agents use many more tool calls, so the result does not isolate better judgments at matched inference compute. The issue-to-action case analysis selects newly solved tasks and uses model labels; it does not causally identify which reward component helped. Passes and LLM-judged documents do not establish professional deployment reliability. No specialist weights or training-data/code release was verified, and no independent reproduction was performed."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.49352",
+      "title": "Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models",
+      "category": "1.10",
+      "tags": [
+        "RLVR Evaluation",
+        "Prompt Templates",
+        "Matched Controls"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2027-01-01T11:06:08.146+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.49352",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.49352"
+      },
+      "novelty": "new",
+      "public_availability": {
+        "at": "2027-01-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/group/1/create/1"
+        ]
+      },
+      "summary": [
+        "Matched prompt experiments separate reinforcement-learning gains on Qwen math models into baseline prompt damage, improvement under a shared plain prompt and the trained model’s remaining prompt effect.",
+        "The study shows how repairing a harmful chat template can inflate measured gains, giving researchers a concrete control for reasoning-training evaluations."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–8 and every Appendix A–L pp 9–23, including exact prompts, stopping controls, complete accounting and failed pre-registered predictions; viewed Figure 3 and Table 14 on pp 3/18. Six Qwen base models lose 11–26 MATH-500 points under the temperature-1 training-like protocol. Matched Qwen3-1.7B LoRA GRPO runs differ only in prompt and show larger early entropy declines under chat, while both plain and chat-trained models retain positive shared-plain gains. In the authors’ own standardized Oat-Zero-1.5B evaluation, 38.75 points equals 26.75 baseline prompt penalty plus 11.95 shared-plain gain plus 0.05 residual. Added end-of-turn stopping and a 3,072-token cap do not remove that accounting result. Dated Friday January 1 original listings plus the official Thursday 20:00 Eastern schedule imply January 1 01:00Z arXiv availability; this is inferred, and original deposit dates are retained. The holiday notice defers submissions accepted at or after December 31 14:00 Eastern, rather than cancelling the preceding Thursday evening batch.",
+        "limitations": "The prompt penalty is an accounting term, not a causal fraction of all RL gains, and the standardized gains are the study’s re-evaluations rather than quotations of the original papers. Only two of four pre-registered public checkpoints pass the half-gain rule, both Oat-Zero; a later SimpleRL case uses an inferred prompt. Training is Qwen-only, mostly one or two seeds, and confidence intervals omit training-seed variation. MATH-500 may be contaminated; penalties nearly vanish with few-shot prompts or near-floor AIME scores. Study-team raters, imperfect entropy flags and missing position-matched controls limit the mechanism evidence. Code and pre-registration artifacts are promised rather than released at a verified link; no reproduction was performed."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.48428",
+      "title": "PrecisionProbe: Detecting Silent Substitution in Open-Weight LLM APIs",
+      "category": "1.10",
+      "tags": [
+        "Model Auditing",
+        "Quantization",
+        "Serving Variation"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2027-01-01T11:06:38.122+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.48428",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.48428"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "PrecisionProbe constructs text prompts that expose next-token differences between a trusted language model and a suspected lower-precision substitute, then filters and calibrates them against legitimate serving variants.",
+        "This offers a small-query audit for undisclosed model changes: the authors report perfect matched INT8 detection with 30 one-token queries across four models, while broader substitutions and deployment conditions remain harder."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–8 and implementation, calibration, transfer and cost appendices pp 11–17; references pp 9–10 were inspected without tracing every citation. Viewed actual Figure 2 and Tables 1–3 on pp 4–6 and exact-session derivation on p 13. Candidate-sensitive continuation search, four-configuration stability filtering and leave-one-configuration-out calibration retain 77–90 probes per model; session probabilities are computed exactly under sampling without replacement, not measured as thousands of independent production sessions. At 30 queries the matched bnb-INT8 setting yields 100% detection, unseen INT8 schemes 88–100%, and the maximum false rejection probability among 21 unseen full-precision configurations per model is 0.027%. Delayed discovery: original December 30 deposit and Thursday December 31 primary listing are retained within the 72-hour lookback; this is not presented as a new January 1 release. The full source and primary listing were retrieved; no author-linked code/project artifact was verified.",
+        "limitations": "The auditor needs trusted weights, local candidate substitutes, deterministic raw-text greedy decoding and an enrolled family of approved serving configurations. Nominal 5% calibration is a target, not a distribution-free guarantee for arbitrary new stacks; actual API templates, stochastic decoding or adaptive routing can invalidate the tested setting. INT8-only probes detect some FP8 variants at only 54–55%; light pruning and early LoRA edits mostly escape detection. Probe pools are small and offline construction/calibration costs are separate from the 30-query online budget. Baselines use different decision rules and budgets; the work does not prove exact implementation identity or provide independent production-API validation. No independent reproduction was performed."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.51072",
+      "title": "Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access",
+      "category": "2.3",
+      "tags": [
+        "Modular memory",
+        "Evidence completeness",
+        "Controlled ablations"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:08.169+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.51072",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.51072v1"
+      },
+      "novelty": "new",
+      "summary": [
+        "RED separates memory access into initial retrieval, clue-driven expansion, and selection of the evidence delivered to a reader.",
+        "Holding candidate pools fixed exposes where a memory pipeline loses support and enables useful cross-system combinations, with gains concentrated on multi-hop questions and dependent on the reader."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main pp 1–9 and all scientific Appendices A–D pp 11–29; viewed original expanded LoCoMo Tables 21–22 on p 21. The 469-question study fixes upstream pools for controls, and a separate 997-question LoCoMo evaluation freezes thresholds fitted on FactConsolidation plus LongMemEval-S. At matched candidate counts, clue-conditioned expansion completes 398/469 pools versus 383/469 for deeper dense retrieval. With the same DeepSeek backbone and five-record cap, joint selection completes 346/469 deliveries versus 314/469 for isolated scoring. On expanded LoCoMo, RED-Compose with Gemini selection and the Sol reader scores 76.9% versus SimpleMem 73.4% (paired p=0.0038), at $5.90 versus $13.40 reported reader-plus-access API cost across 997 queries. Source completeness is checked separately from final QA. No own implementation link is released; the paper promises code/scripts/question IDs after acceptance. Original December 31 deposit retained; Friday AI originals plus official schedule/New Year notice imply January 1 01:00Z public posting, explicitly inferred.",
+        "limitations": "Three text-memory benchmarks; FC and LongMemEval-S guide design, and the expanded LoCoMo set includes the original 197 questions. Annotated source coverage is only a proxy for sufficiency; 17.5% of incomplete native deliveries still produce correct Terra answers. Hosted decision models drive the strongest results; the local Kev-4B lags on FC multi-hop and parallel selectors retain redundant paraphrases. API cost excludes local compute and latency comparisons are not hardware matched. The 88.8% decomposition is descriptive variance across 18 aggregate cells with no residual degrees of freedom, not a population independence test. Expanded overall Terra gains over SimpleMem are not significant (p=0.196), and multi-hop Compose-versus-Direct tests are also not uniformly significant. No rerun uncertainty or independent reproduction; own code/data release remains pending."
+      },
+      "public_availability": {
+        "at": "2027-01-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.AI/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.50913",
+      "title": "Back from the Future: Simulation-Grounded Foresight for Consequential Decisions with LLM Agents",
+      "category": "2.7",
+      "tags": [
+        "Human oversight",
+        "Sandbox simulation",
+        "Calibrated reliance"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:08.169+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.50913",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.50913v1",
+        "project": "https://github.com/RichardHGL/Forescape_CHI2027"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Forescape previews bounded sandbox continuations of an agent’s proposed action and two alternatives before a person approves a consequential step.",
+        "In a controlled customer-support study, showing these consequences helped participants reject poor proposals and complete more tasks, while the form of the preview affected workload and interpretation."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–17 and Appendices A–E pp 20–24; inspected reference pages 18–19 without tracing every citation. Viewed original Table 3 on p 12. In the randomized five-condition study of 281 US/UK Prolific participants on six constructed customer-support tasks, task success is 51.2–61.0% with foresight versus 28.4% for the same candidate actions without previews; correct override is 58.3–69.6% versus 29.3%. All conditions receive the same proposal and alternatives. The overall utility contrast supports correct override, while neither rationale nor its interaction with utility is significant overall. The early repository card and current coming-soon README provide no study or implementation. This is the new full study. Original December 31 deposit retained. The native Friday HC original listing and official schedule imply January 1 01:00Z arXiv posting, explicitly inferred; exact earliest global release remains unresolved because the publisher-date path could not be verified. Conservatively labeled newly-discovered without asserting an earlier ACM publication or substituting arXiv posting for first global availability.",
+        "limitations": "Six designed tasks, five retail and one airline, with two optimal proposals and one poor proposal per task; outcomes and options were recorded before data collection. Participants served hypothetical customers in one session. One five-agent-step continuation per candidate can miss later or stochastic consequences and requires faithful sandbox copies. Overall foresight workload is higher (44.39 vs 35.63 NASA-TLX); rationale coverage differs between prose and table conditions and one task omits a decisive temporal constraint. Correct-adherence/override models use indicators over all decisions, including zero-coded ineligible decisions; task contrasts are exploratory without familywise correction. Code/data are promised, not released. ACM DOI returns 403 and Crossref 404; the full preprint supports the study but earlier ACM availability could not be independently established. No independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.50907",
+      "title": "SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions",
+      "category": "2.7",
+      "tags": [
+        "Error-state recovery",
+        "Observed feedback",
+        "Coding agents"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:22.929+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.50907",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.50907v1",
+        "project": "https://modelscope.cn/datasets/nf2026/SteerBench"
+      },
+      "novelty": "new",
+      "summary": [
+        "SWE-Steer’s new study tests whether coding agents can recover from saved failed workspaces and prior session traces, pairing each state with and without observed behavioral feedback.",
+        "The controlled handoff shows that concise external feedback can substantially improve recovery and reduce repeated work, while also exposing large differences in harness cost."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–18 and Appendices A–B p 22; viewed original Table 4 on p 7. The paper evaluates 82 natural GPT-6.1 Sol/high failure states as 164 paired tasks across four source benchmarks, using 13 models and six harnesses in 13,940 reported rollouts. Four-attempt Claude Code comparisons show unguided recovery 4.9–38.8% and paired feedback gains of 27.4–43.8 percentage points; 68-word mean observed-feedback summaries exclude private tests and patches. This is a new comparative study of an older package: ModelScope’s December 1 tree and checksum-matched historical README already expose 82 failures/164 tasks/101 snapshots but explicitly say no new solving or correction rollout occurs in release preparation and contain none of the 13-model comparison tables. The December 31 README update changes public naming/verifier labels, not a new package. Original December 31 paper deposit retained; Friday SE originals plus official announcement schedule and New Year notice imply January 1 01:00Z paper availability, explicitly inferred.",
+        "limitations": "All failures come from one generator and are selected from already failed tasks; no matched clean-start study supports a causal dirty-state penalty or universal self-blindness claim. Snapshots exclude process memory and sockets. Sixty-eight tasks use model-assisted grading without the planned human/multi-judge agreement audit. Some harness comparisons use one epoch while Claude Code uses four; no run-level confidence intervals are reported. Pooled feedback transitions use 4,255 rather than the full 4,264 possible pairs, while Table 4 reports scheduled-attempt totals; the missing-pair accounting is not explained. Token totals repeatedly count cached input and dollar costs exclude verifier charges, which average $12.02 per refactor rollout. The older package is verified by manifests/cards, not by downloading or running the 121 GB environment set. No independent reproduction."
+      },
+      "public_availability": {
+        "at": "2027-01-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.SE/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246"
+        ]
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.50281",
+      "title": "Procedo: Learning Process References from Passing Runs to Evaluate Computer-Use Agents",
+      "category": "2.8",
+      "tags": [
+        "Process evaluation",
+        "Learned milestones",
+        "Route conformance"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:08.169+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.50281",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.50281v1",
+        "code": "https://github.com/reSHARMA/Procedo"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Procedo learns a reference state machine and shared milestones from passing computer-use traces, then measures economy, route conformance, and failure progress separately.",
+        "Its new evaluation distinguishes runs that share the same pass/fail score, with route deviations serving as inspection cues whose meaning still requires human review."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–11 and Appendices A–F pp 14–27; viewed original Tables 1–2 p 7. On 219 OSWorld-Verified tasks at 50 steps, removing each agent’s own screenshots/edges before scoring retains route-conformance differences (DTW means 0.136–0.280) after controlling trace length. On the common 187-trace 15-step holdout set, outcome agreement is 73.8%, equal to the reference-screenshot baseline; the higher F1 margin has an interval including zero. An equal-length human study finds no preference for lower DTW, supporting its use as a deviation cue rather than a quality oracle. The library, teaser and README were already public by December 31 09:04/09:07Z PushEvents pinned to old SHAs, before the main window but within 72 hours; the root commit is December 31, whereas December 28 PublicEvent only establishes repository visibility. The new paper adds 219-task comparisons, leave-one-agent-out controls and human checks absent those READMEs. Conservatively labeled delayed discovery; no later arXiv timestamp is substituted for the earlier substantive artifact. Exact first global visibility is unresolved.",
+        "limitations": "Single environment and budgets 15/50; admission requires three agreeing passers, biasing toward tractable tasks. Only 70/219 strict references retain intermediate milestones, and nine 50-step references collapse to a single visual state. Screenshots miss nonvisual success conditions. Economy mostly tracks trace length; DTW also penalizes valid shortcuts and cosmetic changes. The equivalence judge agrees with two authors on 67–69% of balanced sampled pairs. Leave-one-agent-out scoring retains full-data merge decisions, consensus and admission; full reference construction is not independent of the evaluated agent. Human studies have two annotators each; downstream training applications are proposals only. Public API code was inspected statically, not executed, and builds from all accepted consensus traces rather than reproducing the paper’s held-out construction automatically. No independent reproduction."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.50965",
+      "title": "Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving",
+      "category": "3.6",
+      "tags": [
+        "Attention-FFN Disaggregation",
+        "Activation Compression",
+        "Adaptive Precision"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:08.169+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.50965",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.50965v1",
+        "code": "https://github.com/CASL-UMD-CS/tangra",
+        "project": "https://jumeike.github.io/tangra/"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "Tangra compresses the activations exchanged by attention and expert GPU pools in both directions, using a shared rotated representation that lets precision change between serving steps.",
+        "Its controller learns which precision pair is fastest for each step size under an offline calibrated perplexity budget, offering a way to reduce communication when transfers dominate."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp. 1–14 and Appendices A–D on pp. 19–24; inspected original pp. 9, 11 and 22 and the immutable early project speedup chart. Riptide combines independent forward/return precision, a residual-add/RMSNorm-fused codec and one set of rotation-folded weights. Controlled vLLM 0.26.0 comparisons span A6000, A100 and H100 over RoCE or HDR 200 InfiniBand; fixed 6/6-bit transfers give 2.17× median per-token speedup for Mixtral at 2,048 ShareGPT users on eight H100s. On one slowed Azure length trace with ShareGPT text, the adaptive controller is within 4% of fixed 6-bit latency at 7.8× lower calibrated perplexity cost. Conservative delayed discovery: a project revision dated December 31 03:08Z contains the mechanisms and a speedup chart before the arXiv deposit, but its exact public-visibility time was not independently verified. Repository creation and the original December 31 paper deposit are within the 72-hour window; the paper date is retained and no precise global-first timestamp is asserted.",
+        "limitations": "All transport comparisons disable GPUDirect RDMA, use the same NCCL point-to-point transport, and disable prefix caching; benefits on a faster direct-transfer path are not established. The controller constrains an offline perplexity proxy averaged equally per step, not generated-answer accuracy or token-weighted loss; calibration uses 96 short texts per dataset, and end-to-end accuracy is tested only at fixed precision. Qwen3.6-35B loses 2.4–2.7 GSM8K points at 8/8 bits against all three BF16 runs. Short runs can remain in exploration: at 64-user Mixtral, controller speedup is 1.16–1.17× versus 1.46–1.65× for fixed compressed modes. Trace arrival intervals are stretched and prompt text substituted. Results are author-reported; no implementation or experiments were independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-01",
+      "report_path": "reports/2027/01/2027-01-01.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.49105",
       "title": "When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing",
@@ -25028,7 +25365,7 @@
       "group": "llm-recipe",
       "title": "Supervised Fine-tuning & Adaptation",
       "path": "topics/llm-recipe/supervised-finetuning-adaptation/README.md",
-      "count": 9
+      "count": 10
     },
     {
       "id": "1.6",
@@ -25042,7 +25379,7 @@
       "group": "llm-recipe",
       "title": "Reinforcement Learning & Reasoning",
       "path": "topics/llm-recipe/reinforcement-learning-reasoning/README.md",
-      "count": 30
+      "count": 31
     },
     {
       "id": "1.8",
@@ -25063,7 +25400,7 @@
       "group": "llm-recipe",
       "title": "Model Evaluation, Safety & Interpretability",
       "path": "topics/llm-recipe/model-evaluation-safety-interpretability/README.md",
-      "count": 31
+      "count": 33
     },
     {
       "id": "2.1",
@@ -25084,7 +25421,7 @@
       "group": "ai-agent-dev",
       "title": "Context Engineering & Memory",
       "path": "topics/ai-agent-dev/context-engineering-memory/README.md",
-      "count": 32
+      "count": 33
     },
     {
       "id": "2.4",
@@ -25112,14 +25449,14 @@
       "group": "ai-agent-dev",
       "title": "Agent Harness & Reliability",
       "path": "topics/ai-agent-dev/agent-harness-reliability/README.md",
-      "count": 24
+      "count": 26
     },
     {
       "id": "2.8",
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 78
+      "count": 79
     },
     {
       "id": "3.1",
@@ -25161,7 +25498,7 @@
       "group": "ai-training-inference-infra",
       "title": "Low-Precision & Efficient Execution",
       "path": "topics/ai-training-inference-infra/low-precision-efficient-execution/README.md",
-      "count": 20
+      "count": 21
     },
     {
       "id": "3.7",

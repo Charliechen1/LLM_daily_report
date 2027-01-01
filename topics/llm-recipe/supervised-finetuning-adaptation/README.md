@@ -5,6 +5,22 @@ Instruction tuning, SFT data and mixtures, LoRA and parameter-efficient adaptati
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation](<https://arxiv.org/abs/2612.49813>)
+
+Tikhonov adapters fit low-rank residual branches to hidden-state differences between two forward passes of the same frozen model, using sequential ridge-regression solves instead of backpropagation. The shared solver supports passage internalization and speculative drafting with lower measured adaptation cost in the authors’ tests, while leaving extra question and answer generation outside those timings.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:08.146+00:00 · **Novelty:** new · **Tags:** Closed-Form Adaptation, Self-Distillation, Speculative Decoding
+
+**Public availability:** 2027-01-01T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.AI/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/group/1/create/1>)
+
+[Paper](<https://arxiv.org/abs/2612.49813>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–9 and Appendices A–D pp 11–23, including conditional error-transfer bounds, solver details and evaluation prompts; viewed actual Tables 1–5 on pp 6–7. Streaming second moments use O(d²) memory independent of token count, and upstream adapters stay active when the next layer is fit. On Qwen3-1.7B CoQA, author judge score is 0.321 versus 0.291 for Temp-LoRA, with peak memory 4.02 versus 5.67 GB; full-context score is 0.685. The rank-64 speculative drafter fits on 16 conversations and improves Qwen3-4B throughput from 26.26 to 30.02 tokens/s on 30 SpecBench writing prompts on one A800. The generality is the shared residual solver, rather than a claim of uniformly best generation quality. Dated Friday January 1 original listings plus the official Thursday 20:00 Eastern schedule imply January 1 01:00Z arXiv availability; this is inferred, and original deposit dates are retained. The holiday notice defers submissions accepted at or after December 31 14:00 Eastern, rather than cancelling the preceding Thursday evening batch.
+
+**Limitations:** Teacher and student must share the same frozen representation space, and teacher mistakes constrain fidelity. Data generation is omitted from solve times, so one-off context use may cost more end to end. Context scores remain far below full-context reading; Temp-LoRA wins Qwen DROP with 42.6% of the passage retained. Gemma DROP MMLU uses unequal 100-versus-25-question probes, and retained general ability can decline. The theoretical final-error benefit requires transfer assumptions and does not follow from local regression improvement alone. Speculative tests cover 30 writing prompts; the EAGLE-3 comparator is trained from scratch on the same tiny corpus, not its normal full-data recipe. Text and Table 8 disagree on the Qwen speculative ridge coefficient. No author implementation release or independent reproduction was verified.
+
 ## [2026-12-27](../../../reports/2026/12/2026-12-27.md) — PARTIAL SEARCH
 
 ### [LLM-jp-Live-v1: Japanese Full-duplex Spoken Dialogue Model](<https://huggingface.co/llm-jp/llm-jp-live-v1>)

@@ -5,6 +5,36 @@ Long-running execution, failure recovery, retries, persistence and human collabo
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [Back from the Future: Simulation-Grounded Foresight for Consequential Decisions with LLM Agents](<https://arxiv.org/abs/2612.50913>)
+
+Forescape previews bounded sandbox continuations of an agent’s proposed action and two alternatives before a person approves a consequential step. In a controlled customer-support study, showing these consequences helped participants reject poor proposals and complete more tasks, while the form of the preview affected workload and interpretation.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:08.169+00:00 · **Novelty:** newly-discovered · **Tags:** Human oversight, Sandbox simulation, Calibrated reliance
+
+[Paper](<https://arxiv.org/pdf/2612.50913v1>) · [Project](<https://github.com/RichardHGL/Forescape_CHI2027>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–17 and Appendices A–E pp 20–24; inspected reference pages 18–19 without tracing every citation. Viewed original Table 3 on p 12. In the randomized five-condition study of 281 US/UK Prolific participants on six constructed customer-support tasks, task success is 51.2–61.0% with foresight versus 28.4% for the same candidate actions without previews; correct override is 58.3–69.6% versus 29.3%. All conditions receive the same proposal and alternatives. The overall utility contrast supports correct override, while neither rationale nor its interaction with utility is significant overall. The early repository card and current coming-soon README provide no study or implementation. This is the new full study. Original December 31 deposit retained. The native Friday HC original listing and official schedule imply January 1 01:00Z arXiv posting, explicitly inferred; exact earliest global release remains unresolved because the publisher-date path could not be verified. Conservatively labeled newly-discovered without asserting an earlier ACM publication or substituting arXiv posting for first global availability.
+
+**Limitations:** Six designed tasks, five retail and one airline, with two optimal proposals and one poor proposal per task; outcomes and options were recorded before data collection. Participants served hypothetical customers in one session. One five-agent-step continuation per candidate can miss later or stochastic consequences and requires faithful sandbox copies. Overall foresight workload is higher (44.39 vs 35.63 NASA-TLX); rationale coverage differs between prose and table conditions and one task omits a decisive temporal constraint. Correct-adherence/override models use indicators over all decisions, including zero-coded ineligible decisions; task contrasts are exploratory without familywise correction. Code/data are promised, not released. ACM DOI returns 403 and Crossref 404; the full preprint supports the study but earlier ACM availability could not be independently established. No independent reproduction.
+
+## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
+
+### [SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions](<https://arxiv.org/abs/2612.50907>)
+
+SWE-Steer’s new study tests whether coding agents can recover from saved failed workspaces and prior session traces, pairing each state with and without observed behavioral feedback. The controlled handoff shows that concise external feedback can substantially improve recovery and reduce repeated work, while also exposing large differences in harness cost.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:22.929+00:00 · **Novelty:** new · **Tags:** Error-state recovery, Observed feedback, Coding agents
+
+**Public availability:** 2027-01-01T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.SE/new?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>) · [Timing source](<https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/create/1246>)
+
+[Paper](<https://arxiv.org/pdf/2612.50907v1>) · [Project](<https://modelscope.cn/datasets/nf2026/SteerBench>)
+
+**Evidence:** research-paper; full-text. Read scientific main pp 1–18 and Appendices A–B p 22; viewed original Table 4 on p 7. The paper evaluates 82 natural GPT-6.1 Sol/high failure states as 164 paired tasks across four source benchmarks, using 13 models and six harnesses in 13,940 reported rollouts. Four-attempt Claude Code comparisons show unguided recovery 4.9–38.8% and paired feedback gains of 27.4–43.8 percentage points; 68-word mean observed-feedback summaries exclude private tests and patches. This is a new comparative study of an older package: ModelScope’s December 1 tree and checksum-matched historical README already expose 82 failures/164 tasks/101 snapshots but explicitly say no new solving or correction rollout occurs in release preparation and contain none of the 13-model comparison tables. The December 31 README update changes public naming/verifier labels, not a new package. Original December 31 paper deposit retained; Friday SE originals plus official announcement schedule and New Year notice imply January 1 01:00Z paper availability, explicitly inferred.
+
+**Limitations:** All failures come from one generator and are selected from already failed tasks; no matched clean-start study supports a causal dirty-state penalty or universal self-blindness claim. Snapshots exclude process memory and sockets. Sixty-eight tasks use model-assisted grading without the planned human/multi-judge agreement audit. Some harness comparisons use one epoch while Claude Code uses four; no run-level confidence intervals are reported. Pooled feedback transitions use 4,255 rather than the full 4,264 possible pairs, while Table 4 reports scheduled-attempt totals; the missing-pair accounting is not explained. Token totals repeatedly count cached input and dollar costs exclude verifier charges, which average $12.02 per refactor rollout. The older package is verified by manifests/cards, not by downloading or running the 121 GB environment set. No independent reproduction.
+
 ## [2026-12-30](../../../reports/2026/12/2026-12-30.md) — PARTIAL SEARCH
 
 ### [Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls](<https://arxiv.org/abs/2612.46686>)
