@@ -2,6 +2,13 @@
   "schema_version": 1,
   "reports": [
     {
+      "date": "2027-01-02",
+      "path": "reports/2027/01/2027-01-02.md",
+      "source": "data/reports/2027/01/2027-01-02.json",
+      "search_status": "partial",
+      "entries": 8
+    },
+    {
       "date": "2027-01-01",
       "path": "reports/2027/01/2027-01-01.md",
       "source": "data/reports/2027/01/2027-01-01.json",
@@ -670,6 +677,304 @@
     }
   ],
   "entries": [
+    {
+      "id": "arxiv:2612.49345",
+      "title": "Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation",
+      "category": "1.7",
+      "tags": [
+        "Critic-Only Training",
+        "Rubric Rewards",
+        "Reasoning Transfer",
+        "Training Cost"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2027-01-01T03:06:08.147-08:00",
+      "canonical_url": "https://arxiv.org/abs/2612.49345",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.49345"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2027-01-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/group/1/create/1"
+        ]
+      },
+      "summary": [
+        "Self-Critic RL trains the answering model to produce rubric critiques, including a critic-only mode that leaves answer tokens outside the training loss.",
+        "Controlled studies show transfer from grading to direct generation, with label-free math gains on smaller Qwen models and shorter serving responses in preference and question-answering settings, at substantially higher training cost."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–46 and all Appendices A–I pp 50–65; inspected actual source Tables 2–3 and Figure 2 on p 18 and Tables 14–15 on p 38. Critic-only math training grades original versus automatically corrupted self-drafts with learned rubric weights and a known-damaged-step reward, applying GRPO only to critiques. On Qwen3-1.7B, 80-step LoRA runs over three training seeds score 47.16±0.54% AIME 2024–2026 avg@12 versus 41.30±0.61% for ground-truth GRPO; the paired problem-bootstrap difference is +5.86 percentage points [3.70,8.12]. Held-out AIME 2024+2025 also improves. Separate HelpSteer2 critic-only studies compare final checkpoints and run means rather than a larger pool of cherry-picked intermediate maxima: exact-token final-checkpoint reductions are 14.6% in domain and 16.6% on MT-Bench versus DPO, while their reported mean judge scores are statistically unresolved. Full-context MuSiQue joint training uses exact-match/alias labels and a grounded checklist; the penalized arm has a +1.35-point in-domain difference from GRPO whose interval includes zero. Its out-of-domain pooled win-rate gain is +1.75 points with 5.6% fewer tokens on 1,316 responses/model; these are author measurements, not reproduced results. Both selected works first appear in the dated Friday January 1 original batch. The official Thursday 20:00 Eastern announcement schedule implies January 1 01:00Z public arXiv availability; this timestamp is inferred rather than an observed release event. The official holiday notice defers submissions accepted at or after December 31 14:00 Eastern until January 4, without cancelling the preceding Thursday batch. Availability predates the January 1 11:00Z main-window start but lies inside the December 30 11:00Z–January 2 11:00Z discovery interval. Both are newly-discovered, preserving first actual discovery in the January 1 CL listing receipt completed at 11:06:08.146915Z; the current request start is not substituted.",
+        "limitations": "Extra online critiques raise math wall-clock per step by about 2.3–2.4× versus GRPO and HelpSteer2 training wall-clock by about 55–65× versus offline DPO on Qwen3-1.7B. Math responses grow from about 17.9K to 20.7K tokens and lose under tight token budgets; longer-GRPO wall-clock controls use one seed. Critic-only gains do not transfer uniformly: Gemma math needs an additional confident-majority answer reward, Qwen3-8B has no significant AIME improvement and is worse than GRPO on HMMT at the final checkpoint, and Gemma preference generation trails DPO. Preference-trained models retain out-of-domain deficits even after prompt-format repairs, and some quality comparisons depend on the judge. Short-context label-free MuSiQue is a single-seed proof of concept; full-context QA is label supervised. Automated corruptions provide the training signal and existing math labels are ignored rather than training on a genuinely unlabeled pool. Neither an author implementation release nor independent reproduction was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-02",
+      "report_path": "reports/2027/01/2027-01-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "https://huggingface.co/blog/harness-hub/inkling-2-mini-shaders",
+      "title": "Teaching Inkling-2-Mini to write shaders for animation using reinforcement learning",
+      "category": "1.7",
+      "tags": [
+        "GRPO",
+        "Reward Design",
+        "LoRA",
+        "Coding Agents"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T03:06:09.134-08:00",
+      "canonical_url": "https://huggingface.co/blog/harness-hub/inkling-2-mini-shaders",
+      "links": {
+        "blog": "https://huggingface.co/blog/harness-hub/inkling-2-mini-shaders",
+        "code": "https://huggingface.co/spaces/trl-lib/trl-recipes#/harness-adapters/Inkling-2-Mini-shaders?task=train&platform=hf_jobs&STAGE=exec",
+        "project": "https://huggingface.co/harness-hub/Inkling-2-Mini-shader-adapter"
+      },
+      "novelty": "newly-discovered",
+      "summary": [
+        "This open shader-training recipe adapts Inkling-2-Mini in the pi coding harness, first rewarding executable animations and then combining hidden visual checklists with order-swapped comparisons.",
+        "Released adapters, tasks and training instructions make the two-stage experiment inspectable; its held-out results show a large reliability gain, while visual-judge errors and unequal comparison runs limit causal claims about the reward mixture."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "Read the complete primary blog and model card, the immutable initial model card and dataset card, model/dataset histories and linked recipe destination; viewed the original shader-outcomes and judge-agreement figures. Asynchronous GRPO trains rank-32, alpha-64 PiSSA-initialized attention adapters with eight sandboxed pi attempts per scene. Stage 1 uses 160 training/40 evaluation nature scenes for 30 steps and an execution reward; Stage 2 uses 225 training/75 held-out hard scenes for steps 31–56 and execution × (half checklist score + half pairwise win rate), comparing each clip with two neighbors in both orders. The released adapter is converted to standard rank-64 LoRA. On four attempts at each of the 75 held-out scenes (300 attempts/model), authors report working animations 54%→96%, full-checklist pass 34%→62%, and at-least-one full pass49/75→70/75. The execution-only checkpoint already reaches 94% working and 53% full pass. The quality checklist is held on the evaluator side. Original chart denominators and rotation exclusions agree with the text and model card. No result was independently reproduced. The blog JSON-LD is dated January 1 at 08:08:20.365Z, but the immutable model-card commit56ccb92292c795ca8b05b56abd560aa70cccaa03 dated December 31 at 05:36:46Z already contains the method and same results. Retain the earlier artifact date rather than relabeling it as a January 1 study. HF history does not establish the private-to-public transition, so no exact public timestamp is asserted; both this earliest adapter-content date and the dated public blog fall inside the72-hour discovery interval and before the daily-window start. Earlier December 30 dataset-only content has no trained-adapter study/results. The first actual logged title discovery is the January 1 HF index receipt completed 11:06:09.133788Z, preserved rather than using the current review time.",
+        "limitations": "Only one model, the pi harness and simple four-second procedural 2D scenes are evaluated; scenes share illustration helpers and timing patterns across splits. Hard prompts were screened using base-model attempts, so the evaluation distribution is deliberately selected. Gemma 4 judges training and final outputs; judge agreement is not accuracy, and a 64–71% first-clip bias required order swapping. Rotation checks were removed after training because the judge performed near chance; including them changes full-pass 29%→51%, rather than 34%→62%. Checklist-only and mixed-reward runs differ in length and batch size, so their 56% versus 62% comparison is confounded. Among working shaders, checklist quality rises only 89.2%→90.5% after Stage 1, too little for a firm conclusion; most gains come from reliability. No training-seed replication, independent human panel or independent reproduction is established. Artifact code was read only, never executed."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-02",
+      "report_path": "reports/2027/01/2027-01-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.50068",
+      "title": "Turning Disagreement Into Supervision: Clipped-Token Suppression in On-Policy Self-Distillation",
+      "category": "1.8",
+      "tags": [
+        "On-Policy Distillation",
+        "Gradient Analysis",
+        "Token-Level Supervision",
+        "Reasoning"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T03:06:08.147-08:00",
+      "canonical_url": "https://arxiv.org/abs/2612.50068",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.50068"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2027-01-01T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/new?show=2000",
+          "https://info.arxiv.org/help/availability.html",
+          "https://blog.arxiv.org/2026/11/25/holiday-announcement-schedule/",
+          "https://arxiv-org.atlassian.net/servicedesk/customer/portal/1/group/1/create/1"
+        ]
+      },
+      "summary": [
+        "This study decomposes pointwise forward-KL clipping in on-policy self-distillation into suppression of clipped tokens and preference matching among the remaining tokens.",
+        "Controlled interventions show that suppression supplies most early reasoning gains in the tested settings, clarifying how even an answer-free teacher context can teach a student while exposing a later training decline."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific main pp 1–9 and all Appendices A–F pp 11–21, including the local gradient proof, intervention matching, seed-specific intervals, math evaluations and optimizer-state continuation study; viewed actual source Table 2 on p 5 and Tables 21–23 on p 21. With frozen teacher predictions at a prefix, the exact local decomposition separates suppression of clipped logits from matching teacher preferences within the remaining vocabulary. A four-arm Qwen3-4B LoRA ablation on Shortest Path with neutral teacher text reports step-20 Avg@5 of 69.69% for masking, 70.16% for matching only, 78.13% for suppression only and 78.36% for full clipping across two training seeds on 256 problems. Suppression versus masking gains +7.89 [4.77,11.09] and +8.98 [5.94,12.11] points in the seed-specific paired problem bootstraps. The study bounds local suppression strength by student entropy and uses relocation/sign interventions to show entropy alone does not explain useful updates. Additional procedural, competition-math and OLMo tests support the early-stage mechanism under the stated setups. The canonical ID and title are absent from all 663 prior registry rows; prior reports on privileged context and other distillation phenomena do not contain this component-isolation contribution. All numbers are author reports, not an independent reproduction. Both selected works first appear in the dated Friday January 1 original batch. The official Thursday 20:00 Eastern announcement schedule implies January 1 01:00Z public arXiv availability; this timestamp is inferred rather than an observed release event. The official holiday notice defers submissions accepted at or after December 31 14:00 Eastern until January 4, without cancelling the preceding Thursday batch. Availability predates the January 1 11:00Z main-window start but lies inside the December 30 11:00Z–January 2 11:00Z discovery interval. Both are newly-discovered, preserving first actual discovery in the January 1 CL listing receipt completed at 11:06:08.146915Z; the current request start is not substituted.",
+        "limitations": "The logit-space decomposition is local and does not prove why shared parameter updates improve later trajectories. Most comparisons use two training seeds and short 20-step procedural or 40/60-step math runs; confidence intervals describe problem resampling at fixed seeds and have no multiple-comparison correction. Neutral text retains reference-length cues, and OLMo uses a selected long multilingual passage with almost all training responses truncated. Suppression lengthens responses: the main Shortest Path evaluation averages 8,079 versus 5,166 tokens for masking. Mean initial KL is not a sufficient predictor of benefit, and some teacher contexts make suppression harmful. Continued clipping declines to 69.10% at step 60 and 64.45% at step 80; switching to matching improves step-60 accuracy but the switching advantage mostly disappears after resetting optimizer first moments. The paper supplies no verified author code/project release, and no implementation or result was independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-02",
+      "report_path": "reports/2027/01/2027-01-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "url:https://huggingface.co/blog/agentic-resource-discovery",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "category": "2.4",
+      "tags": [
+        "agentic-search",
+        "data-source-discovery",
+        "mcp",
+        "open-data"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:09.134+00:00",
+      "canonical_url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "links": {
+        "blog": "https://huggingface.co/blog/agentic-resource-discovery",
+        "code": "https://huggingface.co/spaces/huggingface/banyan-search/tree/main",
+        "project": "https://huggingface.co/spaces/huggingface/banyan-search"
+      },
+      "summary": [
+        "Hugging Face reports a Banyan study in which agents retrieve compact descriptions of public data sources, then query publishers directly using the supplied variable definitions, access templates, and caveats.",
+        "This provides a practical way to ground data-seeking agents without loading every source schema into their prompts; the accompanying service exposes the descriptions through the Agentic Resource Discovery protocol and a Model Context Protocol tool.",
+        "On 18 multi-step questions with five runs per model, the authors report average wall time falling from 130.8 to 45.9 seconds across eight models, with accuracy rising from 94.7% to 96.9%; the small suite limits generalization."
+      ],
+      "evidence": {
+        "type": "engineering-report",
+        "access": "full-text",
+        "rationale": "The complete Dec 31 primary engineering report, its immutable initial blog source at fb65fb19f1d3c46a6df53008eb8eca93870b3e43 , and the actual efficiency SVG were inspected. The chart compares shell-plus-internet agents with the same setup plus live discovery, without built-in web search:18 public-data questions×5 repeats×8 models=720 attempts per setup; correct totals 682/720 and 698/720 include timeouts. The authors report 130.8→45.9 s average wall time,41.2 k→18.3 k uncached-input-plus-output tokens and 528 k→91 k cumulative input tokens; mean API cost 4.30→2.15 US cents includes lookup inference and covers seven priced models (the Qwen open-weight run is unpriced). The release explains source-description retrieval, supplies a worked API example and source inventory, and publishes a CPU Space implementation and protocol/spec links. Main app and README checksum-match immutable Space revision 466e316d32be1254a48e7b72934362b8e97f3cb0 . This entry selects the newly published measured engineering report rather than claiming the older Banyan service or June ARD launch is new; the sole blog source commit is Dec 31T19:03:51Z, and earliest prior body discovery is Jan 1T11:06:09.133788Z.",
+        "limitations": "Author-run evidence uses only 18 questions, repeated on the same suite; the inspected report and released service do not provide the question list, per-attempt logs, uncertainty intervals or a matched on-disk-OKF baseline. Public API/network state and chosen models affect wall time and cost; CPU hosting cost is not covered by API-cost claims. The hosted Space is a leaf registry with UUID entries, no trust verification and no outbound federation in its README, so the general protocol discussion does not establish those capabilities in this implementation. The service predates this report (Space createdDec 18; implementation updatesDec 30), and its comparative evaluation was not independently reproduced."
+      },
+      "novelty": "newly-discovered",
+      "report_kind": "daily",
+      "report_date": "2027-01-02",
+      "report_path": "reports/2027/01/2027-01-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.51073",
+      "title": "PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments",
+      "category": "2.8",
+      "tags": [
+        "computer-use",
+        "multi-session",
+        "authorization",
+        "agent-evaluation"
+      ],
+      "published_on": "2026-12-31",
+      "first_seen_at": "2027-01-01T11:06:08.147+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.51073",
+      "links": {
+        "paper": "https://arxiv.org/abs/2612.51073",
+        "code": "https://github.com/PersonalOSWorld/PersonalOSWorld",
+        "project": "https://personalosworld.github.io/"
+      },
+      "summary": [
+        "PersonalOSWorld evaluates personal computer agents across context-isolated sessions in persistent desktops, combining year-long synthetic personal histories, coupled applications, and guarded user interaction.",
+        "Its process checks and safety vetoes distinguish completing visible subtasks from maintaining authorization and household rules across interruptions, making it useful for testing persistent assistant harnesses.",
+        "Across 102 tasks and eight models, the authors report a best veto-adjusted subtask pass rate of 64.73% but only 24.5% full-task completion under this simulated protocol."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Full scientific arXiv paper read (main pp.1–15; scientific appendices pp.18–19), including methods §§2.1–2.4 and results §§3.1–3.4; actual Tables 3 (p.8) and 4 (p.11) also visually checked. The study runs eight multimodal models over all 102 tasks (816 trajectories) in 46 English persona worlds, with 4–8 fresh-context sessions, screenshots/GUI actions,1,629 verification checks and 559 coupled subtasks. Table 3 separates raw subtask progress, veto-adjusted progress and strict full-task completion: GPT-6.3 Astra 72.00%,64.73%,24.5%, respectively. Fail-closed timing/authorization gates and a guarded simulator expose cross-session failures that terminal-state scoring can miss. The Dec 31 initial public code,21-page project report and data release already contain this substantive benchmark and headline results, so the Jan 1-dated arXiv PDF is not treated as its first public study. Selected as a 72-hour catch-up after Jan 1 abstract discovery; the real Dec 31 date and earliest successful source-body receipt are retained. Code/tree,102-task manifest, reference results and grading documentation inspected; no author code was executed.",
+        "limitations": "This is a synthetic English-persona benchmark in one offline Linux/XFCE harness with a rule-constrained LLM user simulator, not a deployment study or human-user evaluation. A model judge supplies 153 rubric checks; the paper reports one trajectory per model/task, no human baseline or repeated-run confidence intervals, and the owner-pressure/horizon slices contain different tasks rather than randomized causal interventions. Source README/reference JSON differ from the paper on action counts and report Astra veto 12.8% versus 12.7%; only the paper-verified completion values are summarized. Persona archive and container metadata were inspected without downloading/running the environment; results were not reproduced."
+      },
+      "novelty": "newly-discovered",
+      "report_kind": "daily",
+      "report_date": "2027-01-02",
+      "report_path": "reports/2027/01/2027-01-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2611.13015",
+      "title": "Ask2Decide: Benchmarking How Well LLM Agents Acquire Decision-Relevant Information from Humans",
+      "category": "2.8",
+      "tags": [
+        "Interactive Planning",
+        "Clarification",
+        "User Simulation"
+      ],
+      "published_on": "2026-11-09",
+      "first_seen_at": "2026-11-11T11:07:17.582+00:00",
+      "canonical_url": "https://arxiv.org/abs/2611.13015",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2611.13015v3"
+      },
+      "novelty": "material-update",
+      "update_note": "2026-12-31: arXiv v3 (https://arxiv.org/pdf/2611.13015v3) expands the November v2 study from 43 to 130 planning tasks, from 19 participants and 79 sessions to 46 participants and 165 sessions, and from four to ten evaluated LLMs. It adds broader question-priority, partial-answer and recovery analyses; this is a substantive new evaluation rather than a title/version change. The original work was checked on November 11 without selection, while the expanded revision first appeared in the logged January 1 listing and is reported now as a delayed update within the 72-hour lookback.",
+      "summary": [
+        "Ask2Decide evaluates whether planning agents ask humans for missing facts that actually change a decision, using solver-based regret labels and a human-calibrated simulated operator.",
+        "The expanded December 31 study separates information gathering from planning and recovery: three models with near-optimal full-information plans still produced infeasible initial plans on 47–72% of its 130 interactive tasks, suggesting that builders should track unanswered constraints before acting."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read the complete v3 primary paper pp 1–25, including method, all results and Appendices A–D; compared the earlier v2 abstract, method and experimental scope with the revised source and retained the version diff. Viewed actual Figure 3 on p 6 and Table 5 on p 14. Section 3 scores plans with normalized loss and labels hidden facts by minimax regret while holding every other fact at its true value; zero-regret twins control for superficially similar questions. The revision contains 130 tasks, including 25 cases built from real operational data, and a 46-person, 165-session operator study. Figure 3/Table 9 report full-information mean losses 0.010–0.016 for Claude Opus 5.5, GPT-6.1 Sol and Gemini 4 Neon, versus 72%, 64% and 47% infeasible initial interactive plans under CalOp in the stated harness. On 468 held-out replies CalOp has distance 0.15 to human reply behavior versus 0.83 for the default simulator (Table 5); these are the authors’ evaluations, not independent reproduction. Original November 9 publication and November 11 first observation are retained. The December 31 revision was observed in the January 1 native replacement listing and is included as a delayed material update, not a new January 2 release. No author-linked public code/project artifact was verified in the source or targeted discovery.",
+        "limitations": "The human study covers only 35 of 130 tasks; human and simulated sessions differ in language, reasoning mode, solver, hints and plan checks, so the paper draws no human-versus-simulator conclusion about initial plans. The benchmark adds an object-count guard and truth checks absent from the human validation; these replace or edit a material share of replies. Regret is a hindsight single-fact value with other facts fixed, not expected information gain or a claim that every zero-regret question is unreasonable online. Semantic question matching and several annotations use LLM judges. Main results use one run per model/task (Gemini uses a different seed); comparable three-seed reruns cover four models only. Timeouts, API errors and missing plans count as infeasible; Qwen hits episode caps frequently. Results concern this optimization harness and operator protocol, not universal deployment reliability; no independent reproduction was performed."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-02",
+      "report_path": "reports/2027/01/2027-01-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.48623",
+      "title": "CacheUp: Incremental Cache Transfer When Hybrid Language Models Take Turns",
+      "category": "3.4",
+      "tags": [
+        "Cross-Model Cache Transfer",
+        "Hybrid Models",
+        "Multi-Turn Serving"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2026-12-31T11:03:21.469+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.48623",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.48623v1"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-31T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.CL/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "CacheUp lets a returning hybrid language model catch up on missed dialogue turns by translating its partner’s activations, advancing its own recurrent state, and calibrating transferred attention keys.",
+        "It offers a way to reduce handoff latency while preserving information from earlier turns, with controlled tests showing why replacing a returning model’s recurrent state can fail across repeated switches."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read main scientific pp. 1–9 and Appendices A–G pp. 12–18; viewed original Tables 1–4 and Figure 3 on pp. 7–8 and timing protocol p. 15. CacheUp combines translated pre-convolution/gate inputs for the receiver’s own Gated DeltaNet recurrence, per-head key-norm recovery, and a heuristic correction for long repetitive segments. Across three Qwen3.5 size pairs and three equally weighted task groups it trails incremental prefill by 1.44 points on average; the repeated-switch mean gap is 3.12 points. On two A100 80GB GPUs, one BF16 model per GPU and batch one, 4B→27B catch-up on 16,384 missing tokens in a 32,768-token repeated-text history reduces median TTFT from 7,126.6 to 604.2 ms (11.80×), including inter-GPU transfer, updates and query processing, after three warmups and ten measured runs. The original cs.CL announcement is dated December 31, corresponding to inferred December 30 20:00 ET posting; this is a delayed discovery within the 72-hour window, retaining its December 30 deposit and the earliest completed December 31 discovery receipt. No author code or project destination was linked in the inspected abstract or full paper.",
+        "limitations": "Transfers are approximate and require a shared tokenizer plus separately fitted maps for each direction; the eight hybrid directions occupy 14.29 GiB. Models must retain and expose source activations for missed turns. Pair-specific fitting and source-history preparation precede the latency measurement, which uses synthetic repeated English text that triggers segment correction, not an arrival-driven serving workload. Correction thresholds and gain are heuristic; improving partner-record retrieval reduces own-record exact match in one ablation. Olmicro single-handoff scores remain 27.10 versus 53.52 for prefill, and attention-only average scores remain 48.59 versus 64.17. HST/KV-Lingo baselines are adapted implementations with training changes described in the appendix. No public implementation was verified and no results were independently reproduced."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-02",
+      "report_path": "reports/2027/01/2027-01-02.md",
+      "search_status": "partial"
+    },
+    {
+      "id": "arxiv:2612.47987",
+      "title": "GhostCake: Your GPU Doesn’t Need the Recurrent State",
+      "category": "3.4",
+      "tags": [
+        "Sparse Recurrent State",
+        "CPU–GPU Offloading",
+        "Kernel Compilation"
+      ],
+      "published_on": "2026-12-30",
+      "first_seen_at": "2026-12-31T11:03:29.594+00:00",
+      "canonical_url": "https://arxiv.org/abs/2612.47987",
+      "links": {
+        "paper": "https://arxiv.org/pdf/2612.47987v1"
+      },
+      "novelty": "newly-discovered",
+      "public_availability": {
+        "at": "2026-12-31T01:00:00Z",
+        "basis": "announcement-schedule",
+        "sources": [
+          "https://arxiv.org/list/cs.DC/recent?show=2000",
+          "https://info.arxiv.org/help/availability.html"
+        ]
+      },
+      "summary": [
+        "GhostCake keeps sparse recurrent states in host memory and generates CPU update code from compiled GPU kernels, returning output dependencies before deferred writes while requests share one decode batch.",
+        "Its measurements show how CPU memory can increase concurrency when GPU state capacity limits decoding; the headline SDM and NSD tests use random weights and establish systems behavior rather than trained-model quality."
+      ],
+      "evidence": {
+        "type": "research-paper",
+        "access": "full-text",
+        "rationale": "Read scientific pp. 1–13; this 15-page paper has no scientific appendix, with references on pp. 14–15. Viewed original evaluation Tables 3–7 and Figures 7–9 on pp. 10–12. A PTX tracer preserves scalar operation order, leaves approximate GPU instructions behind a minimum-byte cut, and emits output-first CPU updates; fixed-address tier slots and layer buffers preserve CUDA graphs during batching and host prompt starts. On a 24GB RTX4090 with EPYC7C13, 251.5GiB host RAM and up to 32 pinned threads, random-weight SDM-7B reaches 4.55× full-GPU decode throughput with 2 GPU plus 8 host states at 19.69 versus 17.91ms per token, while same-runtime row copying reaches 4.00×. SDM-1.4B reaches 2.20× versus row copying’s 1.53×. Placement checks match GPU logits and final states bit-for-bit at a fixed batch size across tested SDM, NSD and trained RAM-Net kernels. The original December 31 cs.DC listing and official schedule support inferred December 30 20:00 ET posting, inside the 72-hour lookback despite the earlier December 30 deposit time. Preserve the completed December 31 discovery receipt; no author implementation or project URL was found in the inspected paper or primary abstract.",
+        "limitations": "Main SDM and NSD speedups use untrained random weights because trained checkpoints are unavailable; RAM-Net uses released trained weights but its memory budget is capped in several tests. Exactness is empirically checked for placement at a fixed batch size, not proved across batch sizes or arbitrary compiled kernels. The runtime targets x86-64 and one GPU. Bigger GPU capacity reduces benefit: H20 SDM-1.4B serving goodput is only 1.01×, while dense GLA and MoM offloading lose throughput. High-host-count shared-buffer experiments simulate capacity rather than hold independent states. Online goodput uses synthetic random arrivals, few repeated streams and interpolation at 90% attainment; headline 7.55× is against GPU-only queueing, versus 4.84× for row copying. CPU cores, host memory, power and system cost are additional resources; no public implementation or independent reproduction was verified."
+      },
+      "report_kind": "daily",
+      "report_date": "2027-01-02",
+      "report_path": "reports/2027/01/2027-01-02.md",
+      "search_status": "partial"
+    },
     {
       "id": "arxiv:2612.49813",
       "title": "Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation",
@@ -25379,14 +25684,14 @@
       "group": "llm-recipe",
       "title": "Reinforcement Learning & Reasoning",
       "path": "topics/llm-recipe/reinforcement-learning-reasoning/README.md",
-      "count": 31
+      "count": 33
     },
     {
       "id": "1.8",
       "group": "llm-recipe",
       "title": "Distillation & Model Compression",
       "path": "topics/llm-recipe/distillation-model-compression/README.md",
-      "count": 38
+      "count": 39
     },
     {
       "id": "1.9",
@@ -25428,7 +25733,7 @@
       "group": "ai-agent-dev",
       "title": "Retrieval & Knowledge Integration",
       "path": "topics/ai-agent-dev/retrieval-knowledge-integration/README.md",
-      "count": 13
+      "count": 14
     },
     {
       "id": "2.5",
@@ -25456,7 +25761,7 @@
       "group": "ai-agent-dev",
       "title": "Agent Evaluation & Security",
       "path": "topics/ai-agent-dev/agent-evaluation-security/README.md",
-      "count": 79
+      "count": 81
     },
     {
       "id": "3.1",
@@ -25484,7 +25789,7 @@
       "group": "ai-training-inference-infra",
       "title": "Attention, KV Cache & Memory Systems",
       "path": "topics/ai-training-inference-infra/attention-kv-cache-memory-systems/README.md",
-      "count": 42
+      "count": 44
     },
     {
       "id": "3.5",

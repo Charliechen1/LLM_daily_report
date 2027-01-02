@@ -5,6 +5,20 @@ RAG, agentic search, query rewriting, knowledge bases and external grounding.
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-02](../../../reports/2027/01/2027-01-02.md) — PARTIAL SEARCH
+
+### [Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data](<https://huggingface.co/blog/agentic-resource-discovery>)
+
+Hugging Face reports a Banyan study in which agents retrieve compact descriptions of public data sources, then query publishers directly using the supplied variable definitions, access templates, and caveats. This provides a practical way to ground data-seeking agents without loading every source schema into their prompts; the accompanying service exposes the descriptions through the Agentic Resource Discovery protocol and a Model Context Protocol tool. On 18 multi-step questions with five runs per model, the authors report average wall time falling from 130.8 to 45.9 seconds across eight models, with accuracy rising from 94.7% to 96.9%; the small suite limits generalization.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:09.134+00:00 · **Novelty:** newly-discovered · **Tags:** agentic-search, data-source-discovery, mcp, open-data
+
+[Blog](<https://huggingface.co/blog/agentic-resource-discovery>) · [Code](<https://huggingface.co/spaces/huggingface/banyan-search/tree/main>) · [Project](<https://huggingface.co/spaces/huggingface/banyan-search>)
+
+**Evidence:** engineering-report; full-text. The complete Dec 31 primary engineering report, its immutable initial blog source at fb65fb19f1d3c46a6df53008eb8eca93870b3e43 , and the actual efficiency SVG were inspected. The chart compares shell-plus-internet agents with the same setup plus live discovery, without built-in web search:18 public-data questions×5 repeats×8 models=720 attempts per setup; correct totals 682/720 and 698/720 include timeouts. The authors report 130.8→45.9 s average wall time,41.2 k→18.3 k uncached-input-plus-output tokens and 528 k→91 k cumulative input tokens; mean API cost 4.30→2.15 US cents includes lookup inference and covers seven priced models (the Qwen open-weight run is unpriced). The release explains source-description retrieval, supplies a worked API example and source inventory, and publishes a CPU Space implementation and protocol/spec links. Main app and README checksum-match immutable Space revision 466e316d32be1254a48e7b72934362b8e97f3cb0 . This entry selects the newly published measured engineering report rather than claiming the older Banyan service or June ARD launch is new; the sole blog source commit is Dec 31T19:03:51Z, and earliest prior body discovery is Jan 1T11:06:09.133788Z.
+
+**Limitations:** Author-run evidence uses only 18 questions, repeated on the same suite; the inspected report and released service do not provide the question list, per-attempt logs, uncertainty intervals or a matched on-disk-OKF baseline. Public API/network state and chosen models affect wall time and cost; CPU hosting cost is not covered by API-cost claims. The hosted Space is a leaf registry with UUID entries, no trust verification and no outbound federation in its README, so the general protocol discussion does not establish those capabilities in this implementation. The service predates this report (Space createdDec 18; implementation updatesDec 30), and its comparative evaluation was not independently reproduced.
+
 ## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
 
 ### [Reason2Vec: Dense Retrievers Can Teach Themselves with LLM Reasoning](<https://arxiv.org/abs/2612.47471>)

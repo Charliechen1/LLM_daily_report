@@ -5,6 +5,36 @@ Task success, trajectory evaluation, cost/reliability, prompt injection and perm
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-02](../../../reports/2027/01/2027-01-02.md) — PARTIAL SEARCH
+
+### [PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments](<https://arxiv.org/abs/2612.51073>)
+
+PersonalOSWorld evaluates personal computer agents across context-isolated sessions in persistent desktops, combining year-long synthetic personal histories, coupled applications, and guarded user interaction. Its process checks and safety vetoes distinguish completing visible subtasks from maintaining authorization and household rules across interruptions, making it useful for testing persistent assistant harnesses. Across 102 tasks and eight models, the authors report a best veto-adjusted subtask pass rate of 64.73% but only 24.5% full-task completion under this simulated protocol.
+
+**Published:** 2026-12-31 · **First seen:** 2027-01-01T11:06:08.147+00:00 · **Novelty:** newly-discovered · **Tags:** computer-use, multi-session, authorization, agent-evaluation
+
+[Paper](<https://arxiv.org/abs/2612.51073>) · [Code](<https://github.com/PersonalOSWorld/PersonalOSWorld>) · [Project](<https://personalosworld.github.io/>)
+
+**Evidence:** research-paper; full-text. Full scientific arXiv paper read (main pp.1–15; scientific appendices pp.18–19), including methods §§2.1–2.4 and results §§3.1–3.4; actual Tables 3 (p.8) and 4 (p.11) also visually checked. The study runs eight multimodal models over all 102 tasks (816 trajectories) in 46 English persona worlds, with 4–8 fresh-context sessions, screenshots/GUI actions,1,629 verification checks and 559 coupled subtasks. Table 3 separates raw subtask progress, veto-adjusted progress and strict full-task completion: GPT-6.3 Astra 72.00%,64.73%,24.5%, respectively. Fail-closed timing/authorization gates and a guarded simulator expose cross-session failures that terminal-state scoring can miss. The Dec 31 initial public code,21-page project report and data release already contain this substantive benchmark and headline results, so the Jan 1-dated arXiv PDF is not treated as its first public study. Selected as a 72-hour catch-up after Jan 1 abstract discovery; the real Dec 31 date and earliest successful source-body receipt are retained. Code/tree,102-task manifest, reference results and grading documentation inspected; no author code was executed.
+
+**Limitations:** This is a synthetic English-persona benchmark in one offline Linux/XFCE harness with a rule-constrained LLM user simulator, not a deployment study or human-user evaluation. A model judge supplies 153 rubric checks; the paper reports one trajectory per model/task, no human baseline or repeated-run confidence intervals, and the owner-pressure/horizon slices contain different tasks rather than randomized causal interventions. Source README/reference JSON differ from the paper on action counts and report Astra veto 12.8% versus 12.7%; only the paper-verified completion values are summarized. Persona archive and container metadata were inspected without downloading/running the environment; results were not reproduced.
+
+## [2027-01-02](../../../reports/2027/01/2027-01-02.md) — PARTIAL SEARCH
+
+### [Ask2Decide: Benchmarking How Well LLM Agents Acquire Decision-Relevant Information from Humans](<https://arxiv.org/abs/2611.13015>)
+
+Ask2Decide evaluates whether planning agents ask humans for missing facts that actually change a decision, using solver-based regret labels and a human-calibrated simulated operator. The expanded December 31 study separates information gathering from planning and recovery: three models with near-optimal full-information plans still produced infeasible initial plans on 47–72% of its 130 interactive tasks, suggesting that builders should track unanswered constraints before acting.
+
+**Published:** 2026-11-09 · **First seen:** 2026-11-11T11:07:17.582+00:00 · **Novelty:** material-update · **Tags:** Interactive Planning, Clarification, User Simulation
+
+[Paper](<https://arxiv.org/pdf/2611.13015v3>)
+
+**Evidence:** research-paper; full-text. Read the complete v3 primary paper pp 1–25, including method, all results and Appendices A–D; compared the earlier v2 abstract, method and experimental scope with the revised source and retained the version diff. Viewed actual Figure 3 on p 6 and Table 5 on p 14. Section 3 scores plans with normalized loss and labels hidden facts by minimax regret while holding every other fact at its true value; zero-regret twins control for superficially similar questions. The revision contains 130 tasks, including 25 cases built from real operational data, and a 46-person, 165-session operator study. Figure 3/Table 9 report full-information mean losses 0.010–0.016 for Claude Opus 5.5, GPT-6.1 Sol and Gemini 4 Neon, versus 72%, 64% and 47% infeasible initial interactive plans under CalOp in the stated harness. On 468 held-out replies CalOp has distance 0.15 to human reply behavior versus 0.83 for the default simulator (Table 5); these are the authors’ evaluations, not independent reproduction. Original November 9 publication and November 11 first observation are retained. The December 31 revision was observed in the January 1 native replacement listing and is included as a delayed material update, not a new January 2 release. No author-linked public code/project artifact was verified in the source or targeted discovery.
+
+**Limitations:** The human study covers only 35 of 130 tasks; human and simulated sessions differ in language, reasoning mode, solver, hints and plan checks, so the paper draws no human-versus-simulator conclusion about initial plans. The benchmark adds an object-count guard and truth checks absent from the human validation; these replace or edit a material share of replies. Regret is a hindsight single-fact value with other facts fixed, not expected information gain or a claim that every zero-regret question is unreasonable online. Semantic question matching and several annotations use LLM judges. Main results use one run per model/task (Gemini uses a different seed); comparable three-seed reruns cover four models only. Timeouts, API errors and missing plans count as infeasible; Qwen hits episode caps frequently. Results concern this optimization harness and operator protocol, not universal deployment reliability; no independent reproduction was performed.
+
+**Update:** 2026-12-31: arXiv v3 (https://arxiv.org/pdf/2611.13015v3) expands the November v2 study from 43 to 130 planning tasks, from 19 participants and 79 sessions to 46 participants and 165 sessions, and from four to ten evaluated LLMs. It adds broader question-priority, partial-answer and recovery analyses; this is a substantive new evaluation rather than a title/version change. The original work was checked on November 11 without selection, while the expanded revision first appeared in the logged January 1 listing and is reported now as a delayed update within the 72-hour lookback.
+
 ## [2027-01-01](../../../reports/2027/01/2027-01-01.md) — PARTIAL SEARCH
 
 ### [Procedo: Learning Process References from Passing Runs to Evaluate Computer-Use Agents](<https://arxiv.org/abs/2612.50281>)

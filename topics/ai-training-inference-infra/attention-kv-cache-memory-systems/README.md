@@ -5,6 +5,38 @@ Attention execution, KV management/reuse, offloading and long-context memory eff
 
 [All topics](../../README.md) · [Daily reports](../../../reports/README.md)
 
+## [2027-01-02](../../../reports/2027/01/2027-01-02.md) — PARTIAL SEARCH
+
+### [CacheUp: Incremental Cache Transfer When Hybrid Language Models Take Turns](<https://arxiv.org/abs/2612.48623>)
+
+CacheUp lets a returning hybrid language model catch up on missed dialogue turns by translating its partner’s activations, advancing its own recurrent state, and calibrating transferred attention keys. It offers a way to reduce handoff latency while preserving information from earlier turns, with controlled tests showing why replacing a returning model’s recurrent state can fail across repeated switches.
+
+**Published:** 2026-12-30 · **First seen:** 2026-12-31T11:03:21.469+00:00 · **Novelty:** newly-discovered · **Tags:** Cross-Model Cache Transfer, Hybrid Models, Multi-Turn Serving
+
+**Public availability:** 2026-12-31T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.CL/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.48623v1>)
+
+**Evidence:** research-paper; full-text. Read main scientific pp. 1–9 and Appendices A–G pp. 12–18; viewed original Tables 1–4 and Figure 3 on pp. 7–8 and timing protocol p. 15. CacheUp combines translated pre-convolution/gate inputs for the receiver’s own Gated DeltaNet recurrence, per-head key-norm recovery, and a heuristic correction for long repetitive segments. Across three Qwen3.5 size pairs and three equally weighted task groups it trails incremental prefill by 1.44 points on average; the repeated-switch mean gap is 3.12 points. On two A100 80GB GPUs, one BF16 model per GPU and batch one, 4B→27B catch-up on 16,384 missing tokens in a 32,768-token repeated-text history reduces median TTFT from 7,126.6 to 604.2 ms (11.80×), including inter-GPU transfer, updates and query processing, after three warmups and ten measured runs. The original cs.CL announcement is dated December 31, corresponding to inferred December 30 20:00 ET posting; this is a delayed discovery within the 72-hour window, retaining its December 30 deposit and the earliest completed December 31 discovery receipt. No author code or project destination was linked in the inspected abstract or full paper.
+
+**Limitations:** Transfers are approximate and require a shared tokenizer plus separately fitted maps for each direction; the eight hybrid directions occupy 14.29 GiB. Models must retain and expose source activations for missed turns. Pair-specific fitting and source-history preparation precede the latency measurement, which uses synthetic repeated English text that triggers segment correction, not an arrival-driven serving workload. Correction thresholds and gain are heuristic; improving partner-record retrieval reduces own-record exact match in one ablation. Olmicro single-handoff scores remain 27.10 versus 53.52 for prefill, and attention-only average scores remain 48.59 versus 64.17. HST/KV-Lingo baselines are adapted implementations with training changes described in the appendix. No public implementation was verified and no results were independently reproduced.
+
+## [2027-01-02](../../../reports/2027/01/2027-01-02.md) — PARTIAL SEARCH
+
+### [GhostCake: Your GPU Doesn’t Need the Recurrent State](<https://arxiv.org/abs/2612.47987>)
+
+GhostCake keeps sparse recurrent states in host memory and generates CPU update code from compiled GPU kernels, returning output dependencies before deferred writes while requests share one decode batch. Its measurements show how CPU memory can increase concurrency when GPU state capacity limits decoding; the headline SDM and NSD tests use random weights and establish systems behavior rather than trained-model quality.
+
+**Published:** 2026-12-30 · **First seen:** 2026-12-31T11:03:29.594+00:00 · **Novelty:** newly-discovered · **Tags:** Sparse Recurrent State, CPU–GPU Offloading, Kernel Compilation
+
+**Public availability:** 2026-12-31T01:00:00Z (inferred from dated announcement and official schedule). [Timing source](<https://arxiv.org/list/cs.DC/recent?show=2000>) · [Timing source](<https://info.arxiv.org/help/availability.html>)
+
+[Paper](<https://arxiv.org/pdf/2612.47987v1>)
+
+**Evidence:** research-paper; full-text. Read scientific pp. 1–13; this 15-page paper has no scientific appendix, with references on pp. 14–15. Viewed original evaluation Tables 3–7 and Figures 7–9 on pp. 10–12. A PTX tracer preserves scalar operation order, leaves approximate GPU instructions behind a minimum-byte cut, and emits output-first CPU updates; fixed-address tier slots and layer buffers preserve CUDA graphs during batching and host prompt starts. On a 24GB RTX4090 with EPYC7C13, 251.5GiB host RAM and up to 32 pinned threads, random-weight SDM-7B reaches 4.55× full-GPU decode throughput with 2 GPU plus 8 host states at 19.69 versus 17.91ms per token, while same-runtime row copying reaches 4.00×. SDM-1.4B reaches 2.20× versus row copying’s 1.53×. Placement checks match GPU logits and final states bit-for-bit at a fixed batch size across tested SDM, NSD and trained RAM-Net kernels. The original December 31 cs.DC listing and official schedule support inferred December 30 20:00 ET posting, inside the 72-hour lookback despite the earlier December 30 deposit time. Preserve the completed December 31 discovery receipt; no author implementation or project URL was found in the inspected paper or primary abstract.
+
+**Limitations:** Main SDM and NSD speedups use untrained random weights because trained checkpoints are unavailable; RAM-Net uses released trained weights but its memory budget is capped in several tests. Exactness is empirically checked for placement at a fixed batch size, not proved across batch sizes or arbitrary compiled kernels. The runtime targets x86-64 and one GPU. Bigger GPU capacity reduces benefit: H20 SDM-1.4B serving goodput is only 1.01×, while dense GLA and MoM offloading lose throughput. High-host-count shared-buffer experiments simulate capacity rather than hold independent states. Online goodput uses synthetic random arrivals, few repeated streams and interpolation at 90% attainment; headline 7.55× is against GPU-only queueing, versus 4.84× for row copying. CPU cores, host memory, power and system cost are additional resources; no public implementation or independent reproduction was verified.
+
 ## [2026-12-31](../../../reports/2026/12/2026-12-31.md) — PARTIAL SEARCH
 
 ### [InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains](<https://arxiv.org/abs/2612.48839>)

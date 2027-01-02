@@ -11,8 +11,8 @@
 - [1.4 Mid-training &amp; Continual Learning](llm-recipe/midtraining-continual-learning/README.md) — 12 item(s)
 - [1.5 Supervised Fine-tuning &amp; Adaptation](llm-recipe/supervised-finetuning-adaptation/README.md) — 10 item(s)
 - [1.6 Preference Alignment &amp; Reward Modeling](llm-recipe/preference-alignment-reward-modeling/README.md) — 5 item(s)
-- [1.7 Reinforcement Learning &amp; Reasoning](llm-recipe/reinforcement-learning-reasoning/README.md) — 31 item(s)
-- [1.8 Distillation &amp; Model Compression](llm-recipe/distillation-model-compression/README.md) — 38 item(s)
+- [1.7 Reinforcement Learning &amp; Reasoning](llm-recipe/reinforcement-learning-reasoning/README.md) — 33 item(s)
+- [1.8 Distillation &amp; Model Compression](llm-recipe/distillation-model-compression/README.md) — 39 item(s)
 - [1.9 Test-Time Scaling &amp; Inference Algorithms](llm-recipe/test-time-scaling-inference-algorithms/README.md) — 7 item(s)
 - [1.10 Model Evaluation, Safety &amp; Interpretability](llm-recipe/model-evaluation-safety-interpretability/README.md) — 33 item(s)
 
@@ -21,18 +21,18 @@
 - [2.1 Agent Architecture &amp; Planning](ai-agent-dev/agent-architecture-planning/README.md) — 9 item(s)
 - [2.2 Tool Use &amp; Environment Interaction](ai-agent-dev/tool-use-environment-interaction/README.md) — 18 item(s)
 - [2.3 Context Engineering &amp; Memory](ai-agent-dev/context-engineering-memory/README.md) — 33 item(s)
-- [2.4 Retrieval &amp; Knowledge Integration](ai-agent-dev/retrieval-knowledge-integration/README.md) — 13 item(s)
+- [2.4 Retrieval &amp; Knowledge Integration](ai-agent-dev/retrieval-knowledge-integration/README.md) — 14 item(s)
 - [2.5 Agent Learning &amp; Skill Acquisition](ai-agent-dev/agent-learning-skill-acquisition/README.md) — 32 item(s)
 - [2.6 Multi-Agent Collaboration](ai-agent-dev/multi-agent-collaboration/README.md) — 15 item(s)
 - [2.7 Agent Harness &amp; Reliability](ai-agent-dev/agent-harness-reliability/README.md) — 26 item(s)
-- [2.8 Agent Evaluation &amp; Security](ai-agent-dev/agent-evaluation-security/README.md) — 79 item(s)
+- [2.8 Agent Evaluation &amp; Security](ai-agent-dev/agent-evaluation-security/README.md) — 81 item(s)
 
 ## AI Training &amp; Inference Infra
 
 - [3.1 Distributed Training Systems](ai-training-inference-infra/distributed-training-systems/README.md) — 22 item(s)
 - [3.2 RL &amp; Rollout Infrastructure](ai-training-inference-infra/rl-rollout-infrastructure/README.md) — 19 item(s)
 - [3.3 Inference Engines &amp; Serving](ai-training-inference-infra/inference-engines-serving/README.md) — 45 item(s)
-- [3.4 Attention, KV Cache &amp; Memory Systems](ai-training-inference-infra/attention-kv-cache-memory-systems/README.md) — 42 item(s)
+- [3.4 Attention, KV Cache &amp; Memory Systems](ai-training-inference-infra/attention-kv-cache-memory-systems/README.md) — 44 item(s)
 - [3.5 Kernels, Compilers &amp; Runtimes](ai-training-inference-infra/kernels-compilers-runtimes/README.md) — 41 item(s)
 - [3.6 Low-Precision &amp; Efficient Execution](ai-training-inference-infra/low-precision-efficient-execution/README.md) — 21 item(s)
 - [3.7 Data Pipelines, Storage &amp; Checkpointing](ai-training-inference-infra/data-pipelines-storage-checkpointing/README.md) — 12 item(s)
